@@ -106,7 +106,7 @@ def plan(contract, rows, provider, calibration):
     if provider.get('software') == 'mlx':
         from .planner import Contract, Provider, solve
         startup = calibration['startup_seconds']
-        result = solve(Contract(len(rows), 0, contract['deadline_epoch']-time.time()-startup, min_quality=contract['min_accuracy'], max_workers=1, retries=contract['retry_limit'], jurisdictions=('local-device-unattested',), hardware='apple-metal', software='mlx', model=contract['model_hash'], chunk_sizes=(1,)), [Provider('local', rate, 0, quality=calibration['accuracy'], slowdown_bound=2, jurisdiction='local-device-unattested', hardware='apple-metal', software='mlx', model=contract['model_hash'], evidence='measured')])
+        result = solve(Contract(len(rows), 0, contract['deadline_epoch']-time.time()-startup, min_quality=contract['min_accuracy'], max_workers=1, retries=contract['retry_limit'], jurisdictions=('local-device-unattested',), hardware='apple-metal', software='mlx', model=contract['model_hash'], chunk_sizes=(1,), min_completion_fraction=contract['completion_fraction']), [Provider('local', rate, 0, acceptance_yield=(sum(r.get('label') is not None for r in calibration['raw'])/len(calibration['raw'])) if calibration.get('raw') else calibration.get('valid_fraction',0), quality=calibration['accuracy'], slowdown_bound=2, jurisdiction='local-device-unattested', hardware='apple-metal', software='mlx', model=contract['model_hash'], evidence='measured')])
         if not result['feasible']: raise ValueError(result['reason'])
         result['startup_seconds'] = startup
         result['seconds'] += startup

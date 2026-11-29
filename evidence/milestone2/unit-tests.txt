@@ -1,0 +1,33 @@
+test_approval (test_engine.DeliveryTests.test_approval) ... ok
+test_arbitrary_input_order_preserves_dataset_hash (test_engine.DeliveryTests.test_arbitrary_input_order_preserves_dataset_hash) ... ok
+test_bundle_reproduction_and_model_tamper (test_engine.DeliveryTests.test_bundle_reproduction_and_model_tamper) ... ok
+test_cancel (test_engine.DeliveryTests.test_cancel) ... ok
+test_duplicate_submit (test_engine.DeliveryTests.test_duplicate_submit) ... ok
+test_expiry_stale_duplicate (test_engine.DeliveryTests.test_expiry_stale_duplicate) ... ok
+test_invalid_output_concurrency (test_engine.DeliveryTests.test_invalid_output_concurrency) ... ok
+test_plan_infeasible (test_engine.DeliveryTests.test_plan_infeasible) ... ok
+test_provider_constraints (test_engine.DeliveryTests.test_provider_constraints) ... ok
+test_quality_failure (test_engine.DeliveryTests.test_quality_failure) ... ok
+test_real_inference_receipt_tamper (test_engine.DeliveryTests.test_real_inference_receipt_tamper) ... ok
+test_resume (test_engine.DeliveryTests.test_resume) ... ok
+test_retries_bounded (test_engine.DeliveryTests.test_retries_bounded) ... ok
+test_validation (test_engine.DeliveryTests.test_validation) ... ok
+test_real_state_adaptive_checkpoint_path_with_test_adapter (test_llm_pipeline.PipelineTests.test_real_state_adaptive_checkpoint_path_with_test_adapter) ... ok
+test_billing_granularity_retry_transfer (test_planner.PlannerTests.test_billing_granularity_retry_transfer) ... ok
+test_budget_deadline_and_capacity (test_planner.PlannerTests.test_budget_deadline_and_capacity) ... ok
+test_independent_exhaustive_small_reference (test_planner.PlannerTests.test_independent_exhaustive_small_reference) ... ok
+test_infeasible_is_not_fabricated (test_planner.PlannerTests.test_infeasible_is_not_fabricated) ... ok
+test_qualification_unknowns_and_constraints (test_planner.PlannerTests.test_qualification_unknowns_and_constraints) ... ok
+test_quality_and_valid_output_yield_are_distinct (test_planner.PlannerTests.test_quality_and_valid_output_yield_are_distinct) ... ok
+test_replanning_accounts_and_limits (test_planner.PlannerTests.test_replanning_accounts_and_limits) ... ok
+test_ambiguous_post_not_retried (test_runpod.RunpodTests.test_ambiguous_post_not_retried) ... ok
+test_endpoint_path_injection (test_runpod.RunpodTests.test_endpoint_path_injection) ... ok
+test_submit_idempotence_status_cancel_reconcile (test_runpod.RunpodTests.test_submit_idempotence_status_cancel_reconcile) ... ok
+test_zero_default_blocks_even_mock_submission (test_runpod.RunpodTests.test_zero_default_blocks_even_mock_submission) ... ok
+test_only_bounded_inputs (test_worker.WorkerTests.test_only_bounded_inputs) ... ok
+test_unpinned_model_blocked_before_import (test_worker.WorkerTests.test_unpinned_model_blocked_before_import) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.116s
+
+OK

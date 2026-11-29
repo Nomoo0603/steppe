@@ -6,7 +6,7 @@ from steppe.engine import digest,canonical
 from steppe.llm import LLMEngine,verify_llm_bundle,LABELS
 class PipelineTests(unittest.TestCase):
  def test_real_state_adaptive_checkpoint_path_with_test_adapter(self):
-  c,rows,model,p,cal=fixture('pipeline-test'); model={**model,'type':'mlx-llm','config':c['config']}; c['model_hash']=digest(model);cal['model_hash']=digest(model)
+  c,rows,model,p,cal=fixture('pipeline-test'); model={**model,'type':'mlx-llm','config':c['config']}; c['model_hash']=digest(model);cal['model_hash']=digest(model);cal['valid_fraction']=1
   # Match planning environment while preserving a deterministic synthetic test adapter.
   c['hardware']=['apple-metal'];c['software']=['mlx'];p['hardware']='apple-metal';p['software']='mlx'
   class TestAdapter:

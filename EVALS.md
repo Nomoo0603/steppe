@@ -1,15 +1,14 @@
-# Evaluation and actual evidence
-Acceptance defined before engine execution: real learned classification on held-out fixtures; six IDs reconcile exactly; accuracy 1.0 and completeness 1.0 required; zero external charge; approved lifecycle; durable recovery; portable receipt integrity and independent reproduction.
+# Milestone 2 evaluation
+Actual measurements and experimental conclusions: evidence/milestone2/REPORT.md. Saved real evidence, synthetic scenario outputs, screenshots, unit-test report and browser report are separate artifacts in that directory.
 
-Executed: `python3 -m unittest discover -s tests -v`: 12 tests passed initially. Final test report is evidence/tests.txt.
-Final suite: 14 tests passed, including independent bundle reproduction, model tampering and arbitrary input-ID ordering. A fresh local Git clone repeated all 14 tests and completed the real local demo; saved baseline and newly generated bundles verified successfully.
-Executed demo: `python3 -m steppe demo --out artifacts/validated`: 6 accepted, 0 rejected, accuracy 1.0, completed, 0 external USD. Measured inference duration is in receipt.json; wall-clock overhead differs. Only one timed run and one calibration: no reliable performance distribution or cross-provider conclusion.
-The deliberate interruption occurs after two durable inference results. Reopening SQLite resumes only unfinished work. Separate fault tests expire leases and reject stale/duplicate results, enforce bounded retries and prevent work after cancellation.
+Acceptance frozen before test inference: 100 examples, four predefined Banking77 classes, model/config pinned, greedy max four tokens, accuracy >=65%, valid output fraction >=95%, zero authorized external charges, 30-minute benchmark deadline. No fine-tuning or held-out prompt tuning. Calibration: 12 train rows; held-out selection: first 25 official test rows per class. Public test data could have appeared in original model pretraining.
 
-Corpus: six authored synthetic training rows, six distinct authored synthetic evaluation rows; strongly overlapping vocabulary makes this easy. Accuracy says little about real support tickets. Calibration uses the example evaluation set for workflow testing; this is not a statistically independent model-selection study. Real inference is distinguished from synthetic data and synthetic faults throughout.
+Unit suite includes all original 14 checks, model-path checkpoint recovery, 50 exhaustive-reference planner cases, eligibility, budget/deadline/capacity, quantized billing, transfer/retry costs, bounded synthetic attempts, default-denied Runpod calls, uncertain submission and reservation handling, worker input/pin guards. All dependency-free tests run with stdlib.
 
-Quality tests include invalid labels, duplicate IDs, revision mismatch, invalid numbers and deliberate wrong reference labels causing failed acceptance. Receipt corruption is detected. Provider eligibility rejects unknown prices, paid prices, missing authorization, unverified evidence and disallowed jurisdiction. Zero throughput and infeasible deadlines are rejected.
+Browser suite executes the real local lifecycle, rejects a 100%-quality contract at calibration, requires approval, waits for 100 actual outputs, checks downloaded receipt, switches evidence/experiment views, checks 390px layout overflow and keyboard field navigation, and rejects cross-origin/paid mutations. Screenshots inspected at 1440px desktop and 390px mobile. This is a focused workflow/accessibility check, not a full WCAG audit.
 
-Baseline comparison: only one zero-charge local provider; STEPPE selects exactly the same provider as the trivial baseline. Cost improvement 0; no measured competitive advantage. Paid accounting and exhaustive multi-provider mathematical testing have not been performed.
+Independent verification script recomputes LLM quality, raw mapping, hashes, tokens, accepted IDs, synthetic per-attempt costs, retry bounds and aggregate summaries. Recorded hashes are unsigned and not external attestation.
 
-For GPU study: freeze model revision, tokenizer, precision, decoding and dataset; separate cold and warm times, transfers, invoice charges and accepted-item costs; repeat where authorized; publish sample sizes and limitations. No commercial or Mongolia GPU experiment has occurred.
+Container image built locally on ARM; offline imports, non-root UID and validation guards pass.
+
+Not performed: NVIDIA benchmarks, live Runpod API calls, Mongolian inference, production load/security audit, customer economics or commercial demand validation. One small balanced four-class test subset cannot establish generalized banking intent accuracy or a viable business.

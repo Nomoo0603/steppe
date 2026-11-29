@@ -35,6 +35,7 @@ class Provider:
     software: str='fixture'
     model: str='fixture'
     evidence: str='synthetic'
+    acceptance_yield: float=1
 
 @dataclass(frozen=True)
 class Contract:
@@ -51,12 +52,14 @@ class Contract:
     model: str='fixture'
     chunk_sizes: tuple=(1,5,10)
     allow_synthetic: bool=False
+    min_completion_fraction: float=.95
 
     def validate(self):
         if type(self.units) is not int or not 1<=self.units<=1000 or type(self.budget_micro) is not int or self.budget_micro<0:
             raise ValueError('Invalid units or budget')
         if not math.isfinite(self.deadline_seconds) or self.deadline_seconds<=0 or not 0<=self.min_quality<=1:
             raise ValueError('Invalid deadline or quality')
+        if not 0 < self.min_completion_fraction <= 1: raise ValueError('Invalid completeness requirement')
         if not 1<=self.max_workers<=8 or not 0<=self.retries<=3 or not self.chunk_sizes or any(type(c) is not int or c<=0 for c in self.chunk_sizes):
             raise ValueError('Invalid capacity, retry or partition bounds')
 
@@ -68,9 +71,10 @@ def qualify(c,p):
     for key in ('hardware','software','model'):
         if getattr(c,key)!=getattr(p,key): reasons.append(key+' mismatch')
     if p.evidence not in ('measured','synthetic') or (p.evidence=='synthetic' and not c.allow_synthetic): reasons.append('unmeasured evidence')
-    values=[p.rate,p.startup,p.transfer,p.quality,p.slowdown_bound]
+    values=[p.rate,p.startup,p.transfer,p.quality,p.slowdown_bound,p.acceptance_yield]
     if any(not isinstance(v,(int,float)) or not math.isfinite(v) for v in values): reasons.append('unknown/nonfinite measurement')
     elif p.rate<=0 or p.startup<0 or p.transfer<0 or not 0<=p.quality<=1 or p.quality<c.min_quality or p.slowdown_bound<1: reasons.append('performance/quality bound')
+    if not isinstance(p.acceptance_yield,(int,float)) or not math.isfinite(p.acceptance_yield) or not c.min_completion_fraction<=p.acceptance_yield<=1: reasons.append('acceptance yield bound')
     if p.hourly_micro is None or type(p.hourly_micro) is not int or p.hourly_micro<0: reasons.append('unknown/invalid price')
     if type(p.quantum) is not int or p.quantum<1 or type(p.capacity) is not int or p.capacity<1 or p.transfer_micro_per_item<0: reasons.append('billing/capacity')
     return reasons
@@ -89,7 +93,7 @@ def option(p,n,workers,chunk,retries):
         lane=min(range(workers),key=lambda i:(lanes[i],i))
         schedule.append({'units':count,'lane':lane,'start':lanes[lane],'seconds':seconds,'cost_micro':cost})
         lanes[lane]+=seconds; costs+=cost
-    return {'provider':p.id,'units':n,'workers':workers,'chunk_size':chunk,'seconds':max(lanes),'cost_micro':costs,'accepted_bound':n*p.quality,'jobs':schedule}
+    return {'provider':p.id,'units':n,'workers':workers,'chunk_size':chunk,'seconds':max(lanes),'cost_micro':costs,'accepted_bound':n*p.acceptance_yield,'jobs':schedule}
 
 def allocations(total,k):
     if k==1:
@@ -125,7 +129,7 @@ def solve(c,providers,objective='cost',single=False):
     return {'feasible':True,'cost_micro':best[3],'seconds':best[2],'cost_per_accepted_micro':best[3]/best[4],
             'allocations':[o for o in best[1] if o['units']], 'rejected':rejected,'evaluated':evaluated,
             'bounds':'Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk',
-            'objective':'minimum cost per quality-adjusted accepted unit within enumerated schedule family'}
+            'objective':'minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint'}
 
 def baselines(c,providers):
     good=[p for p in providers if not qualify(c,p)]

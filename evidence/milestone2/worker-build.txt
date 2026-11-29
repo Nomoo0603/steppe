@@ -1,0 +1,47 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 541B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 112B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 107B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 done
+#5 DONE 0.0s
+
+#6 [2/6] RUN useradd --create-home --uid 10001 worker
+#6 CACHED
+
+#7 [3/6] WORKDIR /app
+#7 CACHED
+
+#8 [4/6] COPY worker/requirements.txt /app/requirements.txt
+#8 CACHED
+
+#9 [5/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [6/6] COPY worker/handler.py /app/handler.py
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:a76aab511e7e025c0623f94c6cd966d81ba9a21b73b79f3a04811a8eb9809677 done
+#11 exporting config sha256:4bde6fe793bb280d224f675b17fb0137aefb17110a88430f72a7142564cf14b3 done
+#11 exporting attestation manifest sha256:11329e78c505cc97ec92302d85becdc7f0adabe1abead874ffb9a35f2a64de62 done
+#11 exporting manifest list sha256:b76275da9a8c96545fca2ce5194814206e34dd2883bf066ee53c67bcc4954ce0 done
+#11 naming to docker.io/library/steppe-worker:milestone2 done
+#11 unpacking to docker.io/library/steppe-worker:milestone2 done
+#11 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/stnkwcmamdhbkl9ps9n8n1vwh

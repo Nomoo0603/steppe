@@ -1,0 +1,2 @@
+{'uid': 10001, 'architecture': 'aarch64', 'torch': '2.8.0+cpu', 'transformers': '4.57.1', 'cuda_available': False}
+Worker imports, input validation and missing revision denial passed; no model download or GPU inference performed

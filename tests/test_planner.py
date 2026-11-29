@@ -46,3 +46,11 @@ class PlannerTests(unittest.TestCase):
  def test_infeasible_is_not_fabricated(self):
   result=baselines(replace(self.c,budget_micro=0),[Provider('a',1,1)])
   self.assertTrue(all(not r['feasible'] for r in result.values()))
+
+ def test_quality_and_valid_output_yield_are_distinct(self):
+  c=replace(self.c,units=1,min_quality=.8)
+  providers=[Provider('cheaper',1,360000,quality=.8),Provider('higher-quality',1,396000,quality=1)]
+  plan=solve(c,providers)
+  self.assertEqual(plan['allocations'][0]['provider'],'cheaper')
+  self.assertEqual(plan['allocations'][0]['accepted_bound'],1)
+  self.assertFalse(solve(c,[replace(providers[0],acceptance_yield=.9)])['feasible'])

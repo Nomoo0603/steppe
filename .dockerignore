@@ -1,0 +1,7 @@
+.git
+.venv
+artifacts
+evidence
+ui/node_modules
+data/models
+data/hf-cache
