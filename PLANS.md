@@ -14,7 +14,8 @@ Start a local STEPPE workspace; persist context; execute local workload before U
 ## Source status and blockers
 Original assistant message retrieved from conversation 6b05ce0f-0a48-83ea-b97e-d454f02421b4; reader truncates at section 8.3. User supplied sections 8.4–19 in this chat. Section 8.3 remains only partially recovered. See SPEC_RECOVERED.md and SPEC_ADDENDUM.md. Do not invent exact missing optimization requirements.
 Previous Mongolia research package not located in scoped local filename search or connected Drive search results. No components or synthetic renewable profiles reused.
-Git initialized locally on main. No remote or prior commits initially. GitHub connector read access verified; the three returned repositories did not include STEPPE. That is not proof a STEPPE repository exists nowhere.
+Git initialized locally on main; initial implementation committed as cd934a3. No remote. GitHub connector read access verified; the three returned repositories did not include STEPPE. That is not proof a STEPPE repository exists nowhere.
+Fresh local clone of cd934a3 reproduced all 14 tests, the actual inference demo and both receipt bundles successfully. No dependency installation or cloud credential was required.
 Local Python available; torch, transformers, sklearn, pytest and fastapi absent; no ollama, llama-cli or uv executable found. Dependency-free baseline chosen. These missing packages are not permission blockers.
 
 ## Next independent work

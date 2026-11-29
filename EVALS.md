@@ -2,6 +2,7 @@
 Acceptance defined before engine execution: real learned classification on held-out fixtures; six IDs reconcile exactly; accuracy 1.0 and completeness 1.0 required; zero external charge; approved lifecycle; durable recovery; portable receipt integrity and independent reproduction.
 
 Executed: `python3 -m unittest discover -s tests -v`: 12 tests passed initially. Final test report is evidence/tests.txt.
+Final suite: 14 tests passed, including independent bundle reproduction, model tampering and arbitrary input-ID ordering. A fresh local Git clone repeated all 14 tests and completed the real local demo; saved baseline and newly generated bundles verified successfully.
 Executed demo: `python3 -m steppe demo --out artifacts/validated`: 6 accepted, 0 rejected, accuracy 1.0, completed, 0 external USD. Measured inference duration is in receipt.json; wall-clock overhead differs. Only one timed run and one calibration: no reliable performance distribution or cross-provider conclusion.
 The deliberate interruption occurs after two durable inference results. Reopening SQLite resumes only unfinished work. Separate fault tests expire leases and reject stale/duplicate results, enforce bounded retries and prevent work after cancellation.
 
