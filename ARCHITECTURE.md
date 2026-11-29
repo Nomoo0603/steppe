@@ -1,4 +1,5 @@
 # Implemented architecture
+Active remote continuation: prebuilt Runpod Pod plus separately transferred code/public data; no local image/model export. `worker/materialize_shared.py` uses standard pinned MLX CPU conversion on authorized Linux and stops unless original file hashes match. `worker/pod_benchmark.py` reuses the authoritative handler for an independent CUDA reference; `steppe/pod_guard.py` reuses the management client solely for attended identity/quote monitoring and owned-Pod cleanup. It does not create Pods or replace the planner. These paths are mock/offline-tested only; artifact export portability and real NVIDIA execution are unvalidated. See docs/milestone3/REMOTE-SETUP.md. Historical image-inclusive/Serverless design below remains deferred.
 One Python engine package + SQLite WAL + local HTTP service + React/Radix UI. No hosted services, distributed control plane or external execution in the application.
 
 ## Preserved engine

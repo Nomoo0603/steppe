@@ -24,7 +24,11 @@ def verify_files(directory,manifest):
  root=Path(directory).resolve()
  for name,expected in manifest['files'].items():
   file=(root/name).resolve()
-  if file.parent!=root or not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest()!=expected:raise ValueError('Model/tokenizer artifact integrity failure')
+  if file.parent!=root or not file.is_file():raise ValueError('Model/tokenizer artifact integrity failure')
+  value=hashlib.sha256()
+  with file.open('rb') as stream:
+   for block in iter(lambda:stream.read(1024*1024),b''):value.update(block)
+  if value.hexdigest()!=expected:raise ValueError('Model/tokenizer artifact integrity failure')
 
 def initialize():
  global MODEL,TOKENIZER,MANIFEST,RUNTIME

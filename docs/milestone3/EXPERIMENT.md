@@ -1,4 +1,5 @@
 # International reference experiment — frozen before paid execution
+Active continuation: first obtain one independent NVIDIA Pod reference using [REMOTE-SETUP.md](REMOTE-SETUP.md). This historical three-method Serverless protocol remains deferred. A Pod run cannot validate its Serverless-specific comparisons. Shared artifact and quality requirements below remain unchanged.
 Status: prepared, not executed. Total requested authorization $5; currently authorized $0. Do not provision/upload/submit based on this document alone.
 
 ## Model and quality

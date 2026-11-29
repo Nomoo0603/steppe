@@ -1,0 +1,75 @@
+{
+  "kind": "zero_cost_remote_preparation_not_gpu_evidence",
+  "recorded_utc": "2026-11-29T20:15:09.784380+00:00",
+  "continued_from": "8e9d28b23ef93fa30c8e013d5e82ac0b88792aff",
+  "cloud_authorized_usd": 0,
+  "cloud_spent_usd": 0,
+  "remote_repository_configured": false,
+  "github_connector_login_verified": "Nomoo0603",
+  "runpod_key_configured": false,
+  "nvidia_executed": false,
+  "remote_linux_conversion_executed": false,
+  "public_registry_metadata_checked": {
+    "tag": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+    "linux_amd64_digest": "sha256:4d1721e62b56d345c83b4fd6090664be6daf9312caab5b2e76f23d8231941851",
+    "compressed_layer_bytes": 10564340940,
+    "layers_downloaded": false
+  },
+  "local_resource_check": {
+    "disk_free_bytes_at_handoff": 12285538304,
+    "memory_pressure_query_reported_free_percent": 64,
+    "note": "memory_pressure -Q system-wide free percentage, not a direct free-RAM guarantee",
+    "planned_max_local_concurrency": 1,
+    "estimated_test_memory_bytes": 134217728,
+    "estimated_temporary_storage_bytes": 5242880,
+    "heavy_operation_performed": false
+  },
+  "validation": {
+    "unittest_count": 47,
+    "unittest_result": "passed",
+    "historical_milestone2_evidence": "reconciled",
+    "historical_milestone3_evidence": "reconciled",
+    "toy_regression": "6/6 outputs accepted; synthetic toy fixture, not new AI/GPU evidence",
+    "compileall": "passed",
+    "local_image_packager": "intentionally refuses before Docker",
+    "unapproved_pod_guard": "intentionally refuses before key lookup/network",
+    "frontend_changed": false,
+    "browser_or_llm_rerun": false
+  },
+  "repository_audit": {
+    "checked_commit": "8e9d28b23ef93fa30c8e013d5e82ac0b88792aff",
+    "tracked_files": 144,
+    "untracked_nonignored_files_scanned": 13,
+    "secret_pattern_match_paths": [],
+    "tracked_or_candidate_large_files": [],
+    "model_weight_artifacts_in_git": [],
+    "large_history_blobs": [],
+    "history_blobs_scanned": 184,
+    "history_secret_pattern_match_objects": [],
+    "remote_configured": false,
+    "limitations": [
+      "Targeted pattern scan of current candidates and reachable Git history; not a universal proof of no possible secret",
+      "Public dataset records, model hashes and derived metrics are intentionally tracked; tensor weights and environments are ignored",
+      "Ignored files and unreachable Git objects are not proposed for upload and are not scanned"
+    ]
+  },
+  "preserved_from_starting_commit": {
+    "reports/STEPPE-International-Reference-Baseline.pdf": "957a93fd208d3c56eb09df95958754dcf3f30b0a2db024e086aad130aad2219b",
+    "reports/STEPPE-FIBO-One-GPU-Pilot-Proposal.pdf": "42ec40119daec1c6c0c298a0fa3a8fb0401dd270cebebce1e0a93c617c827e39",
+    "data/shared-model-lock.json": "0ce65c88d3a5f9b73c1fc411b5b7a5dd29bf6594dda2cc722f3e02abf6ef7c5d",
+    "evidence/milestone3/local-fp16.json": "bd62bf255e8fdf83a1fba9ebee439d6a8110370dbc967bc747456d673512806d"
+  },
+  "prepared_bundle_bytes": 81920,
+  "next_gates": [
+    "Explicit private repository/code transfer/remote spend/deletion authorization",
+    "Scoped Runpod key and SSH setup; funding if required; live <=0.60/h quote",
+    "Exact remote artifact conversion/file hashes, remote CUDA compatibility",
+    "Real outputs, quality acceptance, verified deletion and attributable billing"
+  ],
+  "limitations": [
+    "No external lifecycle, SSH, Linux conversion or NVIDIA inference validated",
+    "Private GitHub name/create/push permissions and remaining Actions allowance unverified",
+    "Client cleanup cannot enforce an absolute provider dollar limit",
+    "No commercial conclusion from 100-example four-intent engineering subset"
+  ]
+}

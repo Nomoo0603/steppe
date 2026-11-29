@@ -1,3 +1,6 @@
+# Superseded next-step setup
+Use [REMOTE-SETUP.md](REMOTE-SETUP.md) for the active lightweight Pod approach and single setup request. The image-inclusive Serverless instructions below are historical/deferred; do not build on the Mac or request a larger computer/registry as the next prerequisite.
+
 # Exact access and authorization needed — no paid action performed
 
 ## Account, funding and rate

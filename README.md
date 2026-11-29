@@ -1,6 +1,8 @@
 # STEPPE — Compute delivery operations
 Real local LLM execution, constrained delivery planning, adaptive recovery and inspectable receipts. Local development release; no external provider is connected.
 
+Active continuation: [remote setup and single authorization request](docs/milestone3/REMOTE-SETUP.md). Use the M2/8GB Mac for lightweight development/control only. Local model-inclusive CUDA packaging is disabled; do not repeat large Docker builds, x86 emulation or duplicate FP16 exports. Preserve existing measurements; the next experiment uses a prebuilt disposable GPU Pod after authorization. No physical NVIDIA result or remote Git repository exists yet.
+
 ## Run the application
 Python 3.14.7 / Apple Silicon was tested. The optional MLX environment currently requires macOS 26 arm64 wheels; MLX is not installed for the dependency-free regression suite.
 
@@ -30,4 +32,4 @@ See evidence/milestone2/REPORT.md for measured results and screenshots, RUNBOOK.
 ## Milestone 3: reference experiment preparation
 The shared local FP16 control achieves91% accuracy on the same100 examples and agrees with every original4-bit prediction. The Linux x86 CUDA runtime is separately checked for all338 tensor shapes and tokenizer compatibility. Physical NVIDIA inference and actual billing are still pending explicit authorization; none is implied by container checks.
 
-Use `python3 scripts/verify_milestone3.py` and `python3 -m steppe.pilot prepare` for zero-cost checks. Read docs/milestone3/SETUP.md before any paid action. Review the one-page FIBO proposal and four-page pre-experiment publication in reports/. All drafts remain unsent/unpublished. No private GitHub remote has been created.
+Use `python3 scripts/verify_milestone3.py` for zero-cost evidence checks and `python3 scripts/package_remote_worker.py` for the small offline code/data package. Read docs/milestone3/REMOTE-SETUP.md before any paid action. The old three-method Serverless pilot remains deferred; a Pod benchmark does not validate Serverless behavior. Review the one-page FIBO proposal and four-page pre-experiment publication in reports/. All drafts remain unsent/unpublished. No private GitHub remote has been created.

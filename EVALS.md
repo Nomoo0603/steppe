@@ -1,3 +1,9 @@
+# Remote preparation continuation (2026-11-29)
+
+47 lightweight stdlib tests pass, including synthetic Pod safety/cleanup, zero-authorization and actual-quote guards, exact artifact/file rejection, duplicate/CPU/revision-drift rejection, and independent receipt/phase-artifact reconciliation. Existing Milestone2/3 evidence scripts pass; the original toy regression accepts6/6. Python compilation and diff whitespace checks pass. The82KB allowlisted worker archive contains no weights, keys, environments or Git history. No image layers were downloaded for the new prebuilt image inspection.
+
+No new LLM/GPU inference, Linux conversion, Docker build/emulation, UI/browser benchmark, cloud job or paid CI was run. Original PDFs and shared model/reference evidence match starting commit8e9d28b byte for byte. Mock CUDA metadata in tests is synthetic and discarded, not external evidence. Details: evidence/milestone3/remote-preparation.json. Active next steps and limitations: docs/milestone3/REMOTE-SETUP.md.
+
 # Milestone 2 evaluation
 Actual measurements and experimental conclusions: evidence/milestone2/REPORT.md. Saved real evidence, synthetic scenario outputs, screenshots, unit-test report and browser report are separate artifacts in that directory.
 

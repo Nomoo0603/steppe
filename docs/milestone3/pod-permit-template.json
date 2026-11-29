@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "approval_reference": "",
+  "delete_dedicated_pod": false,
+  "billing_overrun_ack": false,
+  "pod_id": "",
+  "expected_name": "steppe-reference-REPLACE",
+  "expected_image": "runpod/pytorch@sha256:4d1721e62b56d345c83b4fd6090664be6daf9312caab5b2e76f23d8231941851",
+  "gpu_id": "NVIDIA RTX A5000",
+  "budget_micro": 0,
+  "quoted_hourly_micro": 0,
+  "quote_epoch": 0,
+  "expires_epoch": 0
+}

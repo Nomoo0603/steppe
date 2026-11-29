@@ -1,8 +1,16 @@
 name: Local engine regression
-on: [push, pull_request]
+# Manual until the owner checks their included usage and sets a $0 overage budget.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: steppe-ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   engine:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -12,13 +20,13 @@ jobs:
       - run: python scripts/verify_milestone2.py
       - run: python scripts/verify_milestone3.py
   ui-build:
+    needs: engine
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-          cache-dependency-path: ui/package-lock.json
       - run: npm ci --prefix ui
       - run: npm run build --prefix ui

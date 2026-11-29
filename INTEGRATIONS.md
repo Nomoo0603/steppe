@@ -1,4 +1,5 @@
 # Integrations — zero spending authorized
+Active route: [REMOTE-SETUP.md](docs/milestone3/REMOTE-SETUP.md): one prebuilt disposable Runpod Pod, small code/public-data archive, remote pinned MLX CPU artifact conversion, then CUDA Transformers reference. No custom image build/registry/model upload or paid CI is required. GitHub identity Nomoo0603 reverified; no remote configured. Runpod credentials/access/actual billing remain unverified. The Serverless integration and older cost proposal below are historical/deferred, not prerequisites or authorization for the Pod route. See the active setup for current costs, limits, permissions and account-funding distinction.
 | Integration | Verified state | Current cost / purpose |
 |---|---|---|
 | Python/SQLite | Local durable engine, tests pass | No external charge; local hardware/energy not measured |
