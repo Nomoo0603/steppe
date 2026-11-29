@@ -27,3 +27,9 @@ class RunpodTests(unittest.TestCase):
   with self.assertRaises(PermissionError):a.submit('x',{},100)
  def test_endpoint_path_injection(self):
   with self.assertRaises(ValueError):RunpodAdapter('../bad','',':memory:')
+
+ def test_tls_requires_certificate_and_hostname_validation(self):
+  import ssl
+  from steppe.runpod import trusted_tls_context
+  context=trusted_tls_context()
+  self.assertTrue(context.check_hostname);self.assertEqual(context.verify_mode,ssl.CERT_REQUIRED)

@@ -6,7 +6,16 @@ class WorkerTests(unittest.TestCase):
   self.assertEqual(worker.validate({'id':'a','text':'x'})['id'],'a')
   for row in [{'id':'a','text':'x','shell':'bad'},{'id':'a','text':'x'*10001},{'id':'','text':'x'}]:
    with self.assertRaises(ValueError):worker.validate(row)
- def test_unpinned_model_blocked_before_import(self):
+ def test_missing_trusted_manifest_blocked_before_import(self):
   from unittest.mock import patch
-  with patch.dict('os.environ',{'STEPPE_MODEL_REVISION':''}):
+  with patch.object(worker,'LOCK_PATH',Path('/definitely-missing-steppe-manifest')):
    with self.assertRaises(ValueError):worker.handler({'input':{'id':'a','text':'x'}})
+ def test_weight_integrity_and_path_traversal(self):
+  import tempfile,hashlib
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);(root/'model.json').write_text('{}')
+   manifest={'files':{'model.json':hashlib.sha256(b'{}').hexdigest()}}
+   worker.verify_files(root,manifest)
+   (root/'model.json').write_text('changed')
+   with self.assertRaises(ValueError):worker.verify_files(root,manifest)
+   with self.assertRaises(ValueError):worker.verify_files(root,{'files':{'../outside':'abc'}})

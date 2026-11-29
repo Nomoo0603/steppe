@@ -1,0 +1,11 @@
+# This is an x86-64 CUDA build, not the historical ARM CPU smoke image.
+FROM --platform=linux/amd64 python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+RUN useradd --create-home --uid 10001 worker
+WORKDIR /app
+COPY worker/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY worker/handler.py worker/check_compatibility.py worker/batch_cli.py /app/
+COPY data/shared-model-lock.json /app/shared-model-lock.json
+USER worker
+ENV STEPPE_MODEL_DIR=/models/steppe-fp16 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+CMD ["python", "-u", "/app/handler.py"]

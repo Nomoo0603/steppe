@@ -1,9 +1,15 @@
 """Runpod async job adapter. Disabled unless a separately approved live permit is supplied.
 No provisioning, automatic POST retry, credentials in files, or paid calls in tests.
 """
-import json,re,sqlite3,urllib.request,urllib.error
+import json,re,sqlite3,urllib.request,urllib.error,ssl
 from .engine import canonical,digest
 class AmbiguousSubmission(RuntimeError): pass
+def trusted_tls_context():
+ try:
+  import truststore
+  return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+ except ImportError:
+  return ssl.create_default_context()
 class RunpodAdapter:
  def __init__(self,endpoint,token,db,*,budget_micro=0,permit_live=False,overrun_ack=False,transport=None):
   if not re.fullmatch('[A-Za-z0-9_-]{1,100}',endpoint): raise ValueError('Invalid endpoint')
@@ -16,10 +22,12 @@ class RunpodAdapter:
  def _http(self,method,path,body):
   if not self.live or not self.ack or self.budget<=0: raise PermissionError('External spend not authorized; provider cannot guarantee a hard total spending cap')
   request=urllib.request.Request(self.base+path,data=canonical(body).encode() if body is not None else None,method=method,headers={'Authorization':'Bearer '+self.token,'Content-Type':'application/json'})
-  with urllib.request.urlopen(request,timeout=30) as response: return json.load(response)
- def submit(self,work_id,payload,bound_micro,timeout_ms=60000):
+  with urllib.request.urlopen(request,timeout=30,context=trusted_tls_context()) as response: return json.load(response)
+ def submit(self,work_id,payload,bound_micro,timeout_ms=60000,ttl_ms=None):
   if not self.live or not self.ack or self.budget<=0: raise PermissionError('Explicit nonzero budget and billing-overrun acknowledgment required')
   if type(bound_micro) is not int or bound_micro<=0 or not 5000<=timeout_ms<=600000: raise ValueError('Invalid conservative reservation or timeout')
+  ttl_ms = timeout_ms+60000 if ttl_ms is None else ttl_ms
+  if type(ttl_ms) is not int or not max(10000,timeout_ms)<=ttl_ms<=900000: raise ValueError('Invalid queue/init lifetime bound')
   if not isinstance(payload,dict) or len(canonical(payload))>100000: raise ValueError('Invalid worker input')
   with self.db:
    self.db.execute('BEGIN IMMEDIATE')
@@ -32,7 +40,7 @@ class RunpodAdapter:
    if used+bound_micro>self.budget: raise ValueError('Budget circuit breaker')
    self.db.execute('INSERT INTO remote_jobs(work_id,state,reserved,payload_hash) VALUES(?,?,?,?)',(work_id,'submitting',bound_micro,digest(payload)))
   try:
-   result=self.transport('POST','/run',{'input':payload,'policy':{'executionTimeout':timeout_ms,'ttl':timeout_ms+60000}})
+   result=self.transport('POST','/run',{'input':payload,'policy':{'executionTimeout':timeout_ms,'ttl':ttl_ms}})
    if not isinstance(result.get('id'),str) or not re.fullmatch('[A-Za-z0-9_-]+',result['id']): raise ValueError('Missing/invalid provider job ID')
   except Exception as error:
    with self.db: self.db.execute("UPDATE remote_jobs SET state='uncertain',uncertain=reserved,reserved=0 WHERE work_id=?",(work_id,))

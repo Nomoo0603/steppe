@@ -1,0 +1,5 @@
+# Self-contained image: build only after the shared artifact integrity check.
+# After private upload, use the registry digest in the approved experiment permit.
+FROM steppe-worker:cuda-m3
+COPY worker/handler.py worker/batch_cli.py /app/
+COPY --from=weights / /models/steppe-fp16/

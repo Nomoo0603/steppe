@@ -1,28 +1,76 @@
-"""Authorized Linux NVIDIA worker. Explicit allowlist; no submitted code/URLs.
-CUDA execution has NOT been validated in the Apple development environment.
+"""Allowlisted offline runtime shared by direct, native-queue and STEPPE methods.
+No paid execution or CUDA validation is implied by importing this module.
 """
-import os,re,time
-MODEL_ID='Qwen/Qwen2.5-1.5B-Instruct'
-PROMPT='Classify the request. Choose exactly one number. 1 = card_arrival: delivery of a new card has not arrived. 2 = cash_withdrawal_charge: a fee charged for withdrawing cash at an ATM. 3 = lost_or_stolen_card: a previously received physical card is lost or stolen. 4 = card_payment_wrong_exchange_rate: incorrect currency conversion exchange rate for a card payment. Reply with ONLY the number 1, 2, 3 or 4. Request: '
-LABELS=['card_arrival','cash_withdrawal_charge','lost_or_stolen_card','card_payment_wrong_exchange_rate']
-MODEL=None;TOKENIZER=None
+import hashlib,json,os,time,threading
+from pathlib import Path
+MODEL_ID='mlx-community/Qwen2.5-1.5B-Instruct-4bit'
+# Exact trusted manifest is baked into the image, independent of mounted weights.
+LOCK_PATH=Path(__file__).with_name('shared-model-lock.json')
+MODEL=None;TOKENIZER=None;MANIFEST=None;RUNTIME={};LOAD_LOCK=threading.Lock()
+
+def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
+def fingerprint(value):return hashlib.sha256(canonical(value).encode()).hexdigest()
 def validate(data):
- if set(data)!= {'id','text'} or not isinstance(data['id'],str) or not 1<=len(data['id'])<=128 or not isinstance(data['text'],str) or len(data['text'])>10000: raise ValueError('Only bounded id/text inputs accepted')
+ if not isinstance(data,dict) or set(data)!= {'id','text'} or not isinstance(data['id'],str) or not 1<=len(data['id'])<=128 or not isinstance(data['text'],str) or not 1<=len(data['text'])<=10000:raise ValueError('Only bounded id/text inputs accepted')
  return data
-def handler(job):
- global MODEL,TOKENIZER
- data=validate(job['input']);revision=os.environ.get('STEPPE_MODEL_REVISION','')
- if not re.fullmatch('[0-9a-f]{40}',revision): raise ValueError('Pin and verify upstream model commit before provisioning')
+
+def load_manifest():
+ if not LOCK_PATH.exists():raise ValueError('Pinned shared artifact manifest required')
+ manifest=json.loads(LOCK_PATH.read_text());unsigned={k:v for k,v in manifest.items() if k!='artifact_hash'}
+ if fingerprint(unsigned)!=manifest['artifact_hash']:raise ValueError('Manifest hash mismatch')
+ return manifest
+
+def verify_files(directory,manifest):
+ root=Path(directory).resolve()
+ for name,expected in manifest['files'].items():
+  file=(root/name).resolve()
+  if file.parent!=root or not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest()!=expected:raise ValueError('Model/tokenizer artifact integrity failure')
+
+def initialize():
+ global MODEL,TOKENIZER,MANIFEST,RUNTIME
+ if MODEL is not None:return
+ with LOAD_LOCK:
+  if MODEL is not None:return
+  begin=time.perf_counter();manifest=load_manifest();directory=os.environ.get('STEPPE_MODEL_DIR','/models/steppe-fp16');verify_files(directory,manifest)
+  verified=time.perf_counter()
+  import torch
+  from transformers import AutoModelForCausalLM,AutoTokenizer
+  imported=time.perf_counter();cuda=torch.cuda.is_available()
+  # CPU fallback is for compatibility testing only and preserves declared FP16.
+  if not cuda and os.environ.get('STEPPE_ALLOW_CPU')!='1':raise RuntimeError('NVIDIA CUDA unavailable; worker refuses CPU substitution')
+  TOKENIZER=AutoTokenizer.from_pretrained(directory,local_files_only=True,trust_remote_code=False,padding_side='left',extra_special_tokens={})
+  TOKENIZER.pad_token=TOKENIZER.eos_token
+  MODEL=AutoModelForCausalLM.from_pretrained(directory,local_files_only=True,trust_remote_code=False,torch_dtype=torch.float16,attn_implementation='eager').to('cuda' if cuda else 'cpu').eval()
+  if cuda:torch.cuda.synchronize()
+  MANIFEST=manifest;RUNTIME={'initialization_seconds':time.perf_counter()-begin,'integrity_check_seconds':verified-begin,'runtime_import_seconds':imported-verified,'model_load_seconds':time.perf_counter()-imported,'device':'cuda' if cuda else 'cpu','torch':torch.__version__,'cuda_runtime':torch.version.cuda,'gpu':torch.cuda.get_device_name(0) if cuda else None,'precision':'float16','artifact_hash':manifest['artifact_hash']}
+
+def infer(items,batch_size=8):
+ for item in items:validate(item)
+ if not 1<=len(items)<=256 or batch_size!=8:raise ValueError('Use 1–256 inputs and frozen batch size8')
+ initialize()
  import torch
- from transformers import AutoModelForCausalLM,AutoTokenizer
- if MODEL is None:
-  TOKENIZER=AutoTokenizer.from_pretrained(MODEL_ID,revision=revision,trust_remote_code=False)
-  MODEL=AutoModelForCausalLM.from_pretrained(MODEL_ID,revision=revision,trust_remote_code=False,torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32).to('cuda' if torch.cuda.is_available() else 'cpu').eval()
- prompt=TOKENIZER.apply_chat_template([{'role':'user','content':PROMPT+data['text']}],add_generation_prompt=True,tokenize=False)
- batch=TOKENIZER(prompt,return_tensors='pt').to(MODEL.device);start=time.perf_counter()
- with torch.inference_mode(): output=MODEL.generate(**batch,max_new_tokens=4,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
- generated=output[0][batch['input_ids'].shape[-1]:];raw=TOKENIZER.decode(generated,skip_special_tokens=True).strip()
- return {'id':data['id'],'label':LABELS[int(raw)-1] if raw in ('1','2','3','4') else None,'raw':raw,'input_tokens':batch['input_ids'].shape[-1],'output_tokens':len(generated),'seconds':time.perf_counter()-start,'model':MODEL_ID,'revision':revision,'precision':'float16 CUDA / float32 CPU; NOT same as local MLX 4-bit'}
+ results=[];start=time.perf_counter()
+ for offset in range(0,len(items),batch_size):
+  group=items[offset:offset+batch_size]
+  prompts=[TOKENIZER.apply_chat_template([{'role':'user','content':MANIFEST['prompt']+r['text']}],add_generation_prompt=True,tokenize=False) for r in group]
+  encoded=TOKENIZER(prompts,return_tensors='pt',padding=True).to(MODEL.device)
+  if MODEL.device.type=='cuda':torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
+  began=time.perf_counter()
+  with torch.inference_mode():output=MODEL.generate(**encoded,max_new_tokens=4,do_sample=False,pad_token_id=TOKENIZER.eos_token_id,use_cache=True)
+  if MODEL.device.type=='cuda':torch.cuda.synchronize()
+  generated=output[:,encoded['input_ids'].shape[1]:].cpu();elapsed=time.perf_counter()-began
+  for index,tokens in enumerate(generated):
+   ids=tokens.tolist();stop=next((i+1 for i,t in enumerate(ids) if t==TOKENIZER.eos_token_id),len(ids));ids=ids[:stop]
+   raw=TOKENIZER.decode(ids,skip_special_tokens=True).strip();label=MANIFEST['labels'][int(raw)-1] if raw in ('1','2','3','4') else None
+   results.append({'id':group[index]['id'],'label':label,'raw':raw,'input_tokens':int(encoded['attention_mask'][index].sum().item()),'output_tokens':len(ids),'batch_seconds':elapsed,'batch_id':offset//batch_size,'peak_cuda_bytes':torch.cuda.max_memory_allocated() if MODEL.device.type=='cuda' else None})
+ return {'results':results,'runtime':RUNTIME,'warm_inference_seconds':time.perf_counter()-start,'input_tokens':sum(r['input_tokens'] for r in results),'output_tokens':sum(r['output_tokens'] for r in results)}
+
+def handler(job):
+ begin=time.perf_counter();cold=MODEL is None;data=job['input'];manifest=load_manifest()
+ if not isinstance(data,dict) or set(data)!= {'items','artifact_hash','batch_size'} or data['artifact_hash']!=manifest['artifact_hash']:raise ValueError('Only the pinned artifact and bounded batch payload are accepted')
+ if not isinstance(data['items'],list) or not 1<=len(data['items'])<=256 or len({r['id'] for r in data['items']})!=len(data['items']):raise ValueError('Duplicate/oversized batch')
+ for row in data['items']:validate(row)
+ result=infer(data['items'],data['batch_size']);result['handler_total_seconds']=time.perf_counter()-begin;result['cold_start_in_handler']=cold;return result
 if __name__=='__main__':
  import runpod
  runpod.serverless.start({'handler':handler})

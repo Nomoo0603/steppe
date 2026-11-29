@@ -5,6 +5,7 @@ WORKDIR /app
 COPY worker/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 COPY worker/handler.py /app/handler.py
+COPY data/shared-model-lock.json /app/shared-model-lock.json
 USER worker
 ENV HF_HOME=/home/worker/models TOKENIZERS_PARALLELISM=false
 CMD ["python", "-u", "/app/handler.py"]

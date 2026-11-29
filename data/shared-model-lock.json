@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "source_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "source_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "source_files": {
+    "model.safetensors": "0979f33d1bc58afcf696d13f57977644e7b11a6f0eec3e631d8e9463d18c0717",
+    "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+    "tokenizer_config.json": "f7c61e32b7a17d19bf8e7037dcb74079a833e53ea9801f24008cac68458f03b7",
+    "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "config.json": "636d3e2a15e8914b8cf82b05cc2288a811f9bd93c3bf1afc00cab701a70b47c0",
+    "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+    "README.md": "a92215db397e14395a74b850e8e83d4f15d87551ecc4adc0093b671d556308ce",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca"
+  },
+  "derivation": "mlx-lm==0.32.2 convert --dequantize --dtype float16; config dtype explicitly float16; no training",
+  "precision": "float16",
+  "tokenizer_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "prompt": "Classify the request. Choose exactly one number. 1 = card_arrival: delivery of a new card has not arrived. 2 = cash_withdrawal_charge: a fee charged for withdrawing cash at an ATM. 3 = lost_or_stolen_card: a previously received physical card is lost or stolen. 4 = card_payment_wrong_exchange_rate: incorrect currency conversion exchange rate for a card payment. Reply with ONLY the number 1, 2, 3 or 4. Request: ",
+  "labels": [
+    "card_arrival",
+    "cash_withdrawal_charge",
+    "lost_or_stolen_card",
+    "card_payment_wrong_exchange_rate"
+  ],
+  "configuration": {
+    "max_new_tokens": 4,
+    "do_sample": false,
+    "temperature": 0,
+    "batch_size": 8,
+    "attention": "eager",
+    "use_cache": true
+  },
+  "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+  "files": {
+    "config.json": "21035842567d22c3838f7c182b91fe8c0357fdfb86bea1c2eaf90eef7b4a52af",
+    "model.safetensors": "878197816192b6a89ae3179bfeaa8ed66be0bd52afeb60f8a9dfd92c07080cca",
+    "model.safetensors.index.json": "62028535ce9a2e3c00d376afc32f7342911a196f3dcb8977b9d4b1933874ca0b",
+    "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+    "tokenizer_config.json": "5aa5069e1b0c0d623ce38e0df387e506b843e5c4d612a36d2e79e46a400e6450"
+  },
+  "license": "Apache-2.0",
+  "limitations": [
+    "Dequantization preserves information already lost in original4-bit checkpoint; not original upstream full-precision weights",
+    "MLX quantized matmul and dense FP16 may produce different predictions; compare quality before external economics"
+  ],
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0"
+}

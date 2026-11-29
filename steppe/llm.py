@@ -8,13 +8,13 @@ PROMPT='Classify the request. Choose exactly one number. 1 = card_arrival: deliv
 LABELS=['card_arrival','cash_withdrawal_charge','lost_or_stolen_card','card_payment_wrong_exchange_rate']
 
 class MLXAdapter:
- def __init__(self):
+ def __init__(self, model_path=None):
   import mlx.core as mx
   from mlx_lm import load
   from mlx_lm.sample_utils import make_sampler
   self.mx=mx; self.sampler=make_sampler(temp=0)
   start=time.perf_counter()
-  self.model,self.tokenizer=load(str(ROOT/'data/models/qwen'),tokenizer_config={'trust_remote_code':False})
+  self.model,self.tokenizer=load(str(model_path or ROOT/'data/models/qwen'),tokenizer_config={'trust_remote_code':False})
   # Force weight realization for a meaningful load timing.
   mx.eval(self.model.parameters()); self.cold_seconds=time.perf_counter()-start
  def predict(self,text):
