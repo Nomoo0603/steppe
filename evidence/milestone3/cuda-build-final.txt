@@ -1,0 +1,53 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.cuda
+#1 transferring dockerfile: 704B 0.0s done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 112B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#4 resolve docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 8.18kB done
+#5 DONE 0.0s
+
+#6 [2/7] RUN useradd --create-home --uid 10001 worker
+#6 CACHED
+
+#7 [4/7] COPY worker/requirements.txt /app/requirements.txt
+#7 CACHED
+
+#8 [3/7] WORKDIR /app
+#8 CACHED
+
+#9 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [6/7] COPY worker/handler.py worker/check_compatibility.py worker/batch_cli.py /app/
+#10 DONE 0.0s
+
+#11 [7/7] COPY data/shared-model-lock.json /app/shared-model-lock.json
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:eb1ca5cfdf3cddba3611cb53449d19b489df06ca9628e0feb3741782217a45c7 done
+#12 exporting config sha256:89d8b036e5a1e6c47215a1cc87e457b79c6dde10ea6124b1386949fe568b7722 done
+#12 exporting attestation manifest sha256:1568c92a50429c6413cfc605c8a0c49cd87b101074ccbe0104882164e2f3c3e7 done
+#12 exporting manifest list sha256:59709b9c5092fa76307821444e291e7614e80c93965cd9f1c2e648448e563640 done
+#12 naming to docker.io/library/steppe-worker:cuda-m3 done
+#12 DONE 0.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 2)
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/gmsbbg5shd5xunet76cyie80k

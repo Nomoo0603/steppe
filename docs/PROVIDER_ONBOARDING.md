@@ -1,3 +1,7 @@
+# Historical Milestone 2 onboarding notes
+
+For the current trusted-artifact worker use [Milestone 3 provider package](milestone3/PROVIDER-PACKAGE.md). The revision-env approach below was superseded; do not use it with the current worker.
+
 # Authorized worker onboarding — prepared, not deployed
 Never scan infrastructure or invent a provider API. FIBO/Voyager/etc. must grant explicit machine/tenant authorization; manual provisioning by its operator is acceptable.
 

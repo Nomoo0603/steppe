@@ -1,0 +1,16 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+{
+  "kind": "measured_x86_container_compatibility_not_gpu_execution",
+  "platform": "x86_64",
+  "uid": 10001,
+  "torch": "2.8.0+cu128",
+  "cuda_runtime_compiled": "12.8",
+  "cuda_device_available": false,
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+  "checked_tensor_count": 338,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "shape_mismatch": {},
+  "first_input_tokens": 138,
+  "no_network": true
+}

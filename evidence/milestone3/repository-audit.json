@@ -1,0 +1,13 @@
+{
+  "checked_commit": "4f1351fc5970e86591c2401ade08f25e44d42446",
+  "tracked_files": 144,
+  "secret_pattern_match_paths": [],
+  "tracked_large_files": [],
+  "model_weight_artifacts_in_git": [],
+  "large_history_blobs": [],
+  "remote_configured": false,
+  "limitations": [
+    "Targeted pattern scan and manual source review; not a universal proof of no possible secret",
+    "Public dataset records, model hashes and derived metrics are intentionally tracked; tensor weights and environments are ignored"
+  ]
+}

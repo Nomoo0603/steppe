@@ -26,3 +26,8 @@ npm test --prefix ui
 Browser tests require the local server and an isolated Chrome/Chromium browser; set STEPPE_BROWSER to its executable if Google Chrome is not at the macOS default path. They execute one actual 100-item local run. Tests use synthetic adapters only where explicitly labeled. The original Naive Bayes regression fixture remains runnable with `python3 -m steppe demo --out artifacts/regression-new`.
 
 See evidence/milestone2/REPORT.md for measured results and screenshots, RUNBOOK.md for recovery and operations, and docs/PROVIDER_ONBOARDING.md for future authorized infrastructure. This repository has no remote, public deployment, customer transaction or paid GPU experiment.
+
+## Milestone 3: reference experiment preparation
+The shared local FP16 control achieves91% accuracy on the same100 examples and agrees with every original4-bit prediction. The Linux x86 CUDA runtime is separately checked for all338 tensor shapes and tokenizer compatibility. Physical NVIDIA inference and actual billing are still pending explicit authorization; none is implied by container checks.
+
+Use `python3 scripts/verify_milestone3.py` and `python3 -m steppe.pilot prepare` for zero-cost checks. Read docs/milestone3/SETUP.md before any paid action. Review the one-page FIBO proposal and four-page pre-experiment publication in reports/. All drafts remain unsent/unpublished. No private GitHub remote has been created.

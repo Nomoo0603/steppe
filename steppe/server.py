@@ -37,7 +37,10 @@ class Handler(BaseHTTPRequestHandler):
    if self.path=='/api/state':
     e=LLMEngine(DB)
     runs=[run_view(e,row[0]) for row in e.db.execute('SELECT id FROM runs ORDER BY rowid DESC')]; e.db.close()
-    self.send({'runs':runs,'calibration':calibration(),'lock':assets()[0],'baseline':json.loads((ROOT/'artifacts/llm-baseline/receipt.json').read_text()),'experiments':json.loads((ROOT/'evidence/milestone2/planning-experiments.json').read_text())['summary']}); return
+    self.send({'runs':runs,'calibration':calibration(),'lock':assets()[0],'baseline':json.loads((ROOT/'artifacts/llm-baseline/receipt.json').read_text()),'reference_preparation':json.loads((ROOT/'evidence/milestone3/readiness.json').read_text()),'experiments':json.loads((ROOT/'evidence/milestone2/planning-experiments.json').read_text())['summary']}); return
+   if self.path in ('/api/reference-report','/api/pilot-proposal'):
+    name='STEPPE-International-Reference-Baseline.pdf' if self.path=='/api/reference-report' else 'STEPPE-FIBO-One-GPU-Pilot-Proposal.pdf'
+    raw=(ROOT/'reports'/name).read_bytes(); self.send_response(200); self.send_header('Content-Type','application/pdf'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
    if self.path.startswith('/api/receipt/'):
     run=self.path.rsplit('/',1)[-1]
     if not re.fullmatch('run-[0-9a-f]{12}',run): raise ValueError('Invalid run ID')

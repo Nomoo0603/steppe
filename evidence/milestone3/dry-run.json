@@ -1,0 +1,30 @@
+{
+  "authorized": false,
+  "spend_now": 0,
+  "required": [
+    "explicit $5 approval",
+    "scoped Runpod API key in environment",
+    "private immutable image reference",
+    "dedicated endpoint IDs and deletion consent",
+    "current quote <=$0.60/hour"
+  ],
+  "permit_template": {
+    "approved": false,
+    "approval_reference": "",
+    "budget_micro": 0,
+    "requested_total_experiment_micro": 5000000,
+    "max_per_method_micro": 1500000,
+    "endpoint_id": "",
+    "endpoint_name": "",
+    "delete_dedicated_endpoint": false,
+    "image": "",
+    "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+    "method": "steppe_contract",
+    "max_hourly_micro": 600000,
+    "quoted_hourly_micro": null,
+    "quote_timestamp": "",
+    "expires_epoch": 0,
+    "billing_overrun_acknowledged": false,
+    "allowed_gpu_pools": []
+  }
+}

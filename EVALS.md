@@ -12,3 +12,9 @@ Independent verification script recomputes LLM quality, raw mapping, hashes, tok
 Container image built locally on ARM; offline imports, non-root UID and validation guards pass.
 
 Not performed: NVIDIA benchmarks, live Runpod API calls, Mongolian inference, production load/security audit, customer economics or commercial demand validation. One small balanced four-class test subset cannot establish generalized banking intent accuracy or a viable business.
+
+## Milestone 3 verification
+Actual shared-FP16 control:100 outputs,91% accuracy,100% valid,zero disagreements;38.1006s workload,10.7297s process-to-ready,3.2407s weight load after imports. Frozen equivalence limits are3pp accuracy and5% disagreement. Both weight conversion attempts reproduced the same manifest hash.
+Independent x86 CUDA container checks cover all338 tensor shapes, missing/unexpected keys, first prompt token count, non-root UID and CUDA12.8 runtime libraries. No NVIDIA device exists here: these are compatibility checks, not GPU benchmarks.
+New tests cover bounded permits, unknown billing, actual usage scope, post-deletion verification, refusal to delete unrelated resources, cleanup on submission failure, immutable artifact/path guards and independent receipt quality/billing reconciliation. All39 Python tests pass; historical28 are retained with the worker pin guard updated to the stronger trusted-manifest boundary. All three browser tests pass in the final saved run, including the actual local lifecycle and final comparison links/highlighting/responsiveness.
+Separate publication/report PDFs were rendered and visually inspected. The full3,080-row77-class workload is prepared, not evaluated; it needs separate task qualification and budget. No commercial advantage, infrastructure partnership, external receipt or settled billing is claimed.

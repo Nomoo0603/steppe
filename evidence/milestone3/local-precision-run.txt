@@ -1,0 +1,34 @@
+FP16 real inferences: 20
+FP16 real inferences: 40
+FP16 real inferences: 60
+FP16 real inferences: 80
+FP16 real inferences: 100
+{
+  "kind": "measured_local_mlx_dense_fp16",
+  "started": "2026-11-29T19:19:22.884946+00:00",
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+  "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+  "sample_count": 100,
+  "accuracy": 0.91,
+  "valid_fraction": 1.0,
+  "disagreement_from_4bit": 0.0,
+  "equivalence_rule_frozen": {
+    "max_accuracy_difference": 0.03,
+    "max_prediction_disagreement": 0.05
+  },
+  "local_equivalence_passed": true,
+  "process_to_ready_seconds": 10.729704249999486,
+  "model_load_seconds_after_imports": 3.2406640840054024,
+  "workload_seconds": 38.100570167000114,
+  "process_through_finish_seconds": 48.83027520900214,
+  "input_tokens": 14496,
+  "output_tokens": 200,
+  "external_cost_usd": 0,
+  "local_economic_cost_usd": null,
+  "limitations": [
+    "No NVIDIA measurement",
+    "Same100 public test subset; prior model pretraining contamination possible",
+    "No subjective LLM judge; comparisons use fixed labels",
+    "Process-to-ready includes integrity check and runtime import, downloads excluded"
+  ]
+}

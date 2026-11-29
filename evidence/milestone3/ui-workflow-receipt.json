@@ -1,0 +1,2721 @@
+{
+  "payload": {
+    "accepted": true,
+    "accepted_count": 100,
+    "accuracy": 0.91,
+    "attempts": 100,
+    "billed_seconds": 0,
+    "contract": {
+      "budget_usd": 0,
+      "completion_fraction": 0.95,
+      "config": {
+        "max_tokens": 4,
+        "precision": "4bit group64",
+        "prompt_version": 2,
+        "temperature": 0
+      },
+      "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+      "deadline_epoch": 1795982694.815361,
+      "exceptions": [],
+      "hardware": [
+        "apple-metal"
+      ],
+      "id": "run-240ebeda33ae",
+      "jurisdictions": [
+        "local-device-unattested"
+      ],
+      "min_accuracy": 0.65,
+      "model_hash": "4e8bc394fc3a6133d7017cdff63f7dadf53005bada9f474bcfd1c7e847a77711",
+      "output_format": "json-label-v1",
+      "pricing": "zero external invoice; local electricity/hardware unknown",
+      "providers": [
+        "local"
+      ],
+      "retry_limit": 0,
+      "sensitivity": "public",
+      "software": [
+        "mlx"
+      ],
+      "version": 1,
+      "workload": "text-classification"
+    },
+    "contract_hash": "7afc68ec1e9d50a2ea713f90c367b26c8c25efe40ed7d070851163db3f046cd4",
+    "costs": {
+      "actual_external_usd": 0,
+      "electricity_and_hardware_usd": null,
+      "estimated_external_usd": 0,
+      "reserved_external_usd": 0,
+      "uncertain_external_usd": 0
+    },
+    "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+    "end_to_end_seconds": 30.01157,
+    "environment": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "python": "3.14.7"
+    },
+    "events": [
+      {
+        "details": "{\"calibration\":{\"accuracy\":0.75,\"config\":{\"max_tokens\":4,\"precision\":\"4bit group64\",\"prompt_version\":2,\"temperature\":0},\"dataset_hash\":\"602043eb0ccdc130497c38a74ab9c6e0380306c7fcee9863bb870bc8c59b1191\",\"items_per_second\":3.3568146405603225,\"model_hash\":\"4e8bc394fc3a6133d7017cdff63f7dadf53005bada9f474bcfd1c7e847a77711\",\"raw\":[{\"input_tokens\":139,\"label\":\"card_arrival\",\"mlx_peak_bytes\":1160818462,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"1\",\"seconds\":0.8000089170018327},{\"input_tokens\":147,\"label\":\"card_arrival\",\"mlx_peak_bytes\":1178021874,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"1\",\"seconds\":0.24347300000226824},{\"input_tokens\":145,\"label\":\"card_arrival\",\"mlx_peak_bytes\":1178021874,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"1\",\"seconds\":0.3193505000017467},{\"input_tokens\":150,\"label\":\"card_payment_wrong_exchange_rate\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"4\",\"seconds\":0.2413806670010672},{\"input_tokens\":165,\"label\":\"card_payment_wrong_exchange_rate\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"4\",\"seconds\":0.2763816250007949},{\"input_tokens\":143,\"label\":\"card_payment_wrong_exchange_rate\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"4\",\"seconds\":0.24029658299696166},{\"input_tokens\":141,\"label\":\"card_arrival\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"1\",\"seconds\":0.23996037500182865},{\"input_tokens\":143,\"label\":\"card_arrival\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"1\",\"seconds\":0.23999866699887207},{\"input_tokens\":145,\"label\":\"card_arrival\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"1\",\"seconds\":0.23975420799979474},{\"input_tokens\":142,\"label\":\"cash_withdrawal_charge\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"2\",\"seconds\":0.2397185410009115},{\"input_tokens\":142,\"label\":\"cash_withdrawal_charge\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"2\",\"seconds\":0.2411407500039786},{\"input_tokens\":148,\"label\":\"cash_withdrawal_charge\",\"mlx_peak_bytes\":1182445554,\"output_tokens\":2,\"peak_rss_bytes\":960675840,\"raw\":\"2\",\"seconds\":0.25335375000577187}],\"sample_count\":12,\"startup_seconds\":0.772755457997846,\"timestamp\":\"2026-11-29T18:55:12.573963+00:00\",\"warm_seconds\":3.574817583015829},\"contract_hash\":\"7afc68ec1e9d50a2ea713f90c367b26c8c25efe40ed7d070851163db3f046cd4\"}",
+        "kind": "submitted",
+        "time": "2026-11-29T19:49:54.828734+00:00"
+      },
+      {
+        "details": "{\"from\":\"draft\",\"to\":\"qualified\"}",
+        "kind": "transition",
+        "time": "2026-11-29T19:49:54.828819+00:00"
+      },
+      {
+        "details": "{\"from\":\"qualified\",\"to\":\"planned\"}",
+        "kind": "transition",
+        "time": "2026-11-29T19:49:54.828836+00:00"
+      },
+      {
+        "details": "{\"allocations\":[{\"accepted_bound\":100.0,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":0.5958029305026381,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":1.1916058610052762,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":1.7874087915079144,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":2.3832117220105524,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":2.9790146525131904,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":3.5748175830158284,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":4.170620513518466,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":4.766423444021105,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":5.362226374523743,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":5.958029305026382,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":6.55383223552902,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":7.149635166031659,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":7.745438096534297,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":8.341241027036935,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":8.937043957539572,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":9.53284688804221,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":10.128649818544847,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":10.724452749047485,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":11.320255679550122,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":11.91605861005276,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":12.511861540555397,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":13.107664471058035,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":13.703467401560673,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":14.29927033206331,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":14.895073262565948,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":15.490876193068585,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":16.086679123571223,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":16.682482054073862,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":17.2782849845765,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":17.87408791507914,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":18.46989084558178,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":19.06569377608442,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":19.66149670658706,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":20.257299637089698,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":20.853102567592337,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":21.448905498094977,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":22.044708428597616,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":22.640511359100255,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":23.236314289602895,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":23.832117220105534,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":24.427920150608173,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":25.023723081110813,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":25.619526011613452,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":26.21532894211609,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":26.81113187261873,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":27.40693480312137,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":28.00273773362401,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":28.59854066412665,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":29.194343594629288,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":29.790146525131927,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":30.385949455634567,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":30.981752386137206,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":31.577555316639845,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":32.17335824714248,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":32.76916117764512,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":33.36496410814775,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":33.96076703865039,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":34.556569969153024,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":35.15237289965566,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":35.748175830158296,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":36.34397876066093,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":36.93978169116357,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":37.5355846216662,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":38.13138755216884,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":38.727190482671475,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":39.32299341317411,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":39.918796343676746,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":40.51459927417938,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":41.11040220468202,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":41.70620513518465,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":42.30200806568729,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":42.897810996189925,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":43.49361392669256,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":44.0894168571952,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":44.68521978769783,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":45.28102271820047,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":45.876825648703104,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":46.47262857920574,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":47.068431509708375,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":47.66423444021101,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":48.26003737071365,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":48.85584030121628,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":49.45164323171892,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":50.047446162221554,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":50.64324909272419,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":51.239052023226826,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":51.83485495372946,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":52.4306578842321,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":53.02646081473473,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":53.62226374523737,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":54.218066675740005,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":54.81386960624264,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":55.409672536745276,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":56.00547546724791,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":56.60127839775055,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":57.197081328253184,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":57.79288425875582,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":58.388687189258455,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":58.98449011976109,\"units\":1}],\"provider\":\"local\",\"seconds\":59.58029305026373,\"units\":100,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":60.35304850826157,\"startup_seconds\":0.772755457997846}",
+        "kind": "plan",
+        "time": "2026-11-29T19:49:54.828842+00:00"
+      },
+      {
+        "details": "{\"from\":\"planned\",\"to\":\"approved\"}",
+        "kind": "transition",
+        "time": "2026-11-29T19:49:55.148360+00:00"
+      },
+      {
+        "details": "{\"from\":\"approved\",\"to\":\"running\"}",
+        "kind": "transition",
+        "time": "2026-11-29T19:49:58.158596+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":100,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":0.5958029305026381,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":1.1916058610052762,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":1.7874087915079144,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":2.3832117220105524,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":2.9790146525131904,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":3.5748175830158284,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":4.170620513518466,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":4.766423444021105,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":5.362226374523743,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":5.958029305026382,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":6.55383223552902,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":7.149635166031659,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":7.745438096534297,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":8.341241027036935,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":8.937043957539572,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":9.53284688804221,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":10.128649818544847,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":10.724452749047485,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":11.320255679550122,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":11.91605861005276,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":12.511861540555397,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":13.107664471058035,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":13.703467401560673,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":14.29927033206331,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":14.895073262565948,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":15.490876193068585,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":16.086679123571223,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":16.682482054073862,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":17.2782849845765,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":17.87408791507914,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":18.46989084558178,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":19.06569377608442,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":19.66149670658706,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":20.257299637089698,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":20.853102567592337,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":21.448905498094977,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":22.044708428597616,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":22.640511359100255,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":23.236314289602895,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":23.832117220105534,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":24.427920150608173,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":25.023723081110813,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":25.619526011613452,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":26.21532894211609,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":26.81113187261873,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":27.40693480312137,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":28.00273773362401,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":28.59854066412665,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":29.194343594629288,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":29.790146525131927,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":30.385949455634567,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":30.981752386137206,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":31.577555316639845,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":32.17335824714248,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":32.76916117764512,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":33.36496410814775,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":33.96076703865039,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":34.556569969153024,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":35.15237289965566,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":35.748175830158296,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":36.34397876066093,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":36.93978169116357,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":37.5355846216662,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":38.13138755216884,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":38.727190482671475,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":39.32299341317411,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":39.918796343676746,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":40.51459927417938,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":41.11040220468202,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":41.70620513518465,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":42.30200806568729,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":42.897810996189925,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":43.49361392669256,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":44.0894168571952,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":44.68521978769783,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":45.28102271820047,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":45.876825648703104,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":46.47262857920574,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":47.068431509708375,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":47.66423444021101,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":48.26003737071365,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":48.85584030121628,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":49.45164323171892,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":50.047446162221554,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":50.64324909272419,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":51.239052023226826,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":51.83485495372946,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":52.4306578842321,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":53.02646081473473,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":53.62226374523737,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":54.218066675740005,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":54.81386960624264,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":55.409672536745276,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":56.00547546724791,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":56.60127839775055,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":57.197081328253184,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":57.79288425875582,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":58.388687189258455,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5958029305026381,\"start\":58.98449011976109,\"units\":1}],\"provider\":\"local\",\"seconds\":59.58029305026373,\"units\":100,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":59.58029305026373},\"remaining\":100,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:49:58.171818+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-0\",\"reserved_external_usd\":0,\"token\":\"f39fbe2633a0463c9e438c30a1bd4e31\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:49:58.172280+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-0\",\"seconds\":0.4663122909987578}",
+        "kind": "result",
+        "time": "2026-11-29T19:49:58.644846+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-1\",\"reserved_external_usd\":0,\"token\":\"aaa6053cbc124e2da4b68b7b0188a7a8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:49:58.652073+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-1\",\"seconds\":0.24987995899573434}",
+        "kind": "result",
+        "time": "2026-11-29T19:49:58.902719+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-10\",\"reserved_external_usd\":0,\"token\":\"d83f695c88e247e5a216cf3353558f4e\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:49:58.908906+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-10\",\"seconds\":0.2447230830002809}",
+        "kind": "result",
+        "time": "2026-11-29T19:49:59.154363+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-11\",\"reserved_external_usd\":0,\"token\":\"05938f8f416e458f891bdea00136f6d8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:49:59.160904+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-11\",\"seconds\":0.24985791699873516}",
+        "kind": "result",
+        "time": "2026-11-29T19:49:59.412319+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-12\",\"reserved_external_usd\":0,\"token\":\"86494aa4a0684a9288dcbee397a74e3a\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:49:59.426870+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-12\",\"seconds\":0.26119166699936613}",
+        "kind": "result",
+        "time": "2026-11-29T19:49:59.689212+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-120\",\"reserved_external_usd\":0,\"token\":\"701bc7b7e2ab4e7a9b5e5d2f97462bff\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:49:59.698180+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-120\",\"seconds\":0.2575691669990192}",
+        "kind": "result",
+        "time": "2026-11-29T19:49:59.957139+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-121\",\"reserved_external_usd\":0,\"token\":\"7bcd120379e541b5b5717615856eebd8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:49:59.967915+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-121\",\"seconds\":0.26202833299612394}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:00.231420+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-122\",\"reserved_external_usd\":0,\"token\":\"e52ba48aed944e57a785f0220e6207f3\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:00.241682+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-122\",\"seconds\":0.25208737500361167}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:00.495134+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-123\",\"reserved_external_usd\":0,\"token\":\"838cfc73d57e468f84849b6abbc8532f\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:00.504730+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-123\",\"seconds\":0.25785516699397704}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:00.764155+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-124\",\"reserved_external_usd\":0,\"token\":\"bf6b7932c3b74052a5eb9058800f67a8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:00.774537+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-124\",\"seconds\":0.25865383299969835}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:01.034463+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":90,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":0.9326245819975157,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":1.8652491639950315,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":2.7978737459925473,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":3.730498327990063,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":4.663122909987579,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":5.595747491985095,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":6.52837207398261,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":7.460996655980126,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":8.393621237977642,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":9.326245819975158,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":10.258870401972674,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":11.19149498397019,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":12.124119565967705,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":13.05674414796522,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":13.989368729962736,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":14.921993311960252,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":15.854617893957768,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":16.787242475955285,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":17.7198670579528,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":18.652491639950316,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":19.585116221947832,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":20.517740803945347,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":21.450365385942863,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":22.38298996794038,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":23.315614549937894,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":24.24823913193541,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":25.180863713932926,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":26.11348829593044,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":27.046112877927957,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":27.978737459925473,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":28.911362041922988,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":29.843986623920504,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":30.77661120591802,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":31.709235787915535,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":32.641860369913054,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":33.57448495191057,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":34.507109533908086,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":35.4397341159056,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":36.37235869790312,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":37.30498327990063,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":38.23760786189815,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":39.170232443895664,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":40.10285702589318,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":41.035481607890695,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":41.96810618988821,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":42.900730771885726,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":43.83335535388324,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":44.76597993588076,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":45.69860451787827,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":46.63122909987579,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":47.563853681873304,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":48.49647826387082,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":49.429102845868336,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":50.36172742786585,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":51.29435200986337,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":52.22697659186088,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":53.1596011738584,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":54.092225755855914,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":55.02485033785343,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":55.957474919850945,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":56.89009950184846,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":57.822724083845976,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":58.75534866584349,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":59.68797324784101,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":60.62059782983852,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":61.55322241183604,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":62.485846993833555,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":63.41847157583107,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":64.3510961578286,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":65.28372073982611,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":66.21634532182362,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":67.14896990382114,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":68.08159448581866,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":69.01421906781617,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":69.94684364981369,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":70.8794682318112,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":71.81209281380872,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":72.74471739580623,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":73.67734197780375,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":74.60996655980126,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":75.54259114179878,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":76.4752157237963,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":77.40784030579381,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":78.34046488779133,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":79.27308946978884,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":80.20571405178636,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":81.13833863378387,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":82.07096321578139,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":83.0035877977789,\"units\":1}],\"provider\":\"local\",\"seconds\":83.93621237977642,\"units\":90,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":83.93621237977642},\"remaining\":90,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:01.044523+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-125\",\"reserved_external_usd\":0,\"token\":\"2273f669e75e4702986b2ec49cb773dc\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:01.045131+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-125\",\"seconds\":0.25705212500179186}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:01.303519+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-126\",\"reserved_external_usd\":0,\"token\":\"8de711f6d8544f6da54ac66c86b729a9\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:01.312534+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-126\",\"seconds\":0.2576942500018049}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:01.571539+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-127\",\"reserved_external_usd\":0,\"token\":\"e8eef8158964490880acadfa688f4d76\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:01.580630+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-127\",\"seconds\":0.25588683399837464}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:01.837425+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-128\",\"reserved_external_usd\":0,\"token\":\"50d865d765f44f31a6c1f26cb7bc0b91\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:01.844315+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-128\",\"seconds\":0.2559136249983567}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:02.101549+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-129\",\"reserved_external_usd\":0,\"token\":\"c39d9de4cbd54ab588f5b89df9d72093\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:02.109472+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-129\",\"seconds\":0.2503649169957498}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:02.361127+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-13\",\"reserved_external_usd\":0,\"token\":\"652dbe3d64134cb8a8ca82a883b12f13\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:02.368532+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-13\",\"seconds\":0.2503707080031745}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:02.619868+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-130\",\"reserved_external_usd\":0,\"token\":\"4ff046ab611242cba3667d5c507e6acb\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:02.628006+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-130\",\"seconds\":0.25720875000115484}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:02.886233+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-131\",\"reserved_external_usd\":0,\"token\":\"2fc27f2e07894285872afc1dc3662328\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:02.894252+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-131\",\"seconds\":0.25277112500043586}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:03.148159+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-132\",\"reserved_external_usd\":0,\"token\":\"162498018bc941fc8fddf3973e1d2328\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:03.155499+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-132\",\"seconds\":0.25286174999928335}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:03.409603+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-133\",\"reserved_external_usd\":0,\"token\":\"1d1d2fa871d94c8eb3cdbb1ac3c85ff7\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:03.416522+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-133\",\"seconds\":0.260803458004375}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:03.678785+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":80,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":0.9326245819975157,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":1.8652491639950315,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":2.7978737459925473,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":3.730498327990063,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":4.663122909987579,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":5.595747491985095,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":6.52837207398261,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":7.460996655980126,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":8.393621237977642,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":9.326245819975158,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":10.258870401972674,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":11.19149498397019,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":12.124119565967705,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":13.05674414796522,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":13.989368729962736,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":14.921993311960252,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":15.854617893957768,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":16.787242475955285,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":17.7198670579528,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":18.652491639950316,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":19.585116221947832,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":20.517740803945347,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":21.450365385942863,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":22.38298996794038,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":23.315614549937894,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":24.24823913193541,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":25.180863713932926,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":26.11348829593044,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":27.046112877927957,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":27.978737459925473,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":28.911362041922988,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":29.843986623920504,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":30.77661120591802,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":31.709235787915535,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":32.641860369913054,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":33.57448495191057,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":34.507109533908086,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":35.4397341159056,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":36.37235869790312,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":37.30498327990063,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":38.23760786189815,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":39.170232443895664,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":40.10285702589318,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":41.035481607890695,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":41.96810618988821,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":42.900730771885726,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":43.83335535388324,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":44.76597993588076,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":45.69860451787827,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":46.63122909987579,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":47.563853681873304,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":48.49647826387082,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":49.429102845868336,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":50.36172742786585,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":51.29435200986337,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":52.22697659186088,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":53.1596011738584,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":54.092225755855914,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":55.02485033785343,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":55.957474919850945,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":56.89009950184846,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":57.822724083845976,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":58.75534866584349,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":59.68797324784101,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":60.62059782983852,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":61.55322241183604,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":62.485846993833555,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":63.41847157583107,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":64.3510961578286,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":65.28372073982611,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":66.21634532182362,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":67.14896990382114,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":68.08159448581866,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":69.01421906781617,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":69.94684364981369,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":70.8794682318112,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":71.81209281380872,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":72.74471739580623,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.9326245819975157,\"start\":73.67734197780375,\"units\":1}],\"provider\":\"local\",\"seconds\":74.60996655980126,\"units\":80,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":74.60996655980126},\"remaining\":80,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:03.686735+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-134\",\"reserved_external_usd\":0,\"token\":\"4b0ab3fd9b1944c09b1a32ea4cb34519\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:03.687328+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-134\",\"seconds\":0.26224116700177547}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:03.950996+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-135\",\"reserved_external_usd\":0,\"token\":\"15efd3110bb9451d845b0dc016aa1d65\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:03.959092+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-135\",\"seconds\":0.2611833330010995}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:04.221331+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-136\",\"reserved_external_usd\":0,\"token\":\"581f2c5ca3694d599e63591d6784c91f\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:04.228738+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-136\",\"seconds\":0.26122462499915855}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:04.491399+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-137\",\"reserved_external_usd\":0,\"token\":\"6b93400dec7e4411aedf7e95e6800965\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:04.498843+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-137\",\"seconds\":0.2609816670010332}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:04.761314+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-138\",\"reserved_external_usd\":0,\"token\":\"554356675bfe4556b9ab2b31cdd85068\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:04.768626+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-138\",\"seconds\":0.2554542500001844}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:05.025134+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-139\",\"reserved_external_usd\":0,\"token\":\"d8ce88e3bdbb45fc8947c010f1b6aaeb\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:05.031199+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-139\",\"seconds\":0.2525802919990383}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:05.284472+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-14\",\"reserved_external_usd\":0,\"token\":\"df0270783b124a1aba9709075617c2ba\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:05.287922+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-14\",\"seconds\":0.2505855839990545}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:05.539194+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-140\",\"reserved_external_usd\":0,\"token\":\"ab67469bdbda49a790097a710a4bee16\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:05.542715+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-140\",\"seconds\":0.2510324999966542}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:05.794714+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-141\",\"reserved_external_usd\":0,\"token\":\"b0e3f76dc8444f3c9da88d56188c71d8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:05.798184+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-141\",\"seconds\":0.250781791000918}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:06.049814+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-142\",\"reserved_external_usd\":0,\"token\":\"3253916fcf184f89aa3a6819cdeeb524\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:06.053243+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-142\",\"seconds\":0.24694799999997485}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:06.300884+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":70,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":0.5244823340035509,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":1.0489646680071019,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":1.5734470020106528,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":2.0979293360142037,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":2.6224116700177547,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":3.1468940040213056,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":3.6713763380248565,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":4.1958586720284075,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":4.720341006031958,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":5.244823340035509,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":5.76930567403906,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":6.293788008042611,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":6.818270342046162,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":7.342752676049713,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":7.867235010053264,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":8.391717344056815,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":8.916199678060366,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":9.440682012063917,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":9.965164346067468,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":10.489646680071019,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":11.01412901407457,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":11.53861134807812,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":12.063093682081671,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":12.587576016085222,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":13.112058350088773,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":13.636540684092324,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":14.161023018095875,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":14.685505352099426,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":15.209987686102977,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":15.734470020106528,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":16.25895235411008,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":16.78343468811363,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":17.30791702211718,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":17.83239935612073,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":18.356881690124283,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":18.881364024127834,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":19.405846358131384,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":19.930328692134935,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":20.454811026138486,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":20.979293360142037,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":21.503775694145588,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":22.02825802814914,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":22.55274036215269,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":23.07722269615624,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":23.601705030159792,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":24.126187364163343,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":24.650669698166894,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":25.175152032170445,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":25.699634366173996,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":26.224116700177547,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":26.748599034181098,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":27.27308136818465,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":27.7975637021882,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":28.32204603619175,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":28.8465283701953,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":29.371010704198852,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":29.895493038202403,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":30.419975372205954,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":30.944457706209505,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":31.468940040213056,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":31.993422374216607,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":32.51790470822016,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":33.04238704222371,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":33.56686937622726,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":34.09135171023081,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":34.61583404423436,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":35.14031637823791,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":35.66479871224146,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5244823340035509,\"start\":36.189281046245014,\"units\":1}],\"provider\":\"local\",\"seconds\":36.713763380248565,\"units\":70,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":36.713763380248565},\"remaining\":70,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:06.304535+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-143\",\"reserved_external_usd\":0,\"token\":\"5a1231f6c4174ec598450a29af396ce7\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:06.304859+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-143\",\"seconds\":0.24914266700216103}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:06.554814+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-144\",\"reserved_external_usd\":0,\"token\":\"a8a9928679f340258f88f56a2076e308\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:06.558838+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-144\",\"seconds\":0.2519499999980326}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:06.811535+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-15\",\"reserved_external_usd\":0,\"token\":\"47d01f511a624defb25b53e0fc488f42\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:06.815152+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-15\",\"seconds\":0.25268495800264645}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:07.068918+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-16\",\"reserved_external_usd\":0,\"token\":\"eea0591445d942d392612246f68f8c90\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:07.073498+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-16\",\"seconds\":0.24718320799729554}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:07.321423+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-17\",\"reserved_external_usd\":0,\"token\":\"8af050dd19124e8484db74debca88d4e\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:07.324379+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-17\",\"seconds\":0.24477966599806678}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:07.570045+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-18\",\"reserved_external_usd\":0,\"token\":\"5ce8f3ba6e8a4e2db4d628f878d7b0b1\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:07.573755+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-18\",\"seconds\":0.25229804099944886}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:07.827244+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-19\",\"reserved_external_usd\":0,\"token\":\"f79e9a9617a447baad110f68932b896c\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:07.831540+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-19\",\"seconds\":0.2541227909969166}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:08.086677+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2\",\"reserved_external_usd\":0,\"token\":\"0437e75ed7d34c208c3634cb829d9d53\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:08.091724+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2\",\"seconds\":0.2558902919990942}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:08.348996+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-20\",\"reserved_external_usd\":0,\"token\":\"01aed18264d74dbbbbca77902b6d2e1e\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:08.354262+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-20\",\"seconds\":0.2639077920030104}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:08.619411+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-21\",\"reserved_external_usd\":0,\"token\":\"c894d4c8f6ff47b7ad83dbf91e722935\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:08.624333+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-21\",\"seconds\":0.2594852920010453}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:08.885075+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":60,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":0.5278155840060208,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":1.0556311680120416,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":1.5834467520180624,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":2.111262336024083,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":2.639077920030104,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":3.166893504036125,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":3.6947090880421456,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":4.222524672048166,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":4.750340256054187,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":5.278155840060208,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":5.805971424066229,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":6.33378700807225,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":6.86160259207827,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":7.389418176084291,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":7.917233760090312,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":8.445049344096333,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":8.972864928102354,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":9.500680512108374,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":10.028496096114395,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":10.556311680120416,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":11.084127264126437,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":11.611942848132458,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":12.139758432138478,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":12.6675740161445,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":13.19538960015052,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":13.72320518415654,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":14.251020768162562,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":14.778836352168582,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":15.306651936174603,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":15.834467520180624,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":16.362283104186645,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":16.890098688192666,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":17.417914272198686,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":17.945729856204707,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":18.473545440210728,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":19.00136102421675,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":19.52917660822277,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":20.05699219222879,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":20.58480777623481,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":21.112623360240832,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":21.640438944246853,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":22.168254528252874,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":22.696070112258894,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":23.223885696264915,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":23.751701280270936,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":24.279516864276957,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":24.807332448282978,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":25.335148032289,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":25.86296361629502,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":26.39077920030104,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":26.91859478430706,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":27.44641036831308,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":27.974225952319102,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":28.502041536325123,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":29.029857120331144,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":29.557672704337165,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":30.085488288343186,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":30.613303872349206,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":31.141119456355227,\"units\":1}],\"provider\":\"local\",\"seconds\":31.668935040361248,\"units\":60,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":31.668935040361248},\"remaining\":60,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:08.890298+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-22\",\"reserved_external_usd\":0,\"token\":\"33bcbde65a3d4af5bb7324f401f1b200\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:08.890797+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-22\",\"seconds\":0.25289224999869475}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:09.145044+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-23\",\"reserved_external_usd\":0,\"token\":\"d7a48f965b85419295c821e919c5f404\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:09.149676+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-23\",\"seconds\":0.2543918330047745}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:09.405466+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-24\",\"reserved_external_usd\":0,\"token\":\"478397b9b85b44b99c4328a68d1562a8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:09.409461+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-24\",\"seconds\":0.2552547079976648}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:09.666094+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2880\",\"reserved_external_usd\":0,\"token\":\"974012efc8bf43f286732468a93b8983\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:09.670530+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2880\",\"seconds\":0.25888566699723015}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:09.930896+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2881\",\"reserved_external_usd\":0,\"token\":\"c20da3a1ab1b42a6b0cbd74d2991e2f8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:09.935118+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2881\",\"seconds\":0.2609210000009625}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:10.197467+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2882\",\"reserved_external_usd\":0,\"token\":\"a2afa2cb8fed44ffa279f6c9286d332d\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:10.201965+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2882\",\"seconds\":0.25967687500087777}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:10.463194+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2883\",\"reserved_external_usd\":0,\"token\":\"783b993ee85046b7be69f62a63bc1a7d\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:10.467768+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2883\",\"seconds\":0.2563141659993562}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:10.725401+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2884\",\"reserved_external_usd\":0,\"token\":\"47136572154c4fa2b7079829ee6d38e1\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:10.729346+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2884\",\"seconds\":0.2555244169998332}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:10.985962+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2885\",\"reserved_external_usd\":0,\"token\":\"d17906ca766e4c989cc6145f93fa20ed\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:10.988841+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2885\",\"seconds\":0.2548612500031595}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:11.244694+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2886\",\"reserved_external_usd\":0,\"token\":\"f617bdda9a164137a0acb0c668a0576d\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:11.247748+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2886\",\"seconds\":0.2577577089978149}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:11.506858+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":50,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":0.5278155840060208,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":1.0556311680120416,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":1.5834467520180624,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":2.111262336024083,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":2.639077920030104,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":3.166893504036125,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":3.6947090880421456,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":4.222524672048166,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":4.750340256054187,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":5.278155840060208,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":5.805971424066229,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":6.33378700807225,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":6.86160259207827,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":7.389418176084291,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":7.917233760090312,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":8.445049344096333,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":8.972864928102354,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":9.500680512108374,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":10.028496096114395,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":10.556311680120416,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":11.084127264126437,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":11.611942848132458,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":12.139758432138478,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":12.6675740161445,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":13.19538960015052,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":13.72320518415654,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":14.251020768162562,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":14.778836352168582,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":15.306651936174603,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":15.834467520180624,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":16.362283104186645,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":16.890098688192666,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":17.417914272198686,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":17.945729856204707,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":18.473545440210728,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":19.00136102421675,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":19.52917660822277,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":20.05699219222879,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":20.58480777623481,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":21.112623360240832,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":21.640438944246853,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":22.168254528252874,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":22.696070112258894,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":23.223885696264915,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":23.751701280270936,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":24.279516864276957,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":24.807332448282978,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":25.335148032289,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5278155840060208,\"start\":25.86296361629502,\"units\":1}],\"provider\":\"local\",\"seconds\":26.39077920030104,\"units\":50,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":26.39077920030104},\"remaining\":50,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:11.510358+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2887\",\"reserved_external_usd\":0,\"token\":\"fc4d8c7f44574fc5ba208dd427d21541\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:11.510942+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2887\",\"seconds\":0.2880803750013001}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:11.799864+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2888\",\"reserved_external_usd\":0,\"token\":\"5358d6afe60a485fb572dec1a6602d66\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:11.801665+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2888\",\"seconds\":0.2488268339948263}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:12.051185+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2889\",\"reserved_external_usd\":0,\"token\":\"943aea15454e454c92042223787a672d\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:12.052936+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2889\",\"seconds\":0.25233766700694105}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:12.306056+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2890\",\"reserved_external_usd\":0,\"token\":\"552f5685a2414ba19c7fcbd3724953a9\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:12.308311+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2890\",\"seconds\":0.2555742909971741}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:12.565167+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2891\",\"reserved_external_usd\":0,\"token\":\"57c58edb326f42a3a84cb4c1cfe484e0\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:12.568745+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2891\",\"seconds\":0.2615066250000382}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:12.831712+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2892\",\"reserved_external_usd\":0,\"token\":\"f0c7458123f24f84a04fbf06e4198992\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:12.835225+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2892\",\"seconds\":0.26044583300244994}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:13.097211+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2893\",\"reserved_external_usd\":0,\"token\":\"72f030076d57405cbe3fa1a0900f6fb3\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:13.100606+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2893\",\"seconds\":0.3429750419963966}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:13.444985+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2894\",\"reserved_external_usd\":0,\"token\":\"0014aa7936dd4034971f2ef832132edb\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:13.448421+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2894\",\"seconds\":0.2618780830016476}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:13.711865+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2895\",\"reserved_external_usd\":0,\"token\":\"2e6f0491d8aa4c1e888953ca14ad8cc3\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:13.715017+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2895\",\"seconds\":0.2547359169984702}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:13.971129+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2896\",\"reserved_external_usd\":0,\"token\":\"e7923a09a3e449029482a8290d23e80b\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:13.973795+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2896\",\"seconds\":0.25484599999617785}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:14.229929+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":40,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":0.6859500839927932,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":1.3719001679855864,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":2.0578502519783797,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":2.743800335971173,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":3.429750419963966,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":4.115700503956759,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":4.801650587949553,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":5.487600671942346,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":6.173550755935139,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":6.859500839927932,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":7.5454509239207255,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":8.231401007913519,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":8.917351091906312,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":9.603301175899105,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":10.289251259891898,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":10.975201343884692,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":11.661151427877485,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":12.347101511870278,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":13.033051595863071,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":13.719001679855864,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":14.404951763848658,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":15.090901847841451,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":15.776851931834244,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":16.462802015827037,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":17.14875209981983,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":17.834702183812624,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":18.520652267805417,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":19.20660235179821,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":19.892552435791004,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":20.578502519783797,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":21.26445260377659,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":21.950402687769383,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":22.636352771762176,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":23.32230285575497,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":24.008252939747763,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":24.694203023740556,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":25.38015310773335,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":26.066103191726143,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":26.752053275718936,\"units\":1}],\"provider\":\"local\",\"seconds\":27.43800335971173,\"units\":40,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":27.43800335971173},\"remaining\":40,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:14.232365+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2897\",\"reserved_external_usd\":0,\"token\":\"72d7783534374ca3ad7054605f796b95\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:14.232742+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2897\",\"seconds\":0.29724470899964217}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:14.531226+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2898\",\"reserved_external_usd\":0,\"token\":\"3817576fd1224beb9f95eaf4d273dd3c\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:14.533705+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2898\",\"seconds\":0.25979395800095517}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:14.794990+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2899\",\"reserved_external_usd\":0,\"token\":\"871de9b80c8247d8927166d1b17b3336\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:14.797784+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2899\",\"seconds\":0.2642834579964983}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:15.063144+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2900\",\"reserved_external_usd\":0,\"token\":\"33e1cb5f2da04f10b886653b1f3998a8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:15.064935+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2900\",\"seconds\":0.25163262500427663}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:15.317618+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2901\",\"reserved_external_usd\":0,\"token\":\"536b2b7dd0174cf3b5e6531e16089882\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:15.319138+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2901\",\"seconds\":0.25834074999875156}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:15.578791+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2902\",\"reserved_external_usd\":0,\"token\":\"b6afbb3801284d388424bce4da3990b3\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:15.581193+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2902\",\"seconds\":0.26088495799922384}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:15.843482+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2903\",\"reserved_external_usd\":0,\"token\":\"4fa7806d94324c15ba71c32913b73697\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:15.846079+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2903\",\"seconds\":0.26314045800245367}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:16.110820+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2904\",\"reserved_external_usd\":0,\"token\":\"a502387658a34389bb7d1bc94719eed3\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:16.113198+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2904\",\"seconds\":0.2607268749998184}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:16.375467+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-3\",\"reserved_external_usd\":0,\"token\":\"4f58ce9c196d4675b8fc772dfd6360ae\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:16.377864+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-3\",\"seconds\":0.2643573750028736}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:16.643218+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-4\",\"reserved_external_usd\":0,\"token\":\"bebedc42882b4729ae0046738b76b7b8\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:16.644341+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-4\",\"seconds\":0.24922429200523766}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:16.894733+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":30,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":0.6859500839927932,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":1.3719001679855864,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":2.0578502519783797,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":2.743800335971173,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":3.429750419963966,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":4.115700503956759,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":4.801650587949553,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":5.487600671942346,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":6.173550755935139,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":6.859500839927932,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":7.5454509239207255,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":8.231401007913519,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":8.917351091906312,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":9.603301175899105,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":10.289251259891898,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":10.975201343884692,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":11.661151427877485,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":12.347101511870278,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":13.033051595863071,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":13.719001679855864,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":14.404951763848658,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":15.090901847841451,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":15.776851931834244,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":16.462802015827037,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":17.14875209981983,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":17.834702183812624,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":18.520652267805417,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":19.20660235179821,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.6859500839927932,\"start\":19.892552435791004,\"units\":1}],\"provider\":\"local\",\"seconds\":20.578502519783797,\"units\":30,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":20.578502519783797},\"remaining\":30,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:16.896530+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-440\",\"reserved_external_usd\":0,\"token\":\"156ee610be1b4c0d92776946988267be\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:16.896968+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-440\",\"seconds\":0.2967125840004883}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:17.195223+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-441\",\"reserved_external_usd\":0,\"token\":\"6e85682f1ca34e79a9774f8272aa1a0f\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:17.197380+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-441\",\"seconds\":0.2604780000037863}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:17.459109+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-442\",\"reserved_external_usd\":0,\"token\":\"f3740055b2ab44989f993e904a543149\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:17.461201+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-442\",\"seconds\":0.25724812500266125}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:17.719913+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-443\",\"reserved_external_usd\":0,\"token\":\"dc541b8d79b2416d9599ff14eafd0a7a\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:17.721616+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-443\",\"seconds\":0.26109358300163876}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:17.984135+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-444\",\"reserved_external_usd\":0,\"token\":\"bb7192c481b44d1aa0a4066b4f6eb58e\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:17.986035+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-444\",\"seconds\":0.2588389590018778}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:18.246148+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-445\",\"reserved_external_usd\":0,\"token\":\"2e609bea4ada4da0b2c7280afe920690\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:18.247756+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-445\",\"seconds\":0.2576065000030212}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:18.506736+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-446\",\"reserved_external_usd\":0,\"token\":\"f22137bb468747d5a60fe08841c7b1e5\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:18.508276+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-446\",\"seconds\":0.25617654199595563}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:18.765891+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-447\",\"reserved_external_usd\":0,\"token\":\"e407f70371994c358bd8db67c9e5916f\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:18.767465+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-447\",\"seconds\":0.26117825000255834}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:19.030126+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-448\",\"reserved_external_usd\":0,\"token\":\"22175b01f8b84f46bd5b4a2642b7793a\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:19.031737+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-448\",\"seconds\":0.26038366600550944}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:19.293604+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-449\",\"reserved_external_usd\":0,\"token\":\"dc924d12f16d46b7aad6b717b826e1fa\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:19.295211+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-449\",\"seconds\":0.2599087499984307}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:19.556682+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":20,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":0.5944894179992843,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":1.1889788359985687,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":1.783468253997853,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":2.3779576719971374,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":2.9724470899964217,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":3.566936507995706,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":4.16142592599499,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":4.755915343994275,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":5.350404761993559,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":5.944894179992843,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":6.539383597992128,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":7.133873015991412,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":7.7283624339906964,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":8.32285185198998,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":8.917341269989265,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":9.51183068798855,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":10.106320105987834,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":10.700809523987118,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5944894179992843,\"start\":11.295298941986402,\"units\":1}],\"provider\":\"local\",\"seconds\":11.889788359985687,\"units\":20,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":11.889788359985687},\"remaining\":20,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:19.558130+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-450\",\"reserved_external_usd\":0,\"token\":\"42322baf980b47dbaf28bf657b5419b1\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:19.558593+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-450\",\"seconds\":0.2618737919983687}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:19.821723+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-451\",\"reserved_external_usd\":0,\"token\":\"31e6f56092824bd69175db89e3536551\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:19.822799+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-451\",\"seconds\":0.25898412500100676}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:20.083143+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-452\",\"reserved_external_usd\":0,\"token\":\"a7cc34b4cd47417ba2462bc223d49149\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:20.084608+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-452\",\"seconds\":0.2629211250023218}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:20.348986+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-453\",\"reserved_external_usd\":0,\"token\":\"aa4deb7eb4be44468549171d90caf51b\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:20.350409+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-453\",\"seconds\":0.2635047500007204}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:20.615261+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-454\",\"reserved_external_usd\":0,\"token\":\"04263d1ca8344d8d91586e8824a673ec\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:20.616641+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-454\",\"seconds\":0.2638053749979008}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:20.881919+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-455\",\"reserved_external_usd\":0,\"token\":\"20ad42f502f04a11a95d284387ba1880\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:20.883266+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-455\",\"seconds\":0.26243225000507664}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:21.147196+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-456\",\"reserved_external_usd\":0,\"token\":\"2ac496b9230b4326b48012576d1aa94e\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:21.148443+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-456\",\"seconds\":0.2507250419948832}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:21.400550+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-457\",\"reserved_external_usd\":0,\"token\":\"152e3416930546c29bbdf38c26f6c22f\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:21.401600+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-457\",\"seconds\":0.2597184170008404}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:21.662715+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-458\",\"reserved_external_usd\":0,\"token\":\"5da3a7e01f064ea8b031ea8384f662f5\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:21.663810+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-458\",\"seconds\":0.2580882920010481}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:21.923291+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-459\",\"reserved_external_usd\":0,\"token\":\"066fa60980654a2092d6b511170bcb84\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:21.924411+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-459\",\"seconds\":0.2639540419986588}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:22.189800+00:00"
+      },
+      {
+        "details": "{\"plan\":{\"allocations\":[{\"accepted_bound\":10,\"chunk_size\":1,\"cost_micro\":0,\"jobs\":[{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":0.0,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":0.5934251680009766,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":1.186850336001953,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":1.7802755040029297,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":2.373700672003906,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":2.9671258400048828,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":3.5605510080058593,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":4.153976176006836,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":4.747401344007812,\"units\":1},{\"cost_micro\":0,\"lane\":0,\"seconds\":0.5934251680009766,\"start\":5.340826512008789,\"units\":1}],\"provider\":\"local\",\"seconds\":5.9342516800097656,\"units\":10,\"workers\":1}],\"bounds\":\"Scenario bounds, not a probability guarantee; independently billed attempts; startup/transfer per chunk\",\"cost_micro\":0,\"cost_per_accepted_micro\":0.0,\"evaluated\":1,\"feasible\":true,\"objective\":\"minimum cost per format-accepted unit within enumerated schedule family; quality is a separate hard constraint\",\"rejected\":{},\"seconds\":5.9342516800097656},\"remaining\":10,\"source\":\"observed max of last 20 x2; quality evaluated at final verification\"}",
+        "kind": "replan",
+        "time": "2026-11-29T19:50:22.190937+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-460\",\"reserved_external_usd\":0,\"token\":\"4e3984a8f4ee42ef90a8d5632019fbef\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:22.191402+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-460\",\"seconds\":0.26184050000301795}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:22.454508+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-461\",\"reserved_external_usd\":0,\"token\":\"67a547b4cc9c4a469b08c6dcd71e31f9\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:22.455602+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-461\",\"seconds\":0.29751104199385736}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:22.754342+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-462\",\"reserved_external_usd\":0,\"token\":\"28c1a265259944668e8b42ce228e743c\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:22.755394+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-462\",\"seconds\":0.25875962500140304}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:23.015289+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-463\",\"reserved_external_usd\":0,\"token\":\"7b68b78cf5ed46ddbda853f8e041eb77\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:23.016248+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-463\",\"seconds\":0.25879029200586956}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:23.276415+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-464\",\"reserved_external_usd\":0,\"token\":\"efb371eb3cc64d80a034604a22045449\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:23.277630+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-464\",\"seconds\":0.2603326250027749}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:23.538976+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-5\",\"reserved_external_usd\":0,\"token\":\"f942b24c13ef4b6ca73e57c076e8e076\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:23.539584+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-5\",\"seconds\":0.2527467919935589}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:23.793553+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-6\",\"reserved_external_usd\":0,\"token\":\"6398d6578994441b8888f2239f3b9cb6\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:23.794361+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-6\",\"seconds\":0.25861995900049806}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:24.054618+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-7\",\"reserved_external_usd\":0,\"token\":\"22809d38193a45448c95a9b2370f534a\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:24.055235+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-7\",\"seconds\":0.2578290419987752}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:24.313827+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-8\",\"reserved_external_usd\":0,\"token\":\"b7bb8c5ca8894ad7bac205c0eb2aa11b\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:24.314348+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-8\",\"seconds\":0.24814604200219037}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:24.563335+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-9\",\"reserved_external_usd\":0,\"token\":\"ed5bb343e53b4c59b36b0ae6ab418f71\"}",
+        "kind": "leased",
+        "time": "2026-11-29T19:50:24.564043+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-9\",\"seconds\":0.2729233329955605}",
+        "kind": "result",
+        "time": "2026-11-29T19:50:24.838126+00:00"
+      },
+      {
+        "details": "{\"from\":\"running\",\"to\":\"verifying\"}",
+        "kind": "transition",
+        "time": "2026-11-29T19:50:24.838694+00:00"
+      },
+      {
+        "details": "{\"accepted\":true,\"accuracy\":0.91,\"completeness\":1.0}",
+        "kind": "verification",
+        "time": "2026-11-29T19:50:24.839637+00:00"
+      },
+      {
+        "details": "{\"from\":\"verifying\",\"to\":\"completed\"}",
+        "kind": "transition",
+        "time": "2026-11-29T19:50:24.839679+00:00"
+      }
+    ],
+    "finished": "2026-11-29T19:50:24.839665+00:00",
+    "inference_metrics": [
+      {
+        "attempt": 1,
+        "id": "test-0",
+        "input_tokens": 138,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1158885146,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.4663122909987578
+      },
+      {
+        "attempt": 1,
+        "id": "test-1",
+        "input_tokens": 147,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1178021874,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.24987995899573434
+      },
+      {
+        "attempt": 1,
+        "id": "test-10",
+        "input_tokens": 138,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1178021874,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2447230830002809
+      },
+      {
+        "attempt": 1,
+        "id": "test-11",
+        "input_tokens": 139,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1178021874,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.24985791699873516
+      },
+      {
+        "attempt": 1,
+        "id": "test-12",
+        "input_tokens": 149,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.26119166699936613
+      },
+      {
+        "attempt": 1,
+        "id": "test-120",
+        "input_tokens": 144,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2575691669990192
+      },
+      {
+        "attempt": 1,
+        "id": "test-121",
+        "input_tokens": 148,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.26202833299612394
+      },
+      {
+        "attempt": 1,
+        "id": "test-122",
+        "input_tokens": 138,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.25208737500361167
+      },
+      {
+        "attempt": 1,
+        "id": "test-123",
+        "input_tokens": 144,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.25785516699397704
+      },
+      {
+        "attempt": 1,
+        "id": "test-124",
+        "input_tokens": 140,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.25865383299969835
+      },
+      {
+        "attempt": 1,
+        "id": "test-125",
+        "input_tokens": 147,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.25705212500179186
+      },
+      {
+        "attempt": 1,
+        "id": "test-126",
+        "input_tokens": 142,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2576942500018049
+      },
+      {
+        "attempt": 1,
+        "id": "test-127",
+        "input_tokens": 140,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.25588683399837464
+      },
+      {
+        "attempt": 1,
+        "id": "test-128",
+        "input_tokens": 145,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1180512242,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2559136249983567
+      },
+      {
+        "attempt": 1,
+        "id": "test-129",
+        "input_tokens": 150,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1182445554,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2503649169957498
+      },
+      {
+        "attempt": 1,
+        "id": "test-13",
+        "input_tokens": 137,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1182445554,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2503707080031745
+      },
+      {
+        "attempt": 1,
+        "id": "test-130",
+        "input_tokens": 146,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1182445554,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.25720875000115484
+      },
+      {
+        "attempt": 1,
+        "id": "test-131",
+        "input_tokens": 141,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1182445554,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.25277112500043586
+      },
+      {
+        "attempt": 1,
+        "id": "test-132",
+        "input_tokens": 144,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1182445554,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.25286174999928335
+      },
+      {
+        "attempt": 1,
+        "id": "test-133",
+        "input_tokens": 143,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1182445554,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.260803458004375
+      },
+      {
+        "attempt": 1,
+        "id": "test-134",
+        "input_tokens": 144,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1182445554,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.26224116700177547
+      },
+      {
+        "attempt": 1,
+        "id": "test-135",
+        "input_tokens": 145,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1182445554,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2611833330010995
+      },
+      {
+        "attempt": 1,
+        "id": "test-136",
+        "input_tokens": 153,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.26122462499915855
+      },
+      {
+        "attempt": 1,
+        "id": "test-137",
+        "input_tokens": 141,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2609816670010332
+      },
+      {
+        "attempt": 1,
+        "id": "test-138",
+        "input_tokens": 138,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2554542500001844
+      },
+      {
+        "attempt": 1,
+        "id": "test-139",
+        "input_tokens": 145,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2525802919990383
+      },
+      {
+        "attempt": 1,
+        "id": "test-14",
+        "input_tokens": 148,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2505855839990545
+      },
+      {
+        "attempt": 1,
+        "id": "test-140",
+        "input_tokens": 143,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2510324999966542
+      },
+      {
+        "attempt": 1,
+        "id": "test-141",
+        "input_tokens": 152,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.250781791000918
+      },
+      {
+        "attempt": 1,
+        "id": "test-142",
+        "input_tokens": 143,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.24694799999997485
+      },
+      {
+        "attempt": 1,
+        "id": "test-143",
+        "input_tokens": 141,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.24914266700216103
+      },
+      {
+        "attempt": 1,
+        "id": "test-144",
+        "input_tokens": 151,
+        "label": "card_payment_wrong_exchange_rate",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "4",
+        "seconds": 0.2519499999980326
+      },
+      {
+        "attempt": 1,
+        "id": "test-15",
+        "input_tokens": 153,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.25268495800264645
+      },
+      {
+        "attempt": 1,
+        "id": "test-16",
+        "input_tokens": 142,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.24718320799729554
+      },
+      {
+        "attempt": 1,
+        "id": "test-17",
+        "input_tokens": 139,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.24477966599806678
+      },
+      {
+        "attempt": 1,
+        "id": "test-18",
+        "input_tokens": 144,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.25229804099944886
+      },
+      {
+        "attempt": 1,
+        "id": "test-19",
+        "input_tokens": 146,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2541227909969166
+      },
+      {
+        "attempt": 1,
+        "id": "test-2",
+        "input_tokens": 144,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2558902919990942
+      },
+      {
+        "attempt": 1,
+        "id": "test-20",
+        "input_tokens": 143,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2639077920030104
+      },
+      {
+        "attempt": 1,
+        "id": "test-21",
+        "input_tokens": 138,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2594852920010453
+      },
+      {
+        "attempt": 1,
+        "id": "test-22",
+        "input_tokens": 141,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.25289224999869475
+      },
+      {
+        "attempt": 1,
+        "id": "test-23",
+        "input_tokens": 151,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2543918330047745
+      },
+      {
+        "attempt": 1,
+        "id": "test-24",
+        "input_tokens": 142,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2552547079976648
+      },
+      {
+        "attempt": 1,
+        "id": "test-2880",
+        "input_tokens": 139,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.25888566699723015
+      },
+      {
+        "attempt": 1,
+        "id": "test-2881",
+        "input_tokens": 142,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2609210000009625
+      },
+      {
+        "attempt": 1,
+        "id": "test-2882",
+        "input_tokens": 141,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.25967687500087777
+      },
+      {
+        "attempt": 1,
+        "id": "test-2883",
+        "input_tokens": 144,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1189392370,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2563141659993562
+      },
+      {
+        "attempt": 1,
+        "id": "test-2884",
+        "input_tokens": 160,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2555244169998332
+      },
+      {
+        "attempt": 1,
+        "id": "test-2885",
+        "input_tokens": 155,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2548612500031595
+      },
+      {
+        "attempt": 1,
+        "id": "test-2886",
+        "input_tokens": 160,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2577577089978149
+      },
+      {
+        "attempt": 1,
+        "id": "test-2887",
+        "input_tokens": 162,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2880803750013001
+      },
+      {
+        "attempt": 1,
+        "id": "test-2888",
+        "input_tokens": 143,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2488268339948263
+      },
+      {
+        "attempt": 1,
+        "id": "test-2889",
+        "input_tokens": 141,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.25233766700694105
+      },
+      {
+        "attempt": 1,
+        "id": "test-2890",
+        "input_tokens": 138,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2555742909971741
+      },
+      {
+        "attempt": 1,
+        "id": "test-2891",
+        "input_tokens": 145,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2615066250000382
+      },
+      {
+        "attempt": 1,
+        "id": "test-2892",
+        "input_tokens": 144,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.26044583300244994
+      },
+      {
+        "attempt": 1,
+        "id": "test-2893",
+        "input_tokens": 202,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.3429750419963966
+      },
+      {
+        "attempt": 1,
+        "id": "test-2894",
+        "input_tokens": 140,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2618780830016476
+      },
+      {
+        "attempt": 1,
+        "id": "test-2895",
+        "input_tokens": 140,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2547359169984702
+      },
+      {
+        "attempt": 1,
+        "id": "test-2896",
+        "input_tokens": 146,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.25484599999617785
+      },
+      {
+        "attempt": 1,
+        "id": "test-2897",
+        "input_tokens": 165,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.29724470899964217
+      },
+      {
+        "attempt": 1,
+        "id": "test-2898",
+        "input_tokens": 139,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.25979395800095517
+      },
+      {
+        "attempt": 1,
+        "id": "test-2899",
+        "input_tokens": 146,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2642834579964983
+      },
+      {
+        "attempt": 1,
+        "id": "test-2900",
+        "input_tokens": 141,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.25163262500427663
+      },
+      {
+        "attempt": 1,
+        "id": "test-2901",
+        "input_tokens": 144,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.25834074999875156
+      },
+      {
+        "attempt": 1,
+        "id": "test-2902",
+        "input_tokens": 141,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.26088495799922384
+      },
+      {
+        "attempt": 1,
+        "id": "test-2903",
+        "input_tokens": 140,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.26314045800245367
+      },
+      {
+        "attempt": 1,
+        "id": "test-2904",
+        "input_tokens": 145,
+        "label": "cash_withdrawal_charge",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "2",
+        "seconds": 0.2607268749998184
+      },
+      {
+        "attempt": 1,
+        "id": "test-3",
+        "input_tokens": 143,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2643573750028736
+      },
+      {
+        "attempt": 1,
+        "id": "test-4",
+        "input_tokens": 138,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.24922429200523766
+      },
+      {
+        "attempt": 1,
+        "id": "test-440",
+        "input_tokens": 169,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2967125840004883
+      },
+      {
+        "attempt": 1,
+        "id": "test-441",
+        "input_tokens": 145,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2604780000037863
+      },
+      {
+        "attempt": 1,
+        "id": "test-442",
+        "input_tokens": 159,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.25724812500266125
+      },
+      {
+        "attempt": 1,
+        "id": "test-443",
+        "input_tokens": 141,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.26109358300163876
+      },
+      {
+        "attempt": 1,
+        "id": "test-444",
+        "input_tokens": 141,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2588389590018778
+      },
+      {
+        "attempt": 1,
+        "id": "test-445",
+        "input_tokens": 135,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2576065000030212
+      },
+      {
+        "attempt": 1,
+        "id": "test-446",
+        "input_tokens": 143,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.25617654199595563
+      },
+      {
+        "attempt": 1,
+        "id": "test-447",
+        "input_tokens": 151,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.26117825000255834
+      },
+      {
+        "attempt": 1,
+        "id": "test-448",
+        "input_tokens": 138,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.26038366600550944
+      },
+      {
+        "attempt": 1,
+        "id": "test-449",
+        "input_tokens": 140,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2599087499984307
+      },
+      {
+        "attempt": 1,
+        "id": "test-450",
+        "input_tokens": 137,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2618737919983687
+      },
+      {
+        "attempt": 1,
+        "id": "test-451",
+        "input_tokens": 139,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.25898412500100676
+      },
+      {
+        "attempt": 1,
+        "id": "test-452",
+        "input_tokens": 140,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2629211250023218
+      },
+      {
+        "attempt": 1,
+        "id": "test-453",
+        "input_tokens": 145,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2635047500007204
+      },
+      {
+        "attempt": 1,
+        "id": "test-454",
+        "input_tokens": 153,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2638053749979008
+      },
+      {
+        "attempt": 1,
+        "id": "test-455",
+        "input_tokens": 140,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.26243225000507664
+      },
+      {
+        "attempt": 1,
+        "id": "test-456",
+        "input_tokens": 139,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2507250419948832
+      },
+      {
+        "attempt": 1,
+        "id": "test-457",
+        "input_tokens": 141,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2597184170008404
+      },
+      {
+        "attempt": 1,
+        "id": "test-458",
+        "input_tokens": 141,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2580882920010481
+      },
+      {
+        "attempt": 1,
+        "id": "test-459",
+        "input_tokens": 138,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.2639540419986588
+      },
+      {
+        "attempt": 1,
+        "id": "test-460",
+        "input_tokens": 138,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.26184050000301795
+      },
+      {
+        "attempt": 1,
+        "id": "test-461",
+        "input_tokens": 167,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.29751104199385736
+      },
+      {
+        "attempt": 1,
+        "id": "test-462",
+        "input_tokens": 160,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.25875962500140304
+      },
+      {
+        "attempt": 1,
+        "id": "test-463",
+        "input_tokens": 139,
+        "label": "lost_or_stolen_card",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "3",
+        "seconds": 0.25879029200586956
+      },
+      {
+        "attempt": 1,
+        "id": "test-464",
+        "input_tokens": 141,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2603326250027749
+      },
+      {
+        "attempt": 1,
+        "id": "test-5",
+        "input_tokens": 138,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2527467919935589
+      },
+      {
+        "attempt": 1,
+        "id": "test-6",
+        "input_tokens": 148,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.25861995900049806
+      },
+      {
+        "attempt": 1,
+        "id": "test-7",
+        "input_tokens": 137,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2578290419987752
+      },
+      {
+        "attempt": 1,
+        "id": "test-8",
+        "input_tokens": 136,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.24814604200219037
+      },
+      {
+        "attempt": 1,
+        "id": "test-9",
+        "input_tokens": 146,
+        "label": "card_arrival",
+        "mlx_peak_bytes": 1203515378,
+        "output_tokens": 2,
+        "peak_rss_bytes": 1670627328,
+        "raw": "1",
+        "seconds": 0.2729233329955605
+      }
+    ],
+    "input_tokens": 14496,
+    "invalid_output_rate": 0,
+    "limitations": [
+      "Local Apple M2 MLX 4-bit language model; not NVIDIA benchmark",
+      "100 selected Banking77 test examples across four named intents; no local tuning; possible pretraining contamination",
+      "Zero external invoice charges; local electricity/hardware cost unmeasured",
+      "Scenario bounds are not statistical guarantees",
+      "Unsigned hashes establish recorded integrity, not remote computation authenticity"
+    ],
+    "measured_inference_seconds": 26.135991671006195,
+    "model_hash": "4e8bc394fc3a6133d7017cdff63f7dadf53005bada9f474bcfd1c7e847a77711",
+    "model_manifest": {
+      "config": {
+        "max_tokens": 4,
+        "precision": "4bit group64",
+        "prompt_version": 2,
+        "temperature": 0
+      },
+      "counts": {
+        "card_arrival": {},
+        "card_payment_wrong_exchange_rate": {},
+        "cash_withdrawal_charge": {},
+        "lost_or_stolen_card": {}
+      },
+      "files": {
+        "README.md": "a92215db397e14395a74b850e8e83d4f15d87551ecc4adc0093b671d556308ce",
+        "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "config.json": "636d3e2a15e8914b8cf82b05cc2288a811f9bd93c3bf1afc00cab701a70b47c0",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "model.safetensors": "0979f33d1bc58afcf696d13f57977644e7b11a6f0eec3e631d8e9463d18c0717",
+        "model.safetensors.index.json": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "tokenizer_config.json": "f7c61e32b7a17d19bf8e7037dcb74079a833e53ea9801f24008cac68458f03b7",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "prompt": "Classify the request. Choose exactly one number. 1 = card_arrival: delivery of a new card has not arrived. 2 = cash_withdrawal_charge: a fee charged for withdrawing cash at an ATM. 3 = lost_or_stolen_card: a previously received physical card is lost or stolen. 4 = card_payment_wrong_exchange_rate: incorrect currency conversion exchange rate for a card payment. Reply with ONLY the number 1, 2, 3 or 4. Request: ",
+      "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+      "tokenizer_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+      "type": "mlx-llm"
+    },
+    "output_tokens": 200,
+    "outputs": [
+      {
+        "id": "test-0",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-1",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-2",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-3",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-4",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-5",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-6",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-7",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-8",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-9",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-10",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-11",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-12",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-13",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-14",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-15",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-16",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-17",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-18",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-19",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-20",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-21",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-22",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-23",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-24",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-120",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-121",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-122",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-123",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-124",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-125",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-126",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-127",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-128",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-129",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-130",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-131",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-132",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-133",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-134",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-135",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-136",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-137",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-138",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-139",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-140",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-141",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-142",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-143",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-144",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-440",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-441",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-442",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-443",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-444",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-445",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-446",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-447",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-448",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-449",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-450",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-451",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-452",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-453",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-454",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-455",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-456",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-457",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-458",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-459",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-460",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-461",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-462",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-463",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-464",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-2880",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2881",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2882",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2883",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2884",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2885",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2886",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2887",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2888",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2889",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2890",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2891",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2892",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2893",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2894",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2895",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2896",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2897",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2898",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2899",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2900",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2901",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2902",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2903",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2904",
+        "label": "cash_withdrawal_charge"
+      }
+    ],
+    "outputs_hash": "96c3419773232f5d84a0eb317697117ffc39dc40fc20a737b8e723219bc1d8c4",
+    "peak_rss_bytes": 1670627328,
+    "provider": {
+      "authorized": true,
+      "evidence": "direct measured MLX calibration",
+      "hardware": "apple-metal",
+      "id": "local",
+      "interface": "in-process",
+      "jurisdiction": "local-device-unattested",
+      "price_usd_hour": 0,
+      "software": "mlx",
+      "verified": true
+    },
+    "rejected_count": 0,
+    "run_id": "run-240ebeda33ae",
+    "started": "2026-11-29T19:49:54.828095+00:00",
+    "state": "completed",
+    "version": 2
+  },
+  "sha256": "58cfa5f0307da42a8aa54d5f1cfc0974546e98e2bdaf5ed1624a4dac545d59de"
+}

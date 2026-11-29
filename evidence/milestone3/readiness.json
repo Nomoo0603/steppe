@@ -1,0 +1,31 @@
+{
+  "status": "awaiting_authorization",
+  "nvidia_executed": false,
+  "actual_nvidia_cost_usd": null,
+  "proposed_budget_usd": 5,
+  "local_fp16": {
+    "accuracy": 0.91,
+    "sample_count": 100,
+    "valid_fraction": 1.0,
+    "disagreement_from_4bit": 0.0,
+    "workload_seconds": 38.100570167000114,
+    "process_to_ready_seconds": 10.729704249999486
+  },
+  "methods": [
+    {
+      "name": "Direct Transformers runtime",
+      "status": "Not executed",
+      "actual_cost_usd": null
+    },
+    {
+      "name": "Native Runpod managed queue",
+      "status": "Not executed",
+      "actual_cost_usd": null
+    },
+    {
+      "name": "STEPPE contract execution",
+      "status": "Not executed",
+      "actual_cost_usd": null
+    }
+  ]
+}

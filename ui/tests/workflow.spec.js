@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import fs from 'node:fs';
-const evidence='../evidence/milestone2';
+const evidence='../evidence/milestone3';
 test('real contract → plan → approve → inference → receipt; desktop and mobile',async({page})=>{
  test.setTimeout(90000);
  await page.setViewportSize({width:1440,height:1050});
@@ -25,7 +25,7 @@ test('real contract → plan → approve → inference → receipt; desktop and 
  expect(receipt.payload.accuracy).toBeGreaterThanOrEqual(.65);expect(receipt.payload.accepted_count).toBe(100);expect(receipt.payload.costs.actual_external_usd).toBe(0);
  fs.writeFileSync(evidence+'/ui-workflow-receipt.json',JSON.stringify(receipt,null,2));
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:evidence+'/desktop-receipt.png',fullPage:true});
- await page.getByRole('tab',{name:'Planning experiments'}).click();await expect(page.getByRole('cell',{name:'cheapest advertised',exact:true})).toBeVisible();
+ await page.getByRole('tab',{name:'Planning experiments'}).click();await expect(page.getByRole('heading',{name:'International reference validation'})).toBeVisible();await expect(page.getByText('No NVIDIA workload or provider invoice exists.',{exact:false})).toBeVisible();let report=await page.request.get('/api/reference-report');expect(report.headers()['content-type']).toBe('application/pdf');expect((await report.body()).subarray(0,5).toString()).toBe('%PDF-');await expect(page.getByRole('cell',{name:'cheapest advertised',exact:true})).toBeVisible();
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:evidence+'/desktop-experiments.png',fullPage:true});
  await page.getByRole('tab',{name:'Provider evidence'}).click();await expect(page.getByText('Prepared, not connected')).toBeVisible();
  await page.getByRole('tab',{name:'Delivery workspace'}).click();

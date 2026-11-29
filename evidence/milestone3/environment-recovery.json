@@ -1,0 +1,9 @@
+{
+  "docker_recovered": true,
+  "version": "29.9.3",
+  "tested_cuda_runtime_retained": true,
+  "self_contained_pilot_image_produced": false,
+  "generated_model_duplicate_removed": true,
+  "local_free_bytes_after_recovery": 11211366400,
+  "cleanup_scope": "Only task-generated model copy and identified task build-cache records; unrelated user files/images/volumes retained"
+}
