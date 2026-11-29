@@ -1,0 +1,31 @@
+{
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "tokenizer_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "model_license": "Apache-2.0",
+  "dataset_repository": "PolyAI-LDN/task-specific-datasets",
+  "dataset_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "dataset_license": "CC-BY-4.0",
+  "labels": [
+    "card_arrival",
+    "cash_withdrawal_charge",
+    "lost_or_stolen_card",
+    "card_payment_wrong_exchange_rate"
+  ],
+  "selection": "first 25 rows per chosen category in official test.csv; first 3 per category in train.csv for calibration",
+  "configuration": {
+    "max_tokens": 4,
+    "temperature": 0,
+    "precision": "4bit group64",
+    "prompt_version": 2
+  },
+  "acceptance": {
+    "accuracy": 0.65,
+    "valid_fraction": 0.95
+  },
+  "notice": "No local fine-tuning or held-out prompt tuning. Public test data may have appeared in pretraining.",
+  "evaluation_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+  "test_source_sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+  "calibration_hash": "602043eb0ccdc130497c38a74ab9c6e0380306c7fcee9863bb870bc8c59b1191",
+  "train_source_sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b"
+}

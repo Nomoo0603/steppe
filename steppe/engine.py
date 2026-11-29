@@ -64,7 +64,8 @@ def validate(contract, rows, model):
         raise ValueError('Only public data and no exceptions supported')
     if contract['dataset_hash'] != digest(rows) or contract['model_hash'] != digest(model):
         raise ValueError('Dataset/model revision mismatch')
-    if contract['config'] != {'precision':'python-float64','tokenizer':'ascii-lower-words-v1','decoding':'argmax'}:
+    expected_config = model['config'] if model.get('type') == 'mlx-llm' else {'precision':'python-float64','tokenizer':'ascii-lower-words-v1','decoding':'argmax'}
+    if contract['config'] != expected_config:
         raise ValueError('Unsupported model configuration')
     if not rows or len(rows)>10000 or len({r['id'] for r in rows}) != len(rows):
         raise ValueError('Empty, oversized or duplicate dataset IDs')
@@ -102,6 +103,14 @@ def plan(contract, rows, provider, calibration):
         reasons.append('Calibration revision/config mismatch')
     if calibration.get('accuracy',0)<contract['min_accuracy']: reasons.append('Calibration quality below contract')
     if reasons: raise ValueError('; '.join(reasons))
+    if provider.get('software') == 'mlx':
+        from .planner import Contract, Provider, solve
+        startup = calibration['startup_seconds']
+        result = solve(Contract(len(rows), 0, contract['deadline_epoch']-time.time()-startup, min_quality=contract['min_accuracy'], max_workers=1, retries=contract['retry_limit'], jurisdictions=('local-device-unattested',), hardware='apple-metal', software='mlx', model=contract['model_hash'], chunk_sizes=(1,)), [Provider('local', rate, 0, quality=calibration['accuracy'], slowdown_bound=2, jurisdiction='local-device-unattested', hardware='apple-metal', software='mlx', model=contract['model_hash'], evidence='measured')])
+        if not result['feasible']: raise ValueError(result['reason'])
+        result['startup_seconds'] = startup
+        result['seconds'] += startup
+        return result
     # One measured provider: deliberately retain the trivial baseline, no invented optimizer gains.
     seconds=calibration['startup_seconds']+len(rows)/rate*4*(contract['retry_limit']+1)
     if time.time()+seconds>contract['deadline_epoch']: raise ValueError('Deadline infeasible under conservative estimate')

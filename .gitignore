@@ -3,3 +3,10 @@ __pycache__/
 .venv/
 .env
 artifacts/
+data/models/
+node_modules/
+ui/dist/
+*.sqlite3*
+data/hf-cache/
+ui/test-results/
+ui/playwright-report/

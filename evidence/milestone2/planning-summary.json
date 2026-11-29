@@ -1,0 +1,38 @@
+{
+  "steppe": {
+    "completed": 17,
+    "scenarios": 17,
+    "budget_violations": 0,
+    "total_cost_micro": 63801
+  },
+  "fastest_eligible": {
+    "completed": 17,
+    "scenarios": 17,
+    "budget_violations": 0,
+    "total_cost_micro": 74139
+  },
+  "single_provider": {
+    "completed": 17,
+    "scenarios": 17,
+    "budget_violations": 0,
+    "total_cost_micro": 66693
+  },
+  "cheapest_advertised": {
+    "completed": 9,
+    "scenarios": 17,
+    "budget_violations": 0,
+    "total_cost_micro": 57789
+  },
+  "cheapest_estimated_completion": {
+    "completed": 13,
+    "scenarios": 17,
+    "budget_violations": 0,
+    "total_cost_micro": 48909
+  },
+  "non_adaptive": {
+    "completed": 16,
+    "scenarios": 17,
+    "budget_violations": 0,
+    "total_cost_micro": 63916
+  }
+}
