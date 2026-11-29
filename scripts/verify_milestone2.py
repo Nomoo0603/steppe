@@ -6,6 +6,7 @@ from steppe.llm import verify_llm_bundle
 from steppe.engine import digest
 ROOT=Path(__file__).resolve().parents[1]
 assert verify_llm_bundle(ROOT/'evidence/milestone2/llm-baseline')
+assert verify_llm_bundle(ROOT/'evidence/milestone2/fresh-checkout')
 x=json.loads((ROOT/'evidence/milestone2/planning-experiments.json').read_text())
 for scenario in x['scenarios']:
  for name,r in scenario['results'].items():

@@ -65,3 +65,6 @@ Portable Linux NVIDIA worker and onboarding package are prepared. Input/pinned-r
 No GitHub remote connection, outreach, publishing, hosted database or paid service was created. The local repository contains reproducible code, pinned dependencies/data and test evidence.
 
 Most valuable next engineering action: align inference precision, then validate the portable worker on an authorized NVIDIA reference before comparing economics. No credential or budget is required to continue local work.
+
+## Fresh-checkout reproduction
+Code at c2f36cc was cloned locally. All28 unit tests, independent evidence checks and the UI build passed. Reusing pinned installed runtime/model caches, another100-item offline LLM run completed with91% accuracy,0% invalid outputs,26.496741s workload time and968,278,016-byte peak RSS. This verifies code reproduction with cached dependencies, not an independent clean machine installation. Full artifacts are in fresh-checkout/.
