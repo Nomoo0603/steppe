@@ -1,0 +1,13 @@
+{
+  "state": "completed",
+  "accepted_count": 6,
+  "accuracy": 1.0,
+  "measured_inference_seconds": 6.49170033284463e-05,
+  "costs": {
+    "actual_external_usd": 0,
+    "estimated_external_usd": 0,
+    "reserved_external_usd": 0,
+    "uncertain_external_usd": 0,
+    "electricity_and_hardware_usd": null
+  }
+}

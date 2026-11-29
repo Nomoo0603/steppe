@@ -1,0 +1,19 @@
+test_approval (test_engine.DeliveryTests.test_approval) ... ok
+test_arbitrary_input_order_preserves_dataset_hash (test_engine.DeliveryTests.test_arbitrary_input_order_preserves_dataset_hash) ... ok
+test_bundle_reproduction_and_model_tamper (test_engine.DeliveryTests.test_bundle_reproduction_and_model_tamper) ... ok
+test_cancel (test_engine.DeliveryTests.test_cancel) ... ok
+test_duplicate_submit (test_engine.DeliveryTests.test_duplicate_submit) ... ok
+test_expiry_stale_duplicate (test_engine.DeliveryTests.test_expiry_stale_duplicate) ... ok
+test_invalid_output_concurrency (test_engine.DeliveryTests.test_invalid_output_concurrency) ... ok
+test_plan_infeasible (test_engine.DeliveryTests.test_plan_infeasible) ... ok
+test_provider_constraints (test_engine.DeliveryTests.test_provider_constraints) ... ok
+test_quality_failure (test_engine.DeliveryTests.test_quality_failure) ... ok
+test_real_inference_receipt_tamper (test_engine.DeliveryTests.test_real_inference_receipt_tamper) ... ok
+test_resume (test_engine.DeliveryTests.test_resume) ... ok
+test_retries_bounded (test_engine.DeliveryTests.test_retries_bounded) ... ok
+test_validation (test_engine.DeliveryTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.093s
+
+OK

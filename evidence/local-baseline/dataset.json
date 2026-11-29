@@ -1,0 +1,1 @@
+[{"id":"0","label":"billing","text":"invoice payment refund"},{"id":"1","label":"billing","text":"charge subscription bill"},{"id":"2","label":"technical","text":"server network error"},{"id":"3","label":"technical","text":"software crash bug"},{"id":"4","label":"billing","text":"payment receipt charge"},{"id":"5","label":"technical","text":"connection timeout failure"}]

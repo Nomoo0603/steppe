@@ -1,0 +1,62 @@
+{
+  "license": "CC0-1.0",
+  "provenance": "Authored synthetic support-routing fixtures, not customer data",
+  "train": [
+    {
+      "text": "invoice payment charge refund account bill",
+      "label": "billing"
+    },
+    {
+      "text": "refund charged payment invoice billing cost",
+      "label": "billing"
+    },
+    {
+      "text": "subscription bill charge refund receipt",
+      "label": "billing"
+    },
+    {
+      "text": "server error crash network connection broken",
+      "label": "technical"
+    },
+    {
+      "text": "software crash timeout bug server failure",
+      "label": "technical"
+    },
+    {
+      "text": "network connection error application unavailable",
+      "label": "technical"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "0",
+      "text": "invoice payment refund",
+      "label": "billing"
+    },
+    {
+      "id": "1",
+      "text": "charge subscription bill",
+      "label": "billing"
+    },
+    {
+      "id": "2",
+      "text": "server network error",
+      "label": "technical"
+    },
+    {
+      "id": "3",
+      "text": "software crash bug",
+      "label": "technical"
+    },
+    {
+      "id": "4",
+      "text": "payment receipt charge",
+      "label": "billing"
+    },
+    {
+      "id": "5",
+      "text": "connection timeout failure",
+      "label": "technical"
+    }
+  ]
+}
