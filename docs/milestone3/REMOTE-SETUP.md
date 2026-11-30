@@ -1,3 +1,5 @@
+> Historical preparation snapshot. Current authorized NVIDIA experiment is complete and terminated. See reports/STEPPE-NVIDIA-Reference-Results.md and docs/milestone3/NVIDIA-RUNBOOK.md (repository-root paths). CPU conversion and unexecuted/private-remote status below are superseded; itemized billing remains pending.
+
 # Remote NVIDIA reference — consolidated setup request
 **Update:** the user has explicitly authorized this package (see [AUTHORIZATION.md](AUTHORIZATION.md)). The approval requests/unapproved states below describe the preceding preparation snapshot. Do not request approval again. Use macOS Keychain service STEPPE_RUNPOD_API_KEY, account steppe, for the API credential; keep all previous budget/resource restrictions. Funding/access and actual measurements must still be verified.
 

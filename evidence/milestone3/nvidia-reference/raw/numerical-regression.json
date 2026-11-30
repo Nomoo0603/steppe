@@ -1,0 +1,44 @@
+{
+  "kind": "synthetic_numerical_regression_on_real_cuda",
+  "unsafe_fp16_attention_finite": false,
+  "safe_attention_finite": true,
+  "safe_output_matches_known_value": true,
+  "synthetic_model_results": [
+    {
+      "id": "synthetic-short",
+      "label": "lost_or_stolen_card",
+      "raw": "3",
+      "input_tokens": 136,
+      "output_tokens": 2,
+      "batch_seconds": 0.22137817507609725,
+      "batch_id": 0,
+      "peak_cuda_bytes": 3127002624
+    },
+    {
+      "id": "synthetic-long",
+      "label": "card_arrival",
+      "raw": "1",
+      "input_tokens": 147,
+      "output_tokens": 2,
+      "batch_seconds": 0.22137817507609725,
+      "batch_id": 0,
+      "peak_cuda_bytes": 3127002624
+    }
+  ],
+  "runtime": {
+    "initialization_seconds": 2.758246587123722,
+    "integrity_check_seconds": 1.8124804149847478,
+    "runtime_import_seconds": 0.08068066509440541,
+    "model_load_seconds": 0.8650872970465571,
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA RTX 2000 Ada Generation",
+    "precision": "float16",
+    "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+    "attention": "eager_fp32_scores_v1",
+    "attention_score_dtype": "float32",
+    "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+  },
+  "heldout_examples_used": false
+}

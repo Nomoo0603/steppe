@@ -1,0 +1,13 @@
+{
+  "commit": "c52ea93ff35ac73eccda7c6f66e18e580185522a",
+  "reason": "FP16 QK scores overflowed on synthetic input before scaling; upcast eager scores only",
+  "files": {
+    "handler.py": "2670c7944ff1ad27d4c50d98395d57682365da098d237bac038cea998c0b445c",
+    "safe_attention.py": "2b24f8fb6913e36a29af3ffd01a3e560c34ccfe060ab42a572382ce04bf2d33c",
+    "source-tokenizer-config.json": "f7c61e32b7a17d19bf8e7037dcb74079a833e53ea9801f24008cac68458f03b7"
+  },
+  "model_artifact_unchanged": true,
+  "attention_score_dtype": "float32",
+  "model_weight_dtype": "float16",
+  "old_rejected_outputs_retained": true
+}

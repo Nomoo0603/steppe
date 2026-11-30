@@ -1,0 +1,6 @@
+{"conversion_device": "Device(gpu, 0)", "started_epoch": 1796006498.6595607}
+[INFO] Loading
+[INFO] Using dtype: float16
+[INFO] Dequantizing
+{"conversion_device": "Device(gpu, 0)", "canonical_sha256": "878197816192b6a89ae3179bfeaa8ed66be0bd52afeb60f8a9dfd92c07080cca", "expected_sha256": "878197816192b6a89ae3179bfeaa8ed66be0bd52afeb60f8a9dfd92c07080cca", "matched": true, "finished_epoch": 1796006503.8003964, "header_bytes": 38135}
+ALL ORIGINAL FILE HASHES MATCH

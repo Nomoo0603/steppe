@@ -1,3 +1,5 @@
+> Historical preparation snapshot. Current authorized NVIDIA experiment is complete and terminated. See reports/STEPPE-NVIDIA-Reference-Results.md and docs/milestone3/NVIDIA-RUNBOOK.md (repository-root paths). CPU conversion and unexecuted/private-remote status below are superseded; itemized billing remains pending.
+
 # Milestone 3 — actual status
 
 Completed: consequential audit fixes; shared pinned FP16 model and100-example quality-equivalence run (91% accuracy,100% valid,0 disagreements); new process/startup/workload timing boundaries; Linux x86-64 CUDA12.8 image with338 tensor/tokenizer compatibility checks; scoped lifecycle/cleanup/watchdog and billing reconciliation;39 passing Python tests; full browser workflow plus focused comparison/PDF checks; prepared3,080-example extension; one-page FIBO proposal and four-page pre-experiment research draft; no remote, outreach, publication or paid call.

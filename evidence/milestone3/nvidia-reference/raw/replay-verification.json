@@ -1,0 +1,6 @@
+{
+  "kind": "completed_checkpoint_replay_not_failure_injection",
+  "resumed_items": 100,
+  "new_model_calls": 0,
+  "unique_output_ids": 100
+}

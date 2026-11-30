@@ -9,9 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
-    'worker/handler.py', 'worker/batch_cli.py', 'worker/pod_benchmark.py',
+    'worker/handler.py', 'worker/batch_cli.py', 'worker/pod_benchmark.py', 'worker/compare_cli.py',
     'worker/safe_attention.py', 'worker/source-tokenizer-config.json',
     'worker/materialize_shared.py', 'worker/requirements-convert.txt', 'worker/requirements-pod.txt',
+    'worker/canonical_artifact.py', 'worker/shared-export-layout.json', 'worker/reference-tokenizer-config.json',
     'data/shared-model-lock.json', 'data/banking77-evaluation.json', 'data/llm-lock.json',
     'evidence/milestone3/local-fp16.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
 )
@@ -29,7 +30,7 @@ def package(destination):
         'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'working_tree_dirty': bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT).strip()),
         'files': {k: hashlib.sha256(v).hexdigest() for k, v in payloads.items()},
-        'status': 'prepared only; remote conversion and CUDA untested; upload unauthorized',
+        'status': 'code/data package only; execution requires the separately recorded authorization and run evidence',
     }, sort_keys=True, indent=2).encode()
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tarfile.open(destination, 'w', format=tarfile.USTAR_FORMAT) as archive:

@@ -1,0 +1,22 @@
+{
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+  "files_verified": {
+    "config.json": "21035842567d22c3838f7c182b91fe8c0357fdfb86bea1c2eaf90eef7b4a52af",
+    "model.safetensors": "878197816192b6a89ae3179bfeaa8ed66be0bd52afeb60f8a9dfd92c07080cca",
+    "model.safetensors.index.json": "62028535ce9a2e3c00d376afc32f7342911a196f3dcb8977b9d4b1933874ca0b",
+    "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+    "tokenizer_config.json": "5aa5069e1b0c0d623ce38e0df387e506b843e5c4d612a36d2e79e46a400e6450"
+  },
+  "conversion_device": "Linux MLX CUDA",
+  "canonical_serialization": true,
+  "original_file_hashes_all_matched": true,
+  "inference_performed": false,
+  "cuda_export_verification": {
+    "conversion_device": "Device(gpu, 0)",
+    "canonical_sha256": "878197816192b6a89ae3179bfeaa8ed66be0bd52afeb60f8a9dfd92c07080cca",
+    "expected_sha256": "878197816192b6a89ae3179bfeaa8ed66be0bd52afeb60f8a9dfd92c07080cca",
+    "matched": true,
+    "finished_epoch": 1796006503.8003964,
+    "header_bytes": 38135
+  }
+}

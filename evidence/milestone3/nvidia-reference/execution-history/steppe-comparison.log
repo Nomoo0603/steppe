@@ -1,0 +1,62 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+{
+  "kind": "operator_authorized_partner_execution",
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+  "input_hash": "b7058dbe475100f9c74cc9037cd9a54bf2de9bf5d9ff3f7a96da100ee4787a73",
+  "result_count": 100,
+  "resumed_completed_items": 0,
+  "new_work_seconds": 8.528860741993412,
+  "actual_provider_cost_usd": null,
+  "cost_status": "requires owner-provided usage/invoice; not zero",
+  "limitations": [
+    "Run on a real NVIDIA device before claiming GPU performance",
+    "No customer data or external network required",
+    "Checkpoint resume excludes already durable outputs; in-flight batch may need rerun"
+  ]
+}
+{
+  "kind": "operator_authorized_partner_execution",
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+  "input_hash": "b7058dbe475100f9c74cc9037cd9a54bf2de9bf5d9ff3f7a96da100ee4787a73",
+  "result_count": 100,
+  "resumed_completed_items": 0,
+  "new_work_seconds": 2.2402065279893577,
+  "actual_provider_cost_usd": null,
+  "cost_status": "requires owner-provided usage/invoice; not zero",
+  "limitations": [
+    "Run on a real NVIDIA device before claiming GPU performance",
+    "No customer data or external network required",
+    "Checkpoint resume excludes already durable outputs; in-flight batch may need rerun"
+  ]
+}
+{
+  "kind": "operator_authorized_partner_execution",
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+  "input_hash": "b7058dbe475100f9c74cc9037cd9a54bf2de9bf5d9ff3f7a96da100ee4787a73",
+  "result_count": 100,
+  "resumed_completed_items": 0,
+  "new_work_seconds": 2.2413267861120403,
+  "actual_provider_cost_usd": null,
+  "cost_status": "requires owner-provided usage/invoice; not zero",
+  "limitations": [
+    "Run on a real NVIDIA device before claiming GPU performance",
+    "No customer data or external network required",
+    "Checkpoint resume excludes already durable outputs; in-flight batch may need rerun"
+  ]
+}
+{
+  "kind": "operator_authorized_partner_execution",
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+  "input_hash": "b7058dbe475100f9c74cc9037cd9a54bf2de9bf5d9ff3f7a96da100ee4787a73",
+  "result_count": 100,
+  "resumed_completed_items": 0,
+  "new_work_seconds": 2.228084570961073,
+  "actual_provider_cost_usd": null,
+  "cost_status": "requires owner-provided usage/invoice; not zero",
+  "limitations": [
+    "Run on a real NVIDIA device before claiming GPU performance",
+    "No customer data or external network required",
+    "Checkpoint resume excludes already durable outputs; in-flight batch may need rerun"
+  ]
+}
+{"comparison_completed": true, "repetitions": 4, "accepted": true}

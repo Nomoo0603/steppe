@@ -1,6 +1,6 @@
 {
-  "status": "awaiting_authorization",
-  "nvidia_executed": false,
+  "status": "nvidia_executed_billing_pending",
+  "nvidia_executed": true,
   "actual_nvidia_cost_usd": null,
   "proposed_budget_usd": 5,
   "local_fp16": {
@@ -13,19 +13,29 @@
   },
   "methods": [
     {
-      "name": "Direct Transformers runtime",
-      "status": "Not executed",
+      "name": "Direct Transformers runtime (corrected eager scores)",
+      "status": "Measured \u00b7 4 runs",
+      "actual_cost_usd": null
+    },
+    {
+      "name": "STEPPE durable operator CLI",
+      "status": "Measured \u00b7 4 runs",
       "actual_cost_usd": null
     },
     {
       "name": "Native Runpod managed queue",
       "status": "Not executed",
       "actual_cost_usd": null
-    },
-    {
-      "name": "STEPPE contract execution",
-      "status": "Not executed",
-      "actual_cost_usd": null
     }
-  ]
+  ],
+  "authorized_budget_usd": 5,
+  "quoted_compute_usd_hour": 0.24,
+  "current_spend_rate_usd_hour": 0,
+  "account_credit_reduction_usd": 0.1516159926,
+  "gpu": "NVIDIA RTX 2000 Ada Generation",
+  "cleanup_verified": true,
+  "comparison_scope": "One disposable Pod; direct runtime versus existing durable CLI. No Serverless or optimizer comparison.",
+  "warm_direct_seconds": 2.205966609995812,
+  "warm_cli_seconds": 2.2446003288496286,
+  "technical_accepted": true
 }

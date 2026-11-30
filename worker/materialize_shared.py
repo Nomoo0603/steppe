@@ -1,7 +1,8 @@
-"""REMOTE LINUX ONLY. Standard MLX CPU conversion, fail closed on pinned hashes.
+"""REMOTE LINUX NVIDIA ONLY. Standard pinned MLX CUDA conversion and exact hashes.
 
 No inference, training, publication, credentials, or custom dequantization math.
-The cross-platform export has not been executed/qualified yet.
+CUDA dequantization, the original serialization layout and offline tokenizer
+configuration reproduce the original Metal export. CPU export is not equivalent.
 """
 import argparse
 import hashlib
@@ -10,6 +11,7 @@ import os
 import platform
 import shutil
 from pathlib import Path
+from canonical_artifact import canonicalize_weights
 
 
 def sha256_file(path):
@@ -37,6 +39,9 @@ def main():
     root = Path(args.root).resolve()
     root.mkdir(parents=True, exist_ok=True)
     available = int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))) * 1024
+    ceiling=Path('/sys/fs/cgroup/memory.max');current=Path('/sys/fs/cgroup/memory.current')
+    if ceiling.exists() and current.exists() and ceiling.read_text().strip()!='max':
+        available=min(available,int(ceiling.read_text())-int(current.read_text()))
     if available < 12 * 1024**3 or shutil.disk_usage(root).free < 12 * 1024**3:
         raise SystemExit('Remote preparation requires >=12 GiB available RAM and >=12 GiB free disk; no download started')
     lock_path = Path(__file__).with_name('shared-model-lock.json')
@@ -65,7 +70,8 @@ def main():
     os.environ['HF_HUB_OFFLINE'] = '1'
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
     import mlx.core as mx
-    mx.set_default_device(mx.cpu)
+    mx.set_default_device(mx.gpu)
+    mx.eval(mx.ones((1,),dtype=mx.float16))
     from mlx_lm.convert import convert
     convert(str(source), mlx_path=str(target), dequantize=True, dtype='float16', trust_remote_code=False)
     config = json.loads((target / 'config.json').read_text())
@@ -74,12 +80,19 @@ def main():
     config['torch_dtype'] = 'float16'
     config['dtype'] = 'float16'
     (target / 'config.json').write_text(json.dumps(config, indent=2) + '\n')
+    layout=json.loads(Path(__file__).with_name('shared-export-layout.json').read_text())
+    if layout['artifact_hash']!=manifest['artifact_hash']:raise ValueError('Export layout belongs to another artifact')
+    recovery=canonicalize_weights(target/'model.safetensors',layout['tensor_order'],manifest['files']['model.safetensors'])
+    tokenizer=Path(__file__).with_name('reference-tokenizer-config.json').read_bytes()
+    if hashlib.sha256(tokenizer).hexdigest()!=manifest['files']['tokenizer_config.json']:raise ValueError('Reference tokenizer config differs')
+    (target/'tokenizer_config.json').write_bytes(tokenizer)
     # No rewriting the lock, accepting "equivalent" weights or replacing checkpoint.
     verify(target, manifest['files'])
     (target / 'steppe-manifest.json').write_text(lock_path.read_text())
     (root / 'artifact-verification.json').write_text(json.dumps({
         'artifact_hash': manifest['artifact_hash'], 'source_revision': manifest['source_revision'],
-        'files_verified': manifest['files'], 'conversion_device': 'Linux MLX CPU',
+        'files_verified': manifest['files'], 'conversion_device': 'Linux MLX CUDA',
+        'canonical_serialization':recovery,
         'inference_performed': False,
     }, indent=2) + '\n')
     print('Exact shared artifact verified: ' + manifest['artifact_hash'])

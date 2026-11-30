@@ -7,3 +7,6 @@ STEPPE source code: MIT, subject to LICENSE. Upstream materials are excluded fro
 - Runpod's prebuilt container and all runtime dependencies retain their own licenses. Do not redistribute containers/model files based only on STEPPE's MIT license.
 
 Private code/data transfer to an approved GPU worker is distinct from public distribution. No public publication is authorized.
+
+## Transformers eager attention adaptation
+worker/safe_attention.py adapts the Qwen2 eager attention function from Hugging Face Transformers v4.57.1 (Apache-2.0), copyright Hugging Face Inc. and the Qwen team. Source: https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/qwen2/modeling_qwen2.py . The change computes attention scores in FP32 before softmax to avoid FP16 overflow; tensor weights and model artifacts are unchanged. Upstream license: https://github.com/huggingface/transformers/blob/v4.57.1/LICENSE . This attribution does not imply endorsement.

@@ -1,5 +1,5 @@
 # STEPPE execution plan — 2026-11-29
-Active authorization: user approved the private repository/push and one disposable Runpod experiment, total <=$5 and compute <=$0.60/hour, scoped transfer/deletion and billing limitation acknowledgment. See docs/milestone3/AUTHORIZATION.md. No repeated approval request is needed. Earlier unapproved/status statements below are historical. Next blocker is actual Runpod credential/funding access, not further feature preparation.
+Active authorization: user approved the private repository/push and one disposable Runpod experiment, total <=$5 and compute <=$0.60/hour, scoped transfer/deletion and billing limitation acknowledgment. See docs/milestone3/AUTHORIZATION.md. No repeated approval request is needed. Earlier unapproved/status statements below are historical. Access/funding were configured and the single experiment completed; latest status below supersedes historical preparation entries.
 Continued existing repository from 6d9cd82. Exact current request: MILESTONE2_SPEC.md. Section 8.3 restored in PRODUCT.md. Earlier source truncation is now resolved for planning requirements; prior research-package absence does not block work.
 
 ## Completed in this milestone
@@ -69,3 +69,20 @@ Private GitHub preparation: connector identity Nomoo0603 verified; no remote exi
 Active procedure, funding/compute/storage distinctions and the single authorization request: docs/milestone3/REMOTE-SETUP.md. Proposed$5 spend/$0.60 hourly maximum remains **unapproved**. Suggested45-minute single-Pod attempt, about$0.21 at advertised A5000 rate before taxes, is an estimate. User funding may require$10 non-refundable credits, separately. No automatic top-ups, persistent volumes, registry uploads, outreach or public publishing. Client guard cannot guarantee a hard provider dollar limit; owner must attend and verify deletion/billing. The advertised CLI termination flag was not found in inspected CLI source; no unsupported server-side timeout promise.
 
 Remaining gates: private repository/upload consent; scoped Runpod key/SSH setup and account funding; explicit spending/owned-Pod deletion/overrun acknowledgment; live quote/driver/resources; exact remote export; actual NVIDIA output/quality/measurements; verified deletion and attributable usage/invoice. Commercial validation remains separate. Tests/results for this continuation are recorded in evidence/milestone3/remote-preparation.json.
+
+## Authorized NVIDIA milestone — completed technical execution
+
+- Created/pushed verified private Nomoo0603/steppe. User funded$10 and stored a restricted expiring key in macOS Keychain; auto-pay disabled. No account credential entered the worker.
+- Live quote selected one Secure Cloud RTX2000 Ada at$0.24/hour, EU-RO-1,31GB allocated RAM,50GB ephemeral disk, no persistent mounts. Used the pinned prebuilt Torch2.8/CUDA12.8 image; no local heavy build/model export.
+- Standard Linux CPU conversion failed exact hashes. Linux MLX CUDA plus recorded original tensor payload ordering reproduced all five original file hashes. Tiny Mac serialization probe used338 synthetic scalars, no real weights.
+- Original native eager FP16 GPU run failed output acceptance. Synthetic overflow diagnosis led to explicit eager FP32-score runtime v2, with unchanged FP16 weights, prompt, dataset, decode settings and acceptance thresholds. Original rejected100 outputs retained.
+- Corrected direct reference and existing durable CLI each ran one cold plus three warm100-item invocations. All eight:91%accuracy,100%valid, zero local-reference disagreement. Warm wrapper medians2.205967s and2.244600s; CLI overhead1.7513%, no throughput advantage claim.
+- Completed-checkpoint replay resumed100 IDs with zero new model calls. No remote partial-crash injection or central optimizer/Serverless comparison was performed.
+- Small output archive downloaded, SHA verified and reconciled before Pod deletion. GET404 and empty full Pod list verified; console current spend$0/hour and auto-pay disabled. Restricted volume-list API denied; no mounts requested, no permission expansion.
+- Portable receipt, original artifacts/diagnostics, offline adversarial verifier and private FIBO readiness addendum saved. Current UI evidence panel corrected; historical PDFs preserved.
+
+## Remaining gates
+
+Actual itemized Pod cost/billed duration remain pending provider records (console says one-hour lag). Observed account-credit reduction$0.1516159926 is separate from a Pod invoice. Final commercial acceptance is null. No second paid experiment is authorized.
+FIBO pilot requires written access to an isolated compatible host, actual quote/usage terms and a separately authorized window/budget. No outreach, production data, public repository/deployment or publication is authorized. Commercial validation still requires a representative buyer workload and viable full delivery economics.
+The refactored remote materializer combines individually demonstrated live steps and unit-tested streaming layout restoration; it has not been rerun on a second fresh Pod. Existing full local-model/browser inference evidence is retained rather than repeated on the8GB Mac.

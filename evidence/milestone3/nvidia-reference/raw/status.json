@@ -1,0 +1,1 @@
+{"state": "failed", "stage": "nvidia_reference", "utc": "2026-11-30T02:44:04Z", "error_type": "CalledProcessError", "error": "Command '['.runtime/bin/python', 'worker/pod_benchmark.py', '--out', '/opt/steppe-results/reference']' returned non-zero exit status 1."}

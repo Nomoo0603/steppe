@@ -1,0 +1,15 @@
+{
+  "auto_pay": "Disabled",
+  "balance_display_usd": 9.85,
+  "billing_explorer_notice": "Billing data is 1 hour behind. Daily, weekly, and monthly billing periods use UTC.",
+  "billing_url": "https://console.runpod.io/user/billing",
+  "current_spend_rate_usd_hour": 0,
+  "network_storage_page": "New-volume introduction shown; no existing volume table shown",
+  "precision": "Observed between verified cleanup and the following clock reading; no payment details retained",
+  "source": "Authenticated Runpod console observed using browser controls",
+  "storage_list_api": "GET /network-volumes denied 403 with restricted credential; no permission expansion requested",
+  "observed_during_utc_interval": [
+    "2026-11-30T03:00:15Z",
+    "2026-11-30T03:11:53Z"
+  ]
+}

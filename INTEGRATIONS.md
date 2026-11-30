@@ -1,3 +1,12 @@
+# Current integration status
+- GitHub: private Nomoo0603/steppe created and pushed using existing authentication; no paid Actions run. No public repository or deployment.
+- Runpod: one scoped, user-authorized Pod experiment completed and terminated. The expiring restricted key remains in macOS Keychain (service STEPPE_RUNPOD_API_KEY, account steppe), never Git/worker/frontend. User funded$10; auto-pay disabled. Compute quote$0.24/hour; final attributable billing pending. No new paid resource authorized.
+- Hugging Face/public registries: pinned public model/data and remote binary dependencies downloaded; no paid inference API.
+- FIBO/Voyager: unverified prospects. No credentials, pilot, agreement or outreach. See docs/milestone3/FIBO-PILOT-ADDENDUM.md for exact access gates.
+- Supabase/Vercel/other hosted services: unnecessary for current release; none activated.
+
+The older manifest below records preparation assumptions. Current route and exact commands: docs/milestone3/NVIDIA-RUNBOOK.md. Revoke the dedicated provider key through https://console.runpod.io/user/credentials after final billing collection; never paste it into chat. Billing access only is needed to settle pending usage; another GPU is not needed.
+
 # Integrations — zero spending authorized
 Active route: [REMOTE-SETUP.md](docs/milestone3/REMOTE-SETUP.md): one prebuilt disposable Runpod Pod, small code/public-data archive, remote pinned MLX CPU artifact conversion, then CUDA Transformers reference. No custom image build/registry/model upload or paid CI is required. GitHub identity Nomoo0603 reverified; no remote configured. Runpod credentials/access/actual billing remain unverified. The Serverless integration and older cost proposal below are historical/deferred, not prerequisites or authorization for the Pod route. See the active setup for current costs, limits, permissions and account-funding distinction.
 | Integration | Verified state | Current cost / purpose |

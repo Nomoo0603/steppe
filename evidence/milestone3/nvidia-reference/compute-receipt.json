@@ -1,0 +1,184 @@
+{
+  "payload": {
+    "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+    "commercial_acceptance": null,
+    "completed": "2026-11-30T03:00:15.263926+00:00",
+    "contract_sha256": "f594f4db41288e94c38eaef8168c2ff58a54f3a5aaff2abeb3e78f3fcbaf0fce",
+    "contract_version": 2,
+    "cost": {
+      "account_delta_limit": "Account-wide prepaid credit reduction, not a per-Pod invoice. User $10 funding is separate from experiment expense.",
+      "actual_attributable_usd": null,
+      "actual_billed_duration_seconds": null,
+      "allocation_duration_upper_estimate_seconds": 2214.822926,
+      "authorized_total": 5,
+      "compute_estimate_usd": 0.1476548617333333,
+      "currency": "USD",
+      "ephemeral_disk_estimate_usd": 0.004272420767746913,
+      "estimate_assumptions": "50GB ephemeral disk at $5 per 30-day month; creation through verified absence is an upper allocation-time estimate, not billed duration; no taxes or unreported charges assumed zero",
+      "incurred": null,
+      "measured_account_credit_reduction_usd": 0.1516159926,
+      "quoted_compute_usd_hour": 0.24,
+      "reserved_after_cleanup": 0,
+      "status": "pending provider itemized usage; records empty, not zero charge",
+      "uncertain": "Final attributable billing pending; no future work scheduled"
+    },
+    "data_center": "EU-RO-1",
+    "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+    "dataset_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+    "evidence_artifacts": {
+      "contract.json": "ae4d52640983a8ea1564a88312dbb2a882e78af92552f1f5a84cf97917808930",
+      "control/archive-integrity.json": "c1199c359af0c4e6fcf5563ce83d68c1881bb030aa38d8946e242123d949edde",
+      "control/balance-final.json": "4d58e52dbf9421351e2d6385be5acc838af32451bb4e97aeaeb4ff47c3fcd876",
+      "control/console-observation.json": "efad8cc2af72baeda185f6f019e63bfa1fb9fe6271b78452548f80f6469e2c20",
+      "control/creation-intent.json": "666fc6d0e662d8c7eccef3fa4b05db7fb7c6514b7bc8599eb36f928cb4e6ed82",
+      "control/pod-cleanup.json": "97356864297b78801a54b21b28bdcfb93d2d79acb98097fce033f0a0be6bd60a",
+      "control/pod-created.json": "18cd368a332805f43efc82beb58fa62a8992ceff5fe5b8313b0d10c85e5276fe",
+      "control/post-cleanup-pods.json": "7f2cc797d54450ebf58e51af23b81af4f1aea20a540607bc048e1788e2a6ed2b",
+      "control/provider-usage-latest.json": "e55ec22b8afe90ccf5573f585fb139870ac64f861d80f1ebf83694c0af19bc12",
+      "control/runtime-correction.json": "38fa97947c57cb8ed1d9df7e550b85cd4f085b097b5973d1d693e7fc4ca95bb5",
+      "execution-history/steppe-comparison.log": "e1577a7bc65af5669949fdcfec32be7b10007c7621e9353b4e175bd3aeff1281",
+      "execution-history/steppe-comparison.py": "639a85de0a038cda935e584ffcf5618d007544ffb3e7322bb19730979b7b00e7",
+      "execution-history/steppe-cuda-export.log": "c9ffc46d9febeb505d1ea95b02159bffbadb9755bb293402971724c068e19dd9",
+      "execution-history/steppe-cuda-export.py": "95369e7c694ed3ae0a5206c19df4b38e8e84d183862bacdfe606cc4c1937e209",
+      "execution-history/steppe-operation.log": "efdf7b2144247dcd4f48b7cfe1fbaa7f9815a9804a7a20656771322a9aeaab44",
+      "execution-history/steppe-pipeline.py": "b28849faf5c9605bba900cb87e6152b318dbff3f93206d800efc117990975c6c",
+      "execution-history/steppe-stable-reference.log": "510f4785cb78c45383bded2027eb42cbcff4b1c0fc9f8f72b3ce15e48554c586",
+      "raw/artifact-mismatch.json": "a5e11659e39b16625e4b6459e03b246238c495b1c88355005c7f419816ea426e",
+      "raw/artifact-verification.json": "28c3f2d99c99b4d39eb1a79300f7428ab7aaa3d734de2586d4d2556ddc88aaa6",
+      "raw/attention-diagnostic.json": "276984ff60faca4c33fbfdb914a2d0fff531ab508f71e45e2b51efbc0d674fb2",
+      "raw/bundle-manifest.json": "0cc2215f2f671ec71f1416a9eab263609d94bff0823e86ec1b147ebf25b9c794",
+      "raw/canonical-tokenizer-config.json": "5aa5069e1b0c0d623ce38e0df387e506b843e5c4d612a36d2e79e46a400e6450",
+      "raw/completed-replay/receipt.json": "ac330d8ddb209c36b1fb517f74a60f6123001d9c719f30918e8ea4da2f93ea77",
+      "raw/conversion-packages.txt": "41fe08586aaf6bfcf4102f9a264d43ce1a3cbdb1b0bd80e7e816e7040d47e3e0",
+      "raw/cuda-export-verification.json": "6b6078610f1eec3f5dd114d953054d064b42d0904b02751587a30c2b9bfddaaf",
+      "raw/durable-cli/comparison.json": "d4bcbc5a78ff2e6d8acc9f2c531db7372ac99a1a89eae6a52dffd3d204181158",
+      "raw/durable-cli/observations.json": "7467582b7dc2026593e5757352a64d2ac6f06d2815ef666f39e062939a1b80f3",
+      "raw/durable-cli/run-0/receipt.json": "fb1b1db16bba96c906c6c8da86ec76660376a1d3f80af30d83641b3d0a9922ad",
+      "raw/durable-cli/run-1/receipt.json": "a3ac0dc52d9fde0c94e2ca02d6000077fd11d7f7c1b9aeef2873767463ab80ab",
+      "raw/durable-cli/run-2/receipt.json": "1543dcfd525b110c44a852a43aa4a5fac5bdc1efbf731bb767524a722311dc42",
+      "raw/durable-cli/run-3/receipt.json": "4a5647a89e8aee3cf65aa8dd7f08264dc9814902929ce5fa15b8deae9f6eaecc",
+      "raw/environment.json": "625d8e40d01546974d2b5d39defcd117a9e1efcb68814b1dd5aee54ed80a8f1e",
+      "raw/export-input-order.json": "ff151303cb4daf2cdf9dc1fc2a74ad1949f6ba8744f9834d6a6db418a5ae223a",
+      "raw/loader-diagnostic.raw.txt": "547d00a310d6021f41d2aa013f38473c7ff5ab0de6a0db8c53ec9328af02341f",
+      "raw/mac-export-order.json": "3895a5b49d537e8914217fbebb171f6d4e52cf347443ca4b6569e57ab7f2368e",
+      "raw/numerical-regression.json": "d53a2af39889e7512a03a6f9350621bbc09d26856f0002c0ddc85129b6f202f6",
+      "raw/reference-stable-eager/receipt.json": "91c4e22e40c7f2cf33fe388bf312fd03e6a85102babb4006eb6d8f124cf82db6",
+      "raw/reference-stable-eager/run-0.json": "bfc85feba66efb8ee03d075c54a0dcf604421aa5ea94f71fd98a95c77b2b255c",
+      "raw/reference-stable-eager/run-1.json": "b98388ce09059a043c395b88347d0a0bcb1704fc694bd4a1a8efbb87fa72496b",
+      "raw/reference-stable-eager/run-2.json": "b1dc703b076547f86aed4b5e3856e8b2aab26c20b442d481596c05273575e84c",
+      "raw/reference-stable-eager/run-3.json": "88b5a9875a4c6a7b89fa659322c2890eb54142fb93176a871df1ff82465313af",
+      "raw/reference/run-0.json": "a1589ef1e446b6f429e691b5fe32b20a1b518b52351ed7e96c1a89d3612fe7ae",
+      "raw/replay-verification.json": "29b71174868b335a2ff60816ac992c20e81e7b817c3035e684d2422190d62be9",
+      "raw/runtime-packages.txt": "48383c575203b785d8c7bb1b4bd5bc67b64c82d3451787b6eab9b131c684bff2",
+      "raw/serialization-recovery.json": "d2f66596b657da1f9f4d546111c244fbc203476d84c3c544f8b7f12e1d3094b0",
+      "raw/stage-timings.jsonl": "c4a83f43dd41deff0352d61f0f95b1db216afbe9d3db5c5d60ebe68e3ffcc35f",
+      "raw/status.json": "115e00691ed3c7d7f7bb45fe01df54293a6b394f012cafd444865d969e27759e"
+    },
+    "final_acceptance": "technical accepted; commercial validation and final itemized billing pending",
+    "gpu": "NVIDIA RTX 2000 Ada Generation",
+    "image": "runpod/pytorch@sha256:4d1721e62b56d345c83b4fd6090664be6daf9312caab5b2e76f23d8231941851",
+    "kind": "steppe_nvidia_reference_delivery",
+    "limitations": [
+      "100 unique public examples in four of 77 classes; eight repeated invocations, not 800 unique customer requests",
+      "91% accuracy and 100% valid outputs are distinct; 9 wrong labels per repetition remain visible",
+      "GPU worker metadata is self-reported with provider corroboration, not remote attestation",
+      "Local MLX batch1 vs GPU Transformers batch8; no isolated hardware speedup claim",
+      "Warm n=3 per method, fixed method order, one GPU; no statistical significance or SLA",
+      "No native Serverless queue, vLLM, SkyPilot or central optimizer performance comparison on this Pod",
+      "Stage logs include failed/restarted setup; exact_artifact_materialization timer covers re-verification, not full remote conversion or allocation",
+      "No production customer workload, Mongolian hardware, invoice-backed margin or competitive market advantage demonstrated",
+      "Hashes protect recorded artifact integrity; they do not prove computation correct",
+      "Final refactored remote materializer is unit-tested and based on successful live steps; no second fresh-Pod reproduction was purchased"
+    ],
+    "measurements": {
+      "accepted_benchmark_outputs": 800,
+      "cleanup_verified_absent": true,
+      "completed_checkpoint_replay": {
+        "new_model_calls": 0,
+        "resumed_items": 100
+      },
+      "methods": {
+        "direct": {
+          "accepted_outputs": 400,
+          "accuracy_each_run": [
+            0.91,
+            0.91,
+            0.91,
+            0.91
+          ],
+          "cold_wrapper_seconds": 8.477373211178929,
+          "prediction_disagreement_each_run": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "repetitions": 4,
+          "unique_inputs": 100,
+          "valid_fraction_each_run": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "warm_wrapper_median_seconds": 2.205966609995812,
+          "warm_wrapper_seconds": [
+            2.2081337438430637,
+            2.2054325819481164,
+            2.205966609995812
+          ]
+        },
+        "durable_cli": {
+          "accepted_outputs": 400,
+          "accuracy_each_run": [
+            0.91,
+            0.91,
+            0.91,
+            0.91
+          ],
+          "cold_wrapper_seconds": 8.540647856891155,
+          "prediction_disagreement_each_run": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "repetitions": 4,
+          "unique_inputs": 100,
+          "valid_fraction_each_run": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "warm_wrapper_median_seconds": 2.2446003288496286,
+          "warm_wrapper_seconds": [
+            2.2446003288496286,
+            2.245529480976984,
+            2.2324168500490487
+          ]
+        }
+      },
+      "rejected_historical_outputs": 100,
+      "technical_accepted": true,
+      "unique_inputs": 100,
+      "warm_cli_overhead_fraction": 0.017513283600375962
+    },
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "pod_id": "6krani8hrq9ye9",
+    "provider": "Runpod Secure Cloud",
+    "recovery_history": [
+      "Linux CPU export failed original file hashes; retained and never used for accepted inference",
+      "Linux MLX CUDA export plus original payload ordering reproduced every original file hash",
+      "Original FP16 eager run rejected: 100 invalid outputs; no warm runs scheduled",
+      "Synthetic CUDA overflow diagnosis and explicit eager FP32-score runtime correction",
+      "Corrected direct and durable CLI each passed one cold plus three warm runs",
+      "Completed checkpoint replay: 100 resumed, zero new model calls; no partial remote crash test"
+    ],
+    "run_id": "steppe-reference-20261130T022319Z",
+    "started": "2026-11-30T02:23:20.441Z",
+    "technical_acceptance": true,
+    "version": 2
+  },
+  "sha256": "6bb2308b0a3f729cbe7a2518f0c02605bcf204e42f907b3455a1c8d7cca63091"
+}

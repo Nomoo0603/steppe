@@ -14,5 +14,7 @@ assert sum(r['input_tokens'] for r in outputs)==p['input_tokens'];assert sum(r['
 assert p['accuracy']==.91 and p['local_equivalence_passed']
 text=(root/'evidence/milestone3/x86-compatibility.txt').read_text();compat=json.loads(text[text.index('{'):]);assert compat['platform']=='x86_64' and compat['cuda_runtime_compiled']=='12.8';assert compat['checked_tensor_count']==338 and not compat['missing_keys'] and not compat['unexpected_keys'] and not compat['shape_mismatch'];assert compat['first_input_tokens']==outputs[0]['input_tokens'];assert compat['cuda_device_available'] is False
 expanded=json.loads((root/'data/expanded-workload-lock.json').read_text());assert expanded['rows']==3080;assert digest(json.loads((root/'data/banking77-full-test.json').read_text()))==expanded['test_hash']
-readiness=json.loads((root/'evidence/milestone3/readiness.json').read_text());assert readiness['nvidia_executed'] is False and readiness['actual_nvidia_cost_usd'] is None
-print('Verified actual FP16 quality/tokens/agreement, shared manifest,338 x86 tensor shapes/tokenizer, and prepared dataset hashes. No physical NVIDIA result exists.')
+readiness=json.loads((root/'evidence/milestone3/readiness.json').read_text())
+from verify_nvidia_experiment import verify
+verified=verify();assert readiness['nvidia_executed'] is True and readiness['actual_nvidia_cost_usd']==verified['actual_attributable_usd']
+print('Verified actual FP16 quality/tokens/agreement, shared manifest,338 x86 tensor shapes/tokenizer, and prepared dataset hashes. Real NVIDIA outputs, corrected runtime, checkpoints and cleanup also reconciled; final itemized billing remains explicit in receipt.')

@@ -1,0 +1,15 @@
+{
+  "kind": "synthetic_attention_range_diagnostic",
+  "first_attention_stats": [
+    {
+      "query_finite": true,
+      "key_finite": true,
+      "fp16_unscaled_scores_finite": false,
+      "fp32_unscaled_absmax": 262995.3125,
+      "fp16_max": 65504.0,
+      "scaled_fp32_absmax": 23245.720703125,
+      "scaling": 0.08838834764831845
+    }
+  ],
+  "upstream_eager_source": "def eager_attention_forward(\n    module: nn.Module,\n    query: torch.Tensor,\n    key: torch.Tensor,\n    value: torch.Tensor,\n    attention_mask: Optional[torch.Tensor],\n    scaling: float,\n    dropout: float = 0.0,\n    **kwargs: Unpack[TransformersKwargs],\n):\n    key_states = repeat_kv(key, module.num_key_value_groups)\n    value_states = repeat_kv(value, module.num_key_value_groups)\n\n    attn_weights = torch.matmul(query, key_states.transpose(2, 3)) * scaling\n    if attention_mask is not None:\n        causal_mask = attention_mask[:, :, :, : key_states.shape[-2]]\n        attn_weights = attn_weights + causal_mask\n\n    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)\n    attn_weights = nn.functional.dropout(attn_weights, p=dropout, training=module.training)\n    attn_output = torch.matmul(attn_weights, value_states)\n    attn_output = attn_output.transpose(1, 2).contiguous()\n\n    return attn_output, attn_weights\n"
+}

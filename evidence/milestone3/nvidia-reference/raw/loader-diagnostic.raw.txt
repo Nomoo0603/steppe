@@ -1,0 +1,52 @@
+{
+  "kind": "synthetic_loader_diagnostic_not_heldout_tuning",
+  "parameter_stats": [
+    {
+      "name": "model.embed_tokens.weight",
+      "dtype": "torch.float16",
+      "finite": true,
+      "absmax": 0.318359375,
+      "mean": -3.789151742239483e-05,
+      "std": 0.026118602603673935
+    },
+    {
+      "name": "model.layers.0.self_attn.q_proj.weight",
+      "dtype": "torch.float16",
+      "finite": true,
+      "absmax": 1.40625,
+      "mean": 5.945134398643859e-05,
+      "std": 0.04862470179796219
+    },
+    {
+      "name": "model.layers.0.input_layernorm.weight",
+      "dtype": "torch.float16",
+      "finite": true,
+      "absmax": 5.4375,
+      "mean": 0.38537025451660156,
+      "std": 0.25658947229385376
+    },
+    {
+      "name": "model.norm.weight",
+      "dtype": "torch.float16",
+      "finite": true,
+      "absmax": 8.875,
+      "mean": 3.4599530696868896,
+      "std": 0.5206122994422913
+    }
+  ],
+  "input_tokens": 136,
+  "logits_finite_fraction": 0.0,
+  "logits_absmax": NaN,
+  "argmax": 0,
+  "first_nonfinite_modules": [
+    "model.layers.0.self_attn.o_proj",
+    "model.layers.0.self_attn",
+    "model.layers.0.post_attention_layernorm",
+    "model.layers.0.mlp.gate_proj",
+    "model.layers.0.mlp.act_fn",
+    "model.layers.0.mlp.up_proj",
+    "model.layers.0.mlp.down_proj",
+    "model.layers.0.mlp"
+  ],
+  "tied_embedding_pointer": true
+}

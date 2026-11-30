@@ -1,0 +1,20 @@
+{
+  "commit": "ffacc8d738644292aa1529f1ea3fd41ccab6413c",
+  "files": {
+    "LICENSE": "dce51275829bb6268921781e7db79d73f832411887f3edead1c43e91642ae2ed",
+    "THIRD_PARTY_NOTICES.md": "b5b5fb7d1a726aba42b4c8fa3a152db23a29e54dba337e37152bcea1ce996ee5",
+    "data/banking77-evaluation.json": "abec707c80f34cf0009669781072ee27a5939a0bedbd3fecd772e4389633bea9",
+    "data/llm-lock.json": "b7282de8c1051584072736702fd3ae13dbfba31a5bc289741739920a81fd9262",
+    "data/shared-model-lock.json": "0ce65c88d3a5f9b73c1fc411b5b7a5dd29bf6594dda2cc722f3e02abf6ef7c5d",
+    "evidence/milestone3/local-fp16.json": "bd62bf255e8fdf83a1fba9ebee439d6a8110370dbc967bc747456d673512806d",
+    "worker/batch_cli.py": "8ee4235c9dd2cb4f6be0b0831c19ba68e6f623f8458be8dace7f70e5a2188fb2",
+    "worker/handler.py": "6d48af53da0c441ad8accf38a0a52d9470438a81cc669d05db3ab10b4921cdf1",
+    "worker/materialize_shared.py": "c3ea74109a50dbc5901b5a21fb97cf4571b68a7794d6dc9e6278d052776e586a",
+    "worker/pod_benchmark.py": "10066bc689c50fe907e374691c719ddced1a9110de7cbb63c82305fbb3d1f575",
+    "worker/requirements-convert.txt": "2966435dc43a57f4f58717f1f50d7957c51e097b7c6845e40a2457edf1b56e95",
+    "worker/requirements-pod.txt": "4f5666386895ccece1a46b04d2bc8a1e3e3708c496ab447665acd3f0854767dd",
+    "worker/shared-model-lock.json": "0ce65c88d3a5f9b73c1fc411b5b7a5dd29bf6594dda2cc722f3e02abf6ef7c5d"
+  },
+  "status": "prepared only; remote conversion and CUDA untested; upload unauthorized",
+  "working_tree_dirty": false
+}

@@ -1,0 +1,45 @@
+{
+  "payload": {
+    "acceptance": {
+      "accuracy_min": 0.65,
+      "all_ids_unique_and_complete": true,
+      "input_tokens_match_reference": true,
+      "max_accuracy_change_from_local": 0.03,
+      "max_prediction_disagreement_from_local": 0.05,
+      "valid_fraction_min": 0.95
+    },
+    "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+    "authorization": {
+      "max_compute_usd_hour": 0.6,
+      "persistent_volumes": 0,
+      "pods": 1,
+      "supervised_minutes": 45,
+      "total_usd": 5
+    },
+    "configuration": {
+      "attention": "eager_fp32_scores_v1",
+      "batch_size": 8,
+      "do_sample": false,
+      "max_new_tokens": 4,
+      "temperature": 0,
+      "use_cache": true
+    },
+    "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+    "dataset_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+    "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "run_id": "steppe-reference-20261130T022319Z",
+    "runtime": {
+      "attention": "eager_fp32_scores_v1",
+      "attention_score_dtype": "float32",
+      "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+      "cuda_runtime": "12.8",
+      "device": "cuda",
+      "precision": "float16",
+      "torch": "2.8.0+cu128"
+    },
+    "runtime_correction": "Original artifact lock preserved. Runtime v2 explicitly computes eager attention scores in FP32 to avoid diagnosed overflow. Frozen prompt, labels, decoding and thresholds unchanged. Original rejected v1 outputs retained. Not a claim that original native FP16 eager runtime passed.",
+    "task": "Banking77 frozen 100-example four-intent evaluation",
+    "version": 2
+  },
+  "sha256": "f594f4db41288e94c38eaef8168c2ff58a54f3a5aaff2abeb3e78f3fcbaf0fce"
+}

@@ -1,0 +1,10 @@
+{
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+  "cuda_smi": "name, memory.total [MiB], driver_version\nNVIDIA RTX 2000 Ada Generation, 16380 MiB, 595.112.07\n",
+  "cgroup_memory_max": null,
+  "cpu_quota": null,
+  "provider_allocated_host_ram_gb": 31,
+  "provider_gpu_count": 1,
+  "api_key_on_worker": false
+}
