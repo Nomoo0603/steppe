@@ -56,6 +56,12 @@ class ProofPageTests(unittest.TestCase):
         self.assertEqual(site, page.render(self.data, True, public=True, offers=False, site_url=url.group(1) if url else None))
         self.assertTrue((ROOT / 'site/og.png').exists())
 
+    def test_vercel_serves_only_the_site_folder(self):
+        # Guards against publishing the private repository: a root deployment must serve site/ only.
+        config = json.loads((ROOT / 'vercel.json').read_text())
+        self.assertEqual(config['outputDirectory'], 'site')
+        self.assertIsNone(config['framework'])
+
     def test_committed_page_is_current(self):
         self.assertEqual((ROOT / 'reports/STEPPE-Proof-of-Delivery.html').read_text(), self.html)
 
