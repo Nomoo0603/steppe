@@ -1,0 +1,60 @@
+{
+  "commit": "a8efd7f4aa5dc2b176b85a8484185b180c29bc9d",
+  "fresh_local_clone": true,
+  "no_models_credentials_or_network": true,
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_tail": "ts.test_zero_default_blocks_even_mock_submission) ... ok\ntest_missing_trusted_manifest_blocked_before_import (test_worker.WorkerTests.test_missing_trusted_manifest_blocked_before_import) ... ok\ntest_only_bounded_inputs (test_worker.WorkerTests.test_only_bounded_inputs) ... ok\ntest_source_template_hash_is_enforced (test_worker.WorkerTests.test_source_template_hash_is_enforced) ... ok\ntest_weight_integrity_and_path_traversal (test_worker.WorkerTests.test_weight_integrity_and_path_traversal) ... ok\n\n----------------------------------------------------------------------\nRan 62 tests in 0.303s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/audit_reference_release.py"
+      ],
+      "exit_code": 0,
+      "output_tail": "rd_count\": 1,\n  \"posted_itemized_subtotal_usd\": 0.08747408306226134,\n  \"billing_status\": \"partial posted usage; not reconciled as final invoice or duration\",\n  \"account_credit_consumption_usd\": 0.1516159926,\n  \"final_actual_attributable_cost_usd\": null,\n  \"final_billed_duration_seconds\": null,\n  \"commercially_complete\": false,\n  \"limitations\": [\n    \"Small repeated public task, no production reliability or significance claim\",\n    \"M3 receipt remains immutable; latest billing is a separate observation\",\n    \"No new model execution, resource deployment or supplier/customer participation\"\n  ]\n}\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/pilot_economics.py"
+      ],
+      "exit_code": 0,
+      "output_tail": "  \"limitations\": [\n    \"All supplier price/labor/utilization/retry/setup/fee/volume inputs are labeled assumptions\",\n    \"$5/hour is a FIBO public advertisement, not a verified quote or bill\",\n    \"Maximum observed100-item duration is conservative within three samples, not a validated throughput bound\",\n    \"Scaling to10k or1M unique inputs, same quality and50% utilization is unmeasured\",\n    \"No demand, sale, booked slot, supplier margin or electricity advantage demonstrated\",\n    \"Format acceptance is distinct from91% accuracy; lower yield requires recosting and may fail the contract\"\n  ]\n}\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/package_provider_kit.py",
+        "--out",
+        "artifacts/fresh-kit.tar"
+      ],
+      "exit_code": 0,
+      "output_tail": "{\n  \"bytes\": 163840,\n  \"sha256\": \"5bf63a2848208cd49c91ca75af42d46c0c1ecc60abafbb348bc74cfa078a512f\",\n  \"members\": 30,\n  \"uploaded\": false\n}\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build_provider_review_packet.py"
+      ],
+      "exit_code": 0,
+      "output_tail": "{\n  \"path\": \"reports/STEPPE-FIBO-Review-Packet.zip\",\n  \"bytes\": 425997,\n  \"sha256\": \"8074b00ed399a06541c45912f3301d0d3440f66d2e9baa9bd3374c9fd29403f1\",\n  \"uploaded\": false\n}\n"
+    }
+  ],
+  "not_repeated": [
+    "actual GPU or partner execution",
+    "local MLX inference",
+    "dependency installation",
+    "live application lifecycle"
+  ]
+}

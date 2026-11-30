@@ -101,3 +101,4 @@ Exact request preserved in MILESTONE4_SPEC.md; continuation from cd0eb0e. No new
 -62 unit/control/economics tests pass; one offline demonstration browser test passes. No new local model inference, Docker build, conversion, GPU job, provider deployment, contact or publication.
 
 Milestone4 is preparation-complete for owner review, not commercially complete. Next gates and exact actions: docs/milestone4/NEXT-ACTIONS.md. Require an actual authorized partner and representative buyer evidence before claiming commercial validation.
+Fresh local clone of a8efd7f passed all62 tests, reference/billing audit, economics calculation, standalone kit packaging and review-ZIP assembly without models, credentials, network or provider access. The actual extracted kit also reconciled the preserved NVIDIA outputs and refused Mac preflight before Torch/model loading. Fresh-checkout evidence is saved under evidence/milestone4/fresh-checkout.json.
