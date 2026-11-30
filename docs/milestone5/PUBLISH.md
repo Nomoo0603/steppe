@@ -14,7 +14,7 @@ The public build removes the "private preview" labels and the pilot offers, and 
 ## Option A: Vercel dashboard (no terminal)
 
 1. On vercel.com, choose Add New, then Project, then import `Nomoo0603/steppe`. Allow the Vercel GitHub app to access this private repository.
-2. Set **Root Directory** to `site` and **Framework Preset** to Other. Leave the build command empty.
+2. Leave **Root Directory** at the default (`./`). The repository's `vercel.json` sets the output directory to `site`, so only the public page is served and never the rest of the private repository. Choosing `site` as the Root Directory also works.
 3. Deploy. Production deployments come from the production branch, which defaults to `main`. This work is on `claude/charming-hamilton-5p9gwn`, so either merge it into `main` or set that branch as the production branch under Project Settings, Git. Preview deployments of other branches are usually behind Vercel login and are not public.
 
 ## Option B: from your Mac
