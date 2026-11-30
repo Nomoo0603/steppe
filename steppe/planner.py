@@ -11,6 +11,29 @@ import math
 
 MICRO=1_000_000
 
+def advance(start, seconds, windows=(), resume_seconds=0.0, segments=None):
+    """Finish time of `seconds` of work started at `start`, when no work may run inside
+    any (begin, end) window. Work caught by a window pauses at a durable checkpoint and
+    pays `resume_seconds` once it resumes; work started inside a window waits for it to
+    end. With no windows this is exactly start + seconds. Appends run segments if a list is given."""
+    t, remaining = float(start), float(seconds)
+    for begin, end in sorted(windows):
+        if remaining <= 0 or end <= t:
+            continue
+        if t >= begin:
+            t = float(end)
+            continue
+        if t + remaining <= begin:
+            break
+        if segments is not None:
+            segments.append((t, float(begin)))
+        remaining -= begin - t
+        remaining += resume_seconds
+        t = float(end)
+    if segments is not None and remaining > 0:
+        segments.append((t, t + remaining))
+    return t + remaining
+
 def charge(seconds, hourly_micro, quantum_seconds):
     if seconds < 0 or hourly_micro is None or hourly_micro < 0 or quantum_seconds <= 0:
         raise ValueError('Unknown/invalid price or billing duration')
@@ -53,6 +76,8 @@ class Contract:
     chunk_sizes: tuple=(1,5,10)
     allow_synthetic: bool=False
     min_completion_fraction: float=.95
+    blackouts: tuple=()          # (begin, end) seconds from plan start when no work may run, e.g. grid peak windows
+    resume_seconds: float=0      # checkpoint reload cost each time paused work resumes
 
     def validate(self):
         if type(self.units) is not int or not 1<=self.units<=1000 or type(self.budget_micro) is not int or self.budget_micro<0:
@@ -62,6 +87,8 @@ class Contract:
         if not 0 < self.min_completion_fraction <= 1: raise ValueError('Invalid completeness requirement')
         if not 1<=self.max_workers<=8 or not 0<=self.retries<=3 or not self.chunk_sizes or any(type(c) is not int or c<=0 for c in self.chunk_sizes):
             raise ValueError('Invalid capacity, retry or partition bounds')
+        if any(len(w)!=2 or not all(math.isfinite(x) for x in w) or w[1]<=w[0] for w in self.blackouts) or not math.isfinite(self.resume_seconds) or self.resume_seconds<0:
+            raise ValueError('Invalid blackout windows or resume cost')
 
 def qualify(c,p):
     reasons=[]
@@ -82,7 +109,7 @@ def qualify(c,p):
 def partitions(n,chunk):
     return [min(chunk,n-i) for i in range(0,n,chunk)]
 
-def option(p,n,workers,chunk,retries):
+def option(p,n,workers,chunk,retries,blackouts=(),resume=0.0):
     if not n: return {'provider':p.id,'units':0,'workers':0,'chunk_size':chunk,'seconds':0,'cost_micro':0,'accepted_bound':0,'jobs':[]}
     jobs=partitions(n,chunk)
     if workers>len(jobs): return None
@@ -92,7 +119,7 @@ def option(p,n,workers,chunk,retries):
         cost=(charge(seconds/(1+retries),p.hourly_micro,p.quantum)*(1+retries)+count*p.transfer_micro_per_item*(1+retries))
         lane=min(range(workers),key=lambda i:(lanes[i],i))
         schedule.append({'units':count,'lane':lane,'start':lanes[lane],'seconds':seconds,'cost_micro':cost})
-        lanes[lane]+=seconds; costs+=cost
+        lanes[lane]=advance(lanes[lane],seconds,blackouts,resume) if blackouts else lanes[lane]+seconds; costs+=cost
     return {'provider':p.id,'units':n,'workers':workers,'chunk_size':chunk,'seconds':max(lanes),'cost_micro':costs,'accepted_bound':n*p.acceptance_yield,'jobs':schedule}
 
 def allocations(total,k):
@@ -113,7 +140,7 @@ def solve(c,providers,objective='cost',single=False):
     options={}
     for p in eligible:
         for n in range(c.units+1):
-            options[p.id,n]=[o for chunk in sorted(set(c.chunk_sizes)) for w in (range(1,min(p.capacity,c.max_workers,n)+1) if n else [0]) if (o:=option(p,n,w,chunk,c.retries)) is not None]
+            options[p.id,n]=[o for chunk in sorted(set(c.chunk_sizes)) for w in (range(1,min(p.capacity,c.max_workers,n)+1) if n else [0]) if (o:=option(p,n,w,chunk,c.retries,c.blackouts,c.resume_seconds)) is not None]
     best=None; evaluated=0
     for counts in allocations(c.units,len(eligible)):
         if single and sum(n>0 for n in counts)>1: continue

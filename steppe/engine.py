@@ -79,6 +79,21 @@ def validate(contract, rows, model):
         raise ValueError('Invalid budget or acceptance thresholds')
     if type(contract['retry_limit']) is not int or not 0<=contract['retry_limit']<=5:
         raise ValueError('Invalid retry bound')
+    if 'grid' in contract:
+        grid=contract['grid']
+        if not isinstance(grid,dict) or set(grid)!={'peak_windows','resume_seconds'} or not isinstance(grid['peak_windows'],list) or len(grid['peak_windows'])>1000:
+            raise ValueError('Grid term needs peak_windows and resume_seconds')
+        for w in grid['peak_windows']:
+            if not isinstance(w,list) or len(w)!=2 or any(type(x) not in (int,float) or not math.isfinite(x) for x in w) or w[1]<=w[0]:
+                raise ValueError('Invalid grid peak window')
+        if type(grid['resume_seconds']) not in (int,float) or not math.isfinite(grid['resume_seconds']) or grid['resume_seconds']<0:
+            raise ValueError('Invalid grid resume cost')
+
+
+def peak_windows(contract, origin):
+    """Contract peak windows (epoch seconds) as planner blackouts relative to `origin`."""
+    grid=contract.get('grid') or {'peak_windows':[],'resume_seconds':0}
+    return tuple((a-origin,b-origin) for a,b in grid['peak_windows'] if b>origin), grid['resume_seconds']
 
 
 def qualify(contract, provider):
@@ -106,15 +121,21 @@ def plan(contract, rows, provider, calibration):
     if provider.get('software') == 'mlx':
         from .planner import Contract, Provider, solve
         startup = calibration['startup_seconds']
-        result = solve(Contract(len(rows), 0, contract['deadline_epoch']-time.time()-startup, min_quality=contract['min_accuracy'], max_workers=1, retries=contract['retry_limit'], jurisdictions=('local-device-unattested',), hardware='apple-metal', software='mlx', model=contract['model_hash'], chunk_sizes=(1,), min_completion_fraction=contract['completion_fraction']), [Provider('local', rate, 0, acceptance_yield=(sum(r.get('label') is not None for r in calibration['raw'])/len(calibration['raw'])) if calibration.get('raw') else calibration.get('valid_fraction',0), quality=calibration['accuracy'], slowdown_bound=2, jurisdiction='local-device-unattested', hardware='apple-metal', software='mlx', model=contract['model_hash'], evidence='measured')])
+        origin = time.time()+startup
+        blackouts, resume = peak_windows(contract, origin)
+        result = solve(Contract(len(rows), 0, contract['deadline_epoch']-origin, min_quality=contract['min_accuracy'], max_workers=1, retries=contract['retry_limit'], jurisdictions=('local-device-unattested',), hardware='apple-metal', software='mlx', model=contract['model_hash'], chunk_sizes=(1,), min_completion_fraction=contract['completion_fraction'], blackouts=blackouts, resume_seconds=resume), [Provider('local', rate, 0, acceptance_yield=(sum(r.get('label') is not None for r in calibration['raw'])/len(calibration['raw'])) if calibration.get('raw') else calibration.get('valid_fraction',0), quality=calibration['accuracy'], slowdown_bound=2, jurisdiction='local-device-unattested', hardware='apple-metal', software='mlx', model=contract['model_hash'], evidence='measured')])
         if not result['feasible']: raise ValueError(result['reason'])
         result['startup_seconds'] = startup
         result['seconds'] += startup
         return result
     # One measured provider: deliberately retain the trivial baseline, no invented optimizer gains.
     seconds=calibration['startup_seconds']+len(rows)/rate*4*(contract['retry_limit']+1)
-    if time.time()+seconds>contract['deadline_epoch']: raise ValueError('Deadline infeasible under conservative estimate')
-    return {'provider':provider['id'],'concurrency':1,'chunk_size':1,'estimated_seconds':seconds,
+    origin=time.time(); blackouts,resume=peak_windows(contract,origin)
+    if blackouts:
+        from .planner import advance
+        seconds=advance(0,seconds,blackouts,resume)
+    if origin+seconds>contract['deadline_epoch']: raise ValueError('Deadline infeasible under conservative estimate')
+    return {'provider':provider['id'],'concurrency':1,'chunk_size':1,'estimated_seconds':seconds,'peak_windows_considered':len(blackouts),
             'estimated_external_usd':0,'uncertainty':'4x observed runtime, heuristic; no probabilistic guarantee',
             'strategy':'single eligible local provider; same as baseline','calibration_hash':digest(calibration)}
 
@@ -211,6 +232,23 @@ class Engine:
             self.event(run,'leased',{'id':r['id'],'token':token,'reserved_external_usd':0})
             return dict(r),token
 
+    def grid_gate(self,run,signal=None):
+        """True if work may be leased now. Work stops during a contract peak window or while
+        the operator signal says the grid needs the power. Each stop and restart is a durable,
+        auditable event; already completed work is never repeated."""
+        c=json.loads(self.get(run)['contract']); now_s=time.time()
+        windows=(c.get('grid') or {}).get('peak_windows',[])
+        reason='peak window' if any(a<=now_s<b for a,b in windows) else 'operator signal' if signal is not None and not signal() else None
+        last=self.db.execute("SELECT kind FROM events WHERE run=? AND kind IN ('grid_pause','grid_resume') ORDER BY seq DESC LIMIT 1",(run,)).fetchone()
+        paused=last is not None and last['kind']=='grid_pause'
+        with self.db:
+            if reason and not paused:
+                done=self.db.execute("SELECT count(*) FROM work WHERE run=? AND state IN ('completed','accepted')",(run,)).fetchone()[0]
+                self.event(run,'grid_pause',{'reason':reason,'completed_items':done})
+            elif not reason and paused:
+                self.event(run,'grid_resume',{'resume_seconds_contracted':(c.get('grid') or {}).get('resume_seconds',0)})
+        return reason is None
+
     def ingest(self,run,item,token,output,elapsed):
         with self.db:
             self.db.execute('BEGIN IMMEDIATE')
@@ -223,13 +261,13 @@ class Engine:
             self.event(run,'result' if valid else 'invalid_output',{'id':item,'seconds':elapsed})
             return valid
 
-    def execute(self,run,crash_after=None):
+    def execute(self,run,crash_after=None,grid_signal=None):
         if self.get(run)['state']=='approved':
             with self.db: self.transition(run,'running')
         if self.get(run)['state']!='running': raise ValueError('Run must be approved or running')
         model=json.loads(self.get(run)['model'])
         count=0
-        while (job:=self.lease(run)) is not None:
+        while self.grid_gate(run,grid_signal) and (job:=self.lease(run)) is not None:
             r,token=job
             start=time.perf_counter()
             output={'id':r['id'],'label':predict(model,json.loads(r['input'])['text'])}
@@ -238,7 +276,7 @@ class Engine:
             if crash_after==count: raise InterruptedError('Synthetic interruption after durable checkpoint')
         if self.get(run)['state']!='running': return
         states=[r[0] for r in self.db.execute('SELECT state FROM work WHERE run=?',(run,))]
-        if 'active' in states: return
+        if 'active' in states or any(s in ('pending','retry') for s in states): return
         with self.db:
             self.transition(run,'verifying')
             c=json.loads(self.get(run)['contract'])
@@ -264,6 +302,8 @@ class Engine:
                  'provider':json.loads(rr['provider']),'environment':{'python':platform.python_version(),'platform':platform.platform()},
                  'started':rr['started'],'finished':rr['finished'],'state':rr['state'],'accepted_count':len(outputs),'rejected_count':len(rows)-len(outputs),
                  'accuracy':accuracy,'outputs':outputs,'outputs_hash':digest(outputs),
+                 'output_commitment':output_commitment(outputs,{r['id']:json.loads(r['input'])['text'] for r in rows}),
+                 'grid':{'pauses':sum(e['kind']=='grid_pause' for e in events),'resumes':sum(e['kind']=='grid_resume' for e in events)},
                  'costs':{'actual_external_usd':0,'estimated_external_usd':0,'reserved_external_usd':0,'uncertain_external_usd':0,'electricity_and_hardware_usd':None},
                  'billed_seconds':0,'measured_inference_seconds':sum(r['seconds'] for r in rows),'attempts':sum(r['attempts'] for r in rows),'events':events,
                  'limitations':['Synthetic authored corpus; not representative customer accuracy','Real local Naive Bayes inference, not GPU or LLM benchmark','No provider invoice; local electricity and hardware unmeasured','Unsigned integrity hashes are not proof of correct computation','Single calibration; no deadline probability guarantee'],
@@ -271,9 +311,33 @@ class Engine:
         return {'payload':payload,'sha256':digest(payload)}
 
 
+def output_commitment(outputs, texts):
+    """Merkle commitment (steppe/audit.py leaf format) over accepted outputs, so a buyer can audit a sample."""
+    from .audit import merkle_root
+    hashes=[hashlib.sha256(texts[o['id']].encode()).hexdigest() for o in outputs]
+    records=[{'id':o['id'],'input_sha256':h,'output':o['label']} for o,h in zip(outputs,hashes)]
+    return {'scheme':'steppe-merkle-v1','n':len(records),'root':merkle_root(records) if records else None,'input_sha256':hashes}
+
+
+def grid_events_consistent(events):
+    """No result may be recorded between a grid pause and the next resume."""
+    paused=False
+    for e in events:
+        if e['kind']=='grid_pause': paused=True
+        elif e['kind']=='grid_resume': paused=False
+        elif e['kind'] in ('result','leased') and paused: return False
+    return True
+
+
 def verify_receipt(receipt):
     try:
         p=receipt['payload']
+        if 'output_commitment' in p:
+            from .audit import merkle_root
+            oc=p['output_commitment']
+            records=[{'id':o['id'],'input_sha256':h,'output':o['label']} for o,h in zip(p['outputs'],oc['input_sha256'])]
+            if oc['n']!=len(p['outputs']) or len(oc['input_sha256'])!=len(p['outputs']) or oc['root']!=(merkle_root(records) if records else None): return False
+        if 'grid' in p and not grid_events_consistent(p['events']): return False
         return (receipt['sha256']==digest(p) and p['contract_hash']==digest(p['contract'])
                 and p['model_hash']==p['contract']['model_hash']
                 and p['dataset_hash']==p['contract']['dataset_hash']

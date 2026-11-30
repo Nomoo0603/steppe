@@ -1,0 +1,191 @@
+{
+  "accepted": true,
+  "checked": [
+    {
+      "id": "test-3",
+      "index": 3,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "cash_withdrawal_charge",
+      "reference_output": "cash_withdrawal_charge"
+    },
+    {
+      "id": "test-10",
+      "index": 10,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_arrival",
+      "reference_output": "card_arrival"
+    },
+    {
+      "id": "test-12",
+      "index": 12,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_arrival",
+      "reference_output": "card_arrival"
+    },
+    {
+      "id": "test-15",
+      "index": 15,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "lost_or_stolen_card",
+      "reference_output": "lost_or_stolen_card"
+    },
+    {
+      "id": "test-16",
+      "index": 16,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_arrival",
+      "reference_output": "card_arrival"
+    },
+    {
+      "id": "test-18",
+      "index": 18,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "cash_withdrawal_charge",
+      "reference_output": "cash_withdrawal_charge"
+    },
+    {
+      "id": "test-21",
+      "index": 21,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_arrival",
+      "reference_output": "card_arrival"
+    },
+    {
+      "id": "test-122",
+      "index": 27,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_payment_wrong_exchange_rate",
+      "reference_output": "card_payment_wrong_exchange_rate"
+    },
+    {
+      "id": "test-131",
+      "index": 36,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_payment_wrong_exchange_rate",
+      "reference_output": "card_payment_wrong_exchange_rate"
+    },
+    {
+      "id": "test-134",
+      "index": 39,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_payment_wrong_exchange_rate",
+      "reference_output": "card_payment_wrong_exchange_rate"
+    },
+    {
+      "id": "test-136",
+      "index": 41,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_payment_wrong_exchange_rate",
+      "reference_output": "card_payment_wrong_exchange_rate"
+    },
+    {
+      "id": "test-138",
+      "index": 43,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "cash_withdrawal_charge",
+      "reference_output": "cash_withdrawal_charge"
+    },
+    {
+      "id": "test-142",
+      "index": 47,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_payment_wrong_exchange_rate",
+      "reference_output": "card_payment_wrong_exchange_rate"
+    },
+    {
+      "id": "test-441",
+      "index": 51,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "lost_or_stolen_card",
+      "reference_output": "lost_or_stolen_card"
+    },
+    {
+      "id": "test-446",
+      "index": 56,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "lost_or_stolen_card",
+      "reference_output": "lost_or_stolen_card"
+    },
+    {
+      "id": "test-448",
+      "index": 58,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_arrival",
+      "reference_output": "card_arrival"
+    },
+    {
+      "id": "test-453",
+      "index": 63,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_payment_wrong_exchange_rate",
+      "reference_output": "card_payment_wrong_exchange_rate"
+    },
+    {
+      "id": "test-460",
+      "index": 70,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "card_arrival",
+      "reference_output": "card_arrival"
+    },
+    {
+      "id": "test-2892",
+      "index": 87,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "cash_withdrawal_charge",
+      "reference_output": "cash_withdrawal_charge"
+    },
+    {
+      "id": "test-2901",
+      "index": 96,
+      "input_hash_valid": true,
+      "match": true,
+      "proof_valid": true,
+      "provider_output": "cash_withdrawal_charge",
+      "reference_output": "cash_withdrawal_charge"
+    }
+  ],
+  "mismatches": 0,
+  "nonce_commitment": "4fcd7f7bd9cfc4d10cf3f7a9ad79b12aa68cadb8620ff65128c88da3a160ea5b",
+  "reasons": [],
+  "reference": "independent re-execution of the pinned model by the buyer",
+  "root": "03de6004d25aaac3b5ca4ff76a60e1321cab8e86d5273e6f89800d99dbf4c4e7",
+  "sample_size": 20
+}

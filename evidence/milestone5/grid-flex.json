@@ -1,0 +1,329 @@
+{
+  "derived": {
+    "announced_share_of_installed": 0.47004357298474947,
+    "peak_growth_one_winter_mw": 153,
+    "projected_peak_minus_installed_mw": 120,
+    "tpp5_share_of_announced": 0.34762456546929316
+  },
+  "facts": {
+    "facts": {
+      "announced_datacentre_mw": {
+        "label": "Ten non-binding MoUs signed 25 August 2026",
+        "source": "https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push",
+        "value": 863
+      },
+      "deficit_2025_26_mw": {
+        "label": "Winter 2025-26 deficit after unexpected accidents",
+        "source": "https://www.great-fortune.org/en/news/20/",
+        "value": 227
+      },
+      "duke_us_headroom_gw_at_half_percent": {
+        "label": "US: about 98 GW of new flexible load integrable at 0.5% annual curtailment, about 177 curtailment hours per year, average event about 2 hours (Norris et al., February 2025)",
+        "source": "https://nicholasinstitute.duke.edu/publications/rethinking-load-growth",
+        "value": 98
+      },
+      "import_share": {
+        "label": "Imports meet over 20% of demand; more than 400 MW of demand reported unmet",
+        "source": "https://www.worldenergy.org/assets/downloads/Asia_Trilemma_MONGOLIA_Profile_Template.pdf",
+        "value": 0.2
+      },
+      "installed_capacity_mw": {
+        "label": "National installed electrical capacity, September 2026, including 150 MW battery storage",
+        "source": "https://www.montsame.mn/en/read/410280",
+        "value": 1836
+      },
+      "peak_2025_26_mw": {
+        "label": "Winter 2025-26 maximum load; system ran at maximum installed capacity with no reserve, and unexpected accidents caused a 227 MW deficit",
+        "source": "https://www.great-fortune.org/en/news/20/",
+        "value": 1803
+      },
+      "projected_peak_2026_27_mw": {
+        "label": "Projected winter 2026-27 peak; shortfall covered by imports including up to 80 MW from China",
+        "source": "https://www.montsame.mn/en/read/410280",
+        "value": 1956
+      },
+      "projected_shortfall_2026_27_mw": {
+        "label": "Minister of Energy: realistic risk of a 150 MW shortfall in winter 2026-27",
+        "source": "https://www.great-fortune.org/en/news/20/",
+        "value": 150
+      },
+      "renewable_curtailment": {
+        "label": "The National Dispatching Center began curtailing wind and solar plants for grid stability and put new solar and wind projects on hold until grid capacity increases (2022 report; current figures not found)",
+        "source": "https://documents1.worldbank.org/curated/en/099062123053511517/pdf/P1781900f268cc010b6590592148fee6a1.pdf",
+        "value": true
+      },
+      "tpp5_mw": {
+        "label": "Ulaanbaatar Thermal Power Plant No. 5, 2 x 150 MW, listed for 2028-2029",
+        "source": "https://www.gtai.de/de/trade/mongolei/branchen/energie-2036506",
+        "value": 300
+      }
+    },
+    "method": "Secondary reporting from web search summaries; full pages were not reachable from the build environment. Verify against the original pages or Ministry of Energy / National Dispatching Center data before external use.",
+    "retrieved": "2026-11-30"
+  },
+  "fleet": {
+    "capacity_gpus": 200,
+    "deadline_hours": 24,
+    "max_gpus_per_job": 8,
+    "mean_job_gpu_hours": 48,
+    "resume_overhead_minutes_per_gpu": 2,
+    "rows": [
+      {
+        "conservative": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0004203700640842339,
+          "shed_hours": 600
+        },
+        "jobs": 21300,
+        "light": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.00021490316092937986,
+          "shed_hours": 186
+        },
+        "none": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0,
+          "shed_hours": 0
+        },
+        "utilization": 0.5
+      },
+      {
+        "conservative": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0004342956150277795,
+          "shed_hours": 600
+        },
+        "jobs": 25519,
+        "light": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0002168941301686702,
+          "shed_hours": 186
+        },
+        "none": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0,
+          "shed_hours": 0
+        },
+        "utilization": 0.6
+      },
+      {
+        "conservative": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0004685459213003347,
+          "shed_hours": 600
+        },
+        "jobs": 29741,
+        "light": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0002209014645202594,
+          "shed_hours": 186
+        },
+        "none": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0,
+          "shed_hours": 0
+        },
+        "utilization": 0.7
+      },
+      {
+        "conservative": {
+          "mean_hours_late_when_late": 3.2222222222222223,
+          "on_time": 0.9954739753583103,
+          "overhead_fraction_of_work": 0.0004933362423194828,
+          "shed_hours": 600
+        },
+        "jobs": 31816,
+        "light": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.00022708484374970038,
+          "shed_hours": 186
+        },
+        "none": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0,
+          "shed_hours": 0
+        },
+        "utilization": 0.75
+      },
+      {
+        "conservative": {
+          "mean_hours_late_when_late": 9.601348098218585,
+          "on_time": 0.8775173227185611,
+          "overhead_fraction_of_work": 0.0005252936302185649,
+          "shed_hours": 600
+        },
+        "jobs": 33915,
+        "light": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.00022925708961006643,
+          "shed_hours": 186
+        },
+        "none": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0,
+          "shed_hours": 0
+        },
+        "utilization": 0.8
+      },
+      {
+        "conservative": {
+          "mean_hours_late_when_late": 45.03355916180873,
+          "on_time": 0.6489491150442478,
+          "overhead_fraction_of_work": 0.0005072956862906872,
+          "shed_hours": 600
+        },
+        "jobs": 36160,
+        "light": {
+          "mean_hours_late_when_late": 1.5714285714285714,
+          "on_time": 0.9998064159292035,
+          "overhead_fraction_of_work": 0.00023529351633815173,
+          "shed_hours": 186
+        },
+        "none": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0,
+          "shed_hours": 0
+        },
+        "utilization": 0.85
+      },
+      {
+        "conservative": {
+          "mean_hours_late_when_late": 87.46263866208683,
+          "on_time": 0.5361610990675686,
+          "overhead_fraction_of_work": 0.0004960032165843826,
+          "shed_hours": 600
+        },
+        "jobs": 38287,
+        "light": {
+          "mean_hours_late_when_late": 5.83903743315508,
+          "on_time": 0.9511583566223523,
+          "overhead_fraction_of_work": 0.00024182904865860435,
+          "shed_hours": 186
+        },
+        "none": {
+          "mean_hours_late_when_late": 0.0,
+          "on_time": 1.0,
+          "overhead_fraction_of_work": 0.0,
+          "shed_hours": 0
+        },
+        "utilization": 0.9
+      }
+    ]
+  },
+  "job_vectors": [
+    {
+      "deadline": 40,
+      "finish": 27.03333333333333,
+      "met": true,
+      "overhead_hours": 0.03333333333333333,
+      "pauses": 1,
+      "segments": [
+        [
+          16.0,
+          17.0
+        ],
+        [
+          22.0,
+          27.03333333333333
+        ]
+      ],
+      "submit": 16,
+      "wall": 6
+    },
+    {
+      "deadline": 34,
+      "finish": 13.0,
+      "met": true,
+      "overhead_hours": 0.0,
+      "pauses": 0,
+      "segments": [
+        [
+          10.0,
+          13.0
+        ]
+      ],
+      "submit": 10,
+      "wall": 3
+    },
+    {
+      "deadline": 32,
+      "finish": 32.0,
+      "met": true,
+      "overhead_hours": 0.0,
+      "pauses": 0,
+      "segments": [
+        [
+          22.0,
+          32.0
+        ]
+      ],
+      "submit": 20,
+      "wall": 10
+    },
+    {
+      "deadline": 48,
+      "finish": 16.0,
+      "met": true,
+      "overhead_hours": 0.0,
+      "pauses": 0,
+      "segments": [
+        [
+          0.0,
+          16.0
+        ]
+      ],
+      "submit": 0,
+      "wall": 16
+    },
+    {
+      "deadline": 24,
+      "finish": 24.0,
+      "met": true,
+      "overhead_hours": 0.0,
+      "pauses": 0,
+      "segments": [
+        [
+          22.0,
+          24.0
+        ]
+      ],
+      "submit": 18,
+      "wall": 2
+    }
+  ],
+  "kind": "steppe-grid-flex-study",
+  "labels": {
+    "facts": "secondary reporting, sourced per fact",
+    "fleet": "SYNTHETIC batch workload on rule-based shed calendars; not grid dispatch data"
+  },
+  "rules": {
+    "conservative": {
+      "label": "November-February, 17:00-22:00",
+      "shed_hours": 600
+    },
+    "light": {
+      "label": "December-January, 18:00-21:00",
+      "shed_hours": 186
+    },
+    "none": {
+      "label": "no shedding",
+      "shed_hours": 0
+    }
+  },
+  "sha256": "8065d98b01ae875949fd6dd838f4adf115a01c1568110fae1071837c882f040e",
+  "winter_available_fraction_conservative": 0.7916666666666666
+}
