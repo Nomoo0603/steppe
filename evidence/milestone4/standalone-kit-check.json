@@ -1,0 +1,14 @@
+{
+  "extracted_standalone_kit_verification": {
+    "technical_accepted": true,
+    "unique_inputs": 100,
+    "accepted_repeated_outputs": 800,
+    "replayed_items": 100,
+    "new_model_calls_on_replay": 0,
+    "actual_provider_cost_usd": null,
+    "commercial_acceptance": null,
+    "limitations": "Output integrity and quality only; operator authorization, billing, teardown and geographic attribution require separate evidence"
+  },
+  "mac_preflight_refused_before_model_or_torch": true,
+  "no_model_or_network_used": true
+}

@@ -1,0 +1,92 @@
+{
+  "payload": {
+    "kind": "disclosure_safe_reference_extract",
+    "version": 1,
+    "parent_receipt_sha256": "6bb2308b0a3f729cbe7a2518f0c02605bcf204e42f907b3455a1c8d7cca63091",
+    "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+    "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+    "gpu": "NVIDIA RTX 2000 Ada Generation",
+    "measurements": {
+      "accepted_benchmark_outputs": 800,
+      "cleanup_verified_absent": true,
+      "completed_checkpoint_replay": {
+        "new_model_calls": 0,
+        "resumed_items": 100
+      },
+      "methods": {
+        "direct": {
+          "accepted_outputs": 400,
+          "accuracy_each_run": [
+            0.91,
+            0.91,
+            0.91,
+            0.91
+          ],
+          "cold_wrapper_seconds": 8.477373211178929,
+          "prediction_disagreement_each_run": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "repetitions": 4,
+          "unique_inputs": 100,
+          "valid_fraction_each_run": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "warm_wrapper_median_seconds": 2.205966609995812,
+          "warm_wrapper_seconds": [
+            2.2081337438430637,
+            2.2054325819481164,
+            2.205966609995812
+          ]
+        },
+        "durable_cli": {
+          "accepted_outputs": 400,
+          "accuracy_each_run": [
+            0.91,
+            0.91,
+            0.91,
+            0.91
+          ],
+          "cold_wrapper_seconds": 8.540647856891155,
+          "prediction_disagreement_each_run": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "repetitions": 4,
+          "unique_inputs": 100,
+          "valid_fraction_each_run": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "warm_wrapper_median_seconds": 2.2446003288496286,
+          "warm_wrapper_seconds": [
+            2.2446003288496286,
+            2.245529480976984,
+            2.2324168500490487
+          ]
+        }
+      },
+      "rejected_historical_outputs": 100,
+      "technical_accepted": true,
+      "unique_inputs": 100,
+      "warm_cli_overhead_fraction": 0.017513283600375962
+    },
+    "technical_accepted": true,
+    "final_itemized_billing_reconciled": false,
+    "limitations": [
+      "Extract excludes account, Pod, network, credential and billing-control identifiers",
+      "Derived view, not the original complete receipt; hashes are not remote attestation",
+      "100 unique public inputs, eight repeated invocations; no Mongolian result or production SLA"
+    ]
+  },
+  "sha256": "1378fa26aa57dcdaafe6038dddb049488510c911063acb0c35a7dc260844b141"
+}

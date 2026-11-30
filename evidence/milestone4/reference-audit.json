@@ -1,0 +1,32 @@
+{
+  "reference_commit": "cd0eb0e36cb9c931522d6b35f2c248b48b4930b7",
+  "original_receipt_file_sha256": "f6efbd7cc56b55f2206c1afd9eb1168d05624e12c7bc7c7ac4c78150bac82f9a",
+  "original_model_lock_sha256": "0ce65c88d3a5f9b73c1fc411b5b7a5dd29bf6594dda2cc722f3e02abf6ef7c5d",
+  "verification": {
+    "receipt_integrity_and_outputs_verified": true,
+    "technical_accepted": true,
+    "actual_attributable_usd": null,
+    "commercial_acceptance": null,
+    "limitations": "Recorded evidence integrity; no independent remote attestation or buyer validation"
+  },
+  "unique_inputs": 100,
+  "accepted_repeated_outputs": 800,
+  "historical_rejected_outputs": 100,
+  "median_warm_wrapper_overhead_fraction": 0.017513283600375962,
+  "completed_replay": {
+    "resumed_items": 100,
+    "new_model_calls": 0
+  },
+  "latest_billing_record_count": 1,
+  "posted_itemized_subtotal_usd": 0.08747408306226134,
+  "billing_status": "partial posted usage; not reconciled as final invoice or duration",
+  "account_credit_consumption_usd": 0.1516159926,
+  "final_actual_attributable_cost_usd": null,
+  "final_billed_duration_seconds": null,
+  "commercially_complete": false,
+  "limitations": [
+    "Small repeated public task, no production reliability or significance claim",
+    "M3 receipt remains immutable; latest billing is a separate observation",
+    "No new model execution, resource deployment or supplier/customer participation"
+  ]
+}

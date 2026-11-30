@@ -88,3 +88,16 @@ FIBO pilot requires written access to an isolated compatible host, actual quote/
 The refactored remote materializer combines individually demonstrated live steps and unit-tested streaming layout restoration; it has not been rerun on a second fresh Pod. Existing full local-model/browser inference evidence is retained rather than repeated on the8GB Mac.
 
 Final verification: fresh local clone of2c497f4 passed56 tests, all three offline evidence verifiers and lightweight worker packaging without models, credentials or network. UI production build and one read-only browser test passed; desktop/mobile results screenshots inspected. Historical full real-model browser results/PDFs remain unchanged. Latest itemized billing recheck at2026-11-30T03:20:12Z still returned no records. No new work is scheduled; this is the remaining provider-data blocker.
+
+## Milestone4 - provider/commercial preparation
+
+Exact request preserved in MILESTONE4_SPEC.md; continuation from cd0eb0e. No new spending, outreach, publication or deployment authorized.
+- Audited immutable NVIDIA receipt, model lock, handler/numerical correction, timings, rejected run and completed replay. New posted itemized billing is partial, kept separately from the frozen receipt; final cost/duration still unknown. No Pods remain at the current read-only check.
+- Prepared a small standalone operator-controlled provider kit: non-root Linux preflight, same pinned worker/workload, fixed bounded child phases, completed replay, offline verification, reviewed export and operator-owned cleanup. No external credentials/inbound service/control plane. Runtime/source paths reuse the reference; partner execution untested.
+- Updated the existing one-page FIBO proposal with real results; original pre-NVIDIA PDF archived unchanged. Created two-page engineer appendix, six-chapter five-minute offline guided demonstration/presenter notes and disclosure-safe evidence extract. No private repository access needed. PDF renders and desktop/mobile demo inspected; navigation/download/no-outbound-request browser test passed.
+- Comparative protocol separates GPU/runtime differences, geography, delivery cost, startup/transfer, replay and operator effort. No energy-price causality or remote partial-crash claim.
+- Researched three prospective discovery targets (Bespoke Labs, EliseAI, Zencastr) using primary sources; no interest/budget confirmed. Documented exact switching/disqualification criteria and a conditional$150/10k managed-validation offer, not a transaction or supported new customer-model feature.
+- Reproducible unit economics uses measured timing plus explicit price/labor/utilization assumptions. Generic API-price competition fails under modeled costs; a fee-based validation service remains an unvalidated demand hypothesis. Sources, current service availability limitations and transaction-specific legal/permission gates recorded.
+-62 unit/control/economics tests pass; one offline demonstration browser test passes. No new local model inference, Docker build, conversion, GPU job, provider deployment, contact or publication.
+
+Milestone4 is preparation-complete for owner review, not commercially complete. Next gates and exact actions: docs/milestone4/NEXT-ACTIONS.md. Require an actual authorized partner and representative buyer evidence before claiming commercial validation.

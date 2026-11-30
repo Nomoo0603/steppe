@@ -53,3 +53,17 @@ Create → compare → review → approve → actual local inference → receipt
 [NVIDIA runbook](docs/milestone3/NVIDIA-RUNBOOK.md) documents the measured prebuilt runtime, successful exact CUDA conversion, explicit numerical correction, small worker package, acceptance checks, cleanup and billing. Its consolidated converter is unit-tested and based on live successful steps; a second fresh-Pod reproduction was not purchased. External paid execution requires a new scoped authorization.
 
 Architecture: Python/SQLite authoritative planner and engine, React/Radix interface, allowlisted offline worker, versioned model/data/contract/receipt evidence. See ARCHITECTURE.md, PLANS.md, RUNBOOK.md and INTEGRATIONS.md. Synthetic planner experiments and historical local-model results remain clearly separated from real NVIDIA measurements. All proposals remain unsent/unpublished.
+
+## Milestone4 - FIBO review materials
+
+[Provider preparation and remaining gates](docs/milestone4/NEXT-ACTIONS.md), [five-minute offline guided demonstration](reports/STEPPE-FIBO-Five-Minute-Demo.html), [updated one-page FIBO brief](reports/STEPPE-FIBO-One-GPU-Pilot-Proposal.pdf), [engineer appendix](reports/STEPPE-FIBO-Technical-Appendix.pdf), [commercial analysis](docs/milestone4/COMMERCIAL-REVIEW.md) and [unsent outreach](docs/milestone4/FIBO-OUTREACH-DRAFT.md). No Mongolian host, customer or commercial validation exists yet; no new spend or outreach is authorized.
+
+```sh
+python3 scripts/audit_reference_release.py
+python3 scripts/pilot_economics.py
+python3 scripts/package_provider_kit.py --out artifacts/provider-kit-new.tar
+python3 scripts/build_provider_review_packet.py
+npm test --prefix ui -- pilot-demo.spec.js --reporter=list
+```
+
+The final command uses local HTML only; no local model or service. The review ZIP is a generated ignored local artifact; its sources/PDFs/demo are versioned. PDF/demo regeneration uses scripts/build_milestone4_materials.py with ReportLab; it does not execute any workload. No private repository access is needed to review the prepared ZIP. This is a guided recorded-artifact demo, not a video or live GPU run.

@@ -1,0 +1,17 @@
+{
+  "checked_commit": "cd0eb0e36cb9c931522d6b35f2c248b48b4930b7",
+  "tracked_files": 227,
+  "untracked_nonignored_files_scanned": 43,
+  "secret_pattern_match_paths": [],
+  "tracked_or_candidate_large_files": [],
+  "model_weight_artifacts_in_git": [],
+  "large_history_blobs": [],
+  "history_blobs_scanned": 309,
+  "history_secret_pattern_match_objects": [],
+  "remote_configured": true,
+  "limitations": [
+    "Targeted pattern scan of current candidates and reachable Git history; not a universal proof of no possible secret",
+    "Public dataset records, model hashes and derived metrics are intentionally tracked; tensor weights and environments are ignored",
+    "Ignored files and unreachable Git objects are not proposed for upload and are not scanned"
+  ]
+}

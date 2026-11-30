@@ -1,0 +1,9 @@
+{
+  "operator_authorized": false,
+  "approval_reference": "Replace with the operator's actual written approval reference; keep privately",
+  "attended_billing_limit_ack": false,
+  "max_execution_seconds": 300,
+  "all_in_supplier_usd_hour": null,
+  "authorized_execution_usd": 0,
+  "sponsored_slot_confirmed": false
+}
