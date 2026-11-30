@@ -27,3 +27,4 @@ Separate publication/report PDFs were rendered and visually inspected. The full3
 
 ## Authorized NVIDIA handoff checks
 56 dependency-free tests pass (including real saved-output reconciliation and adversarial evidence tampering/fabricated billing/false cleanup cases). Milestone2/3 and NVIDIA offline verifiers pass. The six-item Naive Bayes regression demo completes; this is not new AI/GPU evidence. UI production build passes; one read-only Playwright evidence/download/responsive test passes and both screenshots were visually inspected. Historical full real-MLX browser workflow results are preserved, not rerun on the8GB Mac. No model/Docker/GPU work ran locally for these checks. Logs: evidence/milestone3/nvidia-validation/ and nvidia-browser-tests.json.
+Fresh local clone of2c497f4 passed all56 tests, Milestone2/3/NVIDIA offline verifiers and code/data packaging without model credentials/network. Details: evidence/milestone3/nvidia-validation/fresh-checkout.json.

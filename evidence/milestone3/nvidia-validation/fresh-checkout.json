@@ -1,0 +1,59 @@
+{
+  "commit": "2c497f4c97b86b8ca757468ca2fc7c2facd51e24",
+  "fresh_checkout": true,
+  "no_model_credentials_or_network_needed": true,
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "k\ntest_expired_permit_cleanup_checks_absence (test_remote_preparation.RemotePreparationTests.test_expired_permit_cleanup_checks_absence) ... ok\ntest_independent_receipt_verifier_rejects_tampered_phase_artifact (test_remote_preparation.RemotePreparationTests.test_independent_receipt_verifier_rejects_tampered_phase_artifact) ... ok\ntest_local_export_refused_and_mismatched_files_rejected (test_remote_preparation.RemotePreparationTests.test_local_export_refused_and_mismatched_files_rejected) ... ok\ntest_quality_reconciles_and_rejects_cpu_duplicates_and_revision_drift (test_remote_preparation.RemotePreparationTests.test_quality_reconciles_and_rejects_cpu_duplicates_and_revision_drift) ... ok\ntest_zero_authorization_and_stale_or_excessive_quote_blocked (test_remote_preparation.RemotePreparationTests.test_zero_authorization_and_stale_or_excessive_quote_blocked) ... ok\ntest_ambiguous_post_not_retried (test_runpod.RunpodTests.test_ambiguous_post_not_retried) ... ok\ntest_endpoint_path_injection (test_runpod.RunpodTests.test_endpoint_path_injection) ... ok\ntest_submit_idempotence_status_cancel_reconcile (test_runpod.RunpodTests.test_submit_idempotence_status_cancel_reconcile) ... ok\ntest_tls_requires_certificate_and_hostname_validation (test_runpod.RunpodTests.test_tls_requires_certificate_and_hostname_validation) ... ok\ntest_zero_default_blocks_even_mock_submission (test_runpod.RunpodTests.test_zero_default_blocks_even_mock_submission) ... ok\ntest_missing_trusted_manifest_blocked_before_import (test_worker.WorkerTests.test_missing_trusted_manifest_blocked_before_import) ... ok\ntest_only_bounded_inputs (test_worker.WorkerTests.test_only_bounded_inputs) ... ok\ntest_source_template_hash_is_enforced (test_worker.WorkerTests.test_source_template_hash_is_enforced) ... ok\ntest_weight_integrity_and_path_traversal (test_worker.WorkerTests.test_weight_integrity_and_path_traversal) ... ok\n\n----------------------------------------------------------------------\nRan 56 tests in 0.241s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify_milestone2.py"
+      ],
+      "exit_code": 0,
+      "output": "LLM acceptance, token accounting, scenario costs, unique outputs, retry bounds and summary totals independently reconciled.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify_milestone3.py"
+      ],
+      "exit_code": 0,
+      "output": "Verified actual FP16 quality/tokens/agreement, shared manifest,338 x86 tensor shapes/tokenizer, and prepared dataset hashes. Real NVIDIA outputs, corrected runtime, checkpoints and cleanup also reconciled; final itemized billing remains explicit in receipt.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify_nvidia_experiment.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"receipt_integrity_and_outputs_verified\": true,\n  \"technical_accepted\": true,\n  \"actual_attributable_usd\": null,\n  \"commercial_acceptance\": null,\n  \"limitations\": \"Recorded evidence integrity; no independent remote attestation or buyer validation\"\n}\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/package_remote_worker.py",
+        "--out",
+        "artifacts/fresh-worker.tar"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"path\": \"/private/var/folders/7y/sz43wj3s2_58xvlmtq37cc100000gn/T/steppe-nvidia-reproduction-aadqadgn/steppe/artifacts/fresh-worker.tar\",\n  \"bytes\": 112640,\n  \"sha256\": \"9e564a8ea7b746431e3e296a027ff45f379fad137fd8d516b264cda0658fff05\",\n  \"uploaded\": false\n}\n"
+    }
+  ],
+  "not_repeated": [
+    "actual local MLX inference",
+    "fresh paid Pod",
+    "dependency installation or UI build in fresh checkout"
+  ]
+}
