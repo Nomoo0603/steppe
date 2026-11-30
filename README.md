@@ -77,4 +77,7 @@ The final command uses local HTML only; no local model or service. The reviewed 
 ```sh
 python3 scripts/audit_demo.py
 python3 scripts/site_economics.py
+python3 scripts/build_proof_page.py
 ```
+
+The shareable page is [reports/STEPPE-Proof-of-Delivery.html](reports/STEPPE-Proof-of-Delivery.html). It opens offline and runs a live audit of the real outputs in the browser. Talk track: [PITCH.md](docs/milestone5/PITCH.md).
