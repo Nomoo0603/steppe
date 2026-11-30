@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     'worker/handler.py', 'worker/batch_cli.py', 'worker/pod_benchmark.py',
+    'worker/safe_attention.py', 'worker/source-tokenizer-config.json',
     'worker/materialize_shared.py', 'worker/requirements-convert.txt', 'worker/requirements-pod.txt',
     'data/shared-model-lock.json', 'data/banking77-evaluation.json', 'data/llm-lock.json',
     'evidence/milestone3/local-fp16.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md',

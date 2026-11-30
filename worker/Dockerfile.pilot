@@ -2,4 +2,5 @@
 # After private upload, use the registry digest in the approved experiment permit.
 FROM steppe-worker:cuda-m3
 COPY worker/handler.py worker/batch_cli.py /app/
+COPY worker/safe_attention.py worker/source-tokenizer-config.json /app/
 COPY --from=weights / /models/steppe-fp16/

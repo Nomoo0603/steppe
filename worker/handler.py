@@ -6,6 +6,7 @@ from pathlib import Path
 MODEL_ID='mlx-community/Qwen2.5-1.5B-Instruct-4bit'
 # Exact trusted manifest is baked into the image, independent of mounted weights.
 LOCK_PATH=Path(__file__).with_name('shared-model-lock.json')
+SOURCE_TOKENIZER_PATH=Path(__file__).with_name('source-tokenizer-config.json')
 MODEL=None;TOKENIZER=None;MANIFEST=None;RUNTIME={};LOAD_LOCK=threading.Lock()
 
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
@@ -30,23 +31,35 @@ def verify_files(directory,manifest):
    for block in iter(lambda:stream.read(1024*1024),b''):value.update(block)
   if value.hexdigest()!=expected:raise ValueError('Model/tokenizer artifact integrity failure')
 
+def trusted_chat_template(manifest):
+ data=SOURCE_TOKENIZER_PATH.read_bytes()
+ if len(data)>100000 or hashlib.sha256(data).hexdigest()!=manifest['source_files']['tokenizer_config.json']:raise ValueError('Source tokenizer configuration hash mismatch')
+ template=json.loads(data).get('chat_template')
+ if not isinstance(template,str) or not template:raise ValueError('Pinned chat template required')
+ return template
+
 def initialize():
  global MODEL,TOKENIZER,MANIFEST,RUNTIME
  if MODEL is not None:return
  with LOAD_LOCK:
   if MODEL is not None:return
-  begin=time.perf_counter();manifest=load_manifest();directory=os.environ.get('STEPPE_MODEL_DIR','/models/steppe-fp16');verify_files(directory,manifest)
+  begin=time.perf_counter();manifest=load_manifest();directory=os.environ.get('STEPPE_MODEL_DIR','/models/steppe-fp16');verify_files(directory,manifest);template=trusted_chat_template(manifest)
   verified=time.perf_counter()
   import torch
   from transformers import AutoModelForCausalLM,AutoTokenizer
+  from transformers.models.qwen2 import modeling_qwen2
+  from safe_attention import eager_fp32_scores
+  modeling_qwen2.eager_attention_forward=eager_fp32_scores
   imported=time.perf_counter();cuda=torch.cuda.is_available()
   # CPU fallback is for compatibility testing only and preserves declared FP16.
   if not cuda and os.environ.get('STEPPE_ALLOW_CPU')!='1':raise RuntimeError('NVIDIA CUDA unavailable; worker refuses CPU substitution')
   TOKENIZER=AutoTokenizer.from_pretrained(directory,local_files_only=True,trust_remote_code=False,padding_side='left',extra_special_tokens={})
+  if TOKENIZER.chat_template is not None and TOKENIZER.chat_template!=template:raise ValueError('Unpinned chat template differs from source')
+  TOKENIZER.chat_template=template
   TOKENIZER.pad_token=TOKENIZER.eos_token
   MODEL=AutoModelForCausalLM.from_pretrained(directory,local_files_only=True,trust_remote_code=False,torch_dtype=torch.float16,attn_implementation='eager').to('cuda' if cuda else 'cpu').eval()
   if cuda:torch.cuda.synchronize()
-  MANIFEST=manifest;RUNTIME={'initialization_seconds':time.perf_counter()-begin,'integrity_check_seconds':verified-begin,'runtime_import_seconds':imported-verified,'model_load_seconds':time.perf_counter()-imported,'device':'cuda' if cuda else 'cpu','torch':torch.__version__,'cuda_runtime':torch.version.cuda,'gpu':torch.cuda.get_device_name(0) if cuda else None,'precision':'float16','artifact_hash':manifest['artifact_hash']}
+  MANIFEST=manifest;RUNTIME={'initialization_seconds':time.perf_counter()-begin,'integrity_check_seconds':verified-begin,'runtime_import_seconds':imported-verified,'model_load_seconds':time.perf_counter()-imported,'device':'cuda' if cuda else 'cpu','torch':torch.__version__,'cuda_runtime':torch.version.cuda,'gpu':torch.cuda.get_device_name(0) if cuda else None,'precision':str(MODEL.dtype).replace('torch.',''),'artifact_hash':manifest['artifact_hash'],'attention':'eager_fp32_scores_v1','attention_score_dtype':'float32','chat_template_sha256':hashlib.sha256(template.encode()).hexdigest()}
 
 def infer(items,batch_size=8):
  for item in items:validate(item)

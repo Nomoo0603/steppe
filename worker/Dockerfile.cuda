@@ -5,6 +5,7 @@ WORKDIR /app
 COPY worker/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 COPY worker/handler.py worker/check_compatibility.py worker/batch_cli.py /app/
+COPY worker/safe_attention.py worker/source-tokenizer-config.json /app/
 COPY data/shared-model-lock.json /app/shared-model-lock.json
 USER worker
 ENV STEPPE_MODEL_DIR=/models/steppe-fp16 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
