@@ -17,8 +17,8 @@
       "value": 1.75
     },
     "installed_gw": {
-      "label": "reported approximate national installed generating capacity",
-      "value": 1.6
+      "label": "reported national installed capacity, September 2026 (data/mongolia-grid-facts.json)",
+      "value": 1.836
     },
     "life_years": {
       "label": "assumption: depreciation life",
@@ -141,7 +141,7 @@
     "implied_capex_to_financing_headline": 10.720496894409939,
     "implied_capex_usd": 21440993788.819878,
     "label": "Upper-bound illustration if every announced MW hosted B300-class accelerators at the assumed kW and PUE. MoUs are non-binding and may include other loads.",
-    "share_of_installed_capacity": 0.539375
+    "share_of_installed_capacity": 0.47004357298474947
   },
   "sensitivity": [
     {
@@ -469,7 +469,7 @@
       "wacc_that_erases_advantage": 0.12801267905288344
     }
   ],
-  "sha256": "35aaaa45d5d59ba314909ff57c55c180598c5a3ccce1580a7c489ff513c27408",
+  "sha256": "9fece06e9cea905a3261819de569080b0bc308eff541b4c292369bebe4c80809",
   "transfer_check": {
     "assumed_response_bytes_with_id": 96,
     "label": "Payload from the saved Banking77 inputs; GPU time from the saved RTX 2000 Ada measurement extrapolated linearly (not measured at this scale). Batch classification is compute-bound, not link-bound; interactive or long-context work is different.",

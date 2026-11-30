@@ -1,0 +1,16 @@
+{
+  "retrieved": "2026-11-30",
+  "method": "Secondary reporting from web search summaries; full pages were not reachable from the build environment. Verify against the original pages or Ministry of Energy / National Dispatching Center data before external use.",
+  "facts": {
+    "installed_capacity_mw": {"value": 1836, "label": "National installed electrical capacity, September 2026, including 150 MW battery storage", "source": "https://www.montsame.mn/en/read/410280"},
+    "peak_2025_26_mw": {"value": 1803, "label": "Winter 2025-26 maximum load; system ran at maximum installed capacity with no reserve, and unexpected accidents caused a 227 MW deficit", "source": "https://www.great-fortune.org/en/news/20/"},
+    "deficit_2025_26_mw": {"value": 227, "label": "Winter 2025-26 deficit after unexpected accidents", "source": "https://www.great-fortune.org/en/news/20/"},
+    "projected_peak_2026_27_mw": {"value": 1956, "label": "Projected winter 2026-27 peak; shortfall covered by imports including up to 80 MW from China", "source": "https://www.montsame.mn/en/read/410280"},
+    "projected_shortfall_2026_27_mw": {"value": 150, "label": "Minister of Energy: realistic risk of a 150 MW shortfall in winter 2026-27", "source": "https://www.great-fortune.org/en/news/20/"},
+    "import_share": {"value": 0.2, "label": "Imports meet over 20% of demand; more than 400 MW of demand reported unmet", "source": "https://www.worldenergy.org/assets/downloads/Asia_Trilemma_MONGOLIA_Profile_Template.pdf"},
+    "announced_datacentre_mw": {"value": 863, "label": "Ten non-binding MoUs signed 25 August 2026", "source": "https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push"},
+    "tpp5_mw": {"value": 300, "label": "Ulaanbaatar Thermal Power Plant No. 5, 2 x 150 MW, listed for 2028-2029", "source": "https://www.gtai.de/de/trade/mongolei/branchen/energie-2036506"},
+    "renewable_curtailment": {"value": true, "label": "The National Dispatching Center began curtailing wind and solar plants for grid stability and put new solar and wind projects on hold until grid capacity increases (2022 report; current figures not found)", "source": "https://documents1.worldbank.org/curated/en/099062123053511517/pdf/P1781900f268cc010b6590592148fee6a1.pdf"},
+    "duke_us_headroom_gw_at_half_percent": {"value": 98, "label": "US: about 98 GW of new flexible load integrable at 0.5% annual curtailment, about 177 curtailment hours per year, average event about 2 hours (Norris et al., February 2025)", "source": "https://nicholasinstitute.duke.edu/publications/rethinking-load-growth"}
+  }
+}

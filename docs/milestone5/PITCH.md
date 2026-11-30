@@ -6,11 +6,13 @@ The page to show is `reports/STEPPE-Proof-of-Delivery.html`. It opens offline in
 
 ## The 60-second version
 
-> Mongolia just signed MoUs for 863 megawatts of data centres, about half the country's power capacity, and the pitch is cheap electricity. I ran the numbers. Cheap power is worth about three to six points of GPU utilization, which is a few percent of what a GPU-hour costs. The cost is decided by whether the GPUs stay busy and how cheaply the site can borrow. Both depend on whether international buyers and lenders trust a datacenter they have never heard of.
+> Mongolia signed MoUs for 863 megawatts of data centres. Our winter peak already exceeds what the country has installed, and imports fill the gap, so 863 MW of ordinary data centres would mean more blackouts in Ulaanbaatar in January. The pitch is cheap power, but power is not what Mongolia lacks most. It lacks power at 7 p.m. in winter.
 >
-> So I built the trust part. This page audits real outputs from an NVIDIA GPU against an Apple M2, live in your browser. The provider commits to every answer before it knows which ones will be checked, so it cannot cheat on the sample. Our own first GPU run had a silent numerical fault, and the audit rejects it. For a million-item job, checking 0.1% of the work catches a 0.5% fault rate 99% of the time.
+> So build compute that steps aside. Batch AI work, such as evaluations, classification and data processing, can pause at a checkpoint for the evening peak and catch up overnight. I simulated a year: a fleet sold at 70% of capacity can shut down every winter evening, 600 hours a year, and still deliver every 24-hour job on time.
 >
-> The next step is one GPU at a Mongolian site, run by the operator's own engineer, to issue the first Verified Compute Certificate from Mongolia.
+> Buyers will only accept paused, faraway compute if they can check it. So the same system audits every batch: the provider commits to every answer before it knows which will be checked. This page runs that audit live on our real NVIDIA results. Our own first GPU run had a silent fault, and the audit rejects it.
+>
+> Next: one GPU at a Mongolian site, and one year of hourly grid data, to say exactly how many megawatts of this Mongolia can host.
 
 ## Who to show it to, in order
 
@@ -18,8 +20,9 @@ The page to show is `reports/STEPPE-Proof-of-Delivery.html`. It opens offline in
 | --- | --- | --- | --- |
 | 1 | One trusted infra engineer or professor | 20 minutes of hard critique | Find the weak spot before a decision-maker does |
 | 2 | A technical owner at FIBO Cloud or the National Data Center | One compatible GPU slot for about 45 minutes, run by their engineer | Certificate 001 turns the page from preparation into evidence |
-| 3 | The MoU programme team, digital ministry or a lender advisor | A conversation about "certify before you finance" | Strongest after Certificate 001 exists |
-| 4 | Batch and evaluation buyers | A paid pilot with refund-on-audit-failure | Needs certified Mongolian supply to sell |
+| 3 | National Dispatching Center or Ministry of Energy | One year of hourly load and capacity data | Turns "compute that steps aside" into a megawatt number for Mongolia |
+| 4 | The MoU programme team, digital ministry or a lender advisor | A conversation about "certify before you finance" and flexible interconnection | Strongest after Certificate 001 exists |
+| 5 | Batch and evaluation buyers | A paid pilot with refund-on-audit-failure | Needs certified Mongolian supply to sell |
 
 ## Objections, with honest answers
 
@@ -30,6 +33,8 @@ The page to show is `reports/STEPPE-Proof-of-Delivery.html`. It opens offline in
 | "Your economics are assumptions." | "Every input is labelled, and the conclusion holds across 36 scenarios. Give me your real capex, power and financing numbers and I will rerun it in front of you." |
 | "Cheap power is still an advantage." | "It is, and the model counts it. It is just smaller than the utilization and financing gaps a new site faces. The lever Mongolia can actually move is trust." |
 | "Why would an operator help you?" | "It costs them one GPU for 45 minutes, with no admin access or inbound ports. In return they get the first independent evidence that their capacity delivers to international standards." |
+| "Mongolia doesn't have the electricity." | "Correct for always-on data centres: the winter peak already exceeds installed capacity. Batch compute that pauses for the peak adds nothing to it. At 70% utilization a fleet can shut down every winter evening and keep 24-hour deadlines." |
+| "Pausing GPUs wastes expensive hardware." | "Only if the fleet is full. Below about 75% utilization the work shifts to other hours, and checkpoint reloads cost 0.05% of it. Above that, winter is the limit, so sell less in winter." |
 | "Who pays?" | "Not proven yet. The hypotheses are lenders and MoU partners paying for site certification, and buyers paying for audited delivery. The kill criteria are in STRATEGY.md." |
 
 ## Drafts to adapt (unsent)

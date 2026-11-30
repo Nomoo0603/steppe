@@ -9,7 +9,7 @@
   --bg: #f2f4ec; --surface: #fbfcf7; --ink: #17281e; --muted: #55665a; --line: #cfd8ca; --soft: #e6ece0;
   --brand: #1c4936; --band: #18291f; --band-ink: #eef2e8; --band-muted: #a9bcae;
   --sky: #2b5ca6; --sky-soft: #dde7f5;
-  --pass: #1d7a4c; --pass-soft: #d6eddf; --fail: #b3392a; --fail-soft: #f6dcd6; --warn: #9a640f;
+  --pass: #1d7a4c; --pass-soft: #d6eddf; --fail: #b3392a; --fail-soft: #f6dcd6; --warn: #9a640f; --warn-soft: #f4e6cc;
   --console: #121d17; --console-2: #1a2a21; --console-ink: #e4ece2; --console-muted: #93a898; --console-line: #2c3f33;
   --display: "Unbounded", "Arial Black", system-ui, sans-serif;
   --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -19,14 +19,14 @@
   --bg: #0e1612; --surface: #141f19; --ink: #e3eae0; --muted: #98a99c; --line: #2a3a30; --soft: #1a2820;
   --brand: #84c9a3; --band: #0a110d; --band-ink: #e3eae0; --band-muted: #8ea395;
   --sky: #8fb6f2; --sky-soft: #1c2b42;
-  --pass: #63c493; --pass-soft: #163325; --fail: #f08672; --fail-soft: #3a1c17; --warn: #e2b45e;
+  --pass: #63c493; --pass-soft: #163325; --fail: #f08672; --fail-soft: #3a1c17; --warn: #e2b45e; --warn-soft: #3a2d14;
   --console: #08100c; --console-2: #111c16; --console-ink: #e4ece2; --console-muted: #8ea395; --console-line: #24352b;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #0e1612; --surface: #141f19; --ink: #e3eae0; --muted: #98a99c; --line: #2a3a30; --soft: #1a2820;
   --brand: #84c9a3; --band: #0a110d; --band-ink: #e3eae0; --band-muted: #8ea395;
   --sky: #8fb6f2; --sky-soft: #1c2b42;
-  --pass: #63c493; --pass-soft: #163325; --fail: #f08672; --fail-soft: #3a1c17; --warn: #e2b45e;
+  --pass: #63c493; --pass-soft: #163325; --fail: #f08672; --fail-soft: #3a1c17; --warn: #e2b45e; --warn-soft: #3a2d14;
   --console: #08100c; --console-2: #111c16; --console-ink: #e4ece2; --console-muted: #8ea395; --console-line: #24352b;
   color-scheme: dark; }
 
@@ -53,7 +53,7 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(-
 .wordmark span { color: var(--brand); }
 .band .bar small { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--band-muted); }
 .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.4rem; }
-.hero h1 { font: 700 clamp(1.9rem, 5.2vw, 3.7rem)/1.08 var(--display); letter-spacing: -0.025em; max-width: 19ch; }
+.hero h1 { font: 700 clamp(1.8rem, 4.8vw, 3.4rem)/1.08 var(--display); letter-spacing: -0.025em; max-width: 22ch; }
 .hero h1 em { font-style: normal; color: var(--sky); }
 .hero .lede { font-size: clamp(1.05rem, 1.7vw, 1.22rem); color: var(--band-ink); opacity: 0.88; max-width: 60ch; }
 .hero .mn { font: 500 0.95rem/1.4 var(--text); color: var(--band-muted); }
@@ -156,6 +156,38 @@ button:disabled { opacity: 0.5; cursor: progress; }
 .fact b { font: 700 1.35rem/1.15 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .fact p { font-size: 0.92rem; color: var(--muted); }
 
+/* Power */
+.gridfacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.6rem; margin-bottom: 2.2rem; }
+@media (max-width: 860px) { .gridfacts { grid-template-columns: minmax(0, 1fr); } }
+.gridfacts .fact a { font-size: 0.78rem; }
+.flex-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.6rem; }
+@media (max-width: 860px) { .flex-panel { grid-template-columns: minmax(0, 1fr); } }
+.flex-panel .range label { color: var(--muted); }
+.flex-panel .range output { color: var(--ink); }
+.flex-controls { display: grid; gap: 1rem; align-content: start; }
+.flex-view { display: grid; gap: 0.6rem; min-width: 0; align-content: start; }
+.timeline { position: relative; height: 5.6rem; background: var(--soft); border-radius: 6px; overflow: hidden; }
+.tl-shed { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--fail) 16%, transparent); border-inline: 1px dashed color-mix(in srgb, var(--fail) 60%, transparent); }
+.tl-shed span { position: absolute; top: 0.35rem; left: 0.35rem; font: 500 0.66rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fail); white-space: nowrap; }
+.tl-seg { position: absolute; top: 2.3rem; height: 1.5rem; background: var(--brand); border-radius: 3px; transition: left 0.25s, width 0.25s; }
+.tl-mark { position: absolute; top: 1.6rem; bottom: 0.4rem; width: 0; border-left: 2px solid var(--sky); }
+.tl-mark.deadline { border-left: 2px dashed var(--ink); }
+.tl-mark.late { border-left-color: var(--fail); }
+.tl-dot { position: absolute; top: 2.6rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; transform: translateX(-50%); background: var(--pass); border: 2px solid var(--surface); }
+.tl-dot.late { background: var(--fail); }
+.fleet { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; font-variant-numeric: tabular-nums; }
+.fleet th, .fleet td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); text-align: left; }
+.fleet th { font: 500 0.7rem/1.35 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.fleet td.c { font-family: var(--mono); }
+.fleet td.good { background: var(--pass-soft); color: var(--pass); }
+.fleet td.mid { background: var(--warn-soft); color: var(--warn); }
+.fleet td.bad { background: var(--fail-soft); color: var(--fail); }
+.power-sub { margin: 2.4rem 0 1rem; display: grid; gap: 0.5rem; max-width: 70ch; }
+.table-plain { overflow-x: auto; }
+.reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin-top: 1.4rem; }
+@media (max-width: 760px) { .reading { grid-template-columns: minmax(0, 1fr); } }
+.reading p { font-size: 0.95rem; }
+
 /* Ledger */
 .ledger { list-style: none; margin: 0; padding: 0; display: grid; }
 .ledger li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.4rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
@@ -180,11 +212,13 @@ button:disabled { opacity: 0.5; cursor: progress; }
 .cert.pending .kv dd { color: var(--muted); }
 
 /* Offer */
-.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-@media (max-width: 900px) { .offers { grid-template-columns: minmax(0, 1fr); } }
+.offers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+@media (max-width: 1000px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .offers { grid-template-columns: minmax(0, 1fr); } }
 .offer { display: grid; gap: 0.8rem; align-content: start; padding-top: 1rem; border-top: 3px solid var(--brand); }
 .offer:nth-child(2) { border-top-color: var(--sky); }
-.offer:nth-child(3) { border-top-color: var(--ink); }
+.offer:nth-child(3) { border-top-color: var(--warn); }
+.offer:nth-child(4) { border-top-color: var(--ink); }
 .offer .who { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .offer h3 { font: 700 1.2rem/1.25 var(--display); letter-spacing: -0.015em; }
 .offer ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.93rem; }
@@ -206,8 +240,8 @@ footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem;
     <div class="bar"><div class="wordmark">steppe<span>.</span></div><small>Proof of delivery for Mongolian compute · private preview</small></div>
     <div class="hero">
       <p class="eyebrow" style="color:var(--band-muted)">Export intelligence, not electricity</p>
-      <h1>Mongolia is selling kilowatt-hours. Buyers pay for <em>GPU-hours they can trust.</em></h1>
-      <p class="lede">STEPPE turns a new datacenter's output into work an international buyer can check, accept and pay for. The audit below runs in your browser on real outputs from an NVIDIA GPU and an Apple M2.</p>
+      <h1>Mongolia can't power 863 MW of ordinary datacenters. It can power <em>compute that steps aside.</em></h1>
+      <p class="lede">Winter evening demand already exceeds the country's generating capacity. Batch AI work that pauses for the peak, resumes from a checkpoint and proves its results adds nothing to that peak. STEPPE is the delivery layer that makes that work sellable abroad. Everything below runs in your browser on real evidence.</p>
       <p class="mn" lang="mn">Цахилгаан биш, оюун ухаан экспортлоё.</p>
     </div>
     <div class="figures" id="figures"></div>
@@ -215,6 +249,45 @@ footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem;
 </div>
 
 <main>
+  <section id="power">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Can Mongolia power it?</p>
+        <h2>Not as ordinary datacenters. As compute that steps aside, yes.</h2>
+        <p class="muted">An always-on datacenter adds its full load to the winter evening peak, exactly when the grid is already short. A batch fleet that pauses for those hours adds nothing to the peak and catches up overnight. The question is whether buyers still get their work on time.</p>
+      </div>
+      <div class="gridfacts" id="gridfacts"></div>
+      <div class="flex-panel">
+        <div class="flex-controls">
+          <div class="presets" role="group" aria-label="Season">
+            <button class="chip" id="season-winter" aria-pressed="true">Winter evening peak</button>
+            <button class="chip" id="season-summer" aria-pressed="false">Summer</button>
+          </div>
+          <div class="range"><label for="f-submit">Job submitted at <output id="f-submit-o"></output></label><input type="range" id="f-submit" min="12" max="23" step="1" value="16"></div>
+          <div class="range"><label for="f-len">Work needed <output id="f-len-o"></output></label><input type="range" id="f-len" min="1" max="16" step="1" value="6"></div>
+          <div class="presets" role="group" aria-label="Deadline">
+            <button class="chip" id="dl-12" aria-pressed="false">12 h deadline</button>
+            <button class="chip" id="dl-24" aria-pressed="true">24 h deadline</button>
+            <button class="chip" id="dl-36" aria-pressed="false">36 h deadline</button>
+          </div>
+          <p class="muted" style="font-size:0.85rem">Peak window: 17:00 to 22:00 local time, a rule standing in for the grid operator's real peak-risk hours. Each resume reloads the model from its checkpoint (2 minutes assumed).</p>
+        </div>
+        <div class="flex-view">
+          <div class="timeline" id="timeline" aria-label="48-hour timeline of one batch job"></div>
+          <div class="axis" id="tl-axis"></div>
+          <div class="keyrow"><span><i style="background:var(--brand)"></i>GPU running</span><span><i style="background:color-mix(in srgb, var(--fail) 30%, transparent)"></i>peak window, compute off</span><span><i style="background:var(--sky)"></i>submitted</span><span><i style="border:1px dashed var(--ink)"></i>deadline</span></div>
+          <p class="answer" id="f-answer" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="power-sub">
+        <h3>A whole year, a whole fleet</h3>
+        <p class="muted" id="fleet-caption"></p>
+      </div>
+      <div class="table-plain"><table class="fleet" id="fleet"></table></div>
+      <div class="reading" id="fleet-reading"></div>
+    </div>
+  </section>
+
   <section id="audit">
     <div class="wrap">
       <div class="section-head">
@@ -321,10 +394,11 @@ footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem;
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Pilots</p>
-        <h2>Three ways to use it, starting with one GPU.</h2>
+        <h2>Four ways to use it, starting with one GPU.</h2>
       </div>
       <div class="offers">
         <article class="offer"><p class="who">Mongolian operators</p><h3>Certify one GPU</h3><ul><li>Your engineer runs the reviewed kit in about 45 minutes</li><li>No administrator access, inbound ports or customer data</li><li>You receive the full result, including an unfavourable one</li></ul><p class="terms">Founding pilot proposed at no fee, in exchange for consent to publish the certificate.</p></article>
+        <article class="offer"><p class="who">Grid operator, energy ministry</p><h3>Size flexible compute to the grid</h3><ul><li>Share one year of hourly load and available capacity</li><li>Receive how many MW of compute fit at 0.5%, 1% and 2% curtailment</li><li>STEPPE fleets honour your peak signal, with evidence</li></ul><p class="terms">Method built and tested. The Mongolian answer needs your data.</p></article>
         <article class="offer"><p class="who">MoU partners, lenders, development banks</p><h3>Certify before you finance</h3><ul><li>The same audit applied at site acceptance</li><li>Utilization risk is priced on delivered, checked work</li><li>Repeatable on every expansion phase</li></ul><p class="terms">Fixed fee per site, quoted after scoping.</p></article>
         <article class="offer"><p class="who">International batch buyers</p><h3>Pay for accepted work</h3><ul><li>Answers committed before the audit sample exists</li><li>A mismatch above the contract allowance means no charge</li><li>Delay-tolerant batches: evaluation, classification, extraction</li></ul><p class="terms">Public or non-sensitive data only at this stage.</p></article>
       </div>
@@ -346,7 +420,7 @@ footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem;
   <div class="wrap">
     <div class="cols">
       <div><b>Data and model</b><ul><li><a href="https://huggingface.co/datasets/PolyAI/banking77">Banking77</a>, PolyAI, CC-BY-4.0</li><li><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5-1.5B-Instruct</a>, Apache-2.0</li><li>Evidence hashes: <span class="mono" id="foot-hashes"></span></li></ul></div>
-      <div><b>Mongolia context (secondary reporting)</b><ul><li><a href="https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push">Capital Markets Mongolia</a></li><li><a href="https://www.euronews.com/2026/08/25/mongolia-positions-itself-as-asias-next-data-centre-hub">Euronews, 25 Aug 2026</a></li><li><a href="https://www.worldenergy.org/assets/downloads/Asia_Trilemma_MONGOLIA_Profile_Template.pdf">World Energy Council profile</a></li></ul></div>
+      <div><b>Mongolia context (secondary reporting)</b><ul><li><a href="https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push">Capital Markets Mongolia</a></li><li><a href="https://www.euronews.com/2026/08/25/mongolia-positions-itself-as-asias-next-data-centre-hub">Euronews, 25 Aug 2026</a></li><li><a href="https://www.worldenergy.org/assets/downloads/Asia_Trilemma_MONGOLIA_Profile_Template.pdf">World Energy Council profile</a></li><li><a href="https://www.montsame.mn/en/read/410280">Montsame, Sept 2026</a> and <a href="https://www.great-fortune.org/en/news/20/">Great Fortune</a> (capacity, peaks)</li><li><a href="https://documents1.worldbank.org/curated/en/099062123053511517/pdf/P1781900f268cc010b6590592148fee6a1.pdf">World Bank, 2022</a> (renewable curtailment)</li><li><a href="https://nicholasinstitute.duke.edu/publications/rethinking-load-growth">Duke Nicholas Institute, 2025</a> (flexible load headroom)</li></ul></div>
       <div><b>Related verification work</b><ul><li><a href="https://arxiv.org/abs/2501.16007">TOPLOC</a> (activation hashing)</li><li><a href="https://arxiv.org/abs/2502.19405">Verde</a> (refereed delegation)</li></ul></div>
     </div>
     <p style="margin-top:1.5rem">Private preview, 30 November 2026. Generated from the STEPPE repository by scripts/build_proof_page.py. No customer, partner or Mongolian operator has participated yet.</p>
@@ -518,11 +592,79 @@ async function selfCheck() {
   const rootOf = async key => hex((await levels(items.map((it, i) => ({ id: it.id, input_sha256: inputHashes[i], output: it[key] })))).pop()[0]);
   const v = D.vector;
   const ok = (await rootOf('nvidia')) === D.roots.nvidia && (await rootOf('fp16')) === D.roots.fp16 &&
-    (await sampleIndices(v.contract_hash, v.root, v.nonce, v.n, v.k)).join() === v.indices.join();
+    (await sampleIndices(v.contract_hash, v.root, v.nonce, v.n, v.k)).join() === v.indices.join() &&
+    D.grid.job_vectors.every(j => { const r = runJob(j.wall, j.submit, j.deadline - j.submit, cycle(true)); return Math.abs(r.finish - j.finish) < 1e-9 && r.pauses === j.pauses; });
   const el = $('selfcheck');
   el.className = 'selfcheck ' + (ok ? 'ok' : 'bad');
-  el.textContent = ok ? 'Browser code reproduces the Python Merkle roots and sampler exactly' : 'Browser code does not match the Python reference; do not rely on this page';
+  el.textContent = ok ? 'Browser code reproduces the Python Merkle roots, sampler and scheduler exactly' : 'Browser code does not match the Python reference; do not rely on this page';
   return ok;
+}
+
+/* Grid-interactive schedule: same algorithm as steppe/gridflex.run_job. */
+function runJob(wall, submit, deadline, available, overhead = 2 / 60) {
+  let t = submit, remaining = wall, pauses = 0, wasRunning = null; const segs = [];
+  while (remaining > 1e-12) {
+    if (t > submit + 24 * 400) throw new Error('Job cannot finish within the calendar horizon');
+    const hour = Math.floor(t), end = hour + 1;
+    if (available[hour % available.length]) {
+      if (wasRunning === false) { pauses++; remaining += overhead; }
+      const step = Math.min(remaining, end - t);
+      if (segs.length && Math.abs(segs[segs.length - 1][1] - t) < 1e-9) segs[segs.length - 1][1] = t + step; else segs.push([t, t + step]);
+      remaining -= step; t += step; wasRunning = true;
+    } else { if (wasRunning) wasRunning = false; t = end; }
+  }
+  return { finish: t, deadline: submit + deadline, met: t <= submit + deadline + 1e-9, pauses, segments: segs };
+}
+const cycle = winter => Array.from({ length: 24 * 30 }, (_, h) => !(winter && 17 <= h % 24 && h % 24 < 22));
+function clock(h) {
+  const total = Math.round(h * 60), hh = Math.floor(total / 60) % 24, mm = total % 60, day = Math.floor(total / 1440);
+  return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + (day === 1 ? ' next day' : day > 1 ? ' on day ' + (day + 1) : '');
+}
+const span = h => { const m = Math.round(h * 60); return (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + (m % 60 ? (m % 60) + ' min' : '').trim(); };
+let winterSeason = true, deadlineHours = 24;
+function timeline() {
+  const W0 = 12, SPAN = 48, x = h => Math.max(0, Math.min(100, 100 * (h - W0) / SPAN));
+  const submit = +$('f-submit').value, len = +$('f-len').value;
+  $('f-submit-o').textContent = clock(submit); $('f-len-o').textContent = len + ' h of GPU time';
+  const job = runJob(len, submit, deadlineHours, cycle(winterSeason));
+  let html = '';
+  if (winterSeason) for (const s of [17, 41]) html += '<div class="tl-shed" style="left:' + x(s) + '%;width:' + (x(s + 5) - x(s)) + '%"><span>peak · off</span></div>';
+  for (const [a, b] of job.segments) html += '<div class="tl-seg" style="left:' + x(a) + '%;width:' + Math.max(0.3, x(b) - x(a)) + '%"></div>';
+  html += '<div class="tl-mark" style="left:' + x(submit) + '%"></div>';
+  html += '<div class="tl-mark deadline' + (job.met ? '' : ' late') + '" style="left:' + x(job.deadline) + '%"></div>';
+  html += '<div class="tl-dot' + (job.met ? '' : ' late') + '" style="left:' + x(job.finish) + '%"></div>';
+  $('timeline').innerHTML = html;
+  $('tl-axis').innerHTML = [12, 18, 24, 30, 36, 42, 48, 54, 60].map(h => '<span style="left:' + x(h) + '%">' + String(h % 24).padStart(2, '0') + ':00</span>').join('');
+  const gap = job.segments.length > 1 ? 'Paused at ' + clock(job.segments[0][1]) + ' for the peak and resumed at ' + clock(job.segments[1][0]) + ' from its checkpoint. ' : '';
+  const slack = job.deadline - job.finish;
+  $('f-answer').innerHTML = gap + 'Finished at <b>' + clock(job.finish) + '</b>, ' + (job.met ? (Math.round(slack * 60) === 0 ? '<b>exactly at</b> its ' + deadlineHours + '-hour deadline.' : '<b>' + span(slack) + ' before</b> its ' + deadlineHours + '-hour deadline.') : '<b>' + span(-slack) + ' after</b> its ' + deadlineHours + '-hour deadline. The planner would refuse this contract or price a firm slot.');
+}
+function setChoice(ids, active) { ids.forEach(id => $(id).setAttribute('aria-pressed', String(id === active))); }
+$('season-winter').addEventListener('click', () => { winterSeason = true; setChoice(['season-winter', 'season-summer'], 'season-winter'); timeline(); });
+$('season-summer').addEventListener('click', () => { winterSeason = false; setChoice(['season-winter', 'season-summer'], 'season-summer'); timeline(); });
+[12, 24, 36].forEach(d => $('dl-' + d).addEventListener('click', () => { deadlineHours = d; setChoice(['dl-12', 'dl-24', 'dl-36'], 'dl-' + d); timeline(); }));
+['f-submit', 'f-len'].forEach(id => $(id).addEventListener('input', timeline));
+function renderPower() {
+  const G = D.grid, F = G.facts, d = G.derived, n = v => Math.round(v).toLocaleString('en-US');
+  $('gridfacts').innerHTML = [
+    [n(F.projected_peak_2026_27_mw.value) + ' MW', 'projected winter peak for 2026–27, ' + n(d.projected_peak_minus_installed_mw) + ' MW above the ' + n(F.installed_capacity_mw.value) + ' MW installed. Imports fill the gap.', F.projected_peak_2026_27_mw.source, 'Montsame'],
+    [n(F.peak_2025_26_mw.value) + ' MW', 'last winter\'s peak, with no reserve left and a ' + n(F.deficit_2025_26_mw.value) + ' MW deficit after plant accidents. Demand grew ' + n(d.peak_growth_one_winter_mw) + ' MW in one winter.', F.peak_2025_26_mw.source, 'Great Fortune'],
+    [pct(d.announced_share_of_installed, 0), 'of installed capacity is what the 863 MW of data-centre MoUs would add, if built as ordinary always-on load.', F.announced_datacentre_mw.source, 'Capital Markets Mongolia'],
+    ['> ' + pct(F.import_share.value, 0), 'of demand is met by imports from Russia and China, with more than 400 MW of demand reported unmet.', F.import_share.source, 'World Energy Council'],
+    [n(F.tpp5_mw.value) + ' MW', 'from Thermal Power Plant No. 5, listed for 2028–29. That is ' + pct(d.tpp5_share_of_announced, 0) + ' of the announced data-centre load, and household growth needs it first.', F.tpp5_mw.source, 'GTAI'],
+    ['Curtailed', 'wind and solar: the grid operator has cut renewable output it could not absorb and paused new projects. Flexible load can use that energy.', F.renewable_curtailment.source, 'World Bank, 2022'],
+  ].map(([b, p, href, who]) => '<div class="fact"><b>' + b + '</b><p>' + p + '</p><a href="' + href + '">' + who + '</a></div>').join('');
+  const R = G.rules, rows = G.fleet.rows, cls = v => v >= 0.995 ? 'good' : v >= 0.95 ? 'mid' : 'bad';
+  $('fleet-caption').textContent = 'Simulated year for a ' + G.fleet.capacity_gpus + '-GPU fleet running batch jobs with ' + G.fleet.deadline_hours + '-hour deadlines (synthetic workload: about ' + G.fleet.mean_job_gpu_hours + ' GPU-hours per job, up to ' + G.fleet.max_gpus_per_job + ' GPUs each). Share of jobs finished on time:';
+  $('fleet').innerHTML = '<thead><tr><th>Capacity sold</th><th>No shutdowns</th><th>' + R.light.label + ' (' + R.light.shed_hours + ' h/yr)</th><th>' + R.conservative.label + ' (' + R.conservative.shed_hours + ' h/yr)</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + pct(r.utilization, 0) + '</td>' + ['none', 'light', 'conservative'].map(k => '<td class="c ' + cls(r[k].on_time) + '">' + pct(r[k].on_time, r[k].on_time === 1 ? 0 : r[k].on_time >= 0.99 ? 2 : 1) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+  const at70 = rows.find(r => r.utilization === 0.7);
+  $('fleet-reading').innerHTML = [
+    '<b>At the 70% utilization the economics below assume</b>, the fleet shuts down every winter evening, ' + R.conservative.shed_hours + ' hours a year, and still finishes ' + pct(at70.conservative.on_time, 0) + ' of jobs on time. Checkpoint reloads cost ' + pct(at70.conservative.overhead_fraction_of_work, 2) + ' of the work.',
+    '<b>Winter sets the limit.</b> Those hours are ' + pct(R.conservative.shed_hours / 8760, 1) + ' of the year but ' + pct(1 - G.winter_available_fraction_conservative, 0) + ' of every winter day, so winter is where capacity runs out. Sell about 75% of capacity in winter and more in summer.',
+    '<b>Interactive serving cannot do this.</b> A chatbot loses all ' + R.conservative.shed_hours + ' hours outright, at the times its users are awake. That is why STEPPE starts with batch work.',
+    '<b>How many megawatts fit?</b> Given one year of hourly load and capacity, the tested headroom method (after Duke University\'s 2025 study, which found about ' + F.duke_us_headroom_gw_at_half_percent.value + ' GW of US headroom at 0.5% curtailment) returns how much flexible compute Mongolia\'s grid can host.',
+  ].map(t => '<p>' + t + '</p>').join('');
 }
 
 /* Economics: same formula as scripts/site_economics.py. */
@@ -566,8 +708,8 @@ function econ() {
 function render() {
   const E = D.evidence, eb = D.economics.base, ec = D.economics, lo = Math.min(...eb.map(b => b.points)), hi = Math.max(...eb.map(b => b.points));
   $('figures').innerHTML = [
-    ['863 MW', 'announced in ten non-binding MoUs, about ' + pct(ec.scale.share_of_installed_capacity, 0) + ' of national generating capacity'],
-    [fmt(lo, 1) + '–' + fmt(hi, 1) + ' pts', 'of GPU utilization. That is the entire value of Mongolia\'s cheaper power and cooling'],
+    [Math.round(D.grid.facts.projected_peak_2026_27_mw.value).toLocaleString('en-US') + ' MW', 'projected winter peak, above the ' + D.grid.facts.installed_capacity_mw.value.toLocaleString('en-US') + ' MW Mongolia has installed. 863 MW of always-on datacenters would add ' + pct(D.grid.derived.announced_share_of_installed, 0) + ' more'],
+    [D.grid.rules.conservative.shed_hours + ' h', 'of winter-evening shutdown a batch fleet at 70% utilization absorbs with every 24-hour job on time (simulated)'],
     ['0 / ' + (E.agreement * 4), 'disagreements between an NVIDIA GPU and an Apple M2 on the same 100 requests, four runs'],
   ].map(([b, s]) => '<div class="figure"><b>' + b + '</b><span>' + s + '</span></div>').join('');
   const s99 = D.scale.find(r => r.items === 1000000 && r.fault_rate === 0.005 && r.target_detection === 0.99);
@@ -589,29 +731,32 @@ function render() {
     ['30 Nov 2026', 'A silent fault, caught and kept', '<span class="fail-note">The first GPU run returned 100 invalid answers.</span> Diagnosis: FP16 attention scores overflowed. Fix: FP32 scores, recorded as a new runtime contract. The failed run stays in the evidence.'],
     ['30 Nov 2026', E.accepted_runs + ' accepted runs, zero disagreement', 'Direct handler and durable STEPPE path both delivered 100 of 100 with ' + pct(E.accuracy, 0) + ' accuracy, about ' + fmt(E.warm_cli_new_work_seconds_median) + ' s per 100 requests warm. Checkpoint replay recovered all 100 results with no new model calls.'],
     ['30 Nov 2026', 'Cost reconciled to the cent', 'Total reported usage $' + fmt(E.spend_usd, 4) + ' against a $' + E.cap_usd + ' cap. Resources deleted, spend rate $0 per hour.'],
-    ['30 Nov 2026', 'Audit protocol and site economics', 'Commit-then-audit acceptance replayed on the real outputs, and the GPU-hour cost model. ' + E.tests + ' automated tests; every number on this page regenerates from the repository.'],
+    ['30 Nov 2026', 'Audit protocol and site economics', 'Commit-then-audit acceptance replayed on the real outputs, and the GPU-hour cost model.'],
+    ['30 Nov 2026', 'Grid-interactive delivery', 'A scheduler that pauses for peak windows at a checkpoint and still meets deadlines, a year-long fleet study and a tested grid-headroom method. ' + E.tests + ' automated tests; every number on this page regenerates from the repository.'],
   ].map(([w, h, p]) => '<li><span class="when">' + w + '</span><div><h3>' + h + '</h3><p class="muted">' + p + '</p></div></li>').join('');
   const H = D.hashes;
   $('certs').innerHTML =
     '<article class="cert"><header><div><p class="eyebrow">Certificate 000 · reference</p><h3>International reference GPU</h3></div><span class="stamp">Verified</span></header><dl class="kv">' +
     [['Hardware', 'NVIDIA RTX 2000 Ada, rented, EU region'], ['Workload', '100 Banking77 requests, 4 intents'], ['Model artifact', '<span class="mono">' + short(H.artifact) + '</span>'], ['Runtime contract', '<span class="mono">' + short(H.contract) + '</span>'],
      ['Agreement with reference', E.agreement + ' / 100 vs Apple M2'], ['Accepted runs', E.accepted_runs + ' of ' + E.accepted_runs], ['Accuracy · valid', pct(E.accuracy, 0) + ' · 100%'], ['Throughput', '100 requests in ' + fmt(E.warm_cli_new_work_seconds_median) + ' s (warm)'],
-     ['Recovery', 'Checkpoint replay 100 / 100'], ['Reconciled cost', '$' + fmt(E.spend_usd, 4) + ' whole experiment']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>' +
+     ['Recovery', 'Checkpoint replay 100 / 100'], ['Peak behaviour', 'Not tested with a shed signal'], ['Reconciled cost', '$' + fmt(E.spend_usd, 4) + ' whole experiment']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>' +
     '<article class="cert pending"><header><div><p class="eyebrow">Certificate 001 · Mongolia</p><h3>First Mongolian GPU</h3></div><span class="stamp">Awaiting run</span></header><dl class="kv">' +
     [['Hardware', 'One compatible NVIDIA GPU at a Mongolian site'], ['Workload', 'Same frozen contract, then the 3,080-item, 77-intent set'], ['Model artifact', 'Same hashes, verified before execution'], ['Run by', "The operator's own engineer"],
      ['Agreement with reference', 'To be measured'], ['Audited fault bound', 'To be measured'], ['Throughput', 'To be measured'], ['Recovery', 'Controlled interruption, if approved'],
-     ['Reconciled cost', "From the operator's quote"], ['Published', "Only with the operator's consent"]].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>';
+     ['Peak behaviour', "Pauses on the operator's peak signal"], ['Reconciled cost', "From the operator's quote"], ['Published', "Only with the operator's consent"]].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>';
   $('limit-list').innerHTML = [
     ['No Mongolian GPU has run it yet.', 'The certificate above is waiting for one operator-controlled slot.'],
     ['Agreement is measured on 100 unique items.', 'That bounds honest disagreement at ' + pct(E.agreement_bound, 1) + ', too loose for tight audit allowances. The prepared 3,080-item study fixes this.'],
     ['The reference here is replayed.', 'This page compares against saved Apple M2 outputs. In production the reference re-executes sampled items live.'],
     ['An output audit checks answers, not internals.', 'It shows the delivered answers match a faithful run. Activation-level checks such as TOPLOC can be added for long-form generation.'],
     ['The economics are scenarios.', 'Hardware price, power draw, PUE and financing are assumptions to be replaced with quotes and metered data. The 4¢/kWh figure is an official claim, not verified.'],
+    ['The peak window is a rule.', "November to February, 17:00 to 22:00 stands in for the grid operator's real peak-risk hours. Grid figures come from secondary reporting."],
+    ['The fleet study uses a synthetic workload.', 'Job sizes, arrivals and deadlines are assumptions. Real buyer batches may be larger or more urgent.'],
     ['No buyer or partner has signed.', 'Commercial value is a hypothesis until one operator runs the kit and one buyer or lender pays for a certificate.'],
   ].map(([b, p]) => '<li><b>' + b + '</b>' + p + '</li>').join('');
   $('foot-hashes').textContent = 'audit ' + short(H.audit_evidence) + ' · economics ' + short(H.economics_evidence);
 }
 
-render(); econ();
+render(); renderPower(); timeline(); econ();
 selfCheck().then(ok => { if (ok) runAudit(); });
 </script>

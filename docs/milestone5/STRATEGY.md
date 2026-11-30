@@ -4,17 +4,40 @@
 
 ## The thesis in one line
 
-**Mongolia is selling kilowatt-hours. Buyers pay for trusted GPU-hours. What connects the two is proof, and STEPPE has already built the core of it.**
+**Mongolia is selling kilowatt-hours it does not have at peak. Buyers pay for trusted GPU-hours. Compute that steps aside for the peak and proves its results connects the two, and STEPPE has already built the core of it.**
 
 "Export intelligence, not electricity" was the right slogan. This milestone gives it numbers and a mechanism.
 
 ## Why now
 
-- On 25 August 2026, at COP17 in Ulaanbaatar, Mongolia signed ten non-binding MoUs covering about **863 MW** of prospective data-centre capacity. That is roughly 54% of the country's ~1.6 GW installed generation. The pitch was branded "Sovereign by Design", with a reported official claim of power below 4 cents/kWh. Up to $2B was presented as available for eligible green projects. Parliament still has to pass the Data Law.
+- On 25 August 2026, at COP17 in Ulaanbaatar, Mongolia signed ten non-binding MoUs covering about **863 MW** of prospective data-centre capacity. That is about 47% of the country's 1,836 MW installed capacity. Early reporting said 54% against an older ~1.6 GW figure. The pitch was branded "Sovereign by Design", with a reported official claim of power below 4 cents/kWh. Up to $2B was presented as available for eligible green projects. Parliament still has to pass the Data Law.
 - In the same country, more than 20% of electricity is imported, over 400 MW of demand already goes unmet, Ulaanbaatar has winter blackouts, and existing facilities are described as Tier II.
 - Suppose every announced megawatt hosted B300-class accelerators. Under this model's assumptions that would be about **430,000 GPUs and ~$21B of hardware, roughly 11 times the $2B headline**. This is an upper-bound illustration (`scale_check` in `evidence/milestone5/site-economics.json`). The MoUs may include other loads.
 
 What matters now is the gap between announced capacity and capacity that is contracted, financed and busy. Every MoU partner, lender and anchor buyer must answer one question: *will this capacity deliver work that international buyers accept and pay for?* No neutral instrument exists to answer it.
+
+## Finding 0: Mongolia cannot power 863 MW of ordinary data centres. It can power compute that steps aside.
+
+Sources and derivations: `data/mongolia-grid-facts.json` and `scripts/grid_flex_study.py` (`evidence/milestone5/grid-flex.json`). All figures are secondary reporting; verify before external use.
+
+- Installed capacity is about **1,836 MW** (September 2026). Last winter's peak was **1,803 MW**, with no reserve and a 227 MW deficit after plant accidents. The projected 2026–27 peak is **1,956 MW**, 120 MW above installed capacity, with imports covering the gap. Peak demand grew by about 153 MW in one winter.
+- 863 MW of always-on data centres would add **47%** of installed capacity to the peak. Thermal Power Plant No. 5 (300 MW, listed for 2028–29) would cover 35% of that, and household growth needs it first.
+- The grid operator has curtailed wind and solar it could not absorb, and paused new projects (2022 report; current figures not found).
+
+The shortage is concentrated in winter evenings. STEPPE's chosen wedge is delay-tolerant batch work with durable checkpoints and a deadline planner, which is exactly the load that can step aside. `steppe/gridflex.py` schedules jobs that pause at a checkpoint during a peak window and resume afterwards. A year-long fleet simulation uses a synthetic workload: 200 GPUs, about 48 GPU-hour jobs, 24-hour deadlines and a 2-minute reload per resume.
+
+| Capacity sold | No shutdowns | Dec–Jan 18:00–21:00 (186 h/yr) | Nov–Feb 17:00–22:00 (600 h/yr) |
+| ---: | ---: | ---: | ---: |
+| 70% | 100% | 100% | **100%** |
+| 75% | 100% | 100% | 99.55% |
+| 80% | 100% | 100% | 87.8% |
+| 85% | 100% | 99.98% | 64.9% |
+
+At the 70% utilization the economics assume, the fleet shuts down every winter evening and still delivers every job on time, with checkpoint reloads costing 0.05% of the work. Above about 75%, winter becomes the binding constraint. That shapes pricing: sell less capacity in winter and more in summer. Interactive serving would lose those hours outright, which is why batch comes first.
+
+> **Mongolia's grid problem is a peak problem. Batch AI that steps aside for the peak turns it into a scheduling problem, and STEPPE already has the scheduler, the checkpoints and the proof.**
+
+How many megawatts fit is a data question. `gridflex.curtailment_headroom` implements the curtailment-enabled headroom method of the Duke Nicholas Institute's 2025 study ("Rethinking Load Growth", about 98 GW of US headroom at 0.5% curtailment) and is tested against brute force. Given one year of hourly Mongolian load and available capacity, it returns the flexible megawatts at 0.5%, 1% and 2% curtailment. That data request is the natural first conversation with the National Dispatching Center or the Ministry of Energy.
 
 ## Finding 1: power is not the moat. Utilization and cost of capital are, and both depend on trust.
 
@@ -97,6 +120,7 @@ No single piece is a "wow" on its own. The combination is: a number that reframe
 | --- | --- | --- |
 | 0 | Protocol, economics model, tests and evidence | done, $0 |
 | 1 | Replace assumptions with sourced figures: regulator tariffs, B300 system spec, sovereign and project financing yields, operator PUE claims. Write a two-page brief, "Kilowatt-hours vs trusted GPU-hours", in Mongolian and English. | $0, local |
+| 1b | Ask the National Dispatching Center or Ministry of Energy for one year of hourly load and capacity, and run the headroom method | $0; **needs outreach authorization** |
 | 2 | Cross-hardware agreement study on the 3,080-item workload, two GPU types | under $1; **needs new user authorization** |
 | 3 | FIBO or the National Data Center runs the kit, and STEPPE audits from outside: the first Verified Compute Certificate from Mongolia | **needs outreach authorization**; published only with operator consent |
 | 4 | Offer the certificate as a due-diligence standard to MoU partners, lenders and buyers | one paid certification or one buyer LOI is the commercial signal |

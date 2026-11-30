@@ -31,7 +31,7 @@ ASSUMPTIONS = {
     'mongolia_wacc': {'value': [0.08, 0.12, 0.16], 'label': 'scenario: equal financing, then country/project risk premia; not a measured yield'},
     'reference_utilization': {'value': 0.70, 'label': 'scenario: contracted, busy cluster'},
     'announced_mw': {'value': 863, 'label': 'reported: ten non-binding MoUs signed 25 August 2026'},
-    'installed_gw': {'value': 1.6, 'label': 'reported approximate national installed generating capacity'},
+    'installed_gw': {'value': 1.836, 'label': 'reported national installed capacity, September 2026 (data/mongolia-grid-facts.json)'},
     'financing_headline_usd': {'value': 2_000_000_000, 'label': 'reported: up to $2B presented as available for eligible green projects'},
 }
 

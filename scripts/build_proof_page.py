@@ -56,6 +56,7 @@ def build_data():
         raise ValueError('Billing is not reconciled; the page would overstate the evidence')
     warm = sorted(payload(NV / 'raw/durable-cli' / ('run-%d' % i) / 'receipt.json')['new_work_seconds'] for i in (1, 2, 3))
     tests = unittest.TestLoader().discover(str(ROOT / 'tests')).countTestCases()
+    grid = json.loads((ROOT / 'evidence/milestone5/grid-flex.json').read_text())
     accuracy = sum(it['nvidia'] == it['truth'] for it in items) / len(items)
     agreement = sum(it['nvidia'] == it['mac'] for it in items)
     return {
@@ -67,6 +68,10 @@ def build_data():
                      'agreement_bound': demo['cross_hardware_agreement']['honest_disagreement_95pct_upper_bound'],
                      'tests': tests, 'spend_usd': float(billing['actual_reported_reference_usage_usd']),
                      'cap_usd': receipt['cost']['authorized_total'], 'warm_cli_new_work_seconds_median': warm[1]},
+        'grid': {'facts': grid['facts']['facts'], 'derived': grid['derived'], 'rules': grid['rules'], 'fleet': grid['fleet'],
+                 'winter_available_fraction_conservative': grid['winter_available_fraction_conservative'],
+                 'job_vectors': [{k: v[k] for k in ('wall', 'submit', 'deadline', 'finish', 'pauses')} for v in grid['job_vectors']],
+                 'evidence_sha256': grid['sha256']},
         'lazy': demo['lazy_provider_detection'], 'scale': demo['scaling_arithmetic'], 'tradeoff': demo['allowance_tradeoff'],
         'economics': {'assumptions': {k: v['value'] for k, v in econ.ASSUMPTIONS.items()},
                       'base': [{'ref_power': r['reference_power_usd_kwh'], 'ref_total': r['reference']['total'],
