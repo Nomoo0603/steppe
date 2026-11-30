@@ -1,3 +1,5 @@
+> Project closed at the user's request on30 November2026. No active STEPPE cloud/local workloads; reported usage reconciles to about$0.151616. See PLANS.md and docs/CLOSEOUT-2026-11-30.md for current status; earlier billing-pending statements are historical. Await the next mandate.
+
 # STEPPE — Compute delivery operations
 
 Real local LLM execution, constrained delivery planning, durable checkpoints and inspectable receipts. One private Runpod NVIDIA reference experiment is completed and its Pod terminated. The application remains a loopback development workspace; no live external dispatch or public deployment is enabled.
@@ -66,4 +68,4 @@ python3 scripts/build_provider_review_packet.py
 npm test --prefix ui -- pilot-demo.spec.js --reporter=list
 ```
 
-The final command uses local HTML only; no local model or service. The review ZIP is a generated ignored local artifact; its sources/PDFs/demo are versioned. PDF/demo regeneration uses scripts/build_milestone4_materials.py with ReportLab; it does not execute any workload. No private repository access is needed to review the prepared ZIP. This is a guided recorded-artifact demo, not a video or live GPU run.
+The final command uses local HTML only; no local model or service. The reviewed final ZIP is now versioned privately at closeout; its source/PDF/demo files and checksum are preserved. Other generated archives remain ignored. PDF/demo regeneration uses scripts/build_milestone4_materials.py with ReportLab; it does not execute any workload. No private repository access is needed to review the prepared ZIP. This is a guided recorded-artifact demo, not a video or live GPU run.

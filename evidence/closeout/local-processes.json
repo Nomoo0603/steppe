@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-11-30T04:01:18Z",
+  "steppe_workloads_found": 0,
+  "steppe_dev_server_standard_port_listeners": 0,
+  "steppe_guard_model_background_jobs_found": 0,
+  "running_docker_containers": 0,
+  "steppe_containers": 0,
+  "unrelated_stopped_containers_preserved": 2,
+  "processes_stopped": [],
+  "images_volumes_and_caches_deleted": false,
+  "note": "Detailed ownership/process inspection held privately under ignored artifacts/closeout. Only transient audit/git helper processes had a STEPPE cwd; no application/model job was running. Shared Docker Desktop and unrelated applications left untouched."
+}

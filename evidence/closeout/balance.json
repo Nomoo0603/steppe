@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-11-30T03:57:56.372847+00:00",
+  "path": "/billing/balance",
+  "HTTP_status": 200,
+  "response": {
+    "balanceAmount": 9.8483840074,
+    "billingMode": "PREPAID"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "checked_utc": "2026-11-30T03:57:55.987745+00:00",
+  "path": "/billing/pods?podId=6krani8hrq9ye9&bucketSize=hour&lastN=24",
+  "HTTP_status": 200,
+  "response": {
+    "metadata": {
+      "query": {
+        "bucketSize": "hour",
+        "endTime": "2026-11-30T04:00:00Z",
+        "podId": "6krani8hrq9ye9",
+        "startTime": "2026-11-29T04:00:00Z"
+      },
+      "recordCount": 1,
+      "totals": {
+        "cpuAmount": 0,
+        "diskAmount": 0.004050925956107676,
+        "gpuAmount": 0.14490826800465584,
+        "totalAmount": 0.14895919396076351
+      },
+      "uniquePodCount": 1
+    },
+    "records": [
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.004050925956107676,
+        "endTime": "2026-11-30T03:00:00Z",
+        "gpuAmount": 0.14490826800465584,
+        "podId": "6krani8hrq9ye9",
+        "startTime": "2026-11-30T02:00:00Z",
+        "totalAmount": 0.14895919396076351
+      }
+    ]
+  }
+}

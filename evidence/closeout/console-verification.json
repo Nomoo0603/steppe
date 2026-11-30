@@ -1,0 +1,23 @@
+{
+  "observed_utc_interval": [
+    "2026-11-30T03:58:00Z",
+    "2026-11-30T04:01:18Z"
+  ],
+  "method": "Authenticated Runpod console; read-only navigation",
+  "overview": {
+    "current_spend_rate_usd_hour": 0,
+    "auto_pay": "Disabled",
+    "payment_methods": "No payment methods",
+    "balance_display_usd": 9.85
+  },
+  "resources": {
+    "serverless": "First-endpoint introduction; no account endpoint list; home Get started empty state",
+    "persistent_storage": "Create-volume introduction; no existing volume list; home Create volume empty state",
+    "clusters": "Create-cluster/reservation introduction; no existing cluster list",
+    "pods": "API full list empty with hasNextPage=false"
+  },
+  "savings_plans": "Selected Savings Plans table contains Date / Upfront cost headers and no rows",
+  "recent_transactions": "One $10 reload, no other transaction shown in90-day view",
+  "billing_categories": "At observation GPU and ephemeral storage usage only; CPU, endpoint, Serverless, global volumes, clusters all zero; usage lags by one hour",
+  "limitations": "Restricted API cannot list endpoints/volumes (403); console used without permission expansion. Marketing/simulation graphics excluded from resource counts. Not an audit of unrelated personal subscriptions."
+}

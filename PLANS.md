@@ -1,3 +1,33 @@
+# Current project status - milestone closed,30 November2026
+
+User-directed safe closeout completed. Stop development and autonomous project work here; await a separate product mandate. No new spending, outreach, deployment, trial, subscription, model run or milestone is authorized. The sections below this closeout are historical development records.
+
+## Financial exposure and Runpod resources
+- Checked approximately03:58-04:03 UTC. Full Pod API list is empty (hasNextPage=false). Authenticated Serverless, Storage, Cluster and Home views show empty first-resource states. No active endpoint, worker, persistent volume or cluster was found. Restricted endpoint/storage list APIs return403; the signed-in console was used without expanding permissions. The account shows$0.000/hour current spend.
+- Auto-pay is Disabled, no payment method is listed, and the Savings Plans billing table has no entries. Recent transactions show the single owner-funded$10 reload. STEPPE activated no recurring subscription, automatic top-up or additional paid hosted service.
+- Dedicated Pod billing now contains two scoped hourly records. GPU:$0.14756506797857583; temporary disk:$0.004050925956107676; CPU:$0. Total reported usage:$0.1516159939346835 (about$0.151616). Prepaid balance:$9.8483840074; account-credit consumption:$0.1516159926. Difference:$0.0000000013346835, within$0.00000001 reconciliation tolerance. No known unreconciled charge remains. Historical disk charges are ephemeral Pod disk, not retained storage.
+- Current known ongoing financial exposure:$0/hour. No work is reserved or scheduled. Usage is reconciled to the available provider records, not claimed to be an immutable final tax invoice; provider adjustments remain possible. Billed duration is not supplied and has not been invented. The historical$5 experiment cap was respected by reported usage; it authorizes no new spending.
+- GitHub Actions has no runs, deployments list is empty, Pages returns404, and the repository remains private. No other paid provider integration was activated by STEPPE; unrelated personal subscriptions are outside this project audit.
+
+## Local runtime closure and preservation
+- No active STEPPE development server, MLX/model process, GPU worker, cleanup guard, background service or standard-port listener was found. No STEPPE cron/launchd entry was found. Only transient audit/Git helpers appeared during inspection and finished normally; no application process needed stopping.
+- Docker has zero running containers and zero STEPPE containers. Two unrelated stopped containers, shared Docker Desktop, images, volumes and model caches were preserved. Nothing unrelated was stopped or deleted.
+- All FIBO proposals, demonstration materials, source-backed research, original/rejected/accepted benchmark evidence and working source are preserved. Original NVIDIA receipt/model/handler bytes remain frozen. The final425,997-byte reviewed FIBO ZIP is intentionally committed as a preservation exception to the generic archive ignore rule after manifest/secret/account/weight checks; other ignored caches, keys, models and execution artifacts remain local.
+- Closure evidence, resource/scope limits, exact arithmetic and preservation hashes: evidence/closeout/. Human-readable report: docs/CLOSEOUT-2026-11-30.md. Completed work and this closeout are committed/pushed to private Nomoo0603/steppe; final remote-head verification is part of the handoff. No public release/deployment or message was made.
+- Credentials were not broadened, rotated, deleted or extended. The dedicated Keychain credential can be revoked by its owner; no active/scheduled STEPPE job uses it. No persistent account SSH registration was made for the deleted Pod. Credential cleanup instructions remain in docs/milestone4/NEXT-ACTIONS.md.
+
+## Exact outstanding FIBO dependencies - no action authorized now
+1. A verified FIBO technical owner, contracting entity/site and an owner-approved contact channel. The personalized outreach and review packet are prepared but unsent; no FIBO participation or agreement exists.
+2. Written authorization for an actually available, compatible NVIDIA slot and isolated non-root operator-controlled execution. Confirm GPU/driver/frozen-runtime compatibility, allocated RAM/disk and operator maintenance window; do not assume B300 advertising establishes eligibility. No FIBO API or administrator credential is needed by STEPPE.
+3. A written all-in supplier quote with billing unit/minimum, setup, compute, CPU/RAM, storage, transfer, taxes/fees/currency, or explicit sponsored-slot terms. Current capacity, supplier price and commercial terms remain unverified.
+4. Transaction-specific hardware-sourcing/export-control, end-user/end-use, data handling, processing-location and managed-service/resale permissions, plus evidence export, retention/deletion, operator responsibilities and revocation arrangements.
+5. Separate owner authorization before any contact, paid/sponsored execution, contractual commitment or publication; agree the exact workload, cap and bounded window first. This closeout and the prior one-Pod authorization are not permission for a FIBO run.
+6. A genuine prospective buyer with a permitted representative workload, quality/deadline requirements, incumbent baseline, verified switching benefit and willingness to accept/pay for a pilot. The$150/10k offer and economics are conditional assumptions. No interested customer, paid order or Mongolia commercial advantage is demonstrated.
+
+Milestone4 preparation is preserved. External-partner participation and commercial validation are incomplete. Stop here until the user supplies the next product mandate.
+
+---
+
 # STEPPE execution plan — 2026-11-29
 Active authorization: user approved the private repository/push and one disposable Runpod experiment, total <=$5 and compute <=$0.60/hour, scoped transfer/deletion and billing limitation acknowledgment. See docs/milestone3/AUTHORIZATION.md. No repeated approval request is needed. Earlier unapproved/status statements below are historical. Access/funding were configured and the single experiment completed; latest status below supersedes historical preparation entries.
 Continued existing repository from 6d9cd82. Exact current request: MILESTONE2_SPEC.md. Section 8.3 restored in PRODUCT.md. Earlier source truncation is now resolved for planning requirements; prior research-package absence does not block work.

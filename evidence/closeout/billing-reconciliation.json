@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-11-30T04:02:56.896398+00:00",
+  "scope": "Dedicated completed reference Pod, two hourly billing records",
+  "provider_posted_components_usd": {
+    "cpuAmount": "0",
+    "gpuAmount": "0.1475650679785758277",
+    "diskAmount": "0.004050925956107676",
+    "totalAmount": "0.1516159939346834977"
+  },
+  "user_funding_usd": "10",
+  "prepaid_balance_usd": "9.8483840074",
+  "account_credit_consumed_usd": "0.1516159926",
+  "absolute_difference_usd": "1.3346834977E-9",
+  "reconciliation_tolerance_usd": "0.00000001",
+  "itemized_usage_reconciled_with_balance": true,
+  "actual_reported_reference_usage_usd": "0.1516159939346834977",
+  "current_spend_rate_usd_hour": 0,
+  "known_unreconciled_charge_usd": "0",
+  "actual_billed_duration_seconds": null,
+  "limitations": [
+    "Usage records reconcile to prepaid consumption; this is not a claim that an immutable tax invoice was issued or that provider adjustments are impossible",
+    "API does not supply billed duration; not fabricated from hourly rate",
+    "No new resources/work/payment were requested; historical disk charge is ephemeral Pod disk, not retained persistent storage",
+    "Original benchmark receipt remains unchanged; closeout observation is separate"
+  ]
+}

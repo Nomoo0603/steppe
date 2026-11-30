@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-11-30T04:02:56.770432+00:00",
+  "steppe_launch_agent_files": [],
+  "steppe_loaded_launchd_labels": [],
+  "steppe_cron_entry_count": 0,
+  "crontab_exit_code": 1,
+  "crontab_no_entries": true,
+  "launchctl_exit_code": 0,
+  "unreadable_plist_names": [],
+  "no_changes_made": true
+}
