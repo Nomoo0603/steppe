@@ -1,4 +1,5 @@
 # STEPPE execution plan — 2026-11-29
+Active authorization: user approved the private repository/push and one disposable Runpod experiment, total <=$5 and compute <=$0.60/hour, scoped transfer/deletion and billing limitation acknowledgment. See docs/milestone3/AUTHORIZATION.md. No repeated approval request is needed. Earlier unapproved/status statements below are historical. Next blocker is actual Runpod credential/funding access, not further feature preparation.
 Continued existing repository from 6d9cd82. Exact current request: MILESTONE2_SPEC.md. Section 8.3 restored in PRODUCT.md. Earlier source truncation is now resolved for planning requirements; prior research-package absence does not block work.
 
 ## Completed in this milestone

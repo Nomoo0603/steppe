@@ -1,4 +1,5 @@
 # Remote NVIDIA reference — consolidated setup request
+**Update:** the user has explicitly authorized this package (see [AUTHORIZATION.md](AUTHORIZATION.md)). The approval requests/unapproved states below describe the preceding preparation snapshot. Do not request approval again. Use macOS Keychain service STEPPE_RUNPOD_API_KEY, account steppe, for the API credential; keep all previous budget/resource restrictions. Funding/access and actual measurements must still be verified.
 
 Prepared 2026-11-29, continuing local commit8e9d28b. **Authorized spending remains $0. No Pod, remote repository, upload or remote execution has been created/performed.** This document supersedes model-inclusive local packaging as the next step. Existing research PDFs and measured results are unchanged.
 
