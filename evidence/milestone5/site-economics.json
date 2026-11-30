@@ -1,0 +1,482 @@
+{
+  "assumptions": {
+    "announced_mw": {
+      "label": "reported: ten non-binding MoUs signed 25 August 2026",
+      "value": 863
+    },
+    "capex_per_gpu_usd": {
+      "label": "assumption: accelerator, server, network and facility fit-out share; not a quote",
+      "value": 50000
+    },
+    "financing_headline_usd": {
+      "label": "reported: up to $2B presented as available for eligible green projects",
+      "value": 2000000000
+    },
+    "gpu_it_kw": {
+      "label": "assumption: B300-class 8-GPU server at roughly 14 kW including host, divided by 8; replace with the SKU spec",
+      "value": 1.75
+    },
+    "installed_gw": {
+      "label": "reported approximate national installed generating capacity",
+      "value": 1.6
+    },
+    "life_years": {
+      "label": "assumption: depreciation life",
+      "value": 4
+    },
+    "mongolia_power_usd_kwh": {
+      "label": "official claim reported at COP17 (below 4 cents/kWh); unverified; applies to the existing grid, not new dedicated generation",
+      "value": 0.04
+    },
+    "mongolia_pue": {
+      "label": "assumption: cold-climate free cooling; not measured at any Mongolian site",
+      "value": 1.15
+    },
+    "mongolia_wacc": {
+      "label": "scenario: equal financing, then country/project risk premia; not a measured yield",
+      "value": [
+        0.08,
+        0.12,
+        0.16
+      ]
+    },
+    "other_opex_fraction": {
+      "label": "assumption: staff, maintenance, connectivity per year as a fraction of capex",
+      "value": 0.04
+    },
+    "reference_power_usd_kwh": {
+      "label": "scenario range for an established market",
+      "value": [
+        0.08,
+        0.15
+      ]
+    },
+    "reference_pue": {
+      "label": "assumption: temperate-climate facility",
+      "value": 1.35
+    },
+    "reference_utilization": {
+      "label": "scenario: contracted, busy cluster",
+      "value": 0.7
+    },
+    "reference_wacc": {
+      "label": "scenario",
+      "value": 0.08
+    }
+  },
+  "base_case": [
+    {
+      "advantage_share_of_reference_cost": 0.036446038303799354,
+      "cost_of_10_point_lower_utilization_usd_per_gpu_hour": 0.464667325035387,
+      "mongolia_breakeven_utilization_by_wacc": {
+        "12%": 0.7276021460888367,
+        "16%": 0.7830552216250606,
+        "8%": 0.6737787341893897
+      },
+      "mongolia_equal_finance_and_use": {
+        "capital": 2.4618460898078864,
+        "electricity": 0.08049999999999999,
+        "other_opex": 0.32615786040443573,
+        "total": 2.8685039502123217
+      },
+      "power_and_cooling_advantage_usd_per_gpu_hour": 0.10850000000000026,
+      "reference": {
+        "capital": 2.4618460898078864,
+        "electricity": 0.18900000000000003,
+        "other_opex": 0.32615786040443573,
+        "total": 2.977003950212322
+      },
+      "reference_power_usd_kwh": 0.08,
+      "ten_utilization_points_vs_power_advantage_ratio": 4.282648157008165,
+      "utilization_points_that_erase_advantage": 2.622126581061024,
+      "wacc_that_erases_advantage": 0.09964329538758054
+    },
+    {
+      "advantage_share_of_reference_cost": 0.08715530632659543,
+      "cost_of_10_point_lower_utilization_usd_per_gpu_hour": 0.464667325035387,
+      "mongolia_breakeven_utilization_by_wacc": {
+        "12%": 0.6883036607907496,
+        "16%": 0.7407616628717779,
+        "8%": 0.6373873026604444
+      },
+      "mongolia_equal_finance_and_use": {
+        "capital": 2.4618460898078864,
+        "electricity": 0.08049999999999999,
+        "other_opex": 0.32615786040443573,
+        "total": 2.8685039502123217
+      },
+      "power_and_cooling_advantage_usd_per_gpu_hour": 0.2738750000000003,
+      "reference": {
+        "capital": 2.4618460898078864,
+        "electricity": 0.35437500000000005,
+        "other_opex": 0.32615786040443573,
+        "total": 3.142378950212322
+      },
+      "reference_power_usd_kwh": 0.15,
+      "ten_utilization_points_vs_power_advantage_ratio": 1.6966401644377416,
+      "utilization_points_that_erase_advantage": 6.2612697339555545,
+      "wacc_that_erases_advantage": 0.12901850106370155
+    }
+  ],
+  "kind": "steppe-site-economics-scenarios",
+  "measurement_status": "scenario arithmetic; no site, quote or meter was observed",
+  "robustness": {
+    "advantage_share_range": [
+      0.015942363755773882,
+      0.16369075045294432
+    ],
+    "erasing_wacc_range": [
+      0.08999650356983624,
+      0.16751142835229121
+    ],
+    "grid_points": 36,
+    "utilization_points_range": [
+      1.1293233311914674,
+      12.037520688742
+    ]
+  },
+  "scale_check": {
+    "announced_mw": 863,
+    "b300_class_gpus_if_all_ai": 428819.8757763976,
+    "implied_capex_to_financing_headline": 10.720496894409939,
+    "implied_capex_usd": 21440993788.819878,
+    "label": "Upper-bound illustration if every announced MW hosted B300-class accelerators at the assumed kW and PUE. MoUs are non-binding and may include other loads.",
+    "share_of_installed_capacity": 0.539375
+  },
+  "sensitivity": [
+    {
+      "advantage_share": 0.02891888087754978,
+      "capex": 35000,
+      "kw": 1.2,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 2.0687077385648234,
+      "wacc_that_erases_advantage": 0.09852127364743152
+    },
+    {
+      "advantage_share": 0.06991513519015977,
+      "capex": 35000,
+      "kw": 1.2,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 4.996743213829058,
+      "wacc_that_erases_advantage": 0.12640085859429778
+    },
+    {
+      "advantage_share": 0.041623391117881714,
+      "capex": 35000,
+      "kw": 1.2,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 3.006483204215038,
+      "wacc_that_erases_advantage": 0.09954561448455362
+    },
+    {
+      "advantage_share": 0.0987975696151373,
+      "capex": 35000,
+      "kw": 1.2,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 7.122668910546004,
+      "wacc_that_erases_advantage": 0.1286217033336689
+    },
+    {
+      "advantage_share": 0.04122162407242039,
+      "capex": 35000,
+      "kw": 1.75,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 2.9765477843401333,
+      "wacc_that_erases_advantage": 0.10694807446169324
+    },
+    {
+      "advantage_share": 0.0979003073224113,
+      "capex": 35000,
+      "kw": 1.75,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 7.0560655071719935,
+      "wacc_that_erases_advantage": 0.14729896085735567
+    },
+    {
+      "advantage_share": 0.05874847418815396,
+      "capex": 35000,
+      "kw": 1.75,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 4.299811563459355,
+      "wacc_that_erases_advantage": 0.10837572559335348
+    },
+    {
+      "advantage_share": 0.13610511677635367,
+      "capex": 35000,
+      "kw": 1.75,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 9.924386613663438,
+      "wacc_that_erases_advantage": 0.15017526635161044
+    },
+    {
+      "advantage_share": 0.05088197288609375,
+      "capex": 35000,
+      "kw": 2.2,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 3.7014729291239945,
+      "wacc_that_erases_advantage": 0.11381469817427839
+    },
+    {
+      "advantage_share": 0.11919212465608715,
+      "capex": 35000,
+      "kw": 2.2,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 8.646366452768174,
+      "wacc_that_erases_advantage": 0.1642390825325925
+    },
+    {
+      "advantage_share": 0.07196155740779464,
+      "capex": 35000,
+      "kw": 2.2,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 5.321424293893151,
+      "wacc_that_erases_advantage": 0.11554370433026939
+    },
+    {
+      "advantage_share": 0.16369075045294432,
+      "capex": 35000,
+      "kw": 2.2,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 12.037520688742,
+      "wacc_that_erases_advantage": 0.16751142835229121
+    },
+    {
+      "advantage_share": 0.020553835370734564,
+      "capex": 50000,
+      "kw": 1.2,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 1.4610489164232021,
+      "wacc_that_erases_advantage": 0.09298469503662485
+    },
+    {
+      "advantage_share": 0.050305875014513196,
+      "capex": 50000,
+      "kw": 1.2,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 3.5742616831506036,
+      "wacc_that_erases_advantage": 0.11260069874187953
+    },
+    {
+      "advantage_share": 0.029784227753056947,
+      "capex": 50000,
+      "kw": 1.2,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 2.1320090257815894,
+      "wacc_that_erases_advantage": 0.09372319863201664
+    },
+    {
+      "advantage_share": 0.07191637313997107,
+      "capex": 50000,
+      "kw": 1.2,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 5.142857691336977,
+      "wacc_that_erases_advantage": 0.11427816452021827
+    },
+    {
+      "advantage_share": 0.029490408101248106,
+      "capex": 50000,
+      "kw": 1.75,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 2.1105064054595557,
+      "wacc_that_erases_advantage": 0.09890514039750303
+    },
+    {
+      "advantage_share": 0.07123743979245463,
+      "capex": 50000,
+      "kw": 1.75,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 5.093267700183501,
+      "wacc_that_erases_advantage": 0.1273555635972921
+    },
+    {
+      "advantage_share": 0.04242645881804397,
+      "capex": 50000,
+      "kw": 1.75,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 3.0663745199302372,
+      "wacc_that_erases_advantage": 0.099948677161628
+    },
+    {
+      "advantage_share": 0.10058795910550013,
+      "capex": 50000,
+      "kw": 1.75,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 7.255676957880941,
+      "wacc_that_erases_advantage": 0.1296106338105263
+    },
+    {
+      "advantage_share": 0.036590315091562284,
+      "capex": 50000,
+      "kw": 2.2,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 2.6327962970500662,
+      "wacc_that_erases_advantage": 0.10373506309774294
+    },
+    {
+      "advantage_share": 0.08748209752915,
+      "capex": 50000,
+      "kw": 2.2,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 6.285366140986826,
+      "wacc_that_erases_advantage": 0.13934543650947973
+    },
+    {
+      "advantage_share": 0.05234142708486158,
+      "capex": 50000,
+      "kw": 2.2,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 3.8119323313599462,
+      "wacc_that_erases_advantage": 0.10501336968276198
+    },
+    {
+      "advantage_share": 0.1223583325517832,
+      "capex": 50000,
+      "kw": 2.2,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 8.884616277484024,
+      "wacc_that_erases_advantage": 0.14199495416238334
+    },
+    {
+      "advantage_share": 0.015942363755773882,
+      "capex": 65000,
+      "kw": 1.2,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 1.1293233311914674,
+      "wacc_that_erases_advantage": 0.08999650356983624
+    },
+    {
+      "advantage_share": 0.03928696796138702,
+      "capex": 65000,
+      "kw": 1.2,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 2.7822156912349127,
+      "wacc_that_erases_advantage": 0.1051283107847836
+    },
+    {
+      "advantage_share": 0.023188576993839128,
+      "capex": 65000,
+      "kw": 1.2,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 1.6516154894936852,
+      "wacc_that_erases_advantage": 0.09057364997425865
+    },
+    {
+      "advantage_share": 0.056534314449421294,
+      "capex": 65000,
+      "kw": 1.2,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 4.024273831667702,
+      "wacc_that_erases_advantage": 0.10647203991025517
+    },
+    {
+      "advantage_share": 0.022957078704204527,
+      "capex": 65000,
+      "kw": 1.75,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 1.634841222458716,
+      "wacc_that_erases_advantage": 0.0945598245858878
+    },
+    {
+      "advantage_share": 0.055988997204100235,
+      "capex": 65000,
+      "kw": 1.75,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 3.984807096658316,
+      "wacc_that_erases_advantage": 0.11653261873178966
+    },
+    {
+      "advantage_share": 0.03320199102780795,
+      "capex": 65000,
+      "kw": 1.75,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 2.382837561652429,
+      "wacc_that_erases_advantage": 0.09538136870848057
+    },
+    {
+      "advantage_share": 0.07977132318311353,
+      "capex": 65000,
+      "kw": 1.75,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 5.718065020162677,
+      "wacc_that_erases_advantage": 0.11837435310413022
+    },
+    {
+      "advantage_share": 0.028566575176791092,
+      "capex": 65000,
+      "kw": 2.2,
+      "life_years": 3,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 2.042959889706575,
+      "wacc_that_erases_advantage": 0.09828500829178743
+    },
+    {
+      "advantage_share": 0.0690989290123788,
+      "capex": 65000,
+      "kw": 2.2,
+      "life_years": 3,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 4.937200704515421,
+      "wacc_that_erases_advantage": 0.1258131160470244
+    },
+    {
+      "advantage_share": 0.04112798861108338,
+      "capex": 65000,
+      "kw": 2.2,
+      "life_years": 5,
+      "reference_power": 0.08,
+      "utilization_points_that_erase_advantage": 2.969573707728035,
+      "wacc_that_erases_advantage": 0.09929749455376657
+    },
+    {
+      "advantage_share": 0.09769104360429834,
+      "capex": 65000,
+      "kw": 2.2,
+      "life_years": 5,
+      "reference_power": 0.15,
+      "utilization_points_that_erase_advantage": 7.040537150717929,
+      "wacc_that_erases_advantage": 0.12801267905288344
+    }
+  ],
+  "sha256": "35aaaa45d5d59ba314909ff57c55c180598c5a3ccce1580a7c489ff513c27408",
+  "transfer_check": {
+    "assumed_response_bytes_with_id": 96,
+    "label": "Payload from the saved Banking77 inputs; GPU time from the saved RTX 2000 Ada measurement extrapolated linearly (not measured at this scale). Batch classification is compute-bound, not link-bound; interactive or long-context work is different.",
+    "measured_mean_request_bytes": 60.69,
+    "measured_rtx2000_seconds_for_million_items": 22446.000000000004,
+    "million_item_payload_megabytes": 156.69,
+    "seconds_at_100_mbps": 12.5352,
+    "shared_prompt_bytes_sent_once": 413
+  }
+}

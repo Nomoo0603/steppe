@@ -1,3 +1,12 @@
+# Milestone 5 - opened by the user, 30 November 2026 (local, zero-cost)
+
+The user directed continued strategy work on what exists. This opens local work only. Spending, outreach, publication and deployment remain unauthorized, and the Milestone 4 closeout evidence is unchanged.
+- Strategy: docs/milestone5/STRATEGY.md. Mongolia sells kilowatt-hours, buyers pay for trusted GPU-hours, and STEPPE becomes the proof layer that connects them.
+- New steppe/audit.py implements commit-then-audit acceptance: Merkle commitment, a pre-committed buyer nonce, unbiased derived sampling, plus detection, allowance and deterrence math. scripts/audit_demo.py replays the real NVIDIA and Apple M2 outputs (0 disagreements in 4x100 items; the original native-FP16 run is rejected). Fault-injection cases are labelled synthetic. The reference is replayed from saved measurements, not re-executed live.
+- New scripts/site_economics.py is scenario arithmetic only. Mongolia's power and cooling advantage is 1.6-16% of GPU-hour cost and is erased by 1-12 utilization points or a 9-17% cost of capital. Batch payloads are tiny relative to compute.
+- Exposed bottleneck: 100-item cross-hardware agreement bounds honest disagreement only at 2.95% or less. A larger agreement study (3,080-item prepared workload) is the next measurement and needs new explicit authorization.
+- Evidence: evidence/milestone5/. Tests: 81 total, no model load.
+
 # Current project status - milestone closed,30 November2026
 
 User-directed safe closeout completed. Stop development and autonomous project work here; await a separate product mandate. No new spending, outreach, deployment, trial, subscription, model run or milestone is authorized. The sections below this closeout are historical development records.

@@ -1,0 +1,253 @@
+{
+  "allowance_tradeoff": [
+    {
+      "allowance": 0,
+      "assumed_honest_disagreement": 0.0005,
+      "false_rejection_probability": 0.39354517715996007,
+      "sample_size": 1000
+    },
+    {
+      "allowance": 0,
+      "assumed_honest_disagreement": 0.001,
+      "false_rejection_probability": 0.6323045752290354,
+      "sample_size": 1000
+    },
+    {
+      "allowance": 2,
+      "assumed_honest_disagreement": 0.0005,
+      "false_rejection_probability": 0.01435924230509464,
+      "sample_size": 1000
+    },
+    {
+      "allowance": 2,
+      "assumed_honest_disagreement": 0.001,
+      "false_rejection_probability": 0.08020934284020098,
+      "sample_size": 1000
+    },
+    {
+      "allowance": 5,
+      "assumed_honest_disagreement": 0.0005,
+      "false_rejection_probability": 1.3987975255267821e-05,
+      "sample_size": 1000
+    },
+    {
+      "allowance": 5,
+      "assumed_honest_disagreement": 0.001,
+      "false_rejection_probability": 0.0005880701017629778,
+      "sample_size": 1000
+    }
+  ],
+  "cases": [
+    {
+      "accepted": true,
+      "allowance": 0,
+      "case": "measured: corrected NVIDIA run audited against Apple M2 reference",
+      "contract_sha256": "ee85fb19b47d57b80e2b40ac032f7c9a4458a696f5b7695baf55ff48acf9503f",
+      "evidence": "real saved outputs",
+      "invalid_outputs": [],
+      "mismatches": [],
+      "reasons": [],
+      "root": "95650add250ab7b91c5f5fd95c166e2816dc16fb1a0e6880525ffb26e2b4d14d",
+      "sample_size": 10,
+      "sampled": 10
+    },
+    {
+      "accepted": false,
+      "allowance": 0,
+      "case": "measured: original native-FP16 NVIDIA run (silent numerical fault)",
+      "contract_sha256": "0cb19e8943ac54d1528623c8bd9a45aea50f51d6998c3ca51eb199a06e5daa94",
+      "evidence": "real saved outputs; rejected in Milestone 3",
+      "invalid_outputs": [
+        "test-9",
+        "test-13",
+        "test-16",
+        "test-120",
+        "test-447",
+        "test-451",
+        "test-461",
+        "test-462",
+        "test-463",
+        "test-464"
+      ],
+      "mismatches": [
+        "test-9",
+        "test-13",
+        "test-16",
+        "test-120",
+        "test-447",
+        "test-451",
+        "test-461",
+        "test-462",
+        "test-463",
+        "test-464"
+      ],
+      "reasons": [
+        "10 audited mismatches exceed allowance 0"
+      ],
+      "root": "e718ee1cce346cf822d9b319b6f17282bbae362a87a4ceed0bceadb0378d4bfa",
+      "sample_size": 10,
+      "sampled": 10
+    },
+    {
+      "accepted": false,
+      "allowance": 0,
+      "case": "synthetic: provider changes a sampled answer after commitment",
+      "contract_sha256": "e822ed1db49476cd9c5fa534593bca64a799a44980acd599e29b6ad27bcc9ac3",
+      "evidence": "fault injection on real outputs",
+      "invalid_outputs": [],
+      "mismatches": [],
+      "reasons": [
+        "Merkle proof failed for index 0"
+      ],
+      "root": "95650add250ab7b91c5f5fd95c166e2816dc16fb1a0e6880525ffb26e2b4d14d",
+      "sample_size": 10,
+      "sampled": 10
+    }
+  ],
+  "cross_hardware_agreement": {
+    "accepted_runs": 4,
+    "disagreements_per_run": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "honest_disagreement_95pct_upper_bound": 0.029513049607039932,
+    "note": "Repeated runs share the same 100 inputs, so the bound uses 100 unique observations. Tight audit allowances need a larger agreement study.",
+    "provider": "NVIDIA RTX 2000 Ada, Transformers FP16 with FP32 attention scores, batch 8",
+    "reference": "Apple M2, MLX dense FP16, batch 1",
+    "unique_items": 100
+  },
+  "deterrence_example": {
+    "deterred": true,
+    "items": 1000000,
+    "penalty": "forfeit full batch payment",
+    "sample_size": 1000,
+    "unit_cost_saved_usd": 5e-05,
+    "unit_price_usd": 0.0001,
+    "worst_bad_items": 1,
+    "worst_expected_profit": -0.09995000000006671
+  },
+  "kind": "steppe-audit-demonstration",
+  "labels": {
+    "measured": "recorded real outputs from Milestone 3 evidence; reference replayed from saved measurements",
+    "synthetic": "fault injection or arithmetic; not an observation of any provider"
+  },
+  "lazy_provider_detection": [
+    {
+      "bad_items": 1,
+      "empirical_detection": 0.0925,
+      "sample_size": 10,
+      "theoretical_detection": 0.10000000000000009,
+      "trials": 2000
+    },
+    {
+      "bad_items": 5,
+      "empirical_detection": 0.3995,
+      "sample_size": 10,
+      "theoretical_detection": 0.41624763307384804,
+      "trials": 2000
+    },
+    {
+      "bad_items": 10,
+      "empirical_detection": 0.6695,
+      "sample_size": 10,
+      "theoretical_detection": 0.6695237889132748,
+      "trials": 2000
+    },
+    {
+      "bad_items": 20,
+      "empirical_detection": 0.894,
+      "sample_size": 10,
+      "theoretical_detection": 0.9048837275692116,
+      "trials": 2000
+    }
+  ],
+  "scaling_arithmetic": [
+    {
+      "fault_rate": 0.01,
+      "items": 10000,
+      "reference_compute_fraction": 0.0294,
+      "sample_size": 294,
+      "target_detection": 0.95
+    },
+    {
+      "fault_rate": 0.01,
+      "items": 10000,
+      "reference_compute_fraction": 0.0448,
+      "sample_size": 448,
+      "target_detection": 0.99
+    },
+    {
+      "fault_rate": 0.005,
+      "items": 10000,
+      "reference_compute_fraction": 0.0581,
+      "sample_size": 581,
+      "target_detection": 0.95
+    },
+    {
+      "fault_rate": 0.005,
+      "items": 10000,
+      "reference_compute_fraction": 0.0878,
+      "sample_size": 878,
+      "target_detection": 0.99
+    },
+    {
+      "fault_rate": 0.001,
+      "items": 10000,
+      "reference_compute_fraction": 0.2588,
+      "sample_size": 2588,
+      "target_detection": 0.95
+    },
+    {
+      "fault_rate": 0.001,
+      "items": 10000,
+      "reference_compute_fraction": 0.3689,
+      "sample_size": 3689,
+      "target_detection": 0.99
+    },
+    {
+      "fault_rate": 0.01,
+      "items": 1000000,
+      "reference_compute_fraction": 0.000299,
+      "sample_size": 299,
+      "target_detection": 0.95
+    },
+    {
+      "fault_rate": 0.01,
+      "items": 1000000,
+      "reference_compute_fraction": 0.000459,
+      "sample_size": 459,
+      "target_detection": 0.99
+    },
+    {
+      "fault_rate": 0.005,
+      "items": 1000000,
+      "reference_compute_fraction": 0.000598,
+      "sample_size": 598,
+      "target_detection": 0.95
+    },
+    {
+      "fault_rate": 0.005,
+      "items": 1000000,
+      "reference_compute_fraction": 0.000919,
+      "sample_size": 919,
+      "target_detection": 0.99
+    },
+    {
+      "fault_rate": 0.001,
+      "items": 1000000,
+      "reference_compute_fraction": 0.00299,
+      "sample_size": 2990,
+      "target_detection": 0.95
+    },
+    {
+      "fault_rate": 0.001,
+      "items": 1000000,
+      "reference_compute_fraction": 0.004593,
+      "sample_size": 4593,
+      "target_detection": 0.99
+    }
+  ],
+  "sha256": "f9d11726a22a49089a1e8ba84ce82e2afdb1ff5ac194409be503c091c18a84ac"
+}

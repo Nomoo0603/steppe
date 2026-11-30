@@ -69,3 +69,12 @@ npm test --prefix ui -- pilot-demo.spec.js --reporter=list
 ```
 
 The final command uses local HTML only; no local model or service. The reviewed final ZIP is now versioned privately at closeout; its source/PDF/demo files and checksum are preserved. Other generated archives remain ignored. PDF/demo regeneration uses scripts/build_milestone4_materials.py with ReportLab; it does not execute any workload. No private repository access is needed to review the prepared ZIP. This is a guided recorded-artifact demo, not a video or live GPU run.
+
+## Milestone5 - proof layer strategy (local, zero-cost)
+
+[Strategy](docs/milestone5/STRATEGY.md): commit-then-audit acceptance on real two-vendor outputs, and scenario economics showing that utilization and cost of capital, not power price, decide Mongolian GPU-hour cost. No spend, outreach or publication is authorized.
+
+```sh
+python3 scripts/audit_demo.py
+python3 scripts/site_economics.py
+```
