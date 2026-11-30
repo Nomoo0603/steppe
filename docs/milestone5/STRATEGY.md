@@ -104,6 +104,26 @@ Verifiable inference is an active field. Examples are [TOPLOC](https://arxiv.org
 
 Grid-flexible AI compute is not new either. Google reports about 1 GW of data-centre demand response with US utilities, built on shifting machine-learning work ([Google, 2026](https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/demand-response-data-center-milestone/)). Emerald AI, with NVIDIA and EPRI's DCFlex initiative, cut a 256-GPU cluster's power by 25% for three hours in a Phoenix field trial ([arXiv:2507.00909](https://arxiv.org/abs/2507.00909)) and has since run further trials. STEPPE's distinct application is a country whose grid is structurally short at its winter peak, combined with verified delivery so that paused, distant compute can still be sold to international buyers. Treat Google and Emerald AI as validation and potential collaborators, not as something to compete with.
 
+## Is this a breakthrough? Stated honestly
+
+No single part is new. Grid-flexible AI compute (Google, Emerald AI), verifiable inference (TOPLOC, Verde), checkpointed batch execution and deadline scheduling all exist. What does not appear to exist, from the searches made, is the combination aimed at one commercial question: *can a country whose grid is short at its winter peak export AI work that buyers abroad will accept?* That rests on three things:
+1. **Contract terms** that include the grid's peak windows and the buyer's audit secret.
+2. **An engine** that honours both, durably.
+3. **A certificate** a third party can verify.
+
+The insight ("Mongolia's problem is a peak problem, and pausable, verifiable batch work turns it into a scheduling problem") is the strongest part. It becomes remarkable only with outside evidence: a megawatt number from real grid data, and a certificate from a Mongolian GPU.
+
+## How the pieces now fit the existing system
+
+| Existing part | What it now does for the strategy |
+| --- | --- |
+| `planner.py` (Compute Contract Engine) | Plans around peak windows; refuses deadlines a peak would break |
+| `engine.py` and `llm.py` durable engines | Pause at the grid signal or contract window, survive process exit, resume without repeating work, and record auditable pause and resume events |
+| Receipts and `verify_receipt` | Carry a Merkle commitment to every output; reject a receipt showing work during a pause |
+| `audit.py` | Samples and verifies against the receipt's commitment, with independent re-execution by the buyer |
+| NVIDIA evidence and worker | The real cross-hardware agreement and checkpoint-replay results behind the certificate |
+| `delivery.py` (new) | Runs everything above as one delivery that ends in a Verified Compute Certificate |
+
 ## How people will actually react
 
 | Audience | Likely first reaction | What would change it | What STEPPE shows |

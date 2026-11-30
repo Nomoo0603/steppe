@@ -78,6 +78,7 @@ The final command uses local HTML only; no local model or service. The reviewed 
 python3 scripts/audit_demo.py
 python3 scripts/site_economics.py
 python3 scripts/grid_flex_study.py
+python3 -m steppe deliver --out artifacts/delivery-new
 python3 scripts/build_proof_page.py
 ```
 

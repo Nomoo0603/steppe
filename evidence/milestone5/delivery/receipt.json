@@ -1,0 +1,1663 @@
+{
+  "payload": {
+    "accepted": true,
+    "accepted_count": 100,
+    "accuracy": 0.73,
+    "attempts": 100,
+    "billed_seconds": 0,
+    "contract": {
+      "audit": {
+        "max_mismatches": 0,
+        "nonce_commitment": "4fcd7f7bd9cfc4d10cf3f7a9ad79b12aa68cadb8620ff65128c88da3a160ea5b",
+        "sample_size": 20,
+        "scheme": "steppe-commit-audit-v1"
+      },
+      "budget_usd": 0,
+      "completion_fraction": 1.0,
+      "config": {
+        "decoding": "argmax",
+        "precision": "python-float64",
+        "tokenizer": "ascii-lower-words-v1"
+      },
+      "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+      "deadline_epoch": 1796019724.4914694,
+      "exceptions": [],
+      "grid": {
+        "peak_windows": [],
+        "resume_seconds": 120
+      },
+      "hardware": [
+        "cpu"
+      ],
+      "id": "steppe-grid-delivery-delivery-run",
+      "jurisdictions": [
+        "local-device-unattested"
+      ],
+      "min_accuracy": 0.5,
+      "model_hash": "1002137c0e9341eb5eacd7fece5d9b8fc8867f54d9be52cca607b4acf1cdf302",
+      "output_format": "json-label-v1",
+      "pricing": "zero external charge; local electricity and hardware excluded",
+      "providers": [
+        "local"
+      ],
+      "retry_limit": 2,
+      "sensitivity": "public",
+      "software": [
+        "python-stdlib"
+      ],
+      "version": 1,
+      "workload": "text-classification"
+    },
+    "contract_hash": "d3f0c609e995ee783a70cae4a3ceb8310d8e504c683d44b1c3a577cbb7c469ac",
+    "costs": {
+      "actual_external_usd": 0,
+      "electricity_and_hardware_usd": null,
+      "estimated_external_usd": 0,
+      "reserved_external_usd": 0,
+      "uncertain_external_usd": 0
+    },
+    "dataset_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+    "environment": {
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    },
+    "events": [
+      {
+        "details": "{\"calibration\":{\"accuracy\":0.5,\"config\":{\"decoding\":\"argmax\",\"precision\":\"python-float64\",\"tokenizer\":\"ascii-lower-words-v1\"},\"dataset_hash\":\"70ee1d8d0e95176e3fd077b766b6b0871ff826c9a7379850c586ac1566ee4a57\",\"external_cost_usd\":0,\"failures\":0,\"input_word_counts\":[12,11,8,13],\"items_per_second\":24005.7133599672,\"memory_bytes\":null,\"memory_limitation\":\"not measured\",\"model_hash\":\"1002137c0e9341eb5eacd7fece5d9b8fc8867f54d9be52cca607b4acf1cdf302\",\"output_label_counts\":[1,1,1,1],\"sample_count\":4,\"startup_seconds\":5.998599999657017e-05,\"timestamp\":\"2026-11-30T05:22:04.491352+00:00\",\"transfer_scope\":\"in-process only\",\"transfer_seconds\":0,\"warm_seconds\":0.000166626999998698},\"contract_hash\":\"d3f0c609e995ee783a70cae4a3ceb8310d8e504c683d44b1c3a577cbb7c469ac\"}",
+        "kind": "submitted",
+        "time": "2026-11-30T05:22:04.496211+00:00"
+      },
+      {
+        "details": "{\"from\":\"draft\",\"to\":\"qualified\"}",
+        "kind": "transition",
+        "time": "2026-11-30T05:22:04.496255+00:00"
+      },
+      {
+        "details": "{\"from\":\"qualified\",\"to\":\"planned\"}",
+        "kind": "transition",
+        "time": "2026-11-30T05:22:04.496268+00:00"
+      },
+      {
+        "details": "{\"calibration_hash\":\"072fbc10760040c803cef50a037446743ab1c0f8af3cc67c7e1d2f6f6979a5fa\",\"chunk_size\":1,\"concurrency\":1,\"estimated_external_usd\":0,\"estimated_seconds\":0.050048085999605973,\"peak_windows_considered\":0,\"provider\":\"local\",\"strategy\":\"single eligible local provider; same as baseline\",\"uncertainty\":\"4x observed runtime, heuristic; no probabilistic guarantee\"}",
+        "kind": "plan",
+        "time": "2026-11-30T05:22:04.496272+00:00"
+      },
+      {
+        "details": "{\"from\":\"planned\",\"to\":\"approved\"}",
+        "kind": "transition",
+        "time": "2026-11-30T05:22:04.496744+00:00"
+      },
+      {
+        "details": "{\"from\":\"approved\",\"to\":\"running\"}",
+        "kind": "transition",
+        "time": "2026-11-30T05:22:04.496999+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-0\",\"reserved_external_usd\":0,\"token\":\"67f38a8dd1ad480b8819f19715c9d97a\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.497490+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-0\",\"seconds\":7.213100002445572e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.498343+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-1\",\"reserved_external_usd\":0,\"token\":\"2b56135f53894e288f9e8dc726bd13fa\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.498895+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-1\",\"seconds\":9.832199998527358e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.499355+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-10\",\"reserved_external_usd\":0,\"token\":\"05505a7992aa436093660327930bf91e\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.499790+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-10\",\"seconds\":5.499999997482519e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.500217+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-11\",\"reserved_external_usd\":0,\"token\":\"41c64413ac5e427ba4e2e488d662a700\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.500734+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-11\",\"seconds\":5.9767999914583925e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.501208+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-12\",\"reserved_external_usd\":0,\"token\":\"fa0d871534694694ab708947d119d598\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.501663+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-12\",\"seconds\":6.480499996541766e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.502033+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-120\",\"reserved_external_usd\":0,\"token\":\"37626b6ec9ea469192340b94b3808541\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.502460+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-120\",\"seconds\":5.822900004659459e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.502864+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-121\",\"reserved_external_usd\":0,\"token\":\"4679a39d97614cffa7437a120aa8f32a\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.503301+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-121\",\"seconds\":6.427799996799877e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.503815+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-122\",\"reserved_external_usd\":0,\"token\":\"0f12787978ea498e81015a0ab5053fb7\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.504210+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-122\",\"seconds\":5.075699993994931e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.504615+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-123\",\"reserved_external_usd\":0,\"token\":\"45e61fc3f1914468aa85ee9b61bfe015\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.505054+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-123\",\"seconds\":5.696800008081482e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.505407+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-124\",\"reserved_external_usd\":0,\"token\":\"e1463a9437d945d69a5e69b9139746fe\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.505783+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-124\",\"seconds\":5.2925999966646486e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.506131+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-125\",\"reserved_external_usd\":0,\"token\":\"8e3cdbc0b7254c3e906831bcb8266c01\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.506546+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-125\",\"seconds\":5.473600003824686e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.506949+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-126\",\"reserved_external_usd\":0,\"token\":\"0fd1bf0d477c454dbe7bacb0dc36b1a8\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.507395+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-126\",\"seconds\":5.282100005388202e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.507788+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-127\",\"reserved_external_usd\":0,\"token\":\"a856feeb2ba840908d3e8610f2cdef8e\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.508210+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-127\",\"seconds\":4.933299999265728e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.508654+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-128\",\"reserved_external_usd\":0,\"token\":\"e5c9e01225874d1da2b6f37b6b0f2771\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.509054+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-128\",\"seconds\":8.19010000441267e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.509510+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-129\",\"reserved_external_usd\":0,\"token\":\"02333e8fb01a4b8c9de0921cc7928ce7\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.509904+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-129\",\"seconds\":6.0938000046917296e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.510325+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-13\",\"reserved_external_usd\":0,\"token\":\"08b9cb4e90d542bfa90f0acf714c74c4\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.510749+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-13\",\"seconds\":4.434900006344833e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.511177+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-130\",\"reserved_external_usd\":0,\"token\":\"6aa8020dd7e14fb58dca9c85476dee7c\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.511615+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-130\",\"seconds\":5.590499995378195e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.511994+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-131\",\"reserved_external_usd\":0,\"token\":\"6e86ab9b338442be93e75fba9bcf5e0c\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.512512+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-131\",\"seconds\":6.191199997829244e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.512949+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-132\",\"reserved_external_usd\":0,\"token\":\"4002353b221a44b4bc2eb451cc9482be\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.513335+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-132\",\"seconds\":6.205299996508984e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.513751+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-133\",\"reserved_external_usd\":0,\"token\":\"4320fedc35b54beaa17d95b16fb55d38\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.514178+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-133\",\"seconds\":5.200999999033229e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.514576+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-134\",\"reserved_external_usd\":0,\"token\":\"8789743f50c84d0094fafcfbb3fc34c3\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.515014+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-134\",\"seconds\":5.3418999982568494e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.515405+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-135\",\"reserved_external_usd\":0,\"token\":\"247e3efad8d34a8bb7d49a35144c66ea\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.515820+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-135\",\"seconds\":6.395299999439885e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.516236+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-136\",\"reserved_external_usd\":0,\"token\":\"af469bca7cfe4ebda5dddef142785bea\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.516682+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-136\",\"seconds\":7.38840000167329e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.517105+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-137\",\"reserved_external_usd\":0,\"token\":\"4715eb0d88c8432daeb3d3258c9df67b\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.517523+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-137\",\"seconds\":5.606400009128265e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.517896+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-138\",\"reserved_external_usd\":0,\"token\":\"2d9fc00c5652436fb22e797df4b30fb2\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.518263+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-138\",\"seconds\":4.8398000103588856e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.518659+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-139\",\"reserved_external_usd\":0,\"token\":\"9272702af8864356a59f904e3115d712\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.519056+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-139\",\"seconds\":8.111800002552627e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.519551+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-14\",\"reserved_external_usd\":0,\"token\":\"874913ddd1e94c12a290ec91d92d93b5\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.519930+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-14\",\"seconds\":5.677000001469423e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.520310+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-140\",\"reserved_external_usd\":0,\"token\":\"b7bd5c5886f2430db7d6db3e8a4c94aa\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.520680+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-140\",\"seconds\":5.551900005684729e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.521055+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-141\",\"reserved_external_usd\":0,\"token\":\"eaf5890c306d47b1845e2579895a4802\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.521471+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-141\",\"seconds\":7.112699995559524e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.521880+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-142\",\"reserved_external_usd\":0,\"token\":\"d3b823df2d904ea58e54949ec5766840\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.522313+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-142\",\"seconds\":5.653699997765216e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.522784+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-143\",\"reserved_external_usd\":0,\"token\":\"0bd532da17624cb3a00ad145d89f53aa\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.523181+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-143\",\"seconds\":5.536700007269246e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.523585+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-144\",\"reserved_external_usd\":0,\"token\":\"d34aa6122f114ea2ad8574596a8d417e\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.523997+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-144\",\"seconds\":7.054299999253999e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.524443+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-15\",\"reserved_external_usd\":0,\"token\":\"ef29053e9e584380a9d7318652398f29\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.524832+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-15\",\"seconds\":6.845799998700386e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.525224+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-16\",\"reserved_external_usd\":0,\"token\":\"786f7bbed853459a98cf35a134aded5b\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.525638+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-16\",\"seconds\":5.347700005131628e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.526042+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-17\",\"reserved_external_usd\":0,\"token\":\"feed6e6e67734eed81e9c9575deb52c0\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.526467+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-17\",\"seconds\":4.7797999968679505e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.526854+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-18\",\"reserved_external_usd\":0,\"token\":\"5c7169ba07bf45bcba843f8fd23a1402\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.527300+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-18\",\"seconds\":5.696899995655258e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.527717+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-19\",\"reserved_external_usd\":0,\"token\":\"fba9077180874ab28fe0567388139d37\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.528144+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-19\",\"seconds\":6.662300006610167e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.528779+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2\",\"reserved_external_usd\":0,\"token\":\"3b27c26a02b244f7be8526efed9d72a0\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.529238+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2\",\"seconds\":5.469799998536473e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.529695+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-20\",\"reserved_external_usd\":0,\"token\":\"8d0c46491eab43f39fe9f435b774312f\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.530082+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-20\",\"seconds\":8.231599997543526e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.530564+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-21\",\"reserved_external_usd\":0,\"token\":\"0bd9ab069a854117ae03f530307b5147\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.531029+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-21\",\"seconds\":6.438499997329927e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.531633+00:00"
+      },
+      {
+        "details": "{\"completed_items\":40,\"reason\":\"operator signal\"}",
+        "kind": "grid_pause",
+        "time": "2026-11-30T05:22:04.532146+00:00"
+      },
+      {
+        "details": "{\"resume_seconds_contracted\":120}",
+        "kind": "grid_resume",
+        "time": "2026-11-30T05:22:04.534689+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-22\",\"reserved_external_usd\":0,\"token\":\"c34499ad8ab6428383ce43fa469e2637\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.535819+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-22\",\"seconds\":5.8639999906517914e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.536290+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-23\",\"reserved_external_usd\":0,\"token\":\"0596b7d2adfa44fbb0857330186c1ec5\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.536725+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-23\",\"seconds\":7.262300005095312e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.537159+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-24\",\"reserved_external_usd\":0,\"token\":\"ad520dc26f724ad1a1949123847ec873\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.537574+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-24\",\"seconds\":5.4363000003831985e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.538024+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2880\",\"reserved_external_usd\":0,\"token\":\"8380304dd120473eab52e566607777c8\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.538394+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2880\",\"seconds\":4.9109999963548034e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.538837+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2881\",\"reserved_external_usd\":0,\"token\":\"0f52921f33d1409c94e6317ce43c9ee1\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.539325+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2881\",\"seconds\":5.8123000030718686e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.539768+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2882\",\"reserved_external_usd\":0,\"token\":\"83e43b8b85f4470198809db0d4652099\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.540161+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2882\",\"seconds\":5.198700000619283e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.540569+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2883\",\"reserved_external_usd\":0,\"token\":\"79ad692d318849b791ca93b48ca8168a\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.540934+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2883\",\"seconds\":5.793399998310633e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.541315+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2884\",\"reserved_external_usd\":0,\"token\":\"bbbceb25470549ac9885ca9522e1987c\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.541705+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2884\",\"seconds\":7.93059999750767e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.542179+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2885\",\"reserved_external_usd\":0,\"token\":\"2e3c6a80cf0d45f5abb84b714a4724c7\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.542737+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2885\",\"seconds\":0.0001256120000334704}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.543406+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2886\",\"reserved_external_usd\":0,\"token\":\"21a889b59019445d950723344975807a\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.544057+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2886\",\"seconds\":0.00013131199989402376}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.544577+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2887\",\"reserved_external_usd\":0,\"token\":\"dfc04eb8ebc349a684f839d2d4823086\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.544984+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2887\",\"seconds\":7.84180000437118e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.545351+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2888\",\"reserved_external_usd\":0,\"token\":\"d4008cfe20c04f7d892244377409a817\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.545720+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2888\",\"seconds\":5.149800006165606e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.546066+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2889\",\"reserved_external_usd\":0,\"token\":\"48e1cad7ca5e4a2cb2879ea0a3b2f3ad\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.546392+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2889\",\"seconds\":4.962500008787174e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.546754+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2890\",\"reserved_external_usd\":0,\"token\":\"92dbb81fa52547beb840240c6bff053f\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.547094+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2890\",\"seconds\":6.251000002066576e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.547535+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2891\",\"reserved_external_usd\":0,\"token\":\"bcfe564575bd428d94d0bd7ee386f3b9\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.547901+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2891\",\"seconds\":4.9360000048181973e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.548236+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2892\",\"reserved_external_usd\":0,\"token\":\"4b119f1d6b104050a6f47e59daf51675\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.548573+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2892\",\"seconds\":4.9417000013818324e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.548890+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2893\",\"reserved_external_usd\":0,\"token\":\"84da6efad07d43f1aba52c29da88975a\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.549246+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2893\",\"seconds\":0.00017503499998383631}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.549919+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2894\",\"reserved_external_usd\":0,\"token\":\"2de28fb7423d43aca01cdfd1237df491\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.550353+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2894\",\"seconds\":4.47260000555616e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.550734+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2895\",\"reserved_external_usd\":0,\"token\":\"6b6b44c34bf04b7698f7fa37f804b614\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.551022+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2895\",\"seconds\":6.207800004176534e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.551348+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2896\",\"reserved_external_usd\":0,\"token\":\"c205bd60a6b34ed5a2dab544c774dcbe\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.551632+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2896\",\"seconds\":3.9406000041708467e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.551893+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2897\",\"reserved_external_usd\":0,\"token\":\"8d65e9a2fba1434fa502b5e493ffcdb0\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.552178+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2897\",\"seconds\":6.92109999818058e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.552517+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2898\",\"reserved_external_usd\":0,\"token\":\"1bf780e22ee446c4b475c1bbb375a5da\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.552771+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2898\",\"seconds\":2.7966999937234505e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.553008+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2899\",\"reserved_external_usd\":0,\"token\":\"9d7476054a1d4b98b82347ab349b0674\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.553287+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2899\",\"seconds\":3.5055000012107485e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.553588+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2900\",\"reserved_external_usd\":0,\"token\":\"b7a535507bf84daf803f575de46b0cc8\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.553868+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2900\",\"seconds\":2.7634000048237795e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.554134+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2901\",\"reserved_external_usd\":0,\"token\":\"a68a6c9fb0474cf39429d305492d73df\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.554437+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2901\",\"seconds\":3.52610001073117e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.554747+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2902\",\"reserved_external_usd\":0,\"token\":\"2017eaf7051d4b0292070f6613c31bfa\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.555072+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2902\",\"seconds\":3.137999999580643e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.555375+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2903\",\"reserved_external_usd\":0,\"token\":\"2ab68a5eac994e1282ff5570dd1e3b88\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.555677+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2903\",\"seconds\":3.0140000035316916e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.555941+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2904\",\"reserved_external_usd\":0,\"token\":\"adfe9b7a56054bf9b11fc21a0bfc8d4d\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.556196+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-2904\",\"seconds\":5.061300009856495e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.556493+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-3\",\"reserved_external_usd\":0,\"token\":\"64a0aee9593b44b9ae9bb7144979df73\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.556746+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-3\",\"seconds\":3.1568999929731945e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.556986+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-4\",\"reserved_external_usd\":0,\"token\":\"e28546e70b5c4084bc92bcee67b127b1\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.557282+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-4\",\"seconds\":2.6952000098390272e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.557579+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-440\",\"reserved_external_usd\":0,\"token\":\"01becad33f164fef9232feee4b5d0e52\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.557830+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-440\",\"seconds\":5.444900000384223e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.558121+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-441\",\"reserved_external_usd\":0,\"token\":\"3289a01448f94273bbf597f50b4b8994\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.558402+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-441\",\"seconds\":3.385900004104769e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.558714+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-442\",\"reserved_external_usd\":0,\"token\":\"ddd232fe0d024e71acd57061378bae74\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.558995+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-442\",\"seconds\":7.100099992385367e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.559324+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-443\",\"reserved_external_usd\":0,\"token\":\"3bc68dab2451452eb82db07441d2e8c7\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.559606+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-443\",\"seconds\":2.754999991338991e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.559867+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-444\",\"reserved_external_usd\":0,\"token\":\"b833868889314f9db4c84cd7bc3dd659\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.560131+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-444\",\"seconds\":2.95419999929436e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.560404+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-445\",\"reserved_external_usd\":0,\"token\":\"6a4506ecb685490b9dcd429d7a32ad0e\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.560703+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-445\",\"seconds\":2.373299992086686e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.560960+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-446\",\"reserved_external_usd\":0,\"token\":\"894fd0fd0b9240c5b38c8000c67790b2\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.561242+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-446\",\"seconds\":2.6232999971398385e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.561535+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-447\",\"reserved_external_usd\":0,\"token\":\"e0a2ee6602e74397b0b6bb5f0ddff1b2\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.561798+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-447\",\"seconds\":3.778699999656965e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.562079+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-448\",\"reserved_external_usd\":0,\"token\":\"1f208a559e6443b9939ee07381af7e26\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.562369+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-448\",\"seconds\":2.148200007923151e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.562667+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-449\",\"reserved_external_usd\":0,\"token\":\"5e5748cb7ff843baa2c5ec441409de0e\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.562963+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-449\",\"seconds\":2.6904000037575315e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.563352+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-450\",\"reserved_external_usd\":0,\"token\":\"988db70e81104e9badf2f2f480d77cea\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.563727+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-450\",\"seconds\":3.9807000007385795e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.564055+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-451\",\"reserved_external_usd\":0,\"token\":\"6d577b99eb2940dcaef1fc337bb08420\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.564404+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-451\",\"seconds\":3.2899999951041536e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.564790+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-452\",\"reserved_external_usd\":0,\"token\":\"ab62833f4c23496fbc4bc7f0521fc9f7\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.565060+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-452\",\"seconds\":3.099200000633573e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.565309+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-453\",\"reserved_external_usd\":0,\"token\":\"ea236e50e870441cbccab7d3bf7e3ce7\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.565606+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-453\",\"seconds\":3.0962000096224074e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.565858+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-454\",\"reserved_external_usd\":0,\"token\":\"4062d6c25b454de1b4350b9d16232518\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.566157+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-454\",\"seconds\":6.991399993694358e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.566525+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-455\",\"reserved_external_usd\":0,\"token\":\"cac0d14d45644a5aad5ae1a99462d95c\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.566839+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-455\",\"seconds\":3.404500000669941e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.567198+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-456\",\"reserved_external_usd\":0,\"token\":\"6d25f2ba8f174e30bcffd1c0e06b622d\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.567552+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-456\",\"seconds\":3.984300008141872e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.567880+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-457\",\"reserved_external_usd\":0,\"token\":\"a9138742eba548d3b2fc13f4f051ad04\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.568219+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-457\",\"seconds\":3.810200007592357e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.568554+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-458\",\"reserved_external_usd\":0,\"token\":\"8e432b033c1847d08ded63979d38c9d7\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.568874+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-458\",\"seconds\":4.120400001283997e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.569188+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-459\",\"reserved_external_usd\":0,\"token\":\"0be1b8cfa9bd4ce2b8c58ee63764ed8b\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.569548+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-459\",\"seconds\":3.31699999378543e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.569962+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-460\",\"reserved_external_usd\":0,\"token\":\"7693fa9cbf6d4bd5aa0148993350bdba\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.570297+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-460\",\"seconds\":4.3065999989266857e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.570647+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-461\",\"reserved_external_usd\":0,\"token\":\"4a65358df78949cdabc57a6c391b2234\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.570984+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-461\",\"seconds\":0.00011110699995242612}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.571377+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-462\",\"reserved_external_usd\":0,\"token\":\"0abec3a42c664c10aba8a6bcdc3ff43f\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.571762+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-462\",\"seconds\":5.3976999993210484e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.572110+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-463\",\"reserved_external_usd\":0,\"token\":\"f97d124cf412413cb743216ea528b945\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.572398+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-463\",\"seconds\":2.7863000013894634e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.572692+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-464\",\"reserved_external_usd\":0,\"token\":\"ba8e361f83bb418fbab1d88ac59c1da0\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.572972+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-464\",\"seconds\":2.998900004058669e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.573235+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-5\",\"reserved_external_usd\":0,\"token\":\"479aa9876899438b9dee1ecf2f73c35d\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.573518+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-5\",\"seconds\":2.3395999960484914e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.573792+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-6\",\"reserved_external_usd\":0,\"token\":\"d54e4e6302974583a836fbc27b7592ad\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.574092+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-6\",\"seconds\":4.485699992073933e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.574404+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-7\",\"reserved_external_usd\":0,\"token\":\"31c25bdb99ba4d048e2044dfb8498930\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.574739+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-7\",\"seconds\":2.702699998735625e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.575016+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-8\",\"reserved_external_usd\":0,\"token\":\"615130382907447caf9d54747f7bbadf\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.575521+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-8\",\"seconds\":2.559999995810358e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.575873+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-9\",\"reserved_external_usd\":0,\"token\":\"cf74613c7973464f8ab6757d350abd2e\"}",
+        "kind": "leased",
+        "time": "2026-11-30T05:22:04.576258+00:00"
+      },
+      {
+        "details": "{\"id\":\"test-9\",\"seconds\":4.7877000042717555e-05}",
+        "kind": "result",
+        "time": "2026-11-30T05:22:04.577012+00:00"
+      },
+      {
+        "details": "{\"from\":\"running\",\"to\":\"verifying\"}",
+        "kind": "transition",
+        "time": "2026-11-30T05:22:04.577566+00:00"
+      },
+      {
+        "details": "{\"accepted\":true,\"accuracy\":0.73,\"completeness\":1.0}",
+        "kind": "verification",
+        "time": "2026-11-30T05:22:04.578075+00:00"
+      },
+      {
+        "details": "{\"from\":\"verifying\",\"to\":\"completed\"}",
+        "kind": "transition",
+        "time": "2026-11-30T05:22:04.578104+00:00"
+      }
+    ],
+    "finished": "2026-11-30T05:22:04.578096+00:00",
+    "grid": {
+      "pauses": 1,
+      "resumes": 1
+    },
+    "limitations": [
+      "Synthetic authored corpus; not representative customer accuracy",
+      "Real local Naive Bayes inference, not GPU or LLM benchmark",
+      "No provider invoice; local electricity and hardware unmeasured",
+      "Unsigned integrity hashes are not proof of correct computation",
+      "Single calibration; no deadline probability guarantee"
+    ],
+    "measured_inference_seconds": 0.0053916680005841044,
+    "model_hash": "1002137c0e9341eb5eacd7fece5d9b8fc8867f54d9be52cca607b4acf1cdf302",
+    "output_commitment": {
+      "input_sha256": [
+        "57a5a4533e3e3cf2792c4d5b2efe5c003df50a3588a8505158a0f0c16da5313f",
+        "81ccf0c11fdfd3275eb01f371abbf38920cbbad5851de604fd33cc3552c69cab",
+        "f3b7b46e7249c36b65cc5734dfcdf78d1446ee55aaf68600d8fd8b77a114565e",
+        "03f3f243313805de8594f1b838a57a13da757314efac767e9cc9ad58ba6163a9",
+        "bb5a6ec65432e6ff06c651bf5d3a50f4ff09dab0b2549331a5fabb3527aa2598",
+        "bac3a30aec6ad4d8d91ab1d9e17fc8fe2c103560f9ffffc699d51f3f4a734587",
+        "3e5d4eed58d44b562141c31549e224d69146f61dc73e16e8fa5a8a948557f308",
+        "42571d78b7078520b38c9261af379c72cc75fc78f463f3c6d828ae49d33365af",
+        "d865b4fddda8867c73783bae6ae8da89e02459b5dfdd91008dde27f651a4afa6",
+        "6f78c993a75175a67ec080e1d4f539b2f815d029607aa0321bdecfa4f751567d",
+        "7803bd72bf22b45c0ada285a09098facf13d9c2dd618863e70bd198526064bb1",
+        "c7e069b7c94f447f0fca4f394792d62ec7dc6a342de8134ab3aad77ead113c5d",
+        "bfe9576597e25432be7581c33a696775172df17e1b38fc2bed4f4b2859901539",
+        "c3be7814d5be60227017d39d04a5fbbc3a527c1ee830f1197df869797cffcbfd",
+        "c5bbd9ab97674c331b0e2a252db9115b95e5a944faf605ea15be263d706e62c0",
+        "4cd07a84e7d9e4a5ccd26114fe80b42434c91afca85f9a1b7634f641f808b162",
+        "6d6aa7b31c1953fbac52ba87d32774cb1b30e1b042059c1842973ba702913a3e",
+        "8620e61ffc354c76dd627745a7d72560b2f85dc9ebbbc123af4527345bd6eca3",
+        "d5e951199d27a269cd6de098b94221deabdc64871df9771326fbb06157f672da",
+        "2df450ed3032fc038406e2315d3820c2a2d28caaed40c7c8a79d20c114092014",
+        "c38b5df859c70a53480f621d332cacf0f0dd849cfe13a6e3005ce745ec224031",
+        "fe06e0057f137bd2b6dbc74db924c050d0274f8c0b42a1422c5540b44b925806",
+        "3485722fdd107f824b73a8591c213f92a3a3bfdcb34332c9b7254271a64d2741",
+        "879bf422eb47cf9d50d85acfd2fd5b009a75b5e5676e2be772111e7c4b3a19dd",
+        "2ee3ef0544ae6d2c3584c10dc694210b61e0912a6918d881cd3aa18d44fdfa9e",
+        "47374cea3265c0fb318b57510ffda38f3f84c9f67e5d3272a18e92e6f61d8a22",
+        "df2e8bd58385f47c70136668a4ef704dbd8cb3b2aac6671727cab34f0d4e1cd6",
+        "34b1d1d332743ba18fa40d2cc28ffa31d4416430ca4bb071542cf58ed9953f86",
+        "8d25838b46108d77c5d1fef6bab100343c56b2d02e0897fd85b5a2a3c1f7961d",
+        "9f0cce9f50de80bd91d7d6d0d9a4ecfee234a042e524d429f942480f3a728615",
+        "1d613678baf4bfb94a8bb0adf7cdfeb242b2f583952787180be321ba5088e645",
+        "7811a3154c0a03e5f3d772f49b972822d923404a309e60320767b9a03e913926",
+        "2cc72e9aa720fe88a91286ece1f0ae13e3391f31eb824184b2534c822ca2746f",
+        "79d1b55fd05e791096c0e434f178b0d40a3cfd3db1fd3568be64be8b8eafb5a1",
+        "677a6d94c75fab387a0793ecc6e5429a17e4e1375e3989337edcae3059cc777b",
+        "68053e1946c3a8f5bcfcae6bb51b115559c94dd0192b3927fb870294e423ef60",
+        "d6ae1c288cf6cf34ca60d6b025fcaf6ddffb984f6fc848311d8379ce356c4248",
+        "c39cd20e6ed7ed3edbfa8cb5d9b44f626ac857b7a47de98906384da071df27fd",
+        "edfda318e519d3408b207c48633d504fd0bdd409af85263355c395aadfd21e4b",
+        "83d2b8c83461bb875f24a4cb23f83103bef21b0dc7831166a74f69651a114cbc",
+        "fbd2db7e89eddaf6e089355b4b383f1c872a631bc08d896007770a813958223a",
+        "f4422f62adb5bf8c5fb5b6f18d78a8deec94c4a1fe92e35228a40e11b9a51268",
+        "103aea9e215bd779485ee370d67f5ccd69d25277e66c6647bbf1de93e03fbcea",
+        "94cf80fbab83985428ef50719a987cf8521637f769ed3c4848f9192346d94cec",
+        "fac05eb6cda39345fab71d16dbfe7f6968b7a9b82d876532543de1e7ac097047",
+        "ba87d65fd04fc69b1a9fffa464c080f35d53c7543260a659df8c5f0e9d17486d",
+        "e072ea7f6741c26f5b9d2de47a8b805e58c080ec4dd9c6a15d845a491ba1fc18",
+        "c6ac28e1628c0219fa4e7867303a17a548955e60dcee023c307ef10400ceb32a",
+        "06b4ecd5987a86167c08851c34530faa9f47f5cfeb6dfe0a80dc894642f0179c",
+        "ad2895346bbe08dacb6f16e457326ebc0728459cdb97ba82ba1dda01217f913f",
+        "e44ddb73be6331ea708af09528e3fbc5f5caa11a5361255b43bee5ba9e667c46",
+        "bde9d4fc9e2e57289ea124bd87e45fb9be0d6559f66b8a0a8658e619f20c74bf",
+        "8a516d7c50594c3c519e1a5d8666f4f047081948431fcf4a6f9dacdc6dde4c6c",
+        "a2a9ebce2acae72f3f7bc4b324c4505cec948fbd30123bd06ac4811aaded335e",
+        "2e6feb80a4bc8b8e1cfd2e10bf6d368113c319b137760e73599c2ec52dba6671",
+        "32e8c8f54ea0a9f8e387438174cb697b6b9c513110fbae85fedfe381b0758420",
+        "2124427baf9bd4489378c63392bf9e403b713cbd599e05fb0189252c64ec50d8",
+        "4a14fde2eae2143a280ce8abbcce3aec77808d8fa97470a62b15174bc0f75685",
+        "437f65d9c7c8c1087e1bc28f6c334d939340ef8d57e4593ef458c57eb7525545",
+        "40dc80052c6330f63163177a5ee6f79ad4cee98e0fa9bd303ff02228a176ad6c",
+        "361a399366fadc1d2e27d00964e23dff8627f9d69c85b777f1d1a92b1291b2e5",
+        "b35ba69810b5f3658e1e9a6ec690acabcd3390da4d26e82504a317e99b0ddb73",
+        "c8303973a90d8082e8259fdc2c81ef245329e903c1d729ba1e328fa5c24e13e2",
+        "7656a70332b53c7683d16bb83eb7848be723a3de38141bfabf5c6f57a63f1a58",
+        "ed3b54f086b710f931987e6eccc3cb9c4b540007956171299e8e7491a33710e3",
+        "cb4194e286807d2bd7f39210f069d75ece295d1cd16f5ca3b98518c0c71f5200",
+        "df26977d00649f5a33ed8122c30522fc2ffb133c2e90f855e63fb62178ea5634",
+        "7d506fd99b4ba325d011c746cc91bb6eff64bcccf4d88ce610451a5cc40b4932",
+        "4e16e18220719e0bc52453f46f8492dd88cf299c12c7802c305958b14793fded",
+        "20dba58c8a3cf9b9164f28ed1c79dfeab0cd243b4e0cbee594b4ca37fee04586",
+        "c04c2829387b6c6acaf0a705972f68a3047d98835ad06505054077bba3e75b54",
+        "5ef1b6207d9e2e53c3e0dd517c9668896e329f9c910a83c9cf20f929090dffbe",
+        "99c8f457da2b5930429c18b3b24db8bc2f285deff82738df8b9020e1fba61c5a",
+        "fc053640b0c1257900792efda2fd718e6fb5514c4a18482f97699f61f9e0faec",
+        "e8cbf8149e731f70013dccb8f8361ff9082caa7543db0f6880bc328a201216bd",
+        "8d53abc8496054d33d2b4ced09de3d485b86f01050072484ce92fa6a3ee2008d",
+        "03231953bbbcb199c4c950ba0adf7fa93b583684691f14609d6fa29a9c10b99b",
+        "0ec07841f9621471e1e35302b7089ae48c8436290ed7b0ee7fcc3a5f958b34be",
+        "33bbf1208f224839b1bff19e7220bd8e98a9a0b88c4b86a0528688afd23d53fe",
+        "fe58eb8d438bc4552ebc92f635fee0de94b13c1c4a92337a8dd0a3a669712165",
+        "538c7b10d18647c8afeaecd430cc1dcab2ad3569d1e506d138ec08f66f20ba1e",
+        "59bcc1e8ac91e47c81151c7a83f9072952a85e1b04e44a9603e30a71b857645a",
+        "2926f32588fc239ec8db6a99b0ba5e8baf0a6cf7f6c145f295914b0fe0212620",
+        "ae6531c7cc04e8f52a477fce557af14c6382046d10a015f6c0c84d27fa5c012c",
+        "8804856cc3305c2102e07b1995e44a38c8f84e0d4919f33b6f353786d4f5e5ff",
+        "0489fa9f35f8e3a0f42e969bfc3ecfbc7c78a633bfadd07c166b7aed9b0f1684",
+        "e702e38f33f15109518c45fdaa4574017dbf5b5d1b6eb61955c1ae12097dac63",
+        "dac210c6eaad4c202204a537e806cf042202feff3bc5ad66df369148cc9870e9",
+        "4a71f1c514cb13c7cb73bda0fa2c52250e0f98a5a11ab91b88e55edd52e8e1f3",
+        "87915dfa5499e78dff49e9165728dc3564dabaecd3f65cb13a83c650e2cf0784",
+        "8fd341b22eaa1d7a3c98168d8f4bc54a8c77cd863e0b9b934f3438ebaf36e6a7",
+        "512b7ebb1bb6b2e157b652c4a9ace13d5b1730dad3c4d463a6e1dba4657e1d77",
+        "a3fe70779439b67513e19da7ad1176e7eb35243d45ebba2fb5f29f81be1fb34e",
+        "6b86258f7c3a149c2e76141173e751563c4da9dbf9538741ca36ed339bccc849",
+        "8c618c60adb6e1eddacdcdc9434ae3f7e9988eb36e2083263f1a44ba91f5478b",
+        "ce0cfaee587d713150be4c9c8249da9a9cbce5dbaade0018d8fa2436ada765ac",
+        "5d0a2100a51169c423f77949a24e5971029f6c4b61fed4d53e4ce5f06bb61d17",
+        "38e2fe320445f9aa600f2f3913c197284069b64d906c94465b5a94f47a1d7678",
+        "22701e2d8b1850a1edf24df822cad0884aa031291dfd865b70001aba496eda66",
+        "670fa239b8bc6fada2a096494ce8fb92bf76a53e542311a1e8138c76e1ce0015"
+      ],
+      "n": 100,
+      "root": "03de6004d25aaac3b5ca4ff76a60e1321cab8e86d5273e6f89800d99dbf4c4e7",
+      "scheme": "steppe-merkle-v1"
+    },
+    "outputs": [
+      {
+        "id": "test-0",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-1",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-2",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-3",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-4",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-5",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-6",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-7",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-8",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-9",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-10",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-11",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-12",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-13",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-14",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-15",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-16",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-17",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-18",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-19",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-20",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-21",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-22",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-23",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-24",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-120",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-121",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-122",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-123",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-124",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-125",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-126",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-127",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-128",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-129",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-130",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-131",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-132",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-133",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-134",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-135",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-136",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-137",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-138",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-139",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-140",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-141",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-142",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-143",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-144",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-440",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-441",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-442",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-443",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-444",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-445",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-446",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-447",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-448",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-449",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-450",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-451",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-452",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-453",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-454",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-455",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-456",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-457",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-458",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-459",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-460",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-461",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-462",
+        "label": "lost_or_stolen_card"
+      },
+      {
+        "id": "test-463",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-464",
+        "label": "card_arrival"
+      },
+      {
+        "id": "test-2880",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2881",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2882",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2883",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2884",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2885",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2886",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2887",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2888",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2889",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2890",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2891",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2892",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2893",
+        "label": "card_payment_wrong_exchange_rate"
+      },
+      {
+        "id": "test-2894",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2895",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2896",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2897",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2898",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2899",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2900",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2901",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2902",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2903",
+        "label": "cash_withdrawal_charge"
+      },
+      {
+        "id": "test-2904",
+        "label": "cash_withdrawal_charge"
+      }
+    ],
+    "outputs_hash": "0512b179ba4052daea628b5b7ea79a2f0674f448a825062753f898138d047296",
+    "provider": {
+      "authorized": true,
+      "evidence": "Direct execution on this machine only",
+      "hardware": "cpu",
+      "id": "local",
+      "interface": "in-process",
+      "jurisdiction": "local-device-unattested",
+      "price_usd_hour": 0,
+      "software": "python-stdlib",
+      "verified": true
+    },
+    "rejected_count": 0,
+    "run_id": "steppe-grid-delivery-delivery-run",
+    "started": "2026-11-30T05:22:04.495886+00:00",
+    "state": "completed",
+    "version": 1
+  },
+  "sha256": "e35981ef61b2487a9077c5ffbd4f6a5894958773647e7d4a12ff404b3e20f69f"
+}

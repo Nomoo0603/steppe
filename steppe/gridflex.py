@@ -14,6 +14,8 @@ import math
 import random
 from datetime import datetime, timedelta
 
+from .planner import advance
+
 
 def calendar(year=2027, shed_months=(11, 12, 1, 2), shed_start=17, shed_end=22):
     """Hourly local-time availability for one year: True means compute may run."""
@@ -26,42 +28,39 @@ def calendar(year=2027, shed_months=(11, 12, 1, 2), shed_start=17, shed_end=22):
     return hours
 
 
-def run_job(wall_hours, submit_hour, deadline_hours, available, resume_overhead_hours=2 / 60):
-    """Schedule one job needing `wall_hours` of uninterrupted GPU time.
+def windows_from_calendar(available, start_hour, horizon_hours):
+    """Merge unavailable hours of a cyclic hourly calendar into (begin, end) hour windows."""
+    windows, begin = [], None
+    first = math.floor(start_hour)
+    for h in range(first, first + horizon_hours):
+        off = not available[h % len(available)]
+        if off and begin is None:
+            begin = h
+        elif not off and begin is not None:
+            windows.append((begin, h))
+            begin = None
+    if begin is not None:
+        windows.append((begin, first + horizon_hours))
+    return windows
 
-    It runs whenever the calendar allows, pauses at a durable checkpoint in shed
-    hours and pays `resume_overhead_hours` each time it resumes. Times are hours
-    from the calendar start and the calendar wraps.
+
+def run_job(wall_hours, submit_hour, deadline_hours, available, resume_overhead_hours=2 / 60):
+    """Schedule one job needing `wall_hours` of GPU time on an hourly calendar (True = may run).
+
+    Delegates the timing to planner.advance, the same rule the planner and engines use:
+    work pauses at a durable checkpoint in unavailable hours and pays the resume overhead.
     """
     if wall_hours <= 0 or deadline_hours <= 0 or resume_overhead_hours < 0:
         raise ValueError('Invalid job')
-    t, remaining, segments, pauses, was_running = float(submit_hour), float(wall_hours), [], 0, None
-    limit = submit_hour + 24 * 400
-    while remaining > 1e-12:
-        if t > limit:
-            raise ValueError('Job cannot finish within the calendar horizon')
-        hour = math.floor(t)
-        end_of_hour = hour + 1.0
-        if available[hour % len(available)]:
-            if was_running is False:
-                pauses += 1
-                remaining += resume_overhead_hours
-            step = min(remaining, end_of_hour - t)
-            if segments and abs(segments[-1][1] - t) < 1e-9:
-                segments[-1][1] = t + step
-            else:
-                segments.append([t, t + step])
-            remaining -= step
-            t += step
-            was_running = True
-        else:
-            if was_running:
-                was_running = False
-            t = end_of_hour
-    finish = t
+    horizon = 24 * 400
+    windows = windows_from_calendar(available, submit_hour, horizon)
+    segments = []
+    finish = advance(submit_hour, wall_hours, windows, resume_overhead_hours, segments)
+    if finish > math.floor(submit_hour) + horizon:
+        raise ValueError('Job cannot finish within the calendar horizon')
     return {'submit': submit_hour, 'finish': finish, 'deadline': submit_hour + deadline_hours,
-            'met': finish <= submit_hour + deadline_hours + 1e-9, 'pauses': pauses,
-            'segments': [tuple(s) for s in segments], 'overhead_hours': pauses * resume_overhead_hours}
+            'met': finish <= submit_hour + deadline_hours + 1e-9, 'pauses': max(0, len(segments) - 1),
+            'segments': segments, 'overhead_hours': max(0, len(segments) - 1) * resume_overhead_hours}
 
 
 def synthetic_jobs(utilization, capacity_gpus, hours, seed=7, mean_gpu_hours=48.0, deadline_hours=24, max_gpus=8):

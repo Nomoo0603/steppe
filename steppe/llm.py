@@ -1,7 +1,7 @@
 """Pinned local MLX adapter and durable LLM experiment; imported lazily."""
 import json,resource,time,sys,platform
 from pathlib import Path
-from .engine import Engine,canonical,digest,now,verify_receipt
+from .engine import Engine,canonical,digest,now,verify_receipt,peak_windows
 from .planner import Contract,Provider,solve
 ROOT=Path(__file__).resolve().parents[1]
 PROMPT='Classify the request. Choose exactly one number. 1 = card_arrival: delivery of a new card has not arrived. 2 = cash_withdrawal_charge: a fee charged for withdrawing cash at an ATM. 3 = lost_or_stolen_card: a previously received physical card is lost or stolen. 4 = card_payment_wrong_exchange_rate: incorrect currency conversion exchange rate for a card payment. Reply with ONLY the number 1, 2, 3 or 4. Request: '
@@ -50,7 +50,7 @@ class LLMEngine(Engine):
  def __init__(self,path,adapter=None):
   super().__init__(path); self.adapter=adapter
   self.db.execute('CREATE TABLE IF NOT EXISTS metrics(run TEXT,id TEXT,attempt INTEGER,data TEXT,PRIMARY KEY(run,id,attempt))')
- def execute(self,run,crash_after=None):
+ def execute(self,run,crash_after=None,grid_signal=None):
   if self.adapter is None: raise ValueError('Real adapter required')
   if self.get(run)['state']=='approved':
    with self.db: self.transition(run,'running')
@@ -63,12 +63,14 @@ class LLMEngine(Engine):
     observed=[json.loads(r[0])['seconds'] for r in self.db.execute('SELECT data FROM metrics WHERE run=?',(run,))]
     base=json.loads(self.db.execute("SELECT details FROM events WHERE run=? AND kind='submitted' ORDER BY seq LIMIT 1",(run,)).fetchone()[0])['calibration']
     bound=max(observed[-20:] or [1/base['items_per_second']])*2
-    plan=solve(Contract(remaining,0,max(c['deadline_epoch']-time.time(),1e-6),min_quality=0,max_workers=1,retries=c['retry_limit'],jurisdictions=('local-device-unattested',),hardware='apple-metal',software='mlx',model=c['model_hash'],chunk_sizes=(1,)),[Provider('local',1/bound,0,capacity=1,quality=1,jurisdiction='local-device-unattested',hardware='apple-metal',software='mlx',model=c['model_hash'],evidence='measured')])
+    blackouts,resume=peak_windows(c,time.time())
+    plan=solve(Contract(remaining,0,max(c['deadline_epoch']-time.time(),1e-6),min_quality=0,max_workers=1,retries=c['retry_limit'],jurisdictions=('local-device-unattested',),hardware='apple-metal',software='mlx',model=c['model_hash'],chunk_sizes=(1,),blackouts=blackouts,resume_seconds=resume),[Provider('local',1/bound,0,capacity=1,quality=1,jurisdiction='local-device-unattested',hardware='apple-metal',software='mlx',model=c['model_hash'],evidence='measured')])
     if count%10==0:
      with self.db: self.event(run,'replan',{'remaining':remaining,'plan':plan,'source':'observed max of last 20 x2; quality evaluated at final verification'})
     if not plan['feasible']:
      with self.db: self.event(run,'circuit_breaker',plan); self.transition(run,'failed')
      return
+   if not self.grid_gate(run,grid_signal): return
    job=self.lease(run,seconds=120)
    if job is None: break
    row,token=job

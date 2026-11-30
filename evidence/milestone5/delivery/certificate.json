@@ -1,0 +1,66 @@
+{
+  "audit": {
+    "accepted": true,
+    "mismatches": 0,
+    "nonce_commitment": "4fcd7f7bd9cfc4d10cf3f7a9ad79b12aa68cadb8620ff65128c88da3a160ea5b",
+    "reference": "independent re-execution of the pinned model by the buyer",
+    "sample_size": 20
+  },
+  "delivery": {
+    "acceptance_floor": 0.5,
+    "accepted": true,
+    "accepted_count": 100,
+    "accuracy": 0.73,
+    "deadline_met": true,
+    "output_root": "03de6004d25aaac3b5ca4ff76a60e1321cab8e86d5273e6f89800d99dbf4c4e7",
+    "receipt_sha256": "e35981ef61b2487a9077c5ffbd4f6a5894958773647e7d4a12ff404b3e20f69f",
+    "state": "completed"
+  },
+  "grid": {
+    "items_repeated_after_resume": 0,
+    "pauses": 1,
+    "resumes": 1,
+    "work_during_pause": 0
+  },
+  "issued": "2026-11-30T05:22:04.611361+00:00",
+  "kind": "steppe-verified-compute-certificate-v1",
+  "limitations": [
+    "Executor is the pinned Naive Bayes regression classifier, not the language model",
+    "The grid signal is simulated; no grid operator or Mongolian site participated",
+    "Local execution: physical location and hardware are not attested",
+    "Hashes and Merkle proofs establish consistency, not a cryptographic proof that a specific model ran"
+  ],
+  "production_plan": [
+    {
+      "deadline_hours": 24,
+      "feasible": true,
+      "finish_hours_after_submit": 11.270694444444445,
+      "finish_without_peak_hours": 6.237361111111112,
+      "label": "Planner output at measured RTX 2000 Ada throughput, extrapolated linearly; not executed",
+      "peak_window": "17:00-22:00, job submitted 16:00",
+      "requests": 1000000
+    },
+    {
+      "deadline_hours": 10,
+      "feasible": false,
+      "finish_hours_after_submit": null,
+      "finish_without_peak_hours": 6.237361111111112,
+      "label": "Planner output at measured RTX 2000 Ada throughput, extrapolated linearly; not executed",
+      "peak_window": "17:00-22:00, job submitted 16:00",
+      "requests": 1000000
+    }
+  ],
+  "sha256": "e125665d2437cdcfe2a5dd69ac57b51c1652a05a649808c1cb0a97bbca8564d1",
+  "subject": {
+    "hardware": "cpu",
+    "jurisdiction": "local-device-unattested",
+    "provider": "local"
+  },
+  "verdict": "VERIFIED",
+  "workload": {
+    "contract_sha256": "d3f0c609e995ee783a70cae4a3ceb8310d8e504c683d44b1c3a577cbb7c469ac",
+    "dataset_sha256": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+    "items": 100,
+    "model_sha256": "1002137c0e9341eb5eacd7fece5d9b8fc8867f54d9be52cca607b4acf1cdf302"
+  }
+}
