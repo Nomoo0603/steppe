@@ -36,6 +36,26 @@ class ProofPageTests(unittest.TestCase):
         self.assertIn('<title>STEPPE Proof of Delivery</title>', self.fragment[:8000])
         self.assertNotIn('/*__STEPPE_DATA__*/', self.html)
 
+    def test_public_site_build(self):
+        public = page.render(self.data, True, public=True, offers=False)
+        self.assertNotIn('private', public.lower())
+        self.assertNotIn('id="offer"', public)
+        self.assertNotIn('<!--', public)
+        self.assertIn('property="og:title"', public)
+        self.assertNotIn('og:image', public)
+        with_url = page.render(self.data, True, public=True, offers=False, site_url='https://example.vercel.app/')
+        self.assertIn('content="https://example.vercel.app/og.png"', with_url)
+        private = page.render(self.data, True)
+        self.assertIn('id="offer"', private)
+        self.assertNotIn('og:title', private)
+
+    def test_committed_site_is_current(self):
+        import re
+        site = (ROOT / 'site/index.html').read_text()
+        url = re.search(r'property="og:url" content="([^"]+)/"', site)
+        self.assertEqual(site, page.render(self.data, True, public=True, offers=False, site_url=url.group(1) if url else None))
+        self.assertTrue((ROOT / 'site/og.png').exists())
+
     def test_committed_page_is_current(self):
         self.assertEqual((ROOT / 'reports/STEPPE-Proof-of-Delivery.html').read_text(), self.html)
 

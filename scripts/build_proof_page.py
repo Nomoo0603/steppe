@@ -82,10 +82,39 @@ def build_data():
     }
 
 
-def render(data, standalone):
+DESCRIPTION = ("Mongolia can't power 863 MW of ordinary datacenters. It can power compute that steps aside for the winter peak, "
+               "with delivery buyers abroad can verify. Live audit of real NVIDIA outputs in your browser.")
+
+
+def strip(page, tag, keep):
+    """Keep or drop <!--TAG-->...<!--/TAG--> blocks, always removing the markers."""
+    start, end = '<!--%s-->' % tag, '<!--/%s-->' % tag
+    while start in page:
+        a = page.index(start)
+        b = page.index(end, a)
+        page = page[:a] + (page[a + len(start):b] if keep else '') + page[b + len(end):]
+    return page
+
+
+def social(site_url):
+    tags = ['<meta name="description" content="%s">' % DESCRIPTION,
+            '<meta property="og:type" content="website">', '<meta property="og:title" content="STEPPE: compute that steps aside">',
+            '<meta property="og:description" content="%s">' % DESCRIPTION, '<meta name="twitter:card" content="summary_large_image">']
+    if site_url:
+        url = site_url.rstrip('/')
+        tags += ['<meta property="og:url" content="%s/">' % url, '<meta property="og:image" content="%s/og.png">' % url,
+                 '<meta name="twitter:image" content="%s/og.png">' % url]
+    return '\n'.join(tags)
+
+
+def render(data, standalone, public=False, offers=True, site_url=None):
     page = TEMPLATE.read_text()
     blob = json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
     page = page.replace('/*__STEPPE_DATA__*/null', blob)
+    page = strip(page, 'PRIVATE', not public)
+    page = strip(page, 'PUBLIC', public)
+    page = strip(page, 'OFFERS', offers)
+    page = page.replace('<!--SOCIAL-->', social(site_url) if public else '')
     if standalone:
         head, body = page.split('<!--__BODY__-->', 1)
         page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -96,16 +125,22 @@ def render(data, standalone):
     return page
 
 
+SITE = ROOT / 'site'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', default=str(OUT))
     parser.add_argument('--fragment', help='also write a host-wrapped fragment here')
+    parser.add_argument('--site-url', help='public URL once deployed, for link-preview images (for example https://steppe.vercel.app)')
     args = parser.parse_args()
     data = build_data()
     Path(args.out).write_text(render(data, True))
     if args.fragment:
         Path(args.fragment).write_text(render(data, False))
-    print('wrote', args.out, '(%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
+    SITE.mkdir(exist_ok=True)
+    (SITE / 'index.html').write_text(render(data, True, public=True, offers=False, site_url=args.site_url))
+    print('wrote', args.out, 'and site/index.html (public, no offers) (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
 
 
 if __name__ == '__main__':
