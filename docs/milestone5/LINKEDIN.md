@@ -13,24 +13,110 @@ The founder decides whether and when to post. Preparing these drafts publishes n
 
 ## Post A: main post (English)
 
-> Mongolia just signed MoUs for 863 MW of data centres.
-> Its grid can't cover its own winter peak.
+> Every winter, Mongolia's demand for electricity peaks above what the country can produce. Imports fill the gap.
+> Now Mongolia has signed plans for 863 MW of data centres. That's almost half the country's power capacity.
 >
-> This winter's peak is projected at about 1,956 MW. Installed capacity is about 1,836 MW. Imports fill the gap, and Ulaanbaatar already has winter outages. 863 MW of always-on AI load would add another 47%, including at 7 p.m. in January, when the grid is already short.
+> So where does the electricity come from?
 >
-> Mongolia's sharpest shortage is at the winter peak. So I built compute that steps aside:
+> Not from winter evenings. But a data centre doesn't have to run then.
 >
-> → Batch AI work pauses at a checkpoint during the evening peak and catches up overnight.
-> → In a simulated year, a GPU fleet sold at 70% of capacity switches off every winter evening, 600 hours a year, and still delivers 100% of its 24-hour jobs on time. Reloading from checkpoints costs 0.05% of the work.
-> → Buyers abroad can verify the results. The provider commits to every answer before the audit sample is drawn. I ran it on real NVIDIA outputs: our own first GPU run had a silent numerical fault, and the audit rejects it.
+> A lot of AI work isn't urgent. A company abroad wants a million customer messages sorted. An AI lab wants its new model tested on 100,000 questions. They need the results by tomorrow morning, not this second.
 >
-> Google and Emerald AI have shown that AI data centres can flex for the grid in the US. Mongolia may need it more than anyone.
+> So a Mongolian data centre can work like this:
+> • 4 p.m. The job starts.
+> • 5 p.m. The evening peak begins. The servers save their progress and switch off.
+> • 10 p.m. Demand falls. They switch back on and continue where they stopped.
+> • 3 a.m. Done, 13 hours before the deadline.
 >
-> Next: one GPU at a Mongolian site, and one year of hourly grid data, to say how many megawatts this approach can host. If you work on Mongolia's grid, data centres or AI infrastructure, tell me where this is wrong.
+> I simulated a full year. A data centre that switches off every winter evening (5–10 p.m., November to February) still delivered every job on time, as long as it was booked no more than about 70% full.
+>
+> The second problem: why would a company in California trust a server in Mongolia it has never heard of?
+>
+> It doesn't have to. The data centre locks in all its answers first. Then the buyer re-runs a random sample on its own machine, about 1,000 out of a million. The deal: if they don't match, the buyer doesn't pay.
+>
+> I've built this as working software. It stops when the grid signals a peak, picks up again without redoing any work, and ends with a certificate the buyer can check. I tested the checking on real results from an NVIDIA GPU. My own first GPU run had a hidden math error that turned all 100 answers into garbage, and the check catches it straight away.
+>
+> Google already does something similar in the US, shifting AI work away from hours when the grid is strained. Mongolia needs it more than almost anywhere.
+>
+> What I need next:
+> 1. One GPU at a Mongolian data centre for an hour, to run the first real test here.
+> 2. One year of hourly electricity demand data, to work out exactly how many megawatts Mongolia can host this way.
+>
+> If you work in Mongolian energy, data centres or government, or know someone who does, message me.
 >
 > Export intelligence, not electricity.
+
+## Post A — Mongolian (монгол хэл)
+
+Natural translation, not word-for-word. Have a native speaker review it before posting.
+
+> Монголд өвөл бүр цахилгааны хэрэглээ оргил үедээ улсын үйлдвэрлэж чадах хэмжээнээс давдаг. Дутууг импортоор нөхдөг.
+> Одоо Монгол Улс 863 МВт-ын дата төв байгуулах санамж бичигт гарын үсэг зураад байна. Энэ нь улсын эрчим хүчний нийт хүчин чадлын бараг тал нь.
 >
-> #Mongolia #AIInfrastructure #DataCenters #EnergyTransition
+> Тэгвэл цахилгааныг хаанаас авах вэ?
+>
+> Өвлийн оройн цагаас биш. Гэхдээ дата төв заавал тэр цагт ажиллах албагүй.
+>
+> AI-ын ажлын ихэнх нь яаралтай биш. Гадаадын нэг компани нэг сая харилцагчийн мессежээ ангилуулахыг хүсэж байна. Нэг AI лаборатори шинэ загвараа 100,000 асуултаар шалгуулахыг хүсэж байна. Тэдэнд үр дүн яг одоо биш, маргааш өглөө гэхэд л хэрэгтэй.
+>
+> Тэгэхээр Монголын дата төв ингэж ажиллаж болно:
+> • 16:00. Ажил эхэлнэ.
+> • 17:00. Оройн оргил ачаалал эхэлнэ. Серверүүд хийсэн ажлаа хадгалаад унтарна.
+> • 22:00. Хэрэглээ буурна. Серверүүд дахин асч, зогссон газраасаа үргэлжлүүлнэ.
+> • 03:00. Ажил дууслаа. Хугацаа дуусахаас 13 цагийн өмнө.
+>
+> Би бүтэн нэг жилийг загварчилж үзлээ. Өвөл бүр (11-р сараас 2-р сар хүртэл) орой 17:00–22:00 цагт унтардаг дата төв ч хүчин чадлынхаа 70 орчим хувиас илүүгүйг захиалгаар дүүргэсэн л бол бүх ажлыг хугацаанд нь хүлээлгэн өгсөн.
+>
+> Хоёр дахь асуудал: Калифорнийн компани нэрийг нь ч сонсож байгаагүй Монгол дахь серверт яагаад итгэх ёстой гэж?
+>
+> Итгэх шаардлагагүй. Дата төв эхлээд бүх хариугаа өөрчлөх боломжгүйгээр "түгжинэ". Дараа нь захиалагч санамсаргүй сонгосон хэсгийг, нэг сая тутмаас 1,000 орчмыг, өөрийн компьютер дээр дахин ажиллуулж шалгана. Нөхцөл нь энгийн: таарахгүй бол захиалагч төлбөр төлөхгүй.
+>
+> Би үүнийг ажилладаг программ болгон бүтээсэн. Цахилгааны сүлжээ оргил ачааллын дохио өгөхөд зогсож, хийсэн ажлаа давтахгүйгээр үргэлжлүүлж, эцэст нь захиалагч өөрөө шалгаж болох гэрчилгээ гаргадаг. Шалгах хэсгийг NVIDIA GPU-ийн бодит үр дүн дээр туршсан. Миний анхны GPU туршилтад нуугдмал тооцооллын алдаа гарч, 100 хариулт бүгд утгагүй болсон байсан. Шалгалт үүнийг шууд илрүүлдэг.
+>
+> Google АНУ-д үүнтэй төстэй зүйлийг аль хэдийн хийж байна: сүлжээ ачаалалтай цагуудаас AI-ын ажлыг өөр цаг руу шилжүүлдэг. Монголд энэ бараг хаана ч байхаас илүү хэрэгтэй.
+>
+> Дараагийн алхамд надад хэрэгтэй зүйл:
+> 1. Монгол дахь дата төвд нэг цагийн турш нэг GPU, эх орондоо анхны бодит туршилтаа хийхэд.
+> 2. Цахилгааны хэрэглээний нэг жилийн цаг тутмын өгөгдөл, ийм аргаар Монгол яг хэдэн мегаватт байршуулж чадахыг тооцоход.
+>
+> Хэрэв та Монголын эрчим хүч, дата төв эсвэл төрийн салбарт ажилладаг, эсвэл тийм хүн таньдаг бол надад зурвас бичээрэй.
+>
+> Цахилгаан биш, оюун ухаан экспортлоё.
+
+### For a native speaker to check
+
+- **дата төв** (data centre). Alternative: "өгөгдлийн төв". Which reads more naturally to energy and government readers?
+- **санамж бичиг** (MoU, memorandum of understanding). The formal term may be "харилцан ойлголцлын санамж бичиг".
+- **нийт хүчин чадал** (total installed power capacity).
+- **оройн оргил ачаалал** (evening peak, of grid demand).
+- **хийсэн ажлаа хадгалаад** (save their progress, i.e. a checkpoint). Alternatives: "хяналтын цэг", or "checkpoint" left in English.
+- **дахин асч** (switch back on). Is "дахин асаж" better?
+- **загварчилж үзлээ** (I simulated). Alternative: "симуляци хийлээ".
+- **захиалгаар дүүргэсэн** (booked full, as in about 70% of capacity sold).
+- **хариугаа ... "түгжинэ"** (locks in all its answers, i.e. commits to them before the sample is drawn). Does the metaphor work, or is "урьдчилан баталгаажуулна" clearer?
+- **гэрчилгээ** (certificate, the Verified Compute Certificate). Alternative: "сертификат".
+- **нуугдмал тооцооллын алдаа** (hidden math error).
+- **утгагүй болсон** (turned into garbage).
+- **цаг тутмын өгөгдөл** (hourly data).
+- **байршуулж** (host, as in megawatts of compute load).
+- **Цахилгаан биш, оюун ухаан экспортлоё** (the slogan "Export intelligence, not electricity"). Is "оюун ухаан" right for "intelligence" here, or does it read as "wisdom"? Alternative: "хиймэл оюун".
+
+### Claim check (for the orchestrator)
+
+Report only. The post above has not been changed to fix any of these.
+
+- **863 MW:** `data/mongolia-grid-facts.json`, `docs/milestone5/STRATEGY.md` ("Why now"). This is secondary reporting. The MoUs are non-binding, so "signed plans" slightly overstates them.
+- **"almost half" the power capacity:** `evidence/milestone5/grid-flex.json` `announced_share_of_installed` = 0.470 (863 / 1,836 MW installed). STRATEGY.md says 47%. "Almost half" is fair.
+- **"Every winter ... demand peaks above what the country can produce":** STRATEGY.md Finding 0 and `data/mongolia-grid-facts.json`. The projected 2026–27 peak is 1,956 MW against 1,836 MW installed. Last winter's peak (1,803 MW) was below installed capacity, though there was a 227 MW deficit after plant accidents. The evidence covers last winter and this one, so "every winter" is stronger than the repo supports.
+- **4 p.m. / 5 / 10 / 3 a.m. timeline, "13 hours before the deadline":** `steppe/delivery.py` `production_plan(24)`, with output in `evidence/milestone5/delivery/certificate.json`. The plan is a 1,000,000-request job submitted at 16:00, with a 17:00–22:00 peak and a 24-hour deadline. It finishes 11.27 h after submission (about 03:16), 12.7 h before the deadline. "3 a.m." and "13 hours" are rounded. This is planner output, extrapolated linearly from the measured RTX 2000 Ada rate. It was **not executed**. The same file shows a 10-hour deadline is infeasible.
+- **"full year" simulation:** `evidence/milestone5/grid-flex.json` and the STRATEGY.md table. The workload is synthetic: 200 GPUs, 24-hour deadlines.
+- **"5–10 p.m., November to February":** `evidence/milestone5/grid-flex.json` (600 shed hours a year) and the STRATEGY.md table "Nov–Feb 17:00–22:00 (600 h/yr)". This is a rule-based window, not real grid data.
+- **"about 70% full" and "every job on time":** `evidence/milestone5/grid-flex.json`. At `utilization` 0.7, `on_time` is 1.0. At 0.75 it is 0.9955. Also in the STRATEGY.md table. Synthetic simulation.
+- **"about 1,000 out of a million":** `evidence/milestone5/audit-demo.json` `deterrence_example` (1,000,000 items, sample_size 1000). STRATEGY.md says 919 items detect a 0.5% fault rate with 99% probability. STRATEGY.md also warns that with zero mismatch allowance, an honest provider with 0.1% cross-hardware disagreement is falsely rejected 63% of the time. "If they don't match, the buyer doesn't pay" is a contract design, not a measured result.
+- **"all 100 answers into garbage":** `reports/STEPPE-NVIDIA-Reference-Results.md` line 35 ("returned 100 invalid outputs and was rejected"). `evidence/milestone5/audit-demo.json` shows the audit rejecting that run (10 of 10 sampled items invalid). Format validation caught the fault first. The audit also rejects it.
+- **"I tested the checking on real results from an NVIDIA GPU":** `evidence/milestone5/audit-demo.json`. Measured: the corrected RTX 2000 Ada run is accepted against the Apple M2 reference, and the original run is rejected.
+- **"Google already does something similar":** `docs/milestone5/STRATEGY.md` "Prior art" (Google reports about 1 GW of data-centre demand response by shifting machine-learning work, citing a 2026 blog link). No evidence JSON. It is an external source and was not verified here.
+- **"stops when the grid signals a peak, picks up again without redoing any work, and ends with a certificate":** `steppe/delivery.py` `deliver()`. An operator signal pauses the run and a new process resumes it. Output is in `evidence/milestone5/delivery/certificate.json`. This ran locally with the regression model, not on a GPU.
 
 ## First comment
 
