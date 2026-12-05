@@ -183,5 +183,55 @@ class LLMEngineGridTests(unittest.TestCase):
         self.assertEqual(len(receipt['payload']['inference_metrics']), len(rows))
 
 
+
+class FakeAdapter:
+    """Deterministic stand-in for MLXAdapter.predict; no model is loaded. Labels come from a text lookup."""
+    def __init__(self, wrong=False):
+        from steppe.llm import LABELS, assets
+        lock, rows, calrows, model = assets()
+        self.labels, self.truth, self.wrong = LABELS, {r['text']: r['label'] for r in rows + calrows}, wrong
+
+    def predict(self, text):
+        label = self.truth[text]
+        if self.wrong:
+            label = self.labels[(self.labels.index(label) + 1) % len(self.labels)]
+        return {'label': label, 'raw': str(self.labels.index(label) + 1), 'seconds': 0.001, 'input_tokens': 10, 'output_tokens': 1,
+                'peak_rss_bytes': 0, 'mlx_peak_bytes': 0}
+
+
+class LLMDeliveryTests(unittest.TestCase):
+    def test_llm_delivery_verified_with_pause_and_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = delivery.deliver(Path(tmp) / 'run', nonce='llm-secret', llm=True, adapter=FakeAdapter())
+            cert, receipt, report = result['certificate'], result['receipt'], result['audit']
+            self.assertTrue(result['verified'])
+            self.assertEqual(cert['verdict'], 'VERIFIED')
+            self.assertEqual(result['state_during_peak'], 'running')
+            self.assertEqual(cert['grid'], {'pauses': 1, 'resumes': 1, 'work_during_pause': 0, 'items_repeated_after_resume': 0})
+            self.assertEqual(cert['subject']['hardware'], 'apple-metal')
+            self.assertEqual(receipt['payload']['contract']['software'], ['mlx'])
+            self.assertIn('audit', receipt['payload']['contract'])
+            self.assertEqual(len(receipt['payload']['inference_metrics']), receipt['payload']['attempts'])
+            self.assertEqual((report['sample_size'], report['mismatches']), (20, 0))
+            self.assertEqual(report['reference'], delivery.LLM_REFERENCE)
+            self.assertFalse(any('Naive Bayes' in l for l in cert['limitations']))
+            self.assertTrue(any('MLX 4-bit' in l for l in cert['limitations']))
+            self.assertTrue(delivery.verify_certificate(cert, receipt, report))
+
+    def test_llm_disagreeing_reference_is_not_verified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = delivery.deliver(Path(tmp) / 'run', nonce='llm-secret', llm=True, adapter=FakeAdapter(), reference=FakeAdapter(wrong=True))
+            self.assertEqual(result['certificate']['verdict'], 'NOT VERIFIED')
+            self.assertFalse(result['audit']['accepted'])
+            self.assertEqual(result['audit']['mismatches'], 20)
+            self.assertTrue(result['verified'])  # the certificate honestly records the failed audit
+
+    def test_default_path_does_not_import_mlx(self):
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            delivery.deliver(Path(tmp) / 'run', nonce='x')
+        self.assertNotIn('mlx', sys.modules)
+
+
 if __name__ == '__main__':
     unittest.main()
