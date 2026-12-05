@@ -14,11 +14,11 @@ def main():
     parser=argparse.ArgumentParser(description='STEPPE local compute delivery'); sub=parser.add_subparsers(dest='command',required=True)
     demo=sub.add_parser('demo'); demo.add_argument('--out',default='artifacts/demo')
     verify=sub.add_parser('verify'); verify.add_argument('receipt')
-    deliver=sub.add_parser('deliver',help='verified, grid-interactive delivery end to end'); deliver.add_argument('--out',default='artifacts/delivery'); deliver.add_argument('--nonce'); deliver.add_argument('--shed-after',type=int,default=40)
+    deliver=sub.add_parser('deliver',help='verified, grid-interactive delivery end to end'); deliver.add_argument('--out',default='artifacts/delivery'); deliver.add_argument('--nonce'); deliver.add_argument('--shed-after',type=int,default=40); deliver.add_argument('--llm',action='store_true',help='use the pinned local MLX language model')
     args=parser.parse_args()
     if args.command=='deliver':
         from .delivery import main as deliver_main
-        return deliver_main(['--out',args.out,'--shed-after',str(args.shed_after)]+(['--nonce',args.nonce] if args.nonce else []))
+        return deliver_main(['--out',args.out,'--shed-after',str(args.shed_after)]+(['--nonce',args.nonce] if args.nonce else [])+(['--llm'] if args.llm else []))
     if args.command=='verify':
         valid=verify_receipt(json.loads(Path(args.receipt).read_text())); print('VALID integrity and reconciliation' if valid else 'INVALID'); raise SystemExit(0 if valid else 1)
     out=Path(args.out); out.mkdir(parents=True,exist_ok=True)

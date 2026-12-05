@@ -31,6 +31,20 @@ LABELS = ['card_arrival', 'cash_withdrawal_charge', 'lost_or_stolen_card', 'card
 CONFIG = {'precision': 'python-float64', 'tokenizer': 'ascii-lower-words-v1', 'decoding': 'argmax'}
 PROVIDER = {'id': 'local', 'jurisdiction': 'local-device-unattested', 'hardware': 'cpu', 'software': 'python-stdlib', 'authorized': True,
             'verified': True, 'price_usd_hour': 0, 'interface': 'in-process', 'evidence': 'Direct execution on this machine only'}
+NB_REFERENCE = 'independent re-execution of the pinned model by the buyer'
+NB_LIMITATIONS = ['Executor is the pinned Naive Bayes regression classifier, not the language model',
+                  'The grid signal is simulated; no grid operator or Mongolian site participated',
+                  'Local execution: physical location and hardware are not attested',
+                  'Hashes and Merkle proofs establish consistency, not a cryptographic proof that a specific model ran']
+LLM_PROVIDER = {'id': 'local', 'jurisdiction': 'local-device-unattested', 'hardware': 'apple-metal', 'software': 'mlx', 'authorized': True,
+                'verified': True, 'price_usd_hour': 0, 'interface': 'in-process', 'evidence': 'direct calibration on this device'}
+LLM_REFERENCE = ('buyer-side re-run of sampled items with the same pinned 4-bit MLX model; '
+                 'same machine and same loaded weights, not independent hardware')
+LLM_LIMITATIONS = ['Executor is the pinned local Apple M2 MLX 4-bit language model, not an NVIDIA GPU benchmark',
+                   'The audit reference re-runs the same loaded weights on the same machine; it is not independent hardware',
+                   'The grid signal is simulated; no grid operator or Mongolian site participated',
+                   'Local execution: physical location and hardware are not attested',
+                   'Hashes and Merkle proofs establish consistency, not a cryptographic proof that a specific model ran']
 
 
 def assets():
@@ -54,6 +68,28 @@ def build_contract(run_id, rows, model, cal, nonce, sample_size=20, deadline_sec
             'audit': {'scheme': 'steppe-commit-audit-v1', 'nonce_commitment': audit.nonce_commitment(nonce), 'sample_size': sample_size, 'max_mismatches': 0}}
 
 
+def llm_calibration(adapter, model, calrows):
+    """Run the adapter on the held-out calibration rows, as llm.run_benchmark does."""
+    results = [adapter.predict(row['text']) for row in calrows]
+    warm = max(sum(r['seconds'] for r in results), 1e-9)
+    return {'timestamp': now(), 'model_hash': digest(model), 'dataset_hash': digest(calrows), 'config': model['config'], 'sample_count': len(results),
+            'startup_seconds': getattr(adapter, 'cold_seconds', 0.0), 'warm_seconds': warm, 'items_per_second': len(results) / warm,
+            'accuracy': sum(r['label'] == row['label'] for r, row in zip(results, calrows)) / len(results), 'raw': results}
+
+
+def build_llm_contract(run_id, lock, rows, model, nonce, sample_size=20, deadline_seconds=3600, peak_windows=(), start=None):
+    """llm.run_benchmark's contract plus the same grid and audit terms as build_contract."""
+    import time
+    start = time.time() if start is None else start
+    return {'id': run_id, 'version': 1, 'workload': 'text-classification', 'dataset_hash': digest(rows), 'model_hash': digest(model),
+            'config': model['config'], 'output_format': 'json-label-v1', 'min_accuracy': lock['acceptance']['accuracy'],
+            'completion_fraction': lock['acceptance']['valid_fraction'], 'budget_usd': 0, 'deadline_epoch': start + deadline_seconds,
+            'providers': ['local'], 'jurisdictions': ['local-device-unattested'], 'hardware': ['apple-metal'], 'software': ['mlx'],
+            'sensitivity': 'public', 'retry_limit': 0, 'exceptions': [], 'pricing': 'zero external invoice; electricity/hardware unknown',
+            'grid': {'peak_windows': [list(w) for w in peak_windows], 'resume_seconds': 120},
+            'audit': {'scheme': 'steppe-commit-audit-v1', 'nonce_commitment': audit.nonce_commitment(nonce), 'sample_size': sample_size, 'max_mismatches': 0}}
+
+
 class OperatorSignal:
     """Stand-in for the grid operator's signal: the grid needs the power after `allow` work items."""
     def __init__(self, allow):
@@ -64,7 +100,7 @@ class OperatorSignal:
         return self.allow >= 0
 
 
-def audit_receipt(receipt, nonce, texts, reexecute):
+def audit_receipt(receipt, nonce, texts, reexecute, reference_label=NB_REFERENCE):
     """Buyer side: check the commitment, derive the sample, verify proofs and re-execute the sampled inputs."""
     p = receipt['payload']
     terms = p['contract']['audit']
@@ -93,10 +129,10 @@ def audit_receipt(receipt, nonce, texts, reexecute):
     if mismatches > terms['max_mismatches']:
         reasons.append('%d re-executed answers differ (allowance %d)' % (mismatches, terms['max_mismatches']))
     return {'accepted': not reasons, 'reasons': reasons, 'sample_size': k, 'mismatches': mismatches, 'checked': checked,
-            'root': oc['root'], 'nonce_commitment': terms['nonce_commitment'], 'reference': 'independent re-execution of the pinned model by the buyer'}
+            'root': oc['root'], 'nonce_commitment': terms['nonce_commitment'], 'reference': reference_label}
 
 
-def certificate(receipt, audit_report, production_plan=None):
+def certificate(receipt, audit_report, production_plan=None, limitations=NB_LIMITATIONS):
     p = receipt['payload']
     attempts, accepted = p['attempts'], p['accepted_count']
     cert = {'kind': 'steppe-verified-compute-certificate-v1', 'issued': now(),
@@ -110,10 +146,7 @@ def certificate(receipt, audit_report, production_plan=None):
                      'items_repeated_after_resume': attempts - (accepted + p['rejected_count'])},
             'audit': {k: audit_report[k] for k in ('accepted', 'sample_size', 'mismatches', 'nonce_commitment', 'reference')},
             'verdict': 'VERIFIED' if p['accepted'] and audit_report['accepted'] and grid_events_consistent(p['events']) else 'NOT VERIFIED',
-            'limitations': ['Executor is the pinned Naive Bayes regression classifier, not the language model',
-                            'The grid signal is simulated; no grid operator or Mongolian site participated',
-                            'Local execution: physical location and hardware are not attested',
-                            'Hashes and Merkle proofs establish consistency, not a cryptographic proof that a specific model ran']}
+            'limitations': list(limitations)}
     if production_plan is not None:
         cert['production_plan'] = production_plan
     cert['sha256'] = digest({k: v for k, v in cert.items() if k != 'sha256'})
@@ -151,34 +184,51 @@ def production_plan(deadline_hours):
             'label': 'Planner output at measured RTX 2000 Ada throughput, extrapolated linearly; not executed'}
 
 
-def deliver(out, nonce=None, shed_after=40, sample_size=20):
+def deliver(out, nonce=None, shed_after=40, sample_size=20, llm=False, adapter=None, reference=None):
+    """Default: Naive Bayes executor. llm=True (or an injected adapter): the same flow through
+    LLMEngine with the pinned MLX adapter; `reference` is the buyer's re-run adapter (defaults to it)."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     if (out / 'engine.sqlite3').exists():
         raise SystemExit('Use a new directory; existing evidence preserved.')
     nonce = nonce or secrets.token_hex(32)
-    train_rows, held_out, rows = assets()
-    model = train(train_rows)
-    cal = calibrate(model, held_out, CONFIG)
-    contract = build_contract('steppe-grid-delivery-' + out.name, rows, model, cal, nonce, sample_size)
+    llm = llm or adapter is not None
+    if llm:
+        from . import llm as llm_module  # lazy: the default path never imports steppe.llm or mlx
+        lock, rows, calrows, model = llm_module.assets()
+        if adapter is None:
+            llm_module.check_weights(model)  # real weights only; injected test adapters load no model
+            adapter = llm_module.MLXAdapter()
+        cal = llm_calibration(adapter, model, calrows)
+        contract = build_llm_contract('steppe-grid-delivery-llm-' + out.name, lock, rows, model, nonce, sample_size)
+        provider, make_engine = LLM_PROVIDER, lambda: llm_module.LLMEngine(out / 'engine.sqlite3', adapter)
+        ref = reference or adapter
+        reexecute, reference_label, limitations = (lambda text: ref.predict(text)['label']), LLM_REFERENCE, LLM_LIMITATIONS
+    else:
+        train_rows, held_out, rows = assets()
+        model = train(train_rows)
+        cal = calibrate(model, held_out, CONFIG)
+        contract = build_contract('steppe-grid-delivery-' + out.name, rows, model, cal, nonce, sample_size)
+        provider, make_engine = PROVIDER, lambda: Engine(out / 'engine.sqlite3')
+        reexecute, reference_label, limitations = (lambda text: predict(json.loads(canonical(model)), text)), NB_REFERENCE, NB_LIMITATIONS
     for name, value in (('contract', contract), ('dataset', rows), ('model', model), ('calibration', cal)):
         (out / (name + '.json')).write_text(canonical(value) + '\n')
 
-    engine = Engine(out / 'engine.sqlite3')
-    run = engine.submit(contract, rows, model, PROVIDER, cal)
+    engine = make_engine()
+    run = engine.submit(contract, rows, model, provider, cal)
     engine.approve(run)
     engine.execute(run, grid_signal=OperatorSignal(shed_after))   # stops when the operator signals a peak
     paused_state = engine.get(run)['state']
     engine.db.close()                                              # the process ends during the peak
-    engine = Engine(out / 'engine.sqlite3')                        # a new process, after the peak
+    engine = make_engine()                                         # a new process, after the peak
     engine.execute(run, grid_signal=lambda: True)
     receipt = engine.receipt(run)
     engine.db.close()
 
     texts = {r['id']: r['text'] for r in rows}
-    report = audit_receipt(receipt, nonce, texts, lambda text: predict(json.loads(canonical(model)), text))
+    report = audit_receipt(receipt, nonce, texts, reexecute, reference_label)
     plans = [production_plan(24), production_plan(10)]
-    cert = certificate(receipt, report, plans)
+    cert = certificate(receipt, report, plans, limitations)
     for name, value in (('receipt', receipt), ('audit', report), ('certificate', cert)):
         (out / (name + '.json')).write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
     return {'state_during_peak': paused_state, 'receipt': receipt, 'audit': report, 'certificate': cert,
@@ -190,8 +240,9 @@ def main(argv=None):
     parser.add_argument('--out', default='artifacts/delivery')
     parser.add_argument('--nonce', help='buyer secret; random if omitted')
     parser.add_argument('--shed-after', type=int, default=40)
+    parser.add_argument('--llm', action='store_true', help='execute with the pinned local MLX language model instead of Naive Bayes')
     args = parser.parse_args(argv)
-    result = deliver(args.out, args.nonce, args.shed_after)
+    result = deliver(args.out, args.nonce, args.shed_after, llm=args.llm)
     c = result['certificate']
     print(json.dumps({'verdict': c['verdict'], 'certificate_verifies': result['verified'], 'state_during_peak': result['state_during_peak'],
                       'delivery': c['delivery'], 'grid': c['grid'], 'audit': c['audit'], 'production_plan': c['production_plan']}, indent=2))
