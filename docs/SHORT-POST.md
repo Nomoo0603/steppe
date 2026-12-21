@@ -12,7 +12,7 @@ About 150 words, for sending to people one to one or posting. It claims only wha
 >
 > What it doesn't prove yet: no Mongolian GPU has run it.
 >
-> Try the live audit in your browser: https://steppe-blue.vercel.app
+> Try the live audit in your browser: https://steppe.works/audit
 > Code: https://github.com/Nomoo0603/steppe
 >
 > If you work in Mongolian energy or data centres, I'd love one hour on one GPU.

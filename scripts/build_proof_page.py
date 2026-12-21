@@ -139,8 +139,8 @@ def main():
     if args.fragment:
         Path(args.fragment).write_text(render(data, False))
     SITE.mkdir(exist_ok=True)
-    (SITE / 'index.html').write_text(render(data, True, public=True, offers=False, site_url=args.site_url))
-    print('wrote', args.out, 'and site/index.html (public, no offers) (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
+    (SITE / 'audit.html').write_text(render(data, True, public=True, offers=False, site_url=args.site_url))
+    print('wrote', args.out, 'and site/audit.html (public, no offers) (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
 
 
 if __name__ == '__main__':
