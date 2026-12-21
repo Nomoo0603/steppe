@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STEPPE Proof of Delivery</title>
+<meta name="description" content="Mongolia can't power 863 MW of ordinary datacenters. It can power compute that steps aside for the winter peak, with delivery buyers abroad can verify. Live audit of real NVIDIA outputs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STEPPE: compute that steps aside">
+<meta property="og:description" content="Mongolia can't power 863 MW of ordinary datacenters. It can power compute that steps aside for the winter peak, with delivery buyers abroad can verify. Live audit of real NVIDIA outputs in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://steppe.works/">
+<meta property="og:image" content="https://steppe.works/og.png">
+<meta name="twitter:image" content="https://steppe.works/og.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Layout: a delivery ledger under an open sky band. One bold instrument (the live audit console); everything else is quiet paper. */
+:root {
+  --bg: #f2f4ec; --surface: #fbfcf7; --ink: #17281e; --muted: #55665a; --line: #cfd8ca; --soft: #e6ece0;
+  --brand: #1c4936; --band: #18291f; --band-ink: #eef2e8; --band-muted: #a9bcae;
+  --sky: #2b5ca6; --sky-soft: #dde7f5;
+  --pass: #1d7a4c; --pass-soft: #d6eddf; --fail: #b3392a; --fail-soft: #f6dcd6; --warn: #9a640f; --warn-soft: #f4e6cc;
+  --console: #121d17; --console-2: #1a2a21; --console-ink: #e4ece2; --console-muted: #93a898; --console-line: #2c3f33;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1612; --surface: #141f19; --ink: #e3eae0; --muted: #98a99c; --line: #2a3a30; --soft: #1a2820;
+  --brand: #84c9a3; --band: #0a110d; --band-ink: #e3eae0; --band-muted: #8ea395;
+  --sky: #8fb6f2; --sky-soft: #1c2b42;
+  --pass: #63c493; --pass-soft: #163325; --fail: #f08672; --fail-soft: #3a1c17; --warn: #e2b45e; --warn-soft: #3a2d14;
+  --console: #08100c; --console-2: #111c16; --console-ink: #e4ece2; --console-muted: #8ea395; --console-line: #24352b;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1612; --surface: #141f19; --ink: #e3eae0; --muted: #98a99c; --line: #2a3a30; --soft: #1a2820;
+  --brand: #84c9a3; --band: #0a110d; --band-ink: #e3eae0; --band-muted: #8ea395;
+  --sky: #8fb6f2; --sky-soft: #1c2b42;
+  --pass: #63c493; --pass-soft: #163325; --fail: #f08672; --fail-soft: #3a1c17; --warn: #e2b45e; --warn-soft: #3a2d14;
+  --console: #08100c; --console-2: #111c16; --console-ink: #e4ece2; --console-muted: #8ea395; --console-line: #24352b;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--text); margin: 0; }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h2 { font: 700 clamp(1.35rem, 2.6vw, 1.9rem)/1.2 var(--display); letter-spacing: -0.01em; }
+h3 { font: 600 1.05rem/1.35 var(--text); }
+p { margin: 0; }
+a { color: var(--sky); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 2px; }
+.mono { font-family: var(--mono); font-size: 0.86em; overflow-wrap: anywhere; }
+.eyebrow { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.prose { max-width: 66ch; display: grid; gap: 0.9rem; }
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+.section-head { display: grid; gap: 0.6rem; margin-bottom: 1.8rem; max-width: 70ch; }
+
+/* Sky band */
+.band { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.band .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 14%, transparent); }
+.wordmark { font: 700 1.45rem/1 var(--display); letter-spacing: -0.04em; }
+.wordmark span { color: var(--brand); }
+.band .bar small { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--band-muted); }
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.4rem; }
+.hero h1 { font: 700 clamp(1.8rem, 4.8vw, 3.4rem)/1.08 var(--display); letter-spacing: -0.025em; max-width: 22ch; }
+.hero h1 em { font-style: normal; color: var(--sky); }
+.hero .lede { font-size: clamp(1.05rem, 1.7vw, 1.22rem); color: var(--band-ink); opacity: 0.88; max-width: 60ch; }
+.hero .mn { font: 500 0.95rem/1.4 var(--text); color: var(--band-muted); }
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: color-mix(in srgb, var(--band-ink) 14%, transparent); border-top: 1px solid color-mix(in srgb, var(--band-ink) 14%, transparent); }
+.figure { background: var(--band); padding: 1.3rem 1.2rem 1.6rem 0; display: grid; gap: 0.35rem; align-content: start; }
+.figure + .figure { padding-left: 1.2rem; }
+.figure b { font: 700 clamp(1.6rem, 3.6vw, 2.5rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.figure span { font-size: 0.9rem; color: var(--band-muted); max-width: 34ch; }
+@media (max-width: 720px) { .figures { grid-template-columns: minmax(0, 1fr); } .figure, .figure + .figure { padding-left: 0; } }
+
+/* Console */
+.console { background: var(--console); color: var(--console-ink); border-radius: 10px; overflow: hidden; border: 1px solid var(--console-line); }
+.console-top { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; padding: 0.9rem 1.1rem; background: var(--console-2); border-bottom: 1px solid var(--console-line); }
+.console-top .eyebrow { color: var(--console-muted); }
+.selfcheck { font: 400 0.78rem/1.4 var(--mono); color: var(--console-muted); }
+.selfcheck.ok::before { content: "● "; color: var(--pass); }
+.selfcheck.bad::before { content: "● "; color: var(--fail); }
+.console-body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+@media (max-width: 860px) { .console-body { grid-template-columns: minmax(0, 1fr); } }
+.controls { padding: 1.2rem 1.1rem; display: grid; gap: 1.1rem; align-content: start; border-right: 1px solid var(--console-line); }
+@media (max-width: 860px) { .controls { border-right: 0; border-bottom: 1px solid var(--console-line); } }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+legend { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--console-muted); margin-bottom: 0.4rem; }
+.choice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; align-items: start; padding: 0.7rem 0.8rem; border: 1px solid var(--console-line); border-radius: 8px; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--sky); background: color-mix(in srgb, var(--sky) 12%, transparent); }
+.choice input { margin-top: 0.3rem; accent-color: var(--sky); }
+.choice b { font-weight: 600; display: block; }
+.choice small { color: var(--console-muted); font-size: 0.82rem; display: block; }
+.tag { font: 500 0.66rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.4rem; border-radius: 3px; border: 1px solid currentColor; margin-left: 0.4rem; vertical-align: 0.12em; }
+.tag.real { color: var(--pass); } .tag.synth { color: var(--warn); }
+.range { display: grid; gap: 0.3rem; }
+.range label { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.85rem; color: var(--console-muted); }
+.range output { font-family: var(--mono); color: var(--console-ink); }
+input[type="range"] { width: 100%; accent-color: var(--sky); }
+.check { display: flex; gap: 0.55rem; align-items: start; font-size: 0.9rem; color: var(--console-muted); }
+.check input { accent-color: var(--fail); margin-top: 0.3rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+button { font: 600 0.92rem/1 var(--text); padding: 0.8rem 1.05rem; border-radius: 7px; border: 1px solid transparent; cursor: pointer; }
+.primary { background: var(--sky); color: var(--console); }
+.ghost { background: transparent; color: var(--console-ink); border-color: var(--console-line); }
+button:disabled { opacity: 0.5; cursor: progress; }
+
+.stage { padding: 1.2rem 1.1rem 1.4rem; display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.6rem; font-size: 0.88rem; color: var(--console-muted); counter-increment: step; }
+.steps li::before { content: counter(step); font: 500 0.75rem/1.6rem var(--mono); width: 1.6rem; height: 1.6rem; text-align: center; border-radius: 50%; border: 1px solid var(--console-line); }
+.steps li.done { color: var(--console-ink); }
+.steps li.done::before { border-color: var(--pass); color: var(--pass); }
+.steps .mono { color: var(--console-ink); font-size: 0.8rem; }
+.grid100 { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
+@media (max-width: 520px) { .grid100 { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+.cell { aspect-ratio: 1; max-width: 100%; border-radius: 2px; background: var(--console-2); border: 1px solid var(--console-line); transition: background-color 0.25s, border-color 0.25s, transform 0.25s; }
+.cell.skipped { border-color: var(--warn); border-style: dashed; }
+.cell.hit-pass { background: var(--pass); border-color: var(--pass); transform: scale(1.12); }
+.cell.hit-fail { background: var(--fail); border-color: var(--fail); transform: scale(1.12); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.78rem; color: var(--console-muted); }
+.legend i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; vertical-align: -0.05rem; margin-right: 0.35rem; border: 1px solid var(--console-line); }
+.verdict { border-radius: 8px; padding: 0.9rem 1rem; border: 1px solid var(--console-line); display: grid; gap: 0.25rem; min-height: 4.6rem; }
+.verdict strong { font: 700 1.15rem/1.2 var(--display); letter-spacing: 0.01em; }
+.verdict.accept { border-color: var(--pass); background: color-mix(in srgb, var(--pass) 14%, transparent); }
+.verdict.accept strong { color: var(--pass); }
+.verdict.reject { border-color: var(--fail); background: color-mix(in srgb, var(--fail) 14%, transparent); }
+.verdict.reject strong { color: var(--fail); }
+.verdict span { font-size: 0.86rem; color: var(--console-muted); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--console-line); border-radius: 8px; }
+.opened { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 560px; }
+.opened th, .opened td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--console-line); vertical-align: top; }
+.opened th { font: 500 0.68rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--console-muted); background: var(--console-2); }
+.opened td.n { font-family: var(--mono); color: var(--console-muted); font-variant-numeric: tabular-nums; }
+.opened .ok { color: var(--pass); font-weight: 600; } .opened .no { color: var(--fail); font-weight: 600; }
+.many { font: 400 0.85rem/1.5 var(--mono); color: var(--console-muted); }
+.many b { color: var(--console-ink); font-weight: 500; }
+
+/* Economics */
+.econ { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem; align-items: start; }
+@media (max-width: 860px) { .econ { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; display: grid; gap: 1rem; }
+.panel .range label { color: var(--muted); }
+.panel .range output { color: var(--ink); }
+.presets { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { font: 500 0.82rem/1 var(--text); padding: 0.55rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.chip[aria-pressed="true"] { border-color: var(--sky); background: var(--sky-soft); }
+.bars { display: grid; gap: 1rem; }
+.barrow { display: grid; gap: 0.35rem; }
+.barrow header { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; }
+.barrow header b { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 1.6rem; background: var(--soft); border-radius: 4px; overflow: hidden; display: flex; }
+.seg { height: 100%; transition: width 0.3s; }
+.seg.cap { background: var(--brand); } .seg.ops { background: color-mix(in srgb, var(--brand) 45%, var(--soft)); } .seg.pow { background: var(--sky); }
+.axis { position: relative; height: 1.2rem; font: 400 0.72rem/1 var(--mono); color: var(--muted); }
+.axis span { position: absolute; transform: translateX(-50%); top: 0.2rem; }
+.axis span:first-child { transform: none; }
+.keyrow { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.8rem; color: var(--muted); }
+.keyrow i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -0.05rem; }
+.answer { font-size: 1.05rem; border-left: 3px solid var(--sky); padding-left: 0.9rem; }
+.answer b { font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+@media (max-width: 860px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+.fact { border-top: 2px solid var(--ink); padding-top: 0.8rem; display: grid; gap: 0.4rem; align-content: start; }
+.fact b { font: 700 1.35rem/1.15 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fact p { font-size: 0.92rem; color: var(--muted); }
+
+/* Power */
+.gridfacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.6rem; margin-bottom: 2.2rem; }
+@media (max-width: 860px) { .gridfacts { grid-template-columns: minmax(0, 1fr); } }
+.gridfacts .fact a { font-size: 0.78rem; }
+.flex-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.6rem; }
+@media (max-width: 860px) { .flex-panel { grid-template-columns: minmax(0, 1fr); } }
+.flex-panel .range label { color: var(--muted); }
+.flex-panel .range output { color: var(--ink); }
+.flex-controls { display: grid; gap: 1rem; align-content: start; }
+.flex-view { display: grid; gap: 0.6rem; min-width: 0; align-content: start; }
+.timeline { position: relative; height: 5.6rem; background: var(--soft); border-radius: 6px; overflow: hidden; }
+.tl-shed { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--fail) 16%, transparent); border-inline: 1px dashed color-mix(in srgb, var(--fail) 60%, transparent); }
+.tl-shed span { position: absolute; top: 0.35rem; left: 0.35rem; font: 500 0.66rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fail); white-space: nowrap; }
+.tl-seg { position: absolute; top: 2.3rem; height: 1.5rem; background: var(--brand); border-radius: 3px; transition: left 0.25s, width 0.25s; }
+.tl-mark { position: absolute; top: 1.6rem; bottom: 0.4rem; width: 0; border-left: 2px solid var(--sky); }
+.tl-mark.deadline { border-left: 2px dashed var(--ink); }
+.tl-mark.late { border-left-color: var(--fail); }
+.tl-dot { position: absolute; top: 2.6rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; transform: translateX(-50%); background: var(--pass); border: 2px solid var(--surface); }
+.tl-dot.late { background: var(--fail); }
+.fleet { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; font-variant-numeric: tabular-nums; }
+.fleet th, .fleet td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); text-align: left; }
+.fleet th { font: 500 0.7rem/1.35 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.fleet td.c { font-family: var(--mono); }
+.fleet td.good { background: var(--pass-soft); color: var(--pass); }
+.fleet td.mid { background: var(--warn-soft); color: var(--warn); }
+.fleet td.bad { background: var(--fail-soft); color: var(--fail); }
+.power-sub { margin: 2.4rem 0 1rem; display: grid; gap: 0.5rem; max-width: 70ch; }
+.table-plain { overflow-x: auto; }
+.reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin-top: 1.4rem; }
+@media (max-width: 760px) { .reading { grid-template-columns: minmax(0, 1fr); } }
+.reading p { font-size: 0.95rem; }
+
+/* Ledger */
+.ledger { list-style: none; margin: 0; padding: 0; display: grid; }
+.ledger li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.4rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .ledger li { grid-template-columns: minmax(0, 1fr); } }
+.ledger .when { font: 500 0.75rem/1.6 var(--mono); letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+.ledger li > div { display: grid; gap: 0.3rem; min-width: 0; }
+.ledger .fail-note { color: var(--fail); }
+
+/* Certificates */
+.certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+@media (max-width: 860px) { .certs { grid-template-columns: minmax(0, 1fr); } }
+.cert { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.3rem; display: grid; gap: 1rem; align-content: start; position: relative; }
+.cert.pending { background: transparent; border-style: dashed; border-color: var(--sky); }
+.cert header { display: flex; justify-content: space-between; gap: 1rem; align-items: start; flex-wrap: wrap; }
+.cert h3 { font: 700 1.05rem/1.25 var(--display); letter-spacing: -0.01em; }
+.stamp { font: 600 0.7rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 0.45rem 0.6rem; border-radius: 4px; border: 1.5px solid var(--pass); color: var(--pass); white-space: nowrap; }
+.cert.pending .stamp { border-color: var(--sky); color: var(--sky); }
+.kv { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); margin: 0; border-top: 1px solid var(--line); }
+.kv dt, .kv dd { margin: 0; padding: 0.5rem 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+.kv dt { color: var(--muted); padding-right: 1rem; }
+.kv dd { font-variant-numeric: tabular-nums; min-width: 0; }
+.cert.pending .kv dd { color: var(--muted); }
+
+/* Offer */
+.offers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+@media (max-width: 1000px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .offers { grid-template-columns: minmax(0, 1fr); } }
+.offer { display: grid; gap: 0.8rem; align-content: start; padding-top: 1rem; border-top: 3px solid var(--brand); }
+.offer:nth-child(2) { border-top-color: var(--sky); }
+.offer:nth-child(3) { border-top-color: var(--warn); }
+.offer:nth-child(4) { border-top-color: var(--ink); }
+.offer .who { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.offer h3 { font: 700 1.2rem/1.25 var(--display); letter-spacing: -0.015em; }
+.offer ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.93rem; }
+.offer .terms { font-size: 0.85rem; color: var(--muted); }
+
+.limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 2rem; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 760px) { .limits { grid-template-columns: minmax(0, 1fr); } }
+.limits li { padding-left: 1rem; border-left: 2px solid var(--line); font-size: 0.93rem; }
+.limits b { display: block; font-weight: 600; }
+footer { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 760px) { footer .cols { grid-template-columns: minmax(0, 1fr); } }
+footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem; }
+@media (prefers-reduced-motion: reduce) { .cell, .seg { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="wrap">
+    <div class="bar"><div class="wordmark">steppe<span>.</span></div><small>Proof of delivery for Mongolian compute</small></div>
+    <div class="hero">
+      <p class="eyebrow" style="color:var(--band-muted)">Export intelligence, not electricity</p>
+      <h1>Mongolia can't power 863 MW of ordinary datacenters. It can power <em>compute that steps aside.</em></h1>
+      <p class="lede">Last winter the grid ran at full capacity with no reserve, and this winter's peak is projected to pass what is installed. Batch AI work that pauses for the peak, resumes from a checkpoint and proves its results adds nothing to that peak. STEPPE is the delivery layer that makes that work sellable abroad. Everything below runs in your browser on real evidence.</p>
+      <p class="mn" lang="mn">Цахилгаан биш, оюун ухаан экспортлоё.</p>
+    </div>
+    <div class="figures" id="figures"></div>
+  </div>
+</div>
+
+<main>
+  <section id="power">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Can Mongolia power it?</p>
+        <h2>Not as ordinary datacenters. As compute that steps aside, yes.</h2>
+        <p class="muted">An always-on datacenter adds its full load to the winter evening peak, exactly when the grid is already short. A batch fleet that pauses for those hours adds nothing to the peak and catches up overnight. The question is whether buyers still get their work on time.</p>
+      </div>
+      <div class="gridfacts" id="gridfacts"></div>
+      <div class="flex-panel">
+        <div class="flex-controls">
+          <div class="presets" role="group" aria-label="Season">
+            <button class="chip" id="season-winter" aria-pressed="true">Winter evening peak</button>
+            <button class="chip" id="season-summer" aria-pressed="false">Summer</button>
+          </div>
+          <div class="range"><label for="f-submit">Job submitted at <output id="f-submit-o"></output></label><input type="range" id="f-submit" min="12" max="23" step="1" value="16"></div>
+          <div class="range"><label for="f-len">Work needed <output id="f-len-o"></output></label><input type="range" id="f-len" min="1" max="16" step="1" value="6"></div>
+          <div class="presets" role="group" aria-label="Deadline">
+            <button class="chip" id="dl-12" aria-pressed="false">12 h deadline</button>
+            <button class="chip" id="dl-24" aria-pressed="true">24 h deadline</button>
+            <button class="chip" id="dl-36" aria-pressed="false">36 h deadline</button>
+          </div>
+          <p class="muted" style="font-size:0.85rem">Peak window: 17:00 to 22:00 local time, a rule standing in for the grid operator's real peak-risk hours. Each resume reloads the model from its checkpoint (2 minutes assumed).</p>
+        </div>
+        <div class="flex-view">
+          <div class="timeline" id="timeline" aria-label="48-hour timeline of one batch job"></div>
+          <div class="axis" id="tl-axis"></div>
+          <div class="keyrow"><span><i style="background:var(--brand)"></i>GPU running</span><span><i style="background:color-mix(in srgb, var(--fail) 30%, transparent)"></i>peak window, compute off</span><span><i style="background:var(--sky)"></i>submitted</span><span><i style="border:1px dashed var(--ink)"></i>deadline</span></div>
+          <p class="answer" id="f-answer" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="power-sub">
+        <h3>A whole year, a whole fleet</h3>
+        <p class="muted" id="fleet-caption"></p>
+      </div>
+      <div class="table-plain"><table class="fleet" id="fleet"></table></div>
+      <div class="reading" id="fleet-reading"></div>
+      <p class="muted" style="margin-top:1.4rem;max-width:75ch;font-size:0.92rem">Grid-flexible AI compute is already proven elsewhere. <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/demand-response-data-center-milestone/">Google</a> reports about 1 GW of data-centre demand response with US utilities, built on shifting machine-learning work, and <a href="https://arxiv.org/abs/2507.00909">Emerald AI's Phoenix field trial</a> cut a 256-GPU cluster's power by 25% for three hours. STEPPE applies the idea to a grid that is short at its winter peak, and adds verified delivery so the work can be sold abroad.</p>
+    </div>
+  </section>
+
+  <section id="audit">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Live audit</p>
+        <h2>Don't trust the datacenter. Check it.</h2>
+        <p class="muted">The provider commits to every answer before it knows which ones will be checked. Your browser holds a secret, picks an unpredictable sample, verifies each answer against the commitment, and compares it with a trusted reference run. Each click is a new audit.</p>
+      </div>
+      <div class="console">
+        <div class="console-top"><span class="eyebrow">Banking77 · 100 public requests · Qwen2.5-1.5B FP16</span><span class="selfcheck" id="selfcheck">Checking this page's cryptography against the Python reference…</span></div>
+        <div class="console-body">
+          <div class="controls">
+            <fieldset>
+              <legend>Provider batch to audit</legend>
+              <label class="choice"><input type="radio" name="batch" id="batch-nvidia" value="nvidia" checked><span><b>NVIDIA RTX 2000 Ada, corrected run<span class="tag real">real</span></b><small>Accepted run from the November 2026 reference experiment</small></span></label>
+              <label class="choice"><input type="radio" name="batch" id="batch-fp16" value="fp16"><span><b>NVIDIA, original FP16 run<span class="tag real">real</span></b><small>Silent numerical overflow. STEPPE's own first GPU run, kept on record</small></span></label>
+              <label class="choice"><input type="radio" name="batch" id="batch-lazy" value="lazy"><span><b>Lazy provider<span class="tag synth">simulated</span></b><small>Guesses some answers instead of running the model</small></span></label>
+            </fieldset>
+            <div class="range" id="lazy-range" hidden>
+              <label for="lazy-count">Answers guessed without the model <output id="lazy-out">10 of 100</output></label>
+              <input type="range" id="lazy-count" min="1" max="40" value="10">
+            </div>
+            <label class="check" for="tamper"><input type="checkbox" id="tamper"><span>Provider changes one sampled answer after committing <span class="tag synth">simulated</span></span></label>
+            <div class="range">
+              <label for="sample-size">Items the buyer re-checks <output id="sample-out">10</output></label>
+              <input type="range" id="sample-size" min="1" max="30" value="10">
+            </div>
+            <div class="btns"><button class="primary" id="run">Run audit</button><button class="ghost" id="run-many">Run 1,000 audits</button></div>
+            <p class="many" id="many" aria-live="polite">Repeated audits show how often a dishonest or faulty batch gets caught.</p>
+          </div>
+          <div class="stage">
+            <ol class="steps" id="steps">
+              <li id="s1"><span>Buyer seals a secret <span class="mono" id="s1v"></span></span></li>
+              <li id="s2"><span>Provider commits to all 100 answers <span class="mono" id="s2v"></span></span></li>
+              <li id="s3"><span>Secret revealed, sample derived <span class="mono" id="s3v"></span></span></li>
+              <li id="s4"><span>Sampled answers opened and re-checked <span class="mono" id="s4v"></span></span></li>
+            </ol>
+            <div class="grid100" id="grid" aria-label="100 committed items; sampled items light up"></div>
+            <div class="legend"><span><i style="background:var(--pass);border-color:var(--pass)"></i>sampled, verified</span><span><i style="background:var(--fail);border-color:var(--fail)"></i>sampled, failed</span><span><i style="border-color:var(--warn);border-style:dashed"></i>guessed item (shown after the audit)</span></div>
+            <div class="verdict" id="verdict" aria-live="polite"><strong>Ready</strong><span>Press Run audit.</span></div>
+            <div class="table-scroll"><table class="opened"><thead><tr><th>#</th><th>Customer request</th><th>Provider answer</th><th>Reference (Apple M2)</th><th>Proof</th></tr></thead><tbody id="opened"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+      <div class="facts" id="audit-facts"></div>
+    </div>
+  </section>
+
+  <section id="economics">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why proof, not power</p>
+        <h2>Cheap electricity is a small part of what a GPU-hour costs.</h2>
+        <p class="muted">Most of a GPU-hour pays for hardware. That cost is spread over the hours the GPU is busy, and financed at whatever rate lenders charge. Utilization and cost of capital depend on whether buyers and lenders trust the site. Move the sliders.</p>
+      </div>
+      <div class="econ">
+        <div class="panel">
+          <div class="presets" role="group" aria-label="Scenarios">
+            <button class="chip" id="p-pitch" aria-pressed="true">The official pitch</button>
+            <button class="chip" id="p-risk" aria-pressed="false">Unproven new site</button>
+            <button class="chip" id="p-proof" aria-pressed="false">Proven and busy</button>
+          </div>
+          <div class="range"><label for="e-ref">Established market power price <output id="e-ref-o"></output></label><input type="range" id="e-ref" min="0.05" max="0.20" step="0.01" value="0.08"></div>
+          <div class="range"><label for="e-mnp">Mongolian power price <output id="e-mnp-o"></output></label><input type="range" id="e-mnp" min="0.02" max="0.12" step="0.005" value="0.04"></div>
+          <div class="range"><label for="e-util">Mongolian GPU utilization <output id="e-util-o"></output></label><input type="range" id="e-util" min="30" max="90" step="1" value="70"></div>
+          <div class="range"><label for="e-wacc">Mongolian cost of capital <output id="e-wacc-o"></output></label><input type="range" id="e-wacc" min="6" max="20" step="0.5" value="8"></div>
+          <p class="muted" style="font-size:0.85rem">Established site fixed at 70% utilization, 8% cost of capital, PUE 1.35. Mongolian PUE 1.15 (cold-climate assumption). B300-class GPU at 1.75 kW and $50,000 installed, 4-year life. Scenario inputs, not quotes.</p>
+        </div>
+        <div class="panel">
+          <div class="bars">
+            <div class="barrow"><header><span>Established market</span><b id="b-ref-t"></b></header><div class="track" id="b-ref"></div></div>
+            <div class="barrow"><header><span>Mongolia</span><b id="b-mn-t"></b></header><div class="track" id="b-mn"></div></div>
+            <div class="axis" id="axis"></div>
+            <div class="keyrow"><span><i style="background:var(--brand)"></i>hardware and financing</span><span><i style="background:color-mix(in srgb, var(--brand) 45%, var(--soft))"></i>staff and maintenance</span><span><i style="background:var(--sky)"></i>electricity and cooling</span></div>
+          </div>
+          <p class="answer" id="e-answer"></p>
+        </div>
+      </div>
+      <div class="facts" id="econ-facts"></div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What already ran</p>
+        <h2>Real hardware, real failures, every number reproducible.</h2>
+      </div>
+      <ol class="ledger" id="ledger"></ol>
+    </div>
+  </section>
+
+  <section id="certificate">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The product</p>
+        <h2>A Verified Compute Certificate, issued per site.</h2>
+        <p class="muted">What a buyer, lender or MoU partner needs before committing to a new datacenter: the frozen workload, measured agreement with a trusted reference, an audited fault bound, delivered throughput, recovery and reconciled cost. The first one comes from the international reference run. The second is waiting for a Mongolian GPU.</p>
+      </div>
+      <div class="certs" id="certs"></div>
+    </div>
+  </section>
+
+
+  <section id="limits">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Stated plainly</p>
+        <h2>What this does not prove yet</h2>
+      </div>
+      <ul class="limits" id="limit-list"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Data and model</b><ul><li><a href="https://huggingface.co/datasets/PolyAI/banking77">Banking77</a>, PolyAI, CC-BY-4.0</li><li><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5-1.5B-Instruct</a>, Apache-2.0</li><li>Evidence hashes: <span class="mono" id="foot-hashes"></span></li></ul></div>
+      <div><b>Mongolia context (secondary reporting)</b><ul><li><a href="https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push">Capital Markets Mongolia</a></li><li><a href="https://www.euronews.com/2026/08/25/mongolia-positions-itself-as-asias-next-data-centre-hub">Euronews, 25 Aug 2026</a></li><li><a href="https://www.montsame.mn/en/read/410280">Montsame, Sept 2026</a> and <a href="https://www.great-fortune.org/en/news/20/">Great Fortune</a> (capacity, peaks)</li><li><a href="https://documents1.worldbank.org/curated/en/099062123053511517/pdf/P1781900f268cc010b6590592148fee6a1.pdf">World Bank, 2022</a> (renewable curtailment)</li><li><a href="https://nicholasinstitute.duke.edu/publications/rethinking-load-growth">Duke Nicholas Institute, 2025</a> (flexible load headroom)</li></ul></div>
+      <div><b>Related work</b><ul><li><a href="https://arxiv.org/abs/2501.16007">TOPLOC</a> (activation hashing)</li><li><a href="https://arxiv.org/abs/2502.19405">Verde</a> (refereed delegation)</li><li><a href="https://arxiv.org/abs/2507.00909">Emerald AI, Phoenix field trial</a> (grid-interactive AI)</li><li><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/demand-response-data-center-milestone/">Google data-centre demand response</a></li></ul></div>
+    </div>
+    <p style="margin-top:1.5rem">Published 30 November 2026. Every number on this page is generated from saved evidence, and the audit runs in your browser. No customer, partner or Mongolian operator has participated yet.</p>
+  </div>
+</footer>
+
+<script>
+const D = {"items":[{"id":"test-0","text":"How do I locate my card?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-1","text":"I still have not received my new card, I ordered over a week ago.","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2","text":"I ordered a card but it has not arrived. Help please!","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-3","text":"Is there a way to know when my card will arrive?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-4","text":"My card has not arrived yet.","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-5","text":"When will I get my card?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-6","text":"Do you know if there is a tracking number for the new card you sent me?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-7","text":"i have not received my card","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-8","text":"still waiting on that card","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-9","text":"Is it normal to have to wait over a week for my new card?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-10","text":"How do I track my card?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-11","text":"How long does a card delivery take?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-12","text":"I still don't have my card after 2 weeks.  What should I do?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-13","text":"still waiting on my new card","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-14","text":"I am still waiting for my card after 1 week.  Is this ok?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-15","text":"I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-16","text":"I've been waiting longer than expected for my card.","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-17","text":"Why hasn't my card been delivered?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-18","text":"Where is my new card? I have been waiting a week!","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-19","text":"My card still hasn't arrived after 2 weeks. Is it lost?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-20","text":"I did not get my card yet, is it lost?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-21","text":"Status of the card I ordered.","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-22","text":"How long should my new card take to arrive?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-23","text":"I ordered my card 2 weeks ago and it still isn't here? What do I do?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-24","text":"My card has not arrived yet, where is it?","truth":"card_arrival","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-120","text":"I purchased something in a foreign currency but the rate applied is wrong","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-121","text":"I made a currency exchange and think I was charged more than I should of been.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-122","text":"the card payment exchange rate is wrong","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-123","text":"The exchange rate was wrong when I bought something outside the country.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-124","text":"The exchange rate on my purchase is wrong.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-125","text":"This rate is too low. Are you sure your using the right exchange rate.","truth":"card_payment_wrong_exchange_rate","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-126","text":"I bought something, but the exchange rate looks wrong.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-127","text":"The rate applied to my foreign purchase was incorrect","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-128","text":"I bought something in a foreign currency but the rate applied is wrong!","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-129","text":"My exchange went wrong. I swapped Russian Ruble for UK pounds and was charged too much.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-130","text":"You did not apply the correct exchange rate for an item that I bought.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-131","text":"The rate of exchange for my card payment is incorrect","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-132","text":"The rate for a currency exchange was wrong when I bought something.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-133","text":"Why is the exchange rate wrong when I purchase something abroad?","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-134","text":"I bought an item and noticed the exchange rate was not correct.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-135","text":"I bought something overseas and the wrong exchange rate is on my statement.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-136","text":"The exchange rate for my transaction last Saturday seems to have been wrong I got charged extra.  Please fix.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-137","text":"Why is your exchange rate for my card payment wrong","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-138","text":"Why am I being charged more ?","truth":"card_payment_wrong_exchange_rate","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-139","text":"I purchased an item and the exchange rate I was given was incorrect.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-140","text":"I don't think my card payment exchange rate is correct.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-141","text":"When I made a purchase last Saturday, I was charged extra. Did I receive the right exchange rate?","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-142","text":"They charged me wrong for a currency exchange on a purchase.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-143","text":"I believe my card payment exchange rate is incorrect.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-144","text":"Hi, I have been overcharged for my payment last Saturday. I guess exchange rate was wrong.","truth":"card_payment_wrong_exchange_rate","mac":"card_payment_wrong_exchange_rate","nvidia":"card_payment_wrong_exchange_rate","fp16":null,"fp16_raw":"!!!!"},{"id":"test-440","text":"My entire gym bag, including my wallet, was stolen out of my locker today. Everything in my wallet is gone - how do I block the card to make it can't be used?","truth":"lost_or_stolen_card","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-441","text":"I can't find my card and think it may have been stolen.","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-442","text":"Someone stole my card. I need to report it stolen. I made a police report already, but how do I report it with you?","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-443","text":"I cant find my card, it's gone.","truth":"lost_or_stolen_card","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-444","text":"My card is lost! What can I do?","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-445","text":"I lost my card","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-446","text":"Oh no!  I lost my card!  Help!","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-447","text":"I believe my card has been stolen, what can I do about this situation? It's urgent.","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-448","text":"Help! Someone stole my card!","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-449","text":"Help.  I have a stolen card!","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-450","text":"card is lost, please help","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-451","text":"How do I report my card stolen?","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-452","text":"My card is gone I think it was stolen","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-453","text":"Is a copy of the police report necessary for completing the report process?","truth":"lost_or_stolen_card","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-454","text":"I lost my wallet today with all my credit cards. Will you please block the card and send a replacement?","truth":"lost_or_stolen_card","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-455","text":"How do I deal with a stolen card?","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-456","text":"Can you freeze my card it was stolen","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-457","text":"Help!  I can't find my card.","truth":"lost_or_stolen_card","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-458","text":"What should I do if I lost my card?","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-459","text":"I need help with a lost card","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-460","text":"I think my card was stolen.","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-461","text":"Someone stole my wallet earlier today, not sure exactly when, probably on Piccadilly circus. Can you check if there were any attempts to use the card and obviously block it?","truth":"lost_or_stolen_card","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-462","text":"I think I lost my card . I dont know how long it has been missing. Can you see if maybe someone else has been using it?","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-463","text":"How can I freeze a stolen card?","truth":"lost_or_stolen_card","mac":"lost_or_stolen_card","nvidia":"lost_or_stolen_card","fp16":null,"fp16_raw":"!!!!"},{"id":"test-464","text":"What should I do if my card is missing?","truth":"lost_or_stolen_card","mac":"card_arrival","nvidia":"card_arrival","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2880","text":"I see some fees for cash withdraw.","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2881","text":"How come I was charged extra when I withdrew cash?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2882","text":"Why am I being charged when I withdraw cash?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2883","text":"What is this charge on my account for a cash withdrawl?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2884","text":"Why are fees charged on cash withdrawals? I went to withdraw some money earlier today after shopping. There's a fee that wasn't there before.","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2885","text":"How come you charge for cash withdrawals? I withdrew cash after buying groceries today, and there seems to be a new fee","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2886","text":"It looks like I was charged a withdrawal fee for going to my ATM. Why is that because I haven't been charged previously for doing so?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2887","text":"Do ATM cash withdrawals carry a charge now? They've been free in the past, but all of a sudden I have to pay to make ATM withdrawals?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2888","text":"Why is there an extra charge for money that was withdrawn?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2889","text":"Why was I charged a fee for withdrawing cash?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2890","text":"Why did I get a fee?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2891","text":"Why did my cash get charged a fee that should not be there.","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2892","text":"Why did I have to pay a fee when I got cash?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2893","text":"Hi, I am calling about a recent transaction that has happened on my account.  I recently went to the ATM, and tried to make a withdrawal on my account.  I just happened to check my transaction slip and noticed a fee for my withdrawal.  How can I resolve this, I didn't know fees were charged for this type of action.","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2894","text":"A fee was charged for my recent withdrawal.","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2895","text":"I got a fee for an ATM withdrawal.","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2896","text":"What is the reason for this fee I got after a simple cash withdrawal?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2897","text":"Did you start charging for cash withdrawals? I thought it was free so far but noticed suddendly there is a fee. How much do I need to pay?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2898","text":"Is there a fee for withdrawing cash?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2899","text":"I've notice I was charged for withdrawing cash, can you explain why?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2900","text":"Why was my account charged for using an ATM?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2901","text":"Why is there a charge on my account for taking out cash?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2902","text":"An ATM fee was attached to my recent withdrawal.","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2903","text":"I thought cash withdrawals didn't have a fee","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"},{"id":"test-2904","text":"Why did I get charged a fee when I tried to obtain cash?","truth":"cash_withdrawal_charge","mac":"cash_withdrawal_charge","nvidia":"cash_withdrawal_charge","fp16":null,"fp16_raw":"!!!!"}],"labels":["card_arrival","cash_withdrawal_charge","lost_or_stolen_card","card_payment_wrong_exchange_rate"],"roots":{"nvidia":"95650add250ab7b91c5f5fd95c166e2816dc16fb1a0e6880525ffb26e2b4d14d","fp16":"e718ee1cce346cf822d9b319b6f17282bbae362a87a4ceed0bceadb0378d4bfa"},"vector":{"contract_hash":"steppe-page-sampler-vector","root":"95650add250ab7b91c5f5fd95c166e2816dc16fb1a0e6880525ffb26e2b4d14d","nonce":"steppe-page-vector-nonce","n":100,"k":10,"indices":[0,5,9,23,47,58,78,85,89,95]},"hashes":{"dataset":"7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898","artifact":"3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0","contract":"f594f4db41288e94c38eaef8168c2ff58a54f3a5aaff2abeb3e78f3fcbaf0fce","receipt":"6bb2308b0a3f729cbe7a2518f0c02605bcf204e42f907b3455a1c8d7cca63091","audit_evidence":"f9d11726a22a49089a1e8ba84ce82e2afdb1ff5ac194409be503c091c18a84ac","economics_evidence":"9fece06e9cea905a3261819de569080b0bc308eff541b4c292369bebe4c80809"},"evidence":{"accuracy":0.91,"agreement":100,"accepted_runs":8,"agreement_bound":0.029513049607039932,"tests":125,"spend_usd":0.1516159939346835,"cap_usd":5,"warm_cli_new_work_seconds_median":2.2402065279893577},"grid":{"facts":{"announced_datacentre_mw":{"label":"Ten non-binding MoUs signed 25 August 2026","source":"https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push","value":863},"deficit_2025_26_mw":{"label":"Winter 2025-26 deficit after unexpected accidents","source":"https://www.great-fortune.org/en/news/20/","value":227},"duke_us_headroom_gw_at_half_percent":{"label":"US: about 98 GW of new flexible load integrable at 0.5% annual curtailment, about 177 curtailment hours per year, average event about 2 hours (Norris et al., February 2025)","source":"https://nicholasinstitute.duke.edu/publications/rethinking-load-growth","value":98},"import_share":{"label":"Imports meet over 20% of demand; more than 400 MW of demand reported unmet","source":"https://www.worldenergy.org/assets/downloads/Asia_Trilemma_MONGOLIA_Profile_Template.pdf","value":0.2},"installed_capacity_mw":{"label":"National installed electrical capacity, September 2026, including 150 MW battery storage","source":"https://www.montsame.mn/en/read/410280","value":1836},"peak_2025_26_mw":{"label":"Winter 2025-26 maximum load; system ran at maximum installed capacity with no reserve, and unexpected accidents caused a 227 MW deficit","source":"https://www.great-fortune.org/en/news/20/","value":1803},"projected_peak_2026_27_mw":{"label":"Projected winter 2026-27 peak; shortfall covered by imports including up to 80 MW from China","source":"https://www.montsame.mn/en/read/410280","value":1956},"projected_shortfall_2026_27_mw":{"label":"Minister of Energy: realistic risk of a 150 MW shortfall in winter 2026-27","source":"https://www.great-fortune.org/en/news/20/","value":150},"renewable_curtailment":{"label":"The National Dispatching Center began curtailing wind and solar plants for grid stability and put new solar and wind projects on hold until grid capacity increases (2022 report; current figures not found)","source":"https://documents1.worldbank.org/curated/en/099062123053511517/pdf/P1781900f268cc010b6590592148fee6a1.pdf","value":true},"tpp5_mw":{"label":"Ulaanbaatar Thermal Power Plant No. 5, 2 x 150 MW, listed for 2028-2029","source":"https://www.gtai.de/de/trade/mongolei/branchen/energie-2036506","value":300}},"derived":{"announced_share_of_installed":0.47004357298474947,"peak_growth_one_winter_mw":153,"projected_peak_minus_installed_mw":120,"tpp5_share_of_announced":0.34762456546929316},"rules":{"conservative":{"label":"November-February, 17:00-22:00","shed_hours":600},"light":{"label":"December-January, 18:00-21:00","shed_hours":186},"none":{"label":"no shedding","shed_hours":0}},"fleet":{"capacity_gpus":200,"deadline_hours":24,"max_gpus_per_job":8,"mean_job_gpu_hours":48,"resume_overhead_minutes_per_gpu":2,"rows":[{"conservative":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0004203700640842339,"shed_hours":600},"jobs":21300,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.00021490316092937986,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.5},{"conservative":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0004342956150277795,"shed_hours":600},"jobs":25519,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0002168941301686702,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.6},{"conservative":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0004685459213003347,"shed_hours":600},"jobs":29741,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0002209014645202594,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.7},{"conservative":{"mean_hours_late_when_late":3.2222222222222223,"on_time":0.9954739753583103,"overhead_fraction_of_work":0.0004933362423194828,"shed_hours":600},"jobs":31816,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.00022708484374970038,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.75},{"conservative":{"mean_hours_late_when_late":9.601348098218585,"on_time":0.8775173227185611,"overhead_fraction_of_work":0.0005252936302185649,"shed_hours":600},"jobs":33915,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.00022925708961006643,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.8},{"conservative":{"mean_hours_late_when_late":45.03355916180873,"on_time":0.6489491150442478,"overhead_fraction_of_work":0.0005072956862906872,"shed_hours":600},"jobs":36160,"light":{"mean_hours_late_when_late":1.5714285714285714,"on_time":0.9998064159292035,"overhead_fraction_of_work":0.00023529351633815173,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.85},{"conservative":{"mean_hours_late_when_late":87.46263866208683,"on_time":0.5361610990675686,"overhead_fraction_of_work":0.0004960032165843826,"shed_hours":600},"jobs":38287,"light":{"mean_hours_late_when_late":5.83903743315508,"on_time":0.9511583566223523,"overhead_fraction_of_work":0.00024182904865860435,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.9}]},"winter_available_fraction_conservative":0.7916666666666666,"job_vectors":[{"wall":6,"submit":16,"deadline":40,"finish":27.03333333333333,"pauses":1},{"wall":3,"submit":10,"deadline":34,"finish":13.0,"pauses":0},{"wall":10,"submit":20,"deadline":32,"finish":32.0,"pauses":0},{"wall":16,"submit":0,"deadline":48,"finish":16.0,"pauses":0},{"wall":2,"submit":18,"deadline":24,"finish":24.0,"pauses":0}],"evidence_sha256":"8065d98b01ae875949fd6dd838f4adf115a01c1568110fae1071837c882f040e"},"lazy":[{"bad_items":1,"empirical_detection":0.0925,"sample_size":10,"theoretical_detection":0.10000000000000009,"trials":2000},{"bad_items":5,"empirical_detection":0.3995,"sample_size":10,"theoretical_detection":0.41624763307384804,"trials":2000},{"bad_items":10,"empirical_detection":0.6695,"sample_size":10,"theoretical_detection":0.6695237889132748,"trials":2000},{"bad_items":20,"empirical_detection":0.894,"sample_size":10,"theoretical_detection":0.9048837275692116,"trials":2000}],"scale":[{"fault_rate":0.01,"items":10000,"reference_compute_fraction":0.0294,"sample_size":294,"target_detection":0.95},{"fault_rate":0.01,"items":10000,"reference_compute_fraction":0.0448,"sample_size":448,"target_detection":0.99},{"fault_rate":0.005,"items":10000,"reference_compute_fraction":0.0581,"sample_size":581,"target_detection":0.95},{"fault_rate":0.005,"items":10000,"reference_compute_fraction":0.0878,"sample_size":878,"target_detection":0.99},{"fault_rate":0.001,"items":10000,"reference_compute_fraction":0.2588,"sample_size":2588,"target_detection":0.95},{"fault_rate":0.001,"items":10000,"reference_compute_fraction":0.3689,"sample_size":3689,"target_detection":0.99},{"fault_rate":0.01,"items":1000000,"reference_compute_fraction":0.000299,"sample_size":299,"target_detection":0.95},{"fault_rate":0.01,"items":1000000,"reference_compute_fraction":0.000459,"sample_size":459,"target_detection":0.99},{"fault_rate":0.005,"items":1000000,"reference_compute_fraction":0.000598,"sample_size":598,"target_detection":0.95},{"fault_rate":0.005,"items":1000000,"reference_compute_fraction":0.000919,"sample_size":919,"target_detection":0.99},{"fault_rate":0.001,"items":1000000,"reference_compute_fraction":0.00299,"sample_size":2990,"target_detection":0.95},{"fault_rate":0.001,"items":1000000,"reference_compute_fraction":0.004593,"sample_size":4593,"target_detection":0.99}],"tradeoff":[{"allowance":0,"assumed_honest_disagreement":0.0005,"false_rejection_probability":0.39354517715996007,"sample_size":1000},{"allowance":0,"assumed_honest_disagreement":0.001,"false_rejection_probability":0.6323045752290354,"sample_size":1000},{"allowance":2,"assumed_honest_disagreement":0.0005,"false_rejection_probability":0.01435924230509464,"sample_size":1000},{"allowance":2,"assumed_honest_disagreement":0.001,"false_rejection_probability":0.08020934284020098,"sample_size":1000},{"allowance":5,"assumed_honest_disagreement":0.0005,"false_rejection_probability":1.3987975255267821e-05,"sample_size":1000},{"allowance":5,"assumed_honest_disagreement":0.001,"false_rejection_probability":0.0005880701017629778,"sample_size":1000}],"economics":{"assumptions":{"gpu_it_kw":1.75,"capex_per_gpu_usd":50000,"life_years":4,"other_opex_fraction":0.04,"reference_pue":1.35,"mongolia_pue":1.15,"reference_power_usd_kwh":[0.08,0.15],"mongolia_power_usd_kwh":0.04,"reference_wacc":0.08,"mongolia_wacc":[0.08,0.12,0.16],"reference_utilization":0.7,"announced_mw":863,"installed_gw":1.836,"financing_headline_usd":2000000000},"base":[{"ref_power":0.08,"ref_total":2.977003950212322,"mn_total":2.8685039502123217,"points":2.622126581061024,"wacc":0.09964329538758054},{"ref_power":0.15,"ref_total":3.142378950212322,"mn_total":2.8685039502123217,"points":6.2612697339555545,"wacc":0.12901850106370155}],"robustness":{"advantage_share_range":[0.015942363755773882,0.16369075045294432],"erasing_wacc_range":[0.08999650356983624,0.16751142835229121],"grid_points":36,"utilization_points_range":[1.1293233311914674,12.037520688742]},"scale":{"announced_mw":863,"b300_class_gpus_if_all_ai":428819.8757763976,"implied_capex_to_financing_headline":10.720496894409939,"implied_capex_usd":21440993788.819878,"label":"Upper-bound illustration if every announced MW hosted B300-class accelerators at the assumed kW and PUE. MoUs are non-binding and may include other loads.","share_of_installed_capacity":0.47004357298474947},"transfer":{"assumed_response_bytes_with_id":96,"label":"Payload from the saved Banking77 inputs; GPU time from the saved RTX 2000 Ada measurement extrapolated linearly (not measured at this scale). Batch classification is compute-bound, not link-bound; interactive or long-context work is different.","measured_mean_request_bytes":60.69,"measured_rtx2000_seconds_for_million_items":22446.000000000004,"million_item_payload_megabytes":156.69,"seconds_at_100_mbps":12.5352,"shared_prompt_bytes_sent_once":413}}};
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+const fmt = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 1) => fmt(100 * x, d) + '%';
+const short = h => h.slice(0, 10) + '…';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduced ? 0 : ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LABEL = { card_arrival: 'Card arrival', cash_withdrawal_charge: 'ATM withdrawal fee', lost_or_stolen_card: 'Lost or stolen card', card_payment_wrong_exchange_rate: 'Wrong exchange rate' };
+const pretty = v => v === null ? 'no valid answer' : (LABEL[v] || v);
+
+/* SHA-256 Merkle commitment and sampling: byte-for-byte the same as steppe/audit.py. */
+async function sha(bytes) { return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)); }
+const hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+function cat(...parts) { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; }
+function canonical(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+  return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+}
+const digest = async v => hex(await sha(enc.encode(canonical(v))));
+const leaf = r => sha(cat(Uint8Array.of(0), enc.encode(canonical({ id: r.id, input_sha256: r.input_sha256, output: r.output }))));
+const node = (l, r) => sha(cat(Uint8Array.of(1), l, r));
+async function levels(records) {
+  const out = [await Promise.all(records.map(leaf))];
+  while (out[out.length - 1].length > 1) {
+    const cur = out[out.length - 1], up = [];
+    for (let i = 0; i < cur.length; i += 2) up.push(i + 1 < cur.length ? await node(cur[i], cur[i + 1]) : cur[i]);
+    out.push(up);
+  }
+  return out;
+}
+function proofFrom(lv, index) {
+  const path = [];
+  for (const level of lv.slice(0, -1)) {
+    const s = index ^ 1;
+    path.push(s < level.length ? { side: s < index ? 'left' : 'right', hash: level[s] } : { side: 'none' });
+    index = Math.floor(index / 2);
+  }
+  return path;
+}
+async function verifyProof(record, path, rootHex) {
+  let h = await leaf(record);
+  for (const step of path) {
+    if (step.side === 'left') h = await node(step.hash, h);
+    else if (step.side === 'right') h = await node(h, step.hash);
+  }
+  return hex(h) === rootHex;
+}
+async function sampleIndices(contractHash, root, nonce, n, k) {
+  const seed = await sha(enc.encode(canonical({ contract: contractHash, root, nonce })));
+  const TWO256 = 1n << 256n; let counter = 0n;
+  async function below(bound) {
+    const b = BigInt(bound), limit = TWO256 - (TWO256 % b);
+    for (;;) {
+      const c = new Uint8Array(8); new DataView(c.buffer).setBigUint64(0, counter); counter++;
+      const v = BigInt('0x' + hex(await sha(cat(seed, c))));
+      if (v < limit) return Number(v % b);
+    }
+  }
+  const pool = Array.from({ length: n }, (_, i) => i);
+  for (let i = 0; i < k; i++) { const j = i + await below(n - i); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.slice(0, k).sort((a, b) => a - b);
+}
+function detection(n, bad, k) { if (!bad) return 0; let miss = 1; for (let i = 0; i < k; i++) { if (n - bad - i <= 0) return 1; miss *= (n - bad - i) / (n - i); } return 1 - miss; }
+const randomHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+
+let inputHashes = [], lazySet = new Set(), busy = false;
+const items = D.items;
+const grid = $('grid');
+items.forEach((it, i) => { const c = document.createElement('div'); c.className = 'cell'; c.title = (i + 1) + '. ' + it.text; grid.appendChild(c); });
+const cells = [...grid.children];
+
+function chooseLazy() {
+  const m = +$('lazy-count').value, pool = items.map((_, i) => i).filter(i => items[i].nvidia !== 'lost_or_stolen_card');
+  const rnd = crypto.getRandomValues(new Uint32Array(pool.length));
+  for (let i = pool.length - 1; i > 0; i--) { const j = rnd[i] % (i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  lazySet = new Set(pool.slice(0, m));
+}
+function batch() { return document.querySelector('input[name="batch"]:checked').value; }
+function providerOutput(i) {
+  const b = batch();
+  if (b === 'fp16') return items[i].fp16;
+  if (b === 'lazy' && lazySet.has(i)) return 'lost_or_stolen_card';
+  return items[i].nvidia;
+}
+function records() { return items.map((it, i) => ({ id: it.id, input_sha256: inputHashes[i], output: providerOutput(i) })); }
+async function contractFor(nonce, k) {
+  return digest({ version: 1, kind: 'steppe-commit-audit-v1', items: items.length, input_hashes: inputHashes, artifact_hash: D.hashes.artifact,
+    valid_outputs: D.labels, sample_size: k, max_mismatches: 0, nonce_commitment: hex(await sha(enc.encode(nonce))) });
+}
+
+function resetView() {
+  cells.forEach(c => c.className = 'cell');
+  ['s1', 's2', 's3', 's4'].forEach(s => { $(s).classList.remove('done'); $(s + 'v').textContent = ''; });
+  $('opened').innerHTML = '';
+}
+async function runAudit() {
+  if (busy) return; busy = true; $('run').disabled = $('run-many').disabled = true;
+  resetView();
+  const k = +$('sample-size').value;
+  $('verdict').className = 'verdict'; $('verdict').innerHTML = '<strong>Auditing…</strong><span>Hashing 100 committed answers in your browser.</span>';
+  const nonce = randomHex();
+  const commitment = hex(await sha(enc.encode(nonce)));
+  $('s1').classList.add('done'); $('s1v').textContent = 'commitment ' + short(commitment); await sleep(250);
+  const recs = records(); const lv = await levels(recs); const root = hex(lv[lv.length - 1][0]);
+  $('s2').classList.add('done'); $('s2v').textContent = 'Merkle root ' + short(root); await sleep(250);
+  const sample = await sampleIndices(await contractFor(nonce, k), root, nonce, items.length, k);
+  $('s3').classList.add('done'); $('s3v').textContent = 'items ' + sample.map(i => i + 1).join(', '); await sleep(200);
+  let mismatches = 0, broken = 0, rows = '';
+  for (let s = 0; s < sample.length; s++) {
+    const i = sample[s];
+    let rec = recs[i];
+    if ($('tamper').checked && s === 0) rec = { ...rec, output: rec.output === 'card_arrival' ? 'cash_withdrawal_charge' : 'card_arrival' };
+    const ok = await verifyProof(rec, proofFrom(lv, i), root);
+    const match = rec.output === items[i].mac;
+    if (!ok) broken++; else if (!match) mismatches++;
+    cells[i].classList.add(ok && match ? 'hit-pass' : 'hit-fail');
+    const shown = rec.output === null ? 'no valid answer (raw "' + esc(items[i].fp16_raw) + '")' : pretty(rec.output);
+    rows += '<tr><td class="n">' + (i + 1) + '</td><td>' + esc(items[i].text) + '</td><td class="' + (match ? '' : 'no') + '">' + shown + '</td><td>' + pretty(items[i].mac) + '</td><td class="' + (ok ? 'ok' : 'no') + '">' + (ok ? 'valid' : 'fails root') + '</td></tr>';
+    $('opened').innerHTML = rows;
+    await sleep(70);
+  }
+  $('s4').classList.add('done'); $('s4v').textContent = (k - broken - mismatches) + ' of ' + k + ' verified';
+  if (batch() === 'lazy') lazySet.forEach(i => { if (!cells[i].classList.contains('hit-fail')) cells[i].classList.add('skipped'); });
+  const v = $('verdict');
+  if (broken) { v.className = 'verdict reject'; v.innerHTML = '<strong>REJECT</strong><span>An opened answer does not match what the provider committed to. Changing answers after the sample is known is caught by the Merkle proof.</span>'; }
+  else if (mismatches) { v.className = 'verdict reject'; v.innerHTML = '<strong>REJECT</strong><span>' + mismatches + ' of ' + k + ' sampled answers differ from the trusted reference. Under the contract, the batch is not accepted and not paid.</span>'; }
+  else {
+    v.className = 'verdict accept';
+    const hidden = batch() === 'lazy' ? ' This time the sample missed all ' + lazySet.size + ' guessed answers (dashed). Run 1,000 audits to see how often that happens.' : '';
+    v.innerHTML = '<strong>ACCEPT</strong><span>All ' + k + ' sampled answers match the commitment and the Apple M2 reference.' + hidden + '</span>';
+  }
+  busy = false; $('run').disabled = $('run-many').disabled = false;
+}
+async function runMany() {
+  if (busy) return; busy = true; $('run').disabled = $('run-many').disabled = true;
+  const k = +$('sample-size').value, trials = 1000;
+  const recs = records(), root = hex((await levels(recs)).pop()[0]);
+  const bad = recs.reduce((n, r, i) => n + (r.output !== items[i].mac), 0) + ($('tamper').checked ? 0 : 0);
+  let caught = 0;
+  for (let t = 1; t <= trials; t++) {
+    const nonce = randomHex();
+    const sample = await sampleIndices(await contractFor(nonce, k), root, nonce, items.length, k);
+    if ($('tamper').checked || sample.some(i => recs[i].output !== items[i].mac)) caught++;
+    if (t % 100 === 0) $('many').innerHTML = 'Running… <b>' + t + '</b> audits';
+  }
+  const theory = $('tamper').checked ? 1 : detection(items.length, bad, k);
+  $('many').innerHTML = 'Caught in <b>' + caught.toLocaleString() + ' of 1,000</b> audits with ' + k + ' checks each. Theory: <b>' + pct(theory) + '</b>. Wrong answers in batch: <b>' + bad + '</b>.';
+  busy = false; $('run').disabled = $('run-many').disabled = false;
+}
+document.querySelectorAll('input[name="batch"]').forEach(r => r.addEventListener('change', () => { $('lazy-range').hidden = batch() !== 'lazy'; resetView(); $('verdict').className = 'verdict'; $('verdict').innerHTML = '<strong>Ready</strong><span>Press Run audit.</span>'; }));
+$('lazy-count').addEventListener('input', () => { $('lazy-out').textContent = $('lazy-count').value + ' of 100'; chooseLazy(); });
+$('sample-size').addEventListener('input', () => { $('sample-out').textContent = $('sample-size').value; });
+$('run').addEventListener('click', runAudit);
+$('run-many').addEventListener('click', runMany);
+
+async function selfCheck() {
+  inputHashes = await Promise.all(items.map(async it => hex(await sha(enc.encode(it.text)))));
+  chooseLazy();
+  const rootOf = async key => hex((await levels(items.map((it, i) => ({ id: it.id, input_sha256: inputHashes[i], output: it[key] })))).pop()[0]);
+  const v = D.vector;
+  const ok = (await rootOf('nvidia')) === D.roots.nvidia && (await rootOf('fp16')) === D.roots.fp16 &&
+    (await sampleIndices(v.contract_hash, v.root, v.nonce, v.n, v.k)).join() === v.indices.join() &&
+    D.grid.job_vectors.every(j => { const r = runJob(j.wall, j.submit, j.deadline - j.submit, cycle(true)); return Math.abs(r.finish - j.finish) < 1e-9 && r.pauses === j.pauses; });
+  const el = $('selfcheck');
+  el.className = 'selfcheck ' + (ok ? 'ok' : 'bad');
+  el.textContent = ok ? 'Browser code reproduces the Python Merkle roots, sampler and scheduler exactly' : 'Browser code does not match the Python reference; do not rely on this page';
+  return ok;
+}
+
+/* Grid-interactive schedule: same algorithm as steppe/gridflex.run_job. */
+function runJob(wall, submit, deadline, available, overhead = 2 / 60) {
+  let t = submit, remaining = wall, pauses = 0, wasRunning = null; const segs = [];
+  while (remaining > 1e-12) {
+    if (t > submit + 24 * 400) throw new Error('Job cannot finish within the calendar horizon');
+    const hour = Math.floor(t), end = hour + 1;
+    if (available[hour % available.length]) {
+      if (wasRunning === false) { pauses++; remaining += overhead; }
+      const step = Math.min(remaining, end - t);
+      if (segs.length && Math.abs(segs[segs.length - 1][1] - t) < 1e-9) segs[segs.length - 1][1] = t + step; else segs.push([t, t + step]);
+      remaining -= step; t += step; wasRunning = true;
+    } else { if (wasRunning) wasRunning = false; t = end; }
+  }
+  return { finish: t, deadline: submit + deadline, met: t <= submit + deadline + 1e-9, pauses, segments: segs };
+}
+const cycle = winter => Array.from({ length: 24 * 30 }, (_, h) => !(winter && 17 <= h % 24 && h % 24 < 22));
+function clock(h) {
+  const total = Math.round(h * 60), hh = Math.floor(total / 60) % 24, mm = total % 60, day = Math.floor(total / 1440);
+  return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + (day === 1 ? ' next day' : day > 1 ? ' on day ' + (day + 1) : '');
+}
+const span = h => { const m = Math.round(h * 60); return (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + (m % 60 ? (m % 60) + ' min' : '').trim(); };
+let winterSeason = true, deadlineHours = 24;
+function timeline() {
+  const W0 = 12, SPAN = 48, x = h => Math.max(0, Math.min(100, 100 * (h - W0) / SPAN));
+  const submit = +$('f-submit').value, len = +$('f-len').value;
+  $('f-submit-o').textContent = clock(submit); $('f-len-o').textContent = len + ' h of GPU time';
+  const job = runJob(len, submit, deadlineHours, cycle(winterSeason));
+  let html = '';
+  if (winterSeason) for (const s of [17, 41]) html += '<div class="tl-shed" style="left:' + x(s) + '%;width:' + (x(s + 5) - x(s)) + '%"><span>peak · off</span></div>';
+  for (const [a, b] of job.segments) html += '<div class="tl-seg" style="left:' + x(a) + '%;width:' + Math.max(0.3, x(b) - x(a)) + '%"></div>';
+  html += '<div class="tl-mark" style="left:' + x(submit) + '%"></div>';
+  html += '<div class="tl-mark deadline' + (job.met ? '' : ' late') + '" style="left:' + x(job.deadline) + '%"></div>';
+  html += '<div class="tl-dot' + (job.met ? '' : ' late') + '" style="left:' + x(job.finish) + '%"></div>';
+  $('timeline').innerHTML = html;
+  $('tl-axis').innerHTML = [12, 18, 24, 30, 36, 42, 48, 54, 60].map(h => '<span style="left:' + x(h) + '%">' + String(h % 24).padStart(2, '0') + ':00</span>').join('');
+  const gap = job.segments.length > 1 ? 'Paused at ' + clock(job.segments[0][1]) + ' for the peak and resumed at ' + clock(job.segments[1][0]) + ' from its checkpoint. ' : '';
+  const slack = job.deadline - job.finish;
+  $('f-answer').innerHTML = gap + 'Finished at <b>' + clock(job.finish) + '</b>, ' + (job.met ? (Math.round(slack * 60) === 0 ? '<b>exactly at</b> its ' + deadlineHours + '-hour deadline.' : '<b>' + span(slack) + ' before</b> its ' + deadlineHours + '-hour deadline.') : '<b>' + span(-slack) + ' after</b> its ' + deadlineHours + '-hour deadline. The planner would refuse this contract or price a firm slot.');
+}
+function setChoice(ids, active) { ids.forEach(id => $(id).setAttribute('aria-pressed', String(id === active))); }
+$('season-winter').addEventListener('click', () => { winterSeason = true; setChoice(['season-winter', 'season-summer'], 'season-winter'); timeline(); });
+$('season-summer').addEventListener('click', () => { winterSeason = false; setChoice(['season-winter', 'season-summer'], 'season-summer'); timeline(); });
+[12, 24, 36].forEach(d => $('dl-' + d).addEventListener('click', () => { deadlineHours = d; setChoice(['dl-12', 'dl-24', 'dl-36'], 'dl-' + d); timeline(); }));
+['f-submit', 'f-len'].forEach(id => $(id).addEventListener('input', timeline));
+function renderPower() {
+  const G = D.grid, F = G.facts, d = G.derived, n = v => Math.round(v).toLocaleString('en-US');
+  $('gridfacts').innerHTML = [
+    [n(F.projected_peak_2026_27_mw.value) + ' MW', 'projected winter peak for 2026–27, ' + n(d.projected_peak_minus_installed_mw) + ' MW above the ' + n(F.installed_capacity_mw.value) + ' MW installed. Imports fill the gap.', F.projected_peak_2026_27_mw.source, 'Montsame'],
+    [n(F.peak_2025_26_mw.value) + ' MW', 'last winter\'s peak, with no reserve left and a ' + n(F.deficit_2025_26_mw.value) + ' MW deficit after plant accidents. Demand grew ' + n(d.peak_growth_one_winter_mw) + ' MW in one winter.', F.peak_2025_26_mw.source, 'Great Fortune'],
+    [pct(d.announced_share_of_installed, 0), 'of installed capacity is what the 863 MW of data-centre MoUs would add, if built as ordinary always-on load.', F.announced_datacentre_mw.source, 'Capital Markets Mongolia'],
+    [n(F.tpp5_mw.value) + ' MW', 'from Thermal Power Plant No. 5, listed for 2028–29. That is ' + pct(d.tpp5_share_of_announced, 0) + ' of the announced data-centre load, and household growth needs it first.', F.tpp5_mw.source, 'GTAI'],
+    ['Curtailed', 'wind and solar: the grid operator has cut renewable output it could not absorb and paused new projects. Flexible load can use that energy.', F.renewable_curtailment.source, 'World Bank, 2022'],
+  ].map(([b, p, href, who]) => '<div class="fact"><b>' + b + '</b><p>' + p + '</p><a href="' + href + '">' + who + '</a></div>').join('');
+  const R = G.rules, rows = G.fleet.rows, cls = v => v >= 0.995 ? 'good' : v >= 0.95 ? 'mid' : 'bad';
+  $('fleet-caption').textContent = 'Simulated year for a ' + G.fleet.capacity_gpus + '-GPU fleet running batch jobs with ' + G.fleet.deadline_hours + '-hour deadlines (synthetic workload: about ' + G.fleet.mean_job_gpu_hours + ' GPU-hours per job, up to ' + G.fleet.max_gpus_per_job + ' GPUs each). Share of jobs finished on time:';
+  $('fleet').innerHTML = '<thead><tr><th>Capacity sold</th><th>No shutdowns</th><th>' + R.light.label + ' (' + R.light.shed_hours + ' h/yr)</th><th>' + R.conservative.label + ' (' + R.conservative.shed_hours + ' h/yr)</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + pct(r.utilization, 0) + '</td>' + ['none', 'light', 'conservative'].map(k => '<td class="c ' + cls(r[k].on_time) + '">' + pct(r[k].on_time, r[k].on_time === 1 ? 0 : r[k].on_time >= 0.99 ? 2 : 1) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+  const at70 = rows.find(r => r.utilization === 0.7);
+  $('fleet-reading').innerHTML = [
+    '<b>At the 70% utilization the economics below assume</b>, the fleet shuts down every winter evening, ' + R.conservative.shed_hours + ' hours a year, and still finishes ' + pct(at70.conservative.on_time, 0) + ' of jobs on time. Checkpoint reloads cost ' + pct(at70.conservative.overhead_fraction_of_work, 2) + ' of the work.',
+    '<b>Winter sets the limit.</b> Those hours are ' + pct(R.conservative.shed_hours / 8760, 1) + ' of the year but ' + pct(1 - G.winter_available_fraction_conservative, 0) + ' of every winter day, so winter is where capacity runs out. Sell about 75% of capacity in winter and more in summer.',
+    '<b>Interactive serving cannot do this.</b> A chatbot loses all ' + R.conservative.shed_hours + ' hours outright, at the times its users are awake. That is why STEPPE starts with batch work.',
+    '<b>How many megawatts fit?</b> Given one year of hourly load and capacity, the tested headroom method (after Duke University\'s 2025 study, which found about ' + F.duke_us_headroom_gw_at_half_percent.value + ' GW of US headroom at 0.5% curtailment) returns how much flexible compute Mongolia\'s grid can host.',
+  ].map(t => '<p>' + t + '</p>').join('');
+}
+
+/* Economics: same formula as scripts/site_economics.py. */
+const A = D.economics.assumptions;
+const crf = (r, y) => r ? r / (1 - Math.pow(1 + r, -y)) : 1 / y;
+function gpuHour(power, pue, wacc, u) {
+  const cap = A.capex_per_gpu_usd * crf(wacc, A.life_years) / (8760 * u), ops = A.capex_per_gpu_usd * A.other_opex_fraction / (8760 * u), pow = A.gpu_it_kw * pue * power;
+  return { cap, ops, pow, total: cap + ops + pow };
+}
+const presets = { 'p-pitch': [0.08, 0.04, 70, 8], 'p-risk': [0.08, 0.04, 60, 12], 'p-proof': [0.08, 0.04, 75, 9] };
+function setPreset(id) {
+  const [r, m, u, w] = presets[id]; $('e-ref').value = r; $('e-mnp').value = m; $('e-util').value = u; $('e-wacc').value = w;
+  Object.keys(presets).forEach(p => $(p).setAttribute('aria-pressed', p === id)); econ();
+}
+Object.keys(presets).forEach(id => $(id).addEventListener('click', () => setPreset(id)));
+['e-ref', 'e-mnp', 'e-util', 'e-wacc'].forEach(id => $(id).addEventListener('input', () => { Object.keys(presets).forEach(p => $(p).setAttribute('aria-pressed', 'false')); econ(); }));
+function bar(el, h, max) {
+  el.innerHTML = ['cap', 'ops', 'pow'].map(k => '<div class="seg ' + k + '" style="width:' + (100 * h[k] / max) + '%" title="' + k + ' $' + fmt(h[k]) + '"></div>').join('');
+}
+function econ() {
+  const ref = +$('e-ref').value, mnp = +$('e-mnp').value, u = +$('e-util').value / 100, w = +$('e-wacc').value / 100;
+  $('e-ref-o').textContent = '$' + fmt(ref) + '/kWh'; $('e-mnp-o').textContent = '$' + fmt(mnp, 3) + '/kWh';
+  $('e-util-o').textContent = Math.round(u * 100) + '%'; $('e-wacc-o').textContent = fmt(w * 100, 1) + '%';
+  const R = gpuHour(ref, A.reference_pue, A.reference_wacc, A.reference_utilization);
+  const M = gpuHour(mnp, A.mongolia_pue, w, u);
+  const same = gpuHour(mnp, A.mongolia_pue, A.reference_wacc, A.reference_utilization);
+  const max = Math.max(4, Math.ceil(Math.max(R.total, M.total)));
+  bar($('b-ref'), R, max); bar($('b-mn'), M, max);
+  $('b-ref-t').textContent = '$' + fmt(R.total) + ' per GPU-hour'; $('b-mn-t').textContent = '$' + fmt(M.total) + ' per GPU-hour';
+  $('axis').innerHTML = Array.from({ length: max + 1 }, (_, i) => '<span style="left:' + (100 * i / max) + '%">$' + i + '</span>').join('');
+  const adv = R.total - same.total;
+  const fixed = A.capex_per_gpu_usd * (crf(w, A.life_years) + A.other_opex_fraction) / 8760;
+  const breakeven = R.total > M.pow ? fixed / (R.total - M.pow) : Infinity;
+  const diff = (M.total - R.total) / R.total;
+  const verdict = diff < 0 ? 'cheaper by <b>' + pct(-diff) + '</b>' : 'more expensive by <b>' + pct(diff) + '</b>';
+  $('e-answer').innerHTML = 'Cheaper power and cooling save <b>$' + fmt(adv) + '</b> per GPU-hour, <b>' + pct(adv / R.total) + '</b> of the cost. ' +
+    (breakeven <= 1 ? 'At this cost of capital, that saving is gone below <b>' + pct(breakeven, 0) + '</b> utilization. ' : 'At this cost of capital, no utilization recovers the saving. ') +
+    'With these settings Mongolia is ' + verdict + '.';
+}
+
+function render() {
+  const E = D.evidence, eb = D.economics.base, ec = D.economics, lo = Math.min(...eb.map(b => b.points)), hi = Math.max(...eb.map(b => b.points));
+  $('figures').innerHTML = [
+    [Math.round(D.grid.facts.projected_peak_2026_27_mw.value).toLocaleString('en-US') + ' MW', 'projected winter peak, above the ' + D.grid.facts.installed_capacity_mw.value.toLocaleString('en-US') + ' MW Mongolia has installed. 863 MW of always-on datacenters would add ' + pct(D.grid.derived.announced_share_of_installed, 0) + ' more'],
+    [D.grid.rules.conservative.shed_hours + ' h', 'of winter-evening shutdown a batch fleet at 70% utilization absorbs with every 24-hour job on time (simulated)'],
+    ['0 / ' + (E.agreement * 4), 'disagreements between an NVIDIA GPU and an Apple M2 on the same 100 requests, four runs'],
+  ].map(([b, s]) => '<div class="figure"><b>' + b + '</b><span>' + s + '</span></div>').join('');
+  const s99 = D.scale.find(r => r.items === 1000000 && r.fault_rate === 0.005 && r.target_detection === 0.99);
+  const lazy10 = D.lazy.find(r => r.bad_items === 10);
+  $('audit-facts').innerHTML = [
+    [s99.sample_size.toLocaleString() + ' items', 'checked to catch a 0.5% fault rate with 99% probability in a one-million-item batch: ' + pct(s99.reference_compute_fraction, 2) + ' of the work'],
+    [pct(lazy10.empirical_detection, 0), 'of ' + lazy10.trials.toLocaleString() + ' recorded audits caught a provider guessing 10 of 100 answers, with only 10 checks (theory ' + pct(lazy10.theoretical_detection, 0) + ')'],
+    ['≤ ' + pct(E.agreement_bound, 1), 'honest cross-hardware disagreement, the 95% bound from 100 unique items. A larger agreement study is the next measurement'],
+  ].map(([b, p]) => '<div class="fact"><b>' + b + '</b><p>' + p + '</p></div>').join('');
+  const r = ec.robustness, t = ec.transfer;
+  $('econ-facts').innerHTML = [
+    [pct(r.advantage_share_range[0], 1) + '–' + pct(r.advantage_share_range[1], 0), 'power and cooling advantage as a share of GPU-hour cost, across ' + r.grid_points + ' scenarios of hardware price, power draw and lifetime'],
+    ['~' + Math.round(ec.scale.b300_class_gpus_if_all_ai / 1000) + 'k GPUs', 'if all 863 MW hosted B300-class accelerators: about $' + Math.round(ec.scale.implied_capex_usd / 1e9) + 'B of hardware, ' + Math.round(ec.scale.implied_capex_to_financing_headline) + '× the $2B financing headline'],
+    [Math.round(t.million_item_payload_megabytes) + ' MB', 'to move one million batch requests (about ' + Math.round(t.seconds_at_100_mbps) + ' s at 100 Mbps), against ' + fmt(t.measured_rtx2000_seconds_for_million_items / 3600, 1) + ' GPU-hours to compute them. Batch work is not limited by the link'],
+  ].map(([b, p]) => '<div class="fact"><b>' + b + '</b><p>' + p + '</p></div>').join('');
+  $('ledger').innerHTML = [
+    ['29 Nov 2026', 'Real local inference on an Apple M2', 'Qwen2.5-1.5B classified 100 public Banking77 requests with pinned model, data, prompt and decoding. ' + pct(E.accuracy, 0) + ' accuracy, every output valid.'],
+    ['30 Nov 2026', 'Exact model recreated on a rented NVIDIA GPU', 'A Linux CPU export failed the original file hashes. CUDA conversion with the recorded byte order reproduced every original hash. The model was never replaced.'],
+    ['30 Nov 2026', 'A silent fault, caught and kept', '<span class="fail-note">The first GPU run returned 100 invalid answers.</span> Diagnosis: FP16 attention scores overflowed. Fix: FP32 scores, recorded as a new runtime contract. The failed run stays in the evidence.'],
+    ['30 Nov 2026', E.accepted_runs + ' accepted runs, zero disagreement', 'Direct handler and durable STEPPE path both delivered 100 of 100 with ' + pct(E.accuracy, 0) + ' accuracy, about ' + fmt(E.warm_cli_new_work_seconds_median) + ' s per 100 requests warm. Checkpoint replay recovered all 100 results with no new model calls.'],
+    ['30 Nov 2026', 'Cost reconciled to the cent', 'Total reported usage $' + fmt(E.spend_usd, 4) + ' against a $' + E.cap_usd + ' cap. Resources deleted, spend rate $0 per hour.'],
+    ['30 Nov 2026', 'Audit protocol and site economics', 'Commit-then-audit acceptance replayed on the real outputs, and the GPU-hour cost model.'],
+    ['30 Nov 2026', 'Grid-interactive delivery', 'A scheduler that pauses for peak windows at a checkpoint and still meets deadlines, a year-long fleet study and a tested grid-headroom method. ' + E.tests + ' automated tests; every number on this page regenerates from the repository.'],
+  ].map(([w, h, p]) => '<li><span class="when">' + w + '</span><div><h3>' + h + '</h3><p class="muted">' + p + '</p></div></li>').join('');
+  const H = D.hashes;
+  $('certs').innerHTML =
+    '<article class="cert"><header><div><p class="eyebrow">Certificate 000 · reference</p><h3>International reference GPU</h3></div><span class="stamp">Verified</span></header><dl class="kv">' +
+    [['Hardware', 'NVIDIA RTX 2000 Ada, rented, EU region'], ['Workload', '100 Banking77 requests, 4 intents'], ['Model artifact', '<span class="mono">' + short(H.artifact) + '</span>'], ['Runtime contract', '<span class="mono">' + short(H.contract) + '</span>'],
+     ['Agreement with reference', E.agreement + ' / 100 vs Apple M2'], ['Accepted runs', E.accepted_runs + ' of ' + E.accepted_runs], ['Accuracy · valid', pct(E.accuracy, 0) + ' · 100%'], ['Throughput', '100 requests in ' + fmt(E.warm_cli_new_work_seconds_median) + ' s (warm)'],
+     ['Recovery', 'Checkpoint replay 100 / 100'], ['Peak behaviour', 'Not tested with a shed signal'], ['Reconciled cost', '$' + fmt(E.spend_usd, 4) + ' whole experiment']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>' +
+    '<article class="cert pending"><header><div><p class="eyebrow">Certificate 001 · Mongolia</p><h3>First Mongolian GPU</h3></div><span class="stamp">Awaiting run</span></header><dl class="kv">' +
+    [['Hardware', 'One compatible NVIDIA GPU at a Mongolian site'], ['Workload', 'Same frozen contract, then the 3,080-item, 77-intent set'], ['Model artifact', 'Same hashes, verified before execution'], ['Run by', "The operator's own engineer"],
+     ['Agreement with reference', 'To be measured'], ['Audited fault bound', 'To be measured'], ['Throughput', 'To be measured'], ['Recovery', 'Controlled interruption, if approved'],
+     ['Peak behaviour', "Pauses on the operator's peak signal"], ['Reconciled cost', "From the operator's quote"], ['Published', "Only with the operator's consent"]].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>';
+  $('limit-list').innerHTML = [
+    ['No Mongolian GPU has run it yet.', 'The certificate above is waiting for one operator-controlled slot.'],
+    ['Agreement is measured on 100 unique items.', 'That bounds honest disagreement at ' + pct(E.agreement_bound, 1) + ', too loose for tight audit allowances. The prepared 3,080-item study fixes this.'],
+    ['The reference here is replayed.', 'This page compares against saved Apple M2 outputs. In production the reference re-executes sampled items live.'],
+    ['An output audit checks answers, not internals.', 'It shows the delivered answers match a faithful run. Activation-level checks such as TOPLOC can be added for long-form generation.'],
+    ['The economics are scenarios.', 'Hardware price, power draw, PUE and financing are assumptions to be replaced with quotes and metered data. The 4¢/kWh figure is an official claim, not verified.'],
+    ['The peak window is a rule.', "November to February, 17:00 to 22:00 stands in for the grid operator's real peak-risk hours. Grid figures come from secondary reporting."],
+    ['The fleet study uses a synthetic workload.', 'Job sizes, arrivals and deadlines are assumptions. Real buyer batches may be larger or more urgent.'],
+    ['No buyer or partner has signed.', 'Commercial value is a hypothesis until one operator runs the kit and one buyer or lender pays for a certificate.'],
+  ].map(([b, p]) => '<li><b>' + b + '</b>' + p + '</li>').join('');
+  $('foot-hashes').textContent = 'audit ' + short(H.audit_evidence) + ' · economics ' + short(H.economics_evidence);
+}
+
+render(); renderPower(); timeline(); econ();
+selfCheck().then(ok => { if (ok) runAudit(); });
+</script>
+</body>
+</html>

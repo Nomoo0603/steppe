@@ -51,10 +51,20 @@ class ProofPageTests(unittest.TestCase):
 
     def test_committed_site_is_current(self):
         import re
-        site = (ROOT / 'site/index.html').read_text()
+        site = (ROOT / 'site/audit.html').read_text()
         url = re.search(r'property="og:url" content="([^"]+)/"', site)
         self.assertEqual(site, page.render(self.data, True, public=True, offers=False, site_url=url.group(1) if url else None))
         self.assertTrue((ROOT / 'site/og.png').exists())
+
+    def test_landing_links_and_numbers(self):
+        landing = (ROOT / 'site/index.html').read_text()
+        self.assertIn('href="/audit"', landing)
+        self.assertNotIn('private', landing.lower())
+        self.assertIn('$%.2f' % self.data['evidence']['spend_usd'], landing)
+        facts = json.loads((ROOT / 'data/mongolia-grid-facts.json').read_text())['facts']
+        self.assertIn('%d MW' % facts['announced_datacentre_mw']['value'], landing)
+        self.assertIn('No Mongolian GPU has run Steppe yet', landing)
+        self.assertEqual(self.data['evidence']['agreement'], 100)
 
     def test_vercel_serves_only_the_site_folder(self):
         # Guards against publishing the private repository: a root deployment must serve site/ only.
