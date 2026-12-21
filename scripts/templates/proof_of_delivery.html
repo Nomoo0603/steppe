@@ -1,76 +1,32 @@
-<title>STEPPE Proof of Delivery</title>
+<title>Steppe: live audit</title>
 <!--SOCIAL-->
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@500;700&display=swap">
+<!--SHARED_HEAD-->
 <style>
-/* Layout: a delivery ledger under an open sky band. One bold instrument (the live audit console); everything else is quiet paper. */
+/*BRAND_CSS*/
+/* The audit page's own pieces, drawn from the shared palette. */
 :root {
-  --bg: #f2f4ec; --surface: #fbfcf7; --ink: #17281e; --muted: #55665a; --line: #cfd8ca; --soft: #e6ece0;
-  --brand: #1c4936; --band: #18291f; --band-ink: #eef2e8; --band-muted: #a9bcae;
-  --sky: #2b5ca6; --sky-soft: #dde7f5;
-  --pass: #1d7a4c; --pass-soft: #d6eddf; --fail: #b3392a; --fail-soft: #f6dcd6; --warn: #9a640f; --warn-soft: #f4e6cc;
-  --console: #121d17; --console-2: #1a2a21; --console-ink: #e4ece2; --console-muted: #93a898; --console-line: #2c3f33;
-  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
-  --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: var(--sky); --surface: var(--paper); --soft: #DCE4EE;
+  --brand: var(--ink); --pass: var(--blue); --pass-soft: #D6E2F7; --fail: var(--red); --fail-soft: #F6D5DA; --warn: #9A640F; --warn-soft: #F4E6CC;
+  --sky-soft: #D6E2F7;
+  --console: var(--ink); --console-2: #1B2B4D; --console-ink: #E6ECF5; --console-muted: #8FA0BD; --console-line: #2A3B5E;
+  --display: var(--sans); --text: var(--sans);
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0e1612; --surface: #141f19; --ink: #e3eae0; --muted: #98a99c; --line: #2a3a30; --soft: #1a2820;
-  --brand: #84c9a3; --band: #0a110d; --band-ink: #e3eae0; --band-muted: #8ea395;
-  --sky: #8fb6f2; --sky-soft: #1c2b42;
-  --pass: #63c493; --pass-soft: #163325; --fail: #f08672; --fail-soft: #3a1c17; --warn: #e2b45e; --warn-soft: #3a2d14;
-  --console: #08100c; --console-2: #111c16; --console-ink: #e4ece2; --console-muted: #8ea395; --console-line: #24352b;
-  color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #0e1612; --surface: #141f19; --ink: #e3eae0; --muted: #98a99c; --line: #2a3a30; --soft: #1a2820;
-  --brand: #84c9a3; --band: #0a110d; --band-ink: #e3eae0; --band-muted: #8ea395;
-  --sky: #8fb6f2; --sky-soft: #1c2b42;
-  --pass: #63c493; --pass-soft: #163325; --fail: #f08672; --fail-soft: #3a1c17; --warn: #e2b45e; --warn-soft: #3a2d14;
-  --console: #08100c; --console-2: #111c16; --console-ink: #e4ece2; --console-muted: #8ea395; --console-line: #24352b;
-  color-scheme: dark; }
-
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--text); margin: 0; }
-.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { text-wrap: balance; margin: 0; }
-h2 { font: 700 clamp(1.35rem, 2.6vw, 1.9rem)/1.2 var(--display); letter-spacing: -0.01em; }
-h3 { font: 600 1.05rem/1.35 var(--text); }
 p { margin: 0; }
-a { color: var(--sky); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 2px; }
+main a { color: var(--blue); }
 .mono { font-family: var(--mono); font-size: 0.86em; overflow-wrap: anywhere; }
-.eyebrow { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { font: 500 0.8rem/1.4 var(--mono); color: var(--muted); }
 .muted { color: var(--muted); }
-.prose { max-width: 66ch; display: grid; gap: 0.9rem; }
-section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
-.section-head { display: grid; gap: 0.6rem; margin-bottom: 1.8rem; max-width: 70ch; }
-
-/* Sky band */
-.band { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
-.band .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 14%, transparent); }
-.wordmark { font: 700 1.45rem/1 var(--display); letter-spacing: -0.04em; }
-.wordmark span { color: var(--brand); }
-.band .bar small { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--band-muted); }
-.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); display: grid; gap: 1.4rem; }
-.hero h1 { font: 700 clamp(1.8rem, 4.8vw, 3.4rem)/1.08 var(--display); letter-spacing: -0.025em; max-width: 22ch; }
-.hero h1 em { font-style: normal; color: var(--sky); }
-.hero .lede { font-size: clamp(1.05rem, 1.7vw, 1.22rem); color: var(--band-ink); opacity: 0.88; max-width: 60ch; }
-.hero .mn { font: 500 0.95rem/1.4 var(--text); color: var(--band-muted); }
-.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: color-mix(in srgb, var(--band-ink) 14%, transparent); border-top: 1px solid color-mix(in srgb, var(--band-ink) 14%, transparent); }
-.figure { background: var(--band); padding: 1.3rem 1.2rem 1.6rem 0; display: grid; gap: 0.35rem; align-content: start; }
-.figure + .figure { padding-left: 1.2rem; }
-.figure b { font: 700 clamp(1.6rem, 3.6vw, 2.5rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.figure span { font-size: 0.9rem; color: var(--band-muted); max-width: 34ch; }
-@media (max-width: 720px) { .figures { grid-template-columns: minmax(0, 1fr); } .figure, .figure + .figure { padding-left: 0; } }
+.page-hero { padding: 3rem 0 3.5rem; }
+.section-head { display: grid; gap: 0.2rem; margin-bottom: 1.8rem; max-width: 70ch; }
+.section-head h2 { margin-bottom: 0; }
 
 /* Console */
 .console { background: var(--console); color: var(--console-ink); border-radius: 10px; overflow: hidden; border: 1px solid var(--console-line); }
 .console-top { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; padding: 0.9rem 1.1rem; background: var(--console-2); border-bottom: 1px solid var(--console-line); }
 .console-top .eyebrow { color: var(--console-muted); }
 .selfcheck { font: 400 0.78rem/1.4 var(--mono); color: var(--console-muted); }
-.selfcheck.ok::before { content: "● "; color: var(--pass); }
+.selfcheck.ok::before { content: "● "; color: #8DB8FF; }
 .selfcheck.bad::before { content: "● "; color: var(--fail); }
 .console-body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 @media (max-width: 860px) { .console-body { grid-template-columns: minmax(0, 1fr); } }
@@ -93,8 +49,8 @@ input[type="range"] { width: 100%; accent-color: var(--sky); }
 .check input { accent-color: var(--fail); margin-top: 0.3rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 button { font: 600 0.92rem/1 var(--text); padding: 0.8rem 1.05rem; border-radius: 7px; border: 1px solid transparent; cursor: pointer; }
-.primary { background: var(--sky); color: var(--console); }
-.ghost { background: transparent; color: var(--console-ink); border-color: var(--console-line); }
+button.primary { background: var(--blue); color: #fff; }
+button.ghost { background: transparent; color: var(--console-ink); border-color: var(--console-line); }
 button:disabled { opacity: 0.5; cursor: progress; }
 
 .stage { padding: 1.2rem 1.1rem 1.4rem; display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
@@ -229,73 +185,29 @@ button:disabled { opacity: 0.5; cursor: progress; }
 @media (max-width: 760px) { .limits { grid-template-columns: minmax(0, 1fr); } }
 .limits li { padding-left: 1rem; border-left: 2px solid var(--line); font-size: 0.93rem; }
 .limits b { display: block; font-weight: 600; }
-footer { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
-footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-@media (max-width: 760px) { footer .cols { grid-template-columns: minmax(0, 1fr); } }
-footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem; }
+.sources { font-size: 0.88rem; color: var(--muted); }
+.sources .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 760px) { .sources .cols { grid-template-columns: minmax(0, 1fr); } }
+.sources ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem; }
 @media (prefers-reduced-motion: reduce) { .cell, .seg { transition: none; } }
 </style>
 <!--__BODY__-->
-<div class="band">
-  <div class="wrap">
-    <div class="bar"><div class="wordmark">steppe<span>.</span></div><small>Proof of delivery for Mongolian compute<!--PRIVATE--> · private preview<!--/PRIVATE--></small></div>
-    <div class="hero">
-      <p class="eyebrow" style="color:var(--band-muted)">Export intelligence, not electricity</p>
-      <h1>Mongolia can't power 863 MW of ordinary datacenters. It can power <em>compute that steps aside.</em></h1>
-      <p class="lede">Last winter the grid ran at full capacity with no reserve, and this winter's peak is projected to pass what is installed. Batch AI work that pauses for the peak, resumes from a checkpoint and proves its results adds nothing to that peak. STEPPE is the delivery layer that makes that work sellable abroad. Everything below runs in your browser on real evidence.</p>
-      <p class="mn" lang="mn">Цахилгаан биш, оюун ухаан экспортлоё.</p>
-    </div>
-    <div class="figures" id="figures"></div>
-  </div>
-</div>
-
+<!--NAV-->
 <main>
-  <section id="power">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Can Mongolia power it?</p>
-        <h2>Not as ordinary datacenters. As compute that steps aside, yes.</h2>
-        <p class="muted">An always-on datacenter adds its full load to the winter evening peak, exactly when the grid is already short. A batch fleet that pauses for those hours adds nothing to the peak and catches up overnight. The question is whether buyers still get their work on time.</p>
-      </div>
-      <div class="gridfacts" id="gridfacts"></div>
-      <div class="flex-panel">
-        <div class="flex-controls">
-          <div class="presets" role="group" aria-label="Season">
-            <button class="chip" id="season-winter" aria-pressed="true">Winter evening peak</button>
-            <button class="chip" id="season-summer" aria-pressed="false">Summer</button>
-          </div>
-          <div class="range"><label for="f-submit">Job submitted at <output id="f-submit-o"></output></label><input type="range" id="f-submit" min="12" max="23" step="1" value="16"></div>
-          <div class="range"><label for="f-len">Work needed <output id="f-len-o"></output></label><input type="range" id="f-len" min="1" max="16" step="1" value="6"></div>
-          <div class="presets" role="group" aria-label="Deadline">
-            <button class="chip" id="dl-12" aria-pressed="false">12 h deadline</button>
-            <button class="chip" id="dl-24" aria-pressed="true">24 h deadline</button>
-            <button class="chip" id="dl-36" aria-pressed="false">36 h deadline</button>
-          </div>
-          <p class="muted" style="font-size:0.85rem">Peak window: 17:00 to 22:00 local time, a rule standing in for the grid operator's real peak-risk hours. Each resume reloads the model from its checkpoint (2 minutes assumed).</p>
-        </div>
-        <div class="flex-view">
-          <div class="timeline" id="timeline" aria-label="48-hour timeline of one batch job"></div>
-          <div class="axis" id="tl-axis"></div>
-          <div class="keyrow"><span><i style="background:var(--brand)"></i>GPU running</span><span><i style="background:color-mix(in srgb, var(--fail) 30%, transparent)"></i>peak window, compute off</span><span><i style="background:var(--sky)"></i>submitted</span><span><i style="border:1px dashed var(--ink)"></i>deadline</span></div>
-          <p class="answer" id="f-answer" aria-live="polite"></p>
-        </div>
-      </div>
-      <div class="power-sub">
-        <h3>A whole year, a whole fleet</h3>
-        <p class="muted" id="fleet-caption"></p>
-      </div>
-      <div class="table-plain"><table class="fleet" id="fleet"></table></div>
-      <div class="reading" id="fleet-reading"></div>
-      <p class="muted" style="margin-top:1.4rem;max-width:75ch;font-size:0.92rem">Grid-flexible AI compute is already proven elsewhere. <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/demand-response-data-center-milestone/">Google</a> reports about 1 GW of data-centre demand response with US utilities, built on shifting machine-learning work, and <a href="https://arxiv.org/abs/2507.00909">Emerald AI's Phoenix field trial</a> cut a 256-GPU cluster's power by 25% for three hours. STEPPE applies the idea to a grid that is short at its winter peak, and adds verified delivery so the work can be sold abroad.</p>
-    </div>
-  </section>
+  <div class="wrap page-hero">
+    <h1>Audit a real GPU batch yourself.</h1>
+    <p class="lede">These are the 100 real answers from our rented NVIDIA GPU, including the run that went wrong. Pick a batch and run the audit. It runs in your browser.</p>
+  </div>
+
+
+
+
 
   <section id="audit">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Live audit</p>
-        <h2>Don't trust the datacenter. Check it.</h2>
-        <p class="muted">The provider commits to every answer before it knows which ones will be checked. Your browser holds a secret, picks an unpredictable sample, verifies each answer against the commitment, and compares it with a trusted reference run. Each click is a new audit.</p>
+        <h2>Run the audit</h2>
+        <p class="muted">The provider has locked in all 100 answers. Your browser holds a secret that picks which ones to re-check against a trusted reference. Every click is a new audit.</p>
       </div>
       <div class="console">
         <div class="console-top"><span class="eyebrow">Banking77 · 100 public requests · Qwen2.5-1.5B FP16</span><span class="selfcheck" id="selfcheck">Checking this page's cryptography against the Python reference…</span></div>
@@ -337,11 +249,70 @@ footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem;
     </div>
   </section>
 
+  <section id="evidence">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we ran</h2>
+        <p class="muted">Every number on this page comes from these saved runs.</p>
+      </div>
+      <ol class="ledger" id="ledger"></ol>
+    </div>
+  </section>
+
+  <section id="certificate">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One result per GPU site</h2>
+        <p class="muted">Before a buyer or lender trusts a new data centre, they need its result on the same test. Ours is the first. The second is waiting for a Mongolian GPU.</p>
+      </div>
+      <div class="certs" id="certs"></div>
+    </div>
+  </section>
+
+  <section id="power">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Why Mongolia: the grid</h2>
+        <p class="muted">Mongolia's grid is short on winter evenings. Batch work that pauses for those hours and catches up overnight adds nothing to the peak. The question is whether jobs still finish on time.</p>
+      </div>
+      <div class="gridfacts" id="gridfacts"></div>
+      <div class="flex-panel">
+        <div class="flex-controls">
+          <div class="presets" role="group" aria-label="Season">
+            <button class="chip" id="season-winter" aria-pressed="true">Winter evening peak</button>
+            <button class="chip" id="season-summer" aria-pressed="false">Summer</button>
+          </div>
+          <div class="range"><label for="f-submit">Job submitted at <output id="f-submit-o"></output></label><input type="range" id="f-submit" min="12" max="23" step="1" value="16"></div>
+          <div class="range"><label for="f-len">Work needed <output id="f-len-o"></output></label><input type="range" id="f-len" min="1" max="16" step="1" value="6"></div>
+          <div class="presets" role="group" aria-label="Deadline">
+            <button class="chip" id="dl-12" aria-pressed="false">12 h deadline</button>
+            <button class="chip" id="dl-24" aria-pressed="true">24 h deadline</button>
+            <button class="chip" id="dl-36" aria-pressed="false">36 h deadline</button>
+          </div>
+          <p class="muted" style="font-size:0.85rem">Peak window: 17:00 to 22:00 local time, a rule standing in for the grid operator's real peak-risk hours. Each resume reloads the model from its checkpoint (2 minutes assumed).</p>
+        </div>
+        <div class="flex-view">
+          <div class="timeline" id="timeline" aria-label="48-hour timeline of one batch job"></div>
+          <div class="axis" id="tl-axis"></div>
+          <div class="keyrow"><span><i style="background:var(--brand)"></i>GPU running</span><span><i style="background:color-mix(in srgb, var(--fail) 30%, transparent)"></i>peak window, compute off</span><span><i style="background:var(--sky)"></i>submitted</span><span><i style="border:1px dashed var(--ink)"></i>deadline</span></div>
+          <p class="answer" id="f-answer" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="power-sub">
+        <h3>A whole year, a whole fleet</h3>
+        <p class="muted" id="fleet-caption"></p>
+      </div>
+      <div class="table-plain"><table class="fleet" id="fleet"></table></div>
+      <div class="reading" id="fleet-reading"></div>
+      <p class="muted" style="margin-top:1.4rem;max-width:75ch;font-size:0.92rem">Grid-flexible AI compute is already proven elsewhere. <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/demand-response-data-center-milestone/">Google</a> reports about 1 GW of data-centre demand response with US utilities, built on shifting machine-learning work, and <a href="https://arxiv.org/abs/2507.00909">Emerald AI's Phoenix field trial</a> cut a 256-GPU cluster's power by 25% for three hours. STEPPE applies the idea to a grid that is short at its winter peak, and adds verified delivery so the work can be sold abroad.</p>
+    </div>
+  </section>
+
   <section id="economics">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Why proof, not power</p>
-        <h2>Cheap electricity is a small part of what a GPU-hour costs.</h2>
+        <h2>Why Mongolia: the cost</h2>
+        <p class="muted"><b>Cheap electricity is a small part of what a GPU-hour costs.</b></p>
         <p class="muted">Most of a GPU-hour pays for hardware. That cost is spread over the hours the GPU is busy, and financed at whatever rate lenders charge. Utilization and cost of capital depend on whether buyers and lenders trust the site. Move the sliders.</p>
       </div>
       <div class="econ">
@@ -371,32 +342,10 @@ footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem;
     </div>
   </section>
 
-  <section id="evidence">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">What already ran</p>
-        <h2>Real hardware, real failures, every number reproducible.</h2>
-      </div>
-      <ol class="ledger" id="ledger"></ol>
-    </div>
-  </section>
-
-  <section id="certificate">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">The product</p>
-        <h2>A Verified Compute Certificate, issued per site.</h2>
-        <p class="muted">What a buyer, lender or MoU partner needs before committing to a new datacenter: the frozen workload, measured agreement with a trusted reference, an audited fault bound, delivered throughput, recovery and reconciled cost. The first one comes from the international reference run. The second is waiting for a Mongolian GPU.</p>
-      </div>
-      <div class="certs" id="certs"></div>
-    </div>
-  </section>
-
 <!--OFFERS-->
   <section id="offer">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Pilots</p>
         <h2>Four ways to use it, starting with one GPU.</h2>
       </div>
       <div class="offers">
@@ -412,15 +361,12 @@ footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem;
   <section id="limits">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Stated plainly</p>
-        <h2>What this does not prove yet</h2>
+        <h2>What this doesn't prove yet</h2>
       </div>
       <ul class="limits" id="limit-list"></ul>
     </div>
   </section>
-</main>
-
-<footer>
+  <section class="sources" id="sources">
   <div class="wrap">
     <div class="cols">
       <div><b>Data and model</b><ul><li><a href="https://huggingface.co/datasets/PolyAI/banking77">Banking77</a>, PolyAI, CC-BY-4.0</li><li><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5-1.5B-Instruct</a>, Apache-2.0</li><li>Evidence hashes: <span class="mono" id="foot-hashes"></span></li></ul></div>
@@ -429,7 +375,10 @@ footer ul { margin: 0.4rem 0 0; padding-left: 1rem; display: grid; gap: 0.25rem;
     </div>
     <p style="margin-top:1.5rem"><!--PRIVATE-->Private preview, 30 November 2026. Generated from the STEPPE repository by scripts/build_proof_page.py.<!--/PRIVATE--><!--PUBLIC-->Published 30 November 2026. Every number on this page is generated from saved evidence, and the audit runs in your browser.<!--/PUBLIC--> No customer, partner or Mongolian operator has participated yet.</p>
   </div>
-</footer>
+  </section>
+</main>
+<!--FOOTER-->
+
 
 <script>
 const D = /*__STEPPE_DATA__*/null;
@@ -710,11 +659,6 @@ function econ() {
 
 function render() {
   const E = D.evidence, eb = D.economics.base, ec = D.economics, lo = Math.min(...eb.map(b => b.points)), hi = Math.max(...eb.map(b => b.points));
-  $('figures').innerHTML = [
-    [Math.round(D.grid.facts.projected_peak_2026_27_mw.value).toLocaleString('en-US') + ' MW', 'projected winter peak, above the ' + D.grid.facts.installed_capacity_mw.value.toLocaleString('en-US') + ' MW Mongolia has installed. 863 MW of always-on datacenters would add ' + pct(D.grid.derived.announced_share_of_installed, 0) + ' more'],
-    [D.grid.rules.conservative.shed_hours + ' h', 'of winter-evening shutdown a batch fleet at 70% utilization absorbs with every 24-hour job on time (simulated)'],
-    ['0 / ' + (E.agreement * 4), 'disagreements between an NVIDIA GPU and an Apple M2 on the same 100 requests, four runs'],
-  ].map(([b, s]) => '<div class="figure"><b>' + b + '</b><span>' + s + '</span></div>').join('');
   const s99 = D.scale.find(r => r.items === 1000000 && r.fault_rate === 0.005 && r.target_detection === 0.99);
   const lazy10 = D.lazy.find(r => r.bad_items === 10);
   $('audit-facts').innerHTML = [

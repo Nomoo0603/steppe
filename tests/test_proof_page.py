@@ -33,7 +33,7 @@ class ProofPageTests(unittest.TestCase):
         self.assertTrue(self.html.startswith('<!doctype html>'))
         for tag in ('<!doctype', '<html', '<head>', '<body>'):
             self.assertNotIn(tag, self.fragment.lower())
-        self.assertIn('<title>STEPPE Proof of Delivery</title>', self.fragment[:8000])
+        self.assertIn('<title>Steppe: live audit</title>', self.fragment[:8000])
         self.assertNotIn('/*__STEPPE_DATA__*/', self.html)
 
     def test_public_site_build(self):
@@ -58,13 +58,30 @@ class ProofPageTests(unittest.TestCase):
 
     def test_landing_links_and_numbers(self):
         landing = (ROOT / 'site/index.html').read_text()
+        self.assertEqual(landing, page.render_landing())
         self.assertIn('href="/audit"', landing)
         self.assertNotIn('private', landing.lower())
-        self.assertIn('$%.2f' % self.data['evidence']['spend_usd'], landing)
         facts = json.loads((ROOT / 'data/mongolia-grid-facts.json').read_text())['facts']
         self.assertIn('%d MW' % facts['announced_datacentre_mw']['value'], landing)
         self.assertIn('No Mongolian GPU has run Steppe yet', landing)
         self.assertEqual(self.data['evidence']['agreement'], 100)
+        self.assertIn('100 of 100 match', landing)
+        self.assertTrue(all(it['fp16'] is None for it in self.data['items']))
+        self.assertIn('0 of 100 valid', landing)
+
+    def test_both_pages_share_nav_footer_and_styles(self):
+        import re
+        landing = (ROOT / 'site/index.html').read_text()
+        audit = (ROOT / 'site/audit.html').read_text()
+        pick = lambda html, start, end: html[html.index(start):html.index(end, html.index(start)) + len(end)]
+        for start, end in (('<header class="site-nav">', '</header>'), ('<footer class="site-footer">', '</footer>')):
+            self.assertEqual(pick(landing, start, end).replace(' aria-current="page"', ''),
+                             pick(audit, start, end).replace(' aria-current="page"', ''))
+        brand = (ROOT / 'scripts/templates/shared/brand.css').read_text().rstrip('\n')
+        self.assertIn(brand, landing)
+        self.assertIn(brand, audit)
+        self.assertNotIn('Unbounded', audit)
+        self.assertIn('href="/audit" aria-current="page"', audit)
 
     def test_vercel_serves_only_the_site_folder(self):
         # Guards against publishing the private repository: a root deployment must serve site/ only.

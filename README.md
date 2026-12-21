@@ -27,7 +27,7 @@ Mongolia signed ten MoUs for roughly 863 MW of data centres in August 2026, abou
 | Delivery and certificate | Plan, pause, restart, resume, commit, audit and certificate, end to end | `python3 -m steppe deliver` |
 | Site economics | Shows power and cooling are 1.6–16% of GPU-hour cost; utilization and cost of capital decide it | [scripts/site_economics.py](scripts/site_economics.py) |
 | NVIDIA reference evidence | Receipts, hashes, the rejected FP16 run and the accepted runs | [evidence/milestone3/](evidence/milestone3/), [report](reports/STEPPE-NVIDIA-Reference-Results.md) |
-| Website | Landing page ([site/index.html](site/index.html)) and the live audit page ([site/audit.html](site/audit.html)), the latter generated from evidence only | built by [scripts/build_proof_page.py](scripts/build_proof_page.py) |
+| Website | Home page and live audit ([site/](site/)), built from [scripts/templates/](scripts/templates/) with one shared nav, footer and style; the audit page's numbers come from evidence only | [scripts/build_proof_page.py](scripts/build_proof_page.py) |
 
 Also included, but secondary: a bounded deadline/budget planner, a local operations UI, a guarded Runpod adapter (prototype, not wired to live dispatch) and an operator pilot kit. Strategy and pitch notes are in [docs/milestone5/](docs/milestone5/).
 
@@ -36,7 +36,7 @@ Also included, but secondary: a bounded deadline/budget planner, a local operati
 No model, GPU or API key needed. Python 3 only.
 
 ```sh
-python3 -m unittest discover -s tests          # 125 tests, about 7 seconds
+python3 -m unittest discover -s tests          # 126 tests, about 7 seconds
 python3 scripts/audit_demo.py                  # replays the audit on the real NVIDIA and M2 outputs
 python3 -m steppe deliver --out artifacts/delivery-check   # grid pause, resume, audit, certificate
 ```
