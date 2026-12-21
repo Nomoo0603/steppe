@@ -19,6 +19,27 @@ from steppe import audit  # noqa: E402
 import site_economics as econ  # noqa: E402
 
 TEMPLATE = ROOT / 'scripts/templates/proof_of_delivery.html'
+LANDING = ROOT / 'scripts/templates/landing.html'
+SHARED = ROOT / 'scripts/templates/shared'
+
+
+def shared(page, current=None):
+    """Insert the pieces both pages share: fonts, brand styles, nav and footer."""
+    nav = (SHARED / 'nav.html').read_text()
+    if current:
+        nav = nav.replace('href="%s">' % current, 'href="%s" aria-current="page">' % current, 1)
+    for marker, value in (('<!--SHARED_HEAD-->', (SHARED / 'head.html').read_text().rstrip('\n')),
+                          ('/*BRAND_CSS*/', (SHARED / 'brand.css').read_text().rstrip('\n')),
+                          ('<!--NAV-->', nav.rstrip('\n')),
+                          ('<!--FOOTER-->', (SHARED / 'footer.html').read_text().rstrip('\n'))):
+        if page.count(marker) != 1:
+            raise ValueError('template needs exactly one %s' % marker)
+        page = page.replace(marker, value)
+    return page
+
+
+def render_landing():
+    return shared(LANDING.read_text())
 OUT = ROOT / 'reports/STEPPE-Proof-of-Delivery.html'
 NV = ROOT / 'evidence/milestone3/nvidia-reference'
 
@@ -108,7 +129,7 @@ def social(site_url):
 
 
 def render(data, standalone, public=False, offers=True, site_url=None):
-    page = TEMPLATE.read_text()
+    page = shared(TEMPLATE.read_text(), current='/audit')
     blob = json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
     page = page.replace('/*__STEPPE_DATA__*/null', blob)
     page = strip(page, 'PRIVATE', not public)
@@ -140,7 +161,8 @@ def main():
         Path(args.fragment).write_text(render(data, False))
     SITE.mkdir(exist_ok=True)
     (SITE / 'audit.html').write_text(render(data, True, public=True, offers=False, site_url=args.site_url))
-    print('wrote', args.out, 'and site/audit.html (public, no offers) (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
+    (SITE / 'index.html').write_text(render_landing())
+    print('wrote', args.out, 'site/index.html and site/audit.html (public, no offers) (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
 
 
 if __name__ == '__main__':
