@@ -36,12 +36,40 @@ Also included, but secondary: a bounded deadline/budget planner, a local operati
 No model, GPU or API key needed. Python 3 only.
 
 ```sh
-python3 -m unittest discover -s tests          # 114 tests, about 5 seconds
+python3 -m unittest discover -s tests          # 124 tests, about 7 seconds
 python3 scripts/audit_demo.py                  # replays the audit on the real NVIDIA and M2 outputs
 python3 -m steppe deliver --out artifacts/delivery-check   # grid pause, resume, audit, certificate
 ```
 
 The evidence verifiers are `scripts/verify_milestone2.py`, `scripts/verify_milestone3.py` and `scripts/verify_nvidia_experiment.py`.
+
+## Check a provider in one command
+
+`python3 -m steppe check` sends a frozen public workload to any OpenAI-compatible endpoint at temperature 0, commits to every answer with a Merkle root, audits a sealed random sample, and compares every answer with a reference you trust. It prints an agreement summary and saves a JSON report.
+
+Try it offline first. These replay the two saved NVIDIA runs: the accepted one, and the first run that silently returned garbage.
+
+```sh
+python3 -m steppe check --provider replay --label nvidia-accepted --model Qwen2.5-1.5B \
+  --replay evidence/milestone3/nvidia-reference/raw/reference-stable-eager/run-1.json
+python3 -m steppe check --provider replay --label nvidia-fp16-silent-failure --model Qwen2.5-1.5B \
+  --replay evidence/milestone3/nvidia-reference/raw/reference/run-0.json
+python3 -m steppe leaderboard artifacts/checks/*.json
+```
+
+The first prints 100% agreement and ACCEPT; the second prints 0% and REJECT.
+
+Against a real provider (this costs money, so it asks for `--yes`; the key is read from an environment variable and never written to the report):
+
+```sh
+export STEPPE_API_KEY=...   # your key for that provider
+python3 -m steppe check --provider openrouter --model <model-id> --reference <trusted-run.json> --limit 100 --yes
+```
+
+- **Providers:** `openrouter`, `together`, `fireworks`, `deepinfra`, `groq`, or `custom --base-url <https url>`.
+- **Reference:** agreement only means something against the same model and prompt. Run the model once on hardware or a provider you trust, then pass that report as `--reference` for every other provider. The default reference is the Apple M2 run of Qwen2.5-1.5B.
+- **Workloads:** `banking77-4` (100 requests, 4 intents, the NVIDIA reference workload) or `banking77-77` (3,080 requests, 77 intents; its prompt is not yet calibrated).
+- **Leaderboard:** `python3 -m steppe leaderboard <reports>` prints a Markdown table sorted by agreement.
 
 ## What this does not prove yet
 

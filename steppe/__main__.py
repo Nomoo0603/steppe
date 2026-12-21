@@ -15,7 +15,16 @@ def main():
     demo=sub.add_parser('demo'); demo.add_argument('--out',default='artifacts/demo')
     verify=sub.add_parser('verify'); verify.add_argument('receipt')
     deliver=sub.add_parser('deliver',help='verified, grid-interactive delivery end to end'); deliver.add_argument('--out',default='artifacts/delivery'); deliver.add_argument('--nonce'); deliver.add_argument('--shed-after',type=int,default=40); deliver.add_argument('--llm',action='store_true',help='use the pinned local MLX language model')
+    check=sub.add_parser('check',help='check a GPU or inference provider against a trusted reference')
+    from .check import add_arguments as add_check_arguments; add_check_arguments(check)
+    board=sub.add_parser('leaderboard',help='table of saved provider checks'); board.add_argument('reports',nargs='+')
     args=parser.parse_args()
+    if args.command=='check':
+        from .check import main as check_main
+        check_main(args); return
+    if args.command=='leaderboard':
+        from .check import leaderboard
+        print(leaderboard(args.reports)); return
     if args.command=='deliver':
         from .delivery import main as deliver_main
         return deliver_main(['--out',args.out,'--shed-after',str(args.shed_after)]+(['--nonce',args.nonce] if args.nonce else [])+(['--llm'] if args.llm else []))
