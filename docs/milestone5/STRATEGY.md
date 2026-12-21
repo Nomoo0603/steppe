@@ -10,8 +10,8 @@
 
 ## Why now
 
-- On 25 August 2026, at COP17 in Ulaanbaatar, Mongolia signed ten non-binding MoUs covering about **863 MW** of prospective data-centre capacity. That is about 47% of the country's 1,836 MW installed capacity. Early reporting said 54% against an older ~1.6 GW figure. The pitch was branded "Sovereign by Design", with a reported official claim of power below 4 cents/kWh. Up to $2B was presented as available for eligible green projects. Parliament still has to pass the Data Law.
-- In the same country, more than 20% of electricity is imported, over 400 MW of demand already goes unmet, Ulaanbaatar has winter blackouts, and existing facilities are described as Tier II.
+- On 25 August 2026, at COP17 in Ulaanbaatar, Mongolia signed ten MoUs covering roughly **863 MW** of prospective data-centre capacity. That is about 47% of the country's 1,836 MW installed capacity. Early reporting said 54% against an older ~1.6 GW figure. The pitch was branded "Sovereign by Design", with a reported official claim of power below 4 cents/kWh. Up to $2B was presented as available for eligible green projects. Parliament still has to pass the Data Law.
+- In the same country, imports cover the winter shortfall, Ulaanbaatar has winter blackouts, and existing facilities are described as Tier II.
 - Suppose every announced megawatt hosted B300-class accelerators. Under this model's assumptions that would be about **430,000 GPUs and ~$21B of hardware, roughly 11 times the $2B headline**. This is an upper-bound illustration (`scale_check` in `evidence/milestone5/site-economics.json`). The MoUs may include other loads.
 
 What matters now is the gap between announced capacity and capacity that is contracted, financed and busy. Every MoU partner, lender and anchor buyer must answer one question: *will this capacity deliver work that international buyers accept and pay for?* No neutral instrument exists to answer it.
@@ -33,7 +33,7 @@ The shortage is concentrated in winter evenings. STEPPE's chosen wedge is delay-
 | 80% | 100% | 100% | 87.8% |
 | 85% | 100% | 99.98% | 64.9% |
 
-At the 70% utilization the economics assume, the fleet shuts down every winter evening and still delivers every job on time, with checkpoint reloads costing 0.05% of the work. Above about 75%, winter becomes the binding constraint. That shapes pricing: sell less capacity in winter and more in summer. Interactive serving would lose those hours outright, which is why batch comes first.
+At the 70% utilization the economics assume, the simulated fleet shuts down every winter evening and still delivers every job on time, with checkpoint reloads costing 0.05% of the work. Above about 75%, winter becomes the binding constraint. That shapes pricing: sell less capacity in winter and more in summer. Interactive serving would lose those hours outright, which is why batch comes first.
 
 > **Mongolia's grid problem is a peak problem. Batch AI that steps aside for the peak turns it into a scheduling problem, and STEPPE already has the scheduler, the checkpoints and the proof.**
 

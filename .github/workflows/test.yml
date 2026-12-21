@@ -1,6 +1,11 @@
 name: Local engine regression
-# Manual until the owner checks their included usage and sets a $0 overage budget.
+# Engine tests run on every push and pull request to main (free for public repositories).
+# The UI build stays manual.
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +25,7 @@ jobs:
       - run: python scripts/verify_milestone2.py
       - run: python scripts/verify_milestone3.py
   ui-build:
+    if: github.event_name == 'workflow_dispatch'
     needs: engine
     runs-on: ubuntu-latest
     timeout-minutes: 10
