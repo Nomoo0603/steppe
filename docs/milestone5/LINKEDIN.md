@@ -13,7 +13,7 @@ The founder decides whether and when to post. Preparing these drafts publishes n
 
 ## Post A: main post (English)
 
-> Every winter, Mongolia's demand for electricity peaks above what the country can produce. Imports fill the gap.
+> Last winter, Mongolia's power grid ran at full capacity with no reserve. This winter's peak is projected to pass what the country has installed. Imports fill the gap.
 > Now Mongolia has signed plans for 863 MW of data centres. That's almost half the country's power capacity.
 >
 > So where does the electricity come from?
@@ -50,7 +50,7 @@ The founder decides whether and when to post. Preparing these drafts publishes n
 
 Natural translation, not word-for-word. Have a native speaker review it before posting.
 
-> Монголд өвөл бүр цахилгааны хэрэглээ оргил үедээ улсын үйлдвэрлэж чадах хэмжээнээс давдаг. Дутууг импортоор нөхдөг.
+> Өнгөрсөн өвөл Монголын эрчим хүчний систем нөөцгүй, бүрэн хүчин чадлаараа ажилласан. Энэ өвлийн оргил ачаалал суурилагдсан хүчин чадлаас давна гэж тооцоолж байна. Дутууг импортоор нөхдөг.
 > Одоо Монгол Улс 863 МВт-ын дата төв байгуулах санамж бичигт гарын үсэг зураад байна. Энэ нь улсын эрчим хүчний нийт хүчин чадлын бараг тал нь.
 >
 > Тэгвэл цахилгааныг хаанаас авах вэ?
@@ -105,7 +105,7 @@ Natural translation, not word-for-word. Have a native speaker review it before p
 
 Report only. The post above has not been changed to fix any of these.
 
-- **863 MW:** `data/mongolia-grid-facts.json`, `docs/milestone5/STRATEGY.md` ("Why now"). This is secondary reporting. The MoUs are non-binding, so "signed plans" slightly overstates them.
+- **863 MW:** `data/mongolia-grid-facts.json`, `docs/milestone5/STRATEGY.md` ("Why now"). This is secondary reporting. The source says "roughly 863 MW" from ten MoUs and does not state their legal status, so "signed plans" may overstate them.
 - **"almost half" the power capacity:** `evidence/milestone5/grid-flex.json` `announced_share_of_installed` = 0.470 (863 / 1,836 MW installed). STRATEGY.md says 47%. "Almost half" is fair.
 - **"Every winter ... demand peaks above what the country can produce":** STRATEGY.md Finding 0 and `data/mongolia-grid-facts.json`. The projected 2026–27 peak is 1,956 MW against 1,836 MW installed. Last winter's peak (1,803 MW) was below installed capacity, though there was a 227 MW deficit after plant accidents. The evidence covers last winter and this one, so "every winter" is stronger than the repo supports.
 - **4 p.m. / 5 / 10 / 3 a.m. timeline, "13 hours before the deadline":** `steppe/delivery.py` `production_plan(24)`, with output in `evidence/milestone5/delivery/certificate.json`. The plan is a 1,000,000-request job submitted at 16:00, with a 17:00–22:00 peak and a 24-hour deadline. It finishes 11.27 h after submission (about 03:16), 12.7 h before the deadline. "3 a.m." and "13 hours" are rounded. This is planner output, extrapolated linearly from the measured RTX 2000 Ada rate. It was **not executed**. The same file shows a 10-hour deadline is infeasible.
@@ -124,7 +124,7 @@ Report only. The post above has not been changed to fix any of these.
 
 ## Post B: shorter version
 
-> Mongolia's winter peak already exceeds its installed power capacity. It just signed MoUs for 863 MW of data centres.
+> Mongolia's winter peak is projected to exceed its installed power capacity. It just signed MoUs for 863 MW of data centres.
 >
 > The answer can't be "build always-on data centres". It can be compute that switches off for the evening peak, catches up overnight, and proves its results to buyers abroad.
 >

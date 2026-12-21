@@ -6,7 +6,7 @@ The page to show is `reports/STEPPE-Proof-of-Delivery.html`. It opens offline in
 
 ## The 60-second version
 
-> Mongolia signed MoUs for 863 megawatts of data centres. Our winter peak already exceeds what the country has installed, and imports fill the gap, so 863 MW of ordinary data centres would mean more blackouts in Ulaanbaatar in January. The pitch is cheap power, but power is not what Mongolia lacks most. It lacks power at 7 p.m. in winter.
+> Mongolia signed MoUs for 863 megawatts of data centres. Last winter our grid ran at full capacity with no reserve, this winter's peak is projected at 1,956 MW against 1,836 MW installed, and imports fill the gap, so 863 MW of ordinary data centres would mean more blackouts in Ulaanbaatar in January. The pitch is cheap power, but power is not what Mongolia lacks most. It lacks power at 7 p.m. in winter.
 >
 > So build compute that steps aside. Batch AI work, such as evaluations, classification and data processing, can pause at a checkpoint for the evening peak and catch up overnight. I simulated a year: a fleet sold at 70% of capacity can shut down every winter evening, 600 hours a year, and still deliver every 24-hour job on time.
 >
@@ -33,7 +33,7 @@ The page to show is `reports/STEPPE-Proof-of-Delivery.html`. It opens offline in
 | "Your economics are assumptions." | "Every input is labelled, and the conclusion holds across 36 scenarios. Give me your real capex, power and financing numbers and I will rerun it in front of you." |
 | "Cheap power is still an advantage." | "It is, and the model counts it. It is just smaller than the utilization and financing gaps a new site faces. The lever Mongolia can actually move is trust." |
 | "Why would an operator help you?" | "It costs them one GPU for 45 minutes, with no admin access or inbound ports. In return they get the first independent evidence that their capacity delivers to international standards." |
-| "Mongolia doesn't have the electricity." | "Correct for always-on data centres: the winter peak already exceeds installed capacity. Batch compute that pauses for the peak adds nothing to it. At 70% utilization a fleet can shut down every winter evening and keep 24-hour deadlines." |
+| "Mongolia doesn't have the electricity." | "Correct for always-on data centres: the winter peak is projected to exceed installed capacity. Batch compute that pauses for the peak adds nothing to it. At 70% utilization a fleet can shut down every winter evening and keep 24-hour deadlines." |
 | "Pausing GPUs wastes expensive hardware." | "Only if the fleet is full. Below about 75% utilization the work shifts to other hours, and checkpoint reloads cost 0.05% of it. Above that, winter is the limit, so sell less in winter." |
 | "Who pays?" | "Not proven yet. The hypotheses are lenders and MoU partners paying for site certification, and buyers paying for audited delivery. The kill criteria are in STRATEGY.md." |
 

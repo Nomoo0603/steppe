@@ -1,85 +1,58 @@
-> Project closed at the user's request on30 November2026. No active STEPPE cloud/local workloads; reported usage reconciles to about$0.151616. See PLANS.md and docs/CLOSEOUT-2026-11-30.md for current status; earlier billing-pending statements are historical. Await the next mandate.
+# STEPPE
 
-# STEPPE — Compute delivery operations
+[![Engine tests](https://github.com/Nomoo0603/steppe/actions/workflows/test.yml/badge.svg)](https://github.com/Nomoo0603/steppe/actions/workflows/test.yml)
 
-Real local LLM execution, constrained delivery planning, durable checkpoints and inspectable receipts. One private Runpod NVIDIA reference experiment is completed and its Pod terminated. The application remains a loopback development workspace; no live external dispatch or public deployment is enabled.
+**Open-source delivery software that lets batch AI work pause for a power grid's peak hours and still prove to a buyer abroad that every answer is correct. Tested on a real NVIDIA GPU; waiting for its first Mongolian one.**
 
-Private repository: https://github.com/Nomoo0603/steppe . Actual results and limitations: [NVIDIA report](reports/STEPPE-NVIDIA-Reference-Results.md), [machine-readable receipt](evidence/milestone3/nvidia-reference/compute-receipt.json), [FIBO pilot addendum](docs/milestone3/FIBO-PILOT-ADDENDUM.md).
+**Live audit in your browser: [steppe-blue.vercel.app](https://steppe-blue.vercel.app)**
 
-## Verify recorded evidence — lightweight, no model or cloud key
+## The story in five lines
 
-```sh
-python3 -m unittest discover -s tests -v
-python3 scripts/verify_milestone2.py
-python3 scripts/verify_milestone3.py
-python3 scripts/verify_nvidia_experiment.py
-python3 -m steppe demo --out artifacts/demo-fresh
-```
+1. I pinned a small open model (Qwen2.5-1.5B-Instruct) and 100 public Banking77 requests, and recreated the exact model bytes on a rented NVIDIA RTX 2000 Ada.
+2. The first GPU run silently returned garbage for all 100 requests: FP16 attention scores overflowed.
+3. STEPPE's audit catches that run. The provider commits to every answer first; the buyer's secret then picks which answers to re-check against a trusted reference.
+4. After the fix, 8 runs on the GPU scored 91% with zero disagreement against the Apple M2 reference, and a checkpoint replay recovered all 100 results with no new model calls.
+5. The whole GPU experiment cost $0.15, reconciled against the provider's billing records.
 
-Use a fresh demo output directory. The real NVIDIA result uses the exact original FP16 derivative,100 public Banking77 inputs in four classes, one cold and three warm runs per method. All eight runs:91%accuracy,100%valid, zero disagreement. Warm medians: direct2.205967s; durable CLI2.244600s. Historical failed runs are retained. No claim of optimizer leadership, Mongolian competitiveness or production customer demand.
+## Why Mongolia
 
-Final itemized billing is pending; account-credit reduction$0.1516159926 is not a per-Pod invoice. The Pod was deleted, list empty, and console spend rate$0/hour. No second paid resource is authorized. Original research PDFs remain unchanged and private.
+Mongolia signed ten MoUs for roughly 863 MW of data centres in August 2026, about 47% of its 1,836 MW installed capacity. Last winter its grid ran at full capacity with no reserve, and this winter's peak is projected at 1,956 MW. Always-on data centres would add to that peak. Batch work that pauses for the peak, resumes from a checkpoint and proves its results does not. Sources and a fact check for every figure: [data/mongolia-grid-facts.json](data/mongolia-grid-facts.json) and [docs/milestone5/FACT-CHECK.md](docs/milestone5/FACT-CHECK.md). They are secondary reporting, not ministry data.
 
-## Application
+## What is in the repository
 
-```sh
-npm ci --prefix ui
-npm run build --prefix ui
-python3 -m steppe.server --port 8765
-```
+| Part | What it does | Where |
+| --- | --- | --- |
+| Commit-then-audit | Merkle commitment, buyer-sealed sampling, re-check against a reference, detection maths | [steppe/audit.py](steppe/audit.py) |
+| Grid-flex scheduler | Pauses jobs at a checkpoint during peak windows and resumes after | [steppe/gridflex.py](steppe/gridflex.py) |
+| Delivery and certificate | Plan, pause, restart, resume, commit, audit and certificate, end to end | `python3 -m steppe deliver` |
+| Site economics | Shows power and cooling are 1.6–16% of GPU-hour cost; utilization and cost of capital decide it | [scripts/site_economics.py](scripts/site_economics.py) |
+| NVIDIA reference evidence | Receipts, hashes, the rejected FP16 run and the accepted runs | [evidence/milestone3/](evidence/milestone3/), [report](reports/STEPPE-NVIDIA-Reference-Results.md) |
+| Proof page | The live page, generated from evidence only | [site/](site/), built by [scripts/build_proof_page.py](scripts/build_proof_page.py) |
 
-Open http://127.0.0.1:8765. The evidence panel and recorded results require no model import. New local execution needs the optional runtime/assets below. Read-only browser check (does not run inference):
+Also included, but secondary: a bounded deadline/budget planner, a local operations UI, a guarded Runpod adapter (prototype, not wired to live dispatch) and an operator pilot kit. Strategy and pitch notes are in [docs/milestone5/](docs/milestone5/).
 
-```sh
-npm test --prefix ui -- readiness.spec.js
-```
+## Verify it yourself
 
-The full browser suite performs actual local inference. Do not repeat it merely for documentation/status changes on the8GB Mac. Browser checks use an isolated Chrome process and concurrency one; set STEPPE_BROWSER if needed.
-
-## Optional real local execution
-
-The existing pinned MLX4-bit cache/runtime can be reused. Apple M2/8GB was tested. Do not recreate the removed dense FP16 artifact, build CUDA images, emulate x86 or duplicate weights locally. Only request a fresh actual model run when evidence or code changes warrant it.
+No model, GPU or API key needed. Python 3 only.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-llm.lock
-.venv/bin/python scripts/prepare_llm.py
-HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false .venv/bin/python -m steppe.llm artifacts/new-local-run
-HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false .venv/bin/python -m steppe.server --port 8765
+python3 -m unittest discover -s tests          # 114 tests, about 5 seconds
+python3 scripts/audit_demo.py                  # replays the audit on the real NVIDIA and M2 outputs
+python3 -m steppe deliver --out artifacts/delivery-check   # grid pause, resume, audit, certificate
 ```
 
-Create → compare → review → approve → actual local inference → receipt. No paid key is read by this application. Models/data/runtime are pinned; outputs must reconcile with the contract. Downloads need internet; inference runs offline. No production/customer data is approved.
+The evidence verifiers are `scripts/verify_milestone2.py`, `scripts/verify_milestone3.py` and `scripts/verify_nvidia_experiment.py`.
 
-## Authorized remote worker
+## What this does not prove yet
 
-[NVIDIA runbook](docs/milestone3/NVIDIA-RUNBOOK.md) documents the measured prebuilt runtime, successful exact CUDA conversion, explicit numerical correction, small worker package, acceptance checks, cleanup and billing. Its consolidated converter is unit-tested and based on live successful steps; a second fresh-Pod reproduction was not purchased. External paid execution requires a new scoped authorization.
+- **No Mongolian GPU has run it.** Certificate 001 waits for one operator-controlled GPU-hour.
+- **Agreement is measured on 100 items.** That only bounds honest disagreement at about 3%. A prepared 3,080-item set is the next measurement.
+- **The output audit fits short, deterministic answers** such as classification. Long-form generation needs activation-level checks such as [TOPLOC](https://proceedings.mlr.press/v267/ong25a.html).
+- **The grid study is a simulation** on rule-based peak windows, not real dispatch data. `deliver` runs with a regression classifier; the language-model path is tested with a fake model only.
+- **No customer, operator or partner has taken part**, and no commercial advantage for Mongolia is claimed.
 
-Architecture: Python/SQLite authoritative planner and engine, React/Radix interface, allowlisted offline worker, versioned model/data/contract/receipt evidence. See ARCHITECTURE.md, PLANS.md, RUNBOOK.md and INTEGRATIONS.md. Synthetic planner experiments and historical local-model results remain clearly separated from real NVIDIA measurements. All proposals remain unsent/unpublished.
+## More
 
-## Milestone4 - FIBO review materials
-
-[Provider preparation and remaining gates](docs/milestone4/NEXT-ACTIONS.md), [five-minute offline guided demonstration](reports/STEPPE-FIBO-Five-Minute-Demo.html), [updated one-page FIBO brief](reports/STEPPE-FIBO-One-GPU-Pilot-Proposal.pdf), [engineer appendix](reports/STEPPE-FIBO-Technical-Appendix.pdf), [commercial analysis](docs/milestone4/COMMERCIAL-REVIEW.md) and [unsent outreach](docs/milestone4/FIBO-OUTREACH-DRAFT.md). No Mongolian host, customer or commercial validation exists yet; no new spend or outreach is authorized.
-
-```sh
-python3 scripts/audit_reference_release.py
-python3 scripts/pilot_economics.py
-python3 scripts/package_provider_kit.py --out artifacts/provider-kit-new.tar
-python3 scripts/build_provider_review_packet.py
-npm test --prefix ui -- pilot-demo.spec.js --reporter=list
-```
-
-The final command uses local HTML only; no local model or service. The reviewed final ZIP is now versioned privately at closeout; its source/PDF/demo files and checksum are preserved. Other generated archives remain ignored. PDF/demo regeneration uses scripts/build_milestone4_materials.py with ReportLab; it does not execute any workload. No private repository access is needed to review the prepared ZIP. This is a guided recorded-artifact demo, not a video or live GPU run.
-
-## Milestone5 - proof layer strategy (local, zero-cost)
-
-[Strategy](docs/milestone5/STRATEGY.md): commit-then-audit acceptance on real two-vendor outputs, and scenario economics showing that utilization and cost of capital, not power price, decide Mongolian GPU-hour cost. No spend, outreach or publication is authorized.
-
-```sh
-python3 scripts/audit_demo.py
-python3 scripts/site_economics.py
-python3 scripts/grid_flex_study.py
-python3 -m steppe deliver --out artifacts/delivery-new
-python3 scripts/build_proof_page.py
-```
-
-The shareable page is [reports/STEPPE-Proof-of-Delivery.html](reports/STEPPE-Proof-of-Delivery.html). It opens offline and runs a live audit of the real outputs in the browser. Talk track: [PITCH.md](docs/milestone5/PITCH.md).
+- How the system fits together: [ARCHITECTURE.md](ARCHITECTURE.md). Running the local app and real local inference: [RUNBOOK.md](RUNBOOK.md).
+- Development log: [PLANS.md](PLANS.md). The pre-launch README and milestone specs: [docs/history/](docs/history/).
+- Data and model licences: Banking77 (PolyAI, CC-BY-4.0), Qwen2.5-1.5B-Instruct (Apache-2.0). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE).
