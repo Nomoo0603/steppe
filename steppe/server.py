@@ -41,9 +41,8 @@ class Handler(BaseHTTPRequestHandler):
    if self.path in ('/api/nvidia-receipt','/api/nvidia-report'):
     path=ROOT/'evidence/milestone3/nvidia-reference/compute-receipt.json' if self.path=='/api/nvidia-receipt' else ROOT/'reports/STEPPE-NVIDIA-Reference-Results.md'
     raw=path.read_bytes(); self.send_response(200); self.send_header('Content-Type','application/json' if path.suffix=='.json' else 'text/plain; charset=utf-8'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
-   if self.path in ('/api/reference-report','/api/pilot-proposal'):
-    name='STEPPE-International-Reference-Baseline.pdf' if self.path=='/api/reference-report' else 'STEPPE-FIBO-One-GPU-Pilot-Proposal.pdf'
-    raw=(ROOT/'reports'/name).read_bytes(); self.send_response(200); self.send_header('Content-Type','application/pdf'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
+   if self.path=='/api/reference-report':
+    raw=(ROOT/'docs/history/STEPPE-International-Reference-Baseline-pre-experiment.pdf').read_bytes(); self.send_response(200); self.send_header('Content-Type','application/pdf'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw); return
    if self.path.startswith('/api/receipt/'):
     run=self.path.rsplit('/',1)[-1]
     if not re.fullmatch('run-[0-9a-f]{12}',run): raise ValueError('Invalid run ID')

@@ -18,10 +18,15 @@ def main():
     check=sub.add_parser('check',help='check a GPU or inference provider against a trusted reference')
     from .check import add_arguments as add_check_arguments; add_check_arguments(check)
     board=sub.add_parser('leaderboard',help='table of saved provider checks'); board.add_argument('reports',nargs='+')
+    agreement=sub.add_parser('agreement',help='agreement, accuracy and repeat stability across saved runs')
+    from .study import add_arguments as add_study_arguments; add_study_arguments(agreement)
     args=parser.parse_args()
     if args.command=='check':
         from .check import main as check_main
         check_main(args); return
+    if args.command=='agreement':
+        from .study import main as study_main
+        study_main(args); return
     if args.command=='leaderboard':
         from .check import leaderboard
         print(leaderboard(args.reports)); return

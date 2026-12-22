@@ -1,4 +1,4 @@
-<title>Steppe: live audit</title>
+<title>Steppe: replay the audit on real GPU outputs</title>
 <!--SOCIAL-->
 <meta name="claude:viewport-fit-sides" content="cover">
 <!--SHARED_HEAD-->
@@ -17,8 +17,9 @@ main a { color: var(--blue); }
 .mono { font-family: var(--mono); font-size: 0.86em; overflow-wrap: anywhere; }
 .eyebrow { font: 500 0.8rem/1.4 var(--mono); color: var(--muted); }
 .muted { color: var(--muted); }
-.page-hero { padding: 3rem 0 3.5rem; }
-.section-head { display: grid; gap: 0.2rem; margin-bottom: 1.8rem; max-width: 70ch; }
+.page-hero { padding-top: 2.5rem; padding-bottom: 2rem; }
+.page-hero .lede { max-width: 56ch; }
+.section-head { display: grid; gap: 0.6rem; margin-bottom: 1.8rem; max-width: 70ch; }
 .section-head h2 { margin-bottom: 0; }
 
 /* Console */
@@ -76,7 +77,7 @@ button:disabled { opacity: 0.5; cursor: progress; }
 .verdict.reject strong { color: var(--fail); }
 .verdict span { font-size: 0.86rem; color: var(--console-muted); }
 .table-scroll { overflow-x: auto; border: 1px solid var(--console-line); border-radius: 8px; }
-.opened { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 560px; }
+.opened { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 480px; }
 .opened th, .opened td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--console-line); vertical-align: top; }
 .opened th { font: 500 0.68rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--console-muted); background: var(--console-2); }
 .opened td.n { font-family: var(--mono); color: var(--console-muted); font-variant-numeric: tabular-nums; }
@@ -85,8 +86,6 @@ button:disabled { opacity: 0.5; cursor: progress; }
 .many b { color: var(--console-ink); font-weight: 500; }
 
 /* Economics */
-.econ { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem; align-items: start; }
-@media (max-width: 860px) { .econ { grid-template-columns: minmax(0, 1fr); } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; display: grid; gap: 1rem; }
 .panel .range label { color: var(--muted); }
 .panel .range output { color: var(--ink); }
@@ -114,9 +113,6 @@ button:disabled { opacity: 0.5; cursor: progress; }
 .fact p { font-size: 0.92rem; color: var(--muted); }
 
 /* Power */
-.gridfacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.6rem; margin-bottom: 2.2rem; }
-@media (max-width: 860px) { .gridfacts { grid-template-columns: minmax(0, 1fr); } }
-.gridfacts .fact a { font-size: 0.78rem; }
 .flex-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.6rem; }
 @media (max-width: 860px) { .flex-panel { grid-template-columns: minmax(0, 1fr); } }
 .flex-panel .range label { color: var(--muted); }
@@ -153,7 +149,7 @@ button:disabled { opacity: 0.5; cursor: progress; }
 .ledger li > div { display: grid; gap: 0.3rem; min-width: 0; }
 .ledger .fail-note { color: var(--fail); }
 
-/* Certificates */
+/* Reports */
 .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 @media (max-width: 860px) { .certs { grid-template-columns: minmax(0, 1fr); } }
 .cert { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.3rem; display: grid; gap: 1rem; align-content: start; position: relative; }
@@ -195,8 +191,8 @@ button:disabled { opacity: 0.5; cursor: progress; }
 <!--NAV-->
 <main>
   <div class="wrap page-hero">
-    <h1>Audit a real GPU batch yourself.</h1>
-    <p class="lede">These are the 100 real answers from our rented NVIDIA GPU, including the run that went wrong. Pick a batch and run the audit. It runs in your browser.</p>
+    <h1>Replay the audit on real GPU outputs.</h1>
+    <p class="lede">These are the saved answers from one rented NVIDIA RTX 2000 Ada: the run that silently failed and a corrected run. Your browser re-checks them against the Apple M2 reference. No model runs here; simulated cases are labelled.</p>
   </div>
 
 
@@ -207,7 +203,7 @@ button:disabled { opacity: 0.5; cursor: progress; }
     <div class="wrap">
       <div class="section-head">
         <h2>Run the audit</h2>
-        <p class="muted">The provider has locked in all 100 answers. Your browser holds a secret that picks which ones to re-check against a trusted reference. Every click is a new audit.</p>
+        <p class="muted">The provider commits to all 100 answers with a Merkle root. Your browser then reveals a secret that picks which answers to re-check against the reference. This sampling audit was written after the incident; the original run was caught by its pre-registered acceptance check. Every click is a new audit.</p>
       </div>
       <div class="console">
         <div class="console-top"><span class="eyebrow">Banking77 · 100 public requests · Qwen2.5-1.5B FP16</span><span class="selfcheck" id="selfcheck">Checking this page's cryptography against the Python reference…</span></div>
@@ -252,18 +248,18 @@ button:disabled { opacity: 0.5; cursor: progress; }
   <section id="evidence">
     <div class="wrap">
       <div class="section-head">
-        <h2>What we ran</h2>
-        <p class="muted">Every number on this page comes from these saved runs.</p>
+        <h2>What was run</h2>
+        <p class="muted">Every number on this page comes from saved runs in the repository. Status of each claim: <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/claims-and-evidence.md">claims and evidence</a>.</p>
       </div>
       <ol class="ledger" id="ledger"></ol>
     </div>
   </section>
 
-  <section id="certificate">
+  <section id="report">
     <div class="wrap">
       <div class="section-head">
-        <h2>One result per GPU site</h2>
-        <p class="muted">Before a buyer or lender trusts a new data centre, they need its result on the same test. Ours is the first. The second is waiting for a Mongolian GPU.</p>
+        <h2>One report per GPU</h2>
+        <p class="muted">A Workload Reproducibility Report records what ran, what it was compared with, and the verdict under a rule fixed in advance. The first comes from the rented GPU. The next would come from an operator's own GPU, run by their engineer (<a href="https://github.com/Nomoo0603/steppe/tree/main/docs/pilot">pilot guide</a>).</p>
       </div>
       <div class="certs" id="certs"></div>
     </div>
@@ -272,10 +268,9 @@ button:disabled { opacity: 0.5; cursor: progress; }
   <section id="power">
     <div class="wrap">
       <div class="section-head">
-        <h2>Why Mongolia: the grid</h2>
-        <p class="muted">Mongolia's grid is short on winter evenings. Batch work that pauses for those hours and catches up overnight adds nothing to the peak. The question is whether jobs still finish on time.</p>
+        <h2>Scheduling around grid peaks <span class="tag synth">simulation</span></h2>
+        <p class="muted">Mongolia, the proposed first deployment, is short of power at winter evening peaks (<a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">figures and sources</a>). Batch work can pause at a checkpoint for those hours and catch up overnight. Everything in this section is a simulation with a synthetic workload and rule-based peak windows, not real dispatch data.</p>
       </div>
-      <div class="gridfacts" id="gridfacts"></div>
       <div class="flex-panel">
         <div class="flex-controls">
           <div class="presets" role="group" aria-label="Season">
@@ -308,56 +303,7 @@ button:disabled { opacity: 0.5; cursor: progress; }
     </div>
   </section>
 
-  <section id="economics">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Why Mongolia: the cost</h2>
-        <p class="muted"><b>Cheap electricity is a small part of what a GPU-hour costs.</b></p>
-        <p class="muted">Most of a GPU-hour pays for hardware. That cost is spread over the hours the GPU is busy, and financed at whatever rate lenders charge. Utilization and cost of capital depend on whether buyers and lenders trust the site. Move the sliders.</p>
-      </div>
-      <div class="econ">
-        <div class="panel">
-          <div class="presets" role="group" aria-label="Scenarios">
-            <button class="chip" id="p-pitch" aria-pressed="true">The official pitch</button>
-            <button class="chip" id="p-risk" aria-pressed="false">Unproven new site</button>
-            <button class="chip" id="p-proof" aria-pressed="false">Proven and busy</button>
-          </div>
-          <div class="range"><label for="e-ref">Established market power price <output id="e-ref-o"></output></label><input type="range" id="e-ref" min="0.05" max="0.20" step="0.01" value="0.08"></div>
-          <div class="range"><label for="e-mnp">Mongolian power price <output id="e-mnp-o"></output></label><input type="range" id="e-mnp" min="0.02" max="0.12" step="0.005" value="0.04"></div>
-          <div class="range"><label for="e-util">Mongolian GPU utilization <output id="e-util-o"></output></label><input type="range" id="e-util" min="30" max="90" step="1" value="70"></div>
-          <div class="range"><label for="e-wacc">Mongolian cost of capital <output id="e-wacc-o"></output></label><input type="range" id="e-wacc" min="6" max="20" step="0.5" value="8"></div>
-          <p class="muted" style="font-size:0.85rem">Established site fixed at 70% utilization, 8% cost of capital, PUE 1.35. Mongolian PUE 1.15 (cold-climate assumption). B300-class GPU at 1.75 kW and $50,000 installed, 4-year life. Scenario inputs, not quotes.</p>
-        </div>
-        <div class="panel">
-          <div class="bars">
-            <div class="barrow"><header><span>Established market</span><b id="b-ref-t"></b></header><div class="track" id="b-ref"></div></div>
-            <div class="barrow"><header><span>Mongolia</span><b id="b-mn-t"></b></header><div class="track" id="b-mn"></div></div>
-            <div class="axis" id="axis"></div>
-            <div class="keyrow"><span><i style="background:var(--brand)"></i>hardware and financing</span><span><i style="background:color-mix(in srgb, var(--brand) 45%, var(--soft))"></i>staff and maintenance</span><span><i style="background:var(--sky)"></i>electricity and cooling</span></div>
-          </div>
-          <p class="answer" id="e-answer"></p>
-        </div>
-      </div>
-      <div class="facts" id="econ-facts"></div>
-    </div>
-  </section>
 
-<!--OFFERS-->
-  <section id="offer">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Four ways to use it, starting with one GPU.</h2>
-      </div>
-      <div class="offers">
-        <article class="offer"><p class="who">Mongolian operators</p><h3>Certify one GPU</h3><ul><li>Your engineer runs the reviewed kit in about 45 minutes</li><li>No administrator access, inbound ports or customer data</li><li>You receive the full result, including an unfavourable one</li></ul><p class="terms">Founding pilot proposed at no fee, in exchange for consent to publish the certificate.</p></article>
-        <article class="offer"><p class="who">Grid operator, energy ministry</p><h3>Size flexible compute to the grid</h3><ul><li>Share one year of hourly load and available capacity</li><li>Receive how many MW of compute fit at 0.5%, 1% and 2% curtailment</li><li>STEPPE fleets honour your peak signal, with evidence</li></ul><p class="terms">Method built and tested. The Mongolian answer needs your data.</p></article>
-        <article class="offer"><p class="who">MoU partners, lenders, development banks</p><h3>Certify before you finance</h3><ul><li>The same audit applied at site acceptance</li><li>Utilization risk is priced on delivered, checked work</li><li>Repeatable on every expansion phase</li></ul><p class="terms">Fixed fee per site, quoted after scoping.</p></article>
-        <article class="offer"><p class="who">International batch buyers</p><h3>Pay for accepted work</h3><ul><li>Answers committed before the audit sample exists</li><li>A mismatch above the contract allowance means no charge</li><li>Delay-tolerant batches: evaluation, classification, extraction</li></ul><p class="terms">Public or non-sensitive data only at this stage.</p></article>
-      </div>
-    </div>
-  </section>
-
-<!--/OFFERS-->
   <section id="limits">
     <div class="wrap">
       <div class="section-head">
@@ -370,10 +316,10 @@ button:disabled { opacity: 0.5; cursor: progress; }
   <div class="wrap">
     <div class="cols">
       <div><b>Data and model</b><ul><li><a href="https://huggingface.co/datasets/PolyAI/banking77">Banking77</a>, PolyAI, CC-BY-4.0</li><li><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5-1.5B-Instruct</a>, Apache-2.0</li><li>Evidence hashes: <span class="mono" id="foot-hashes"></span></li></ul></div>
-      <div><b>Mongolia context (secondary reporting)</b><ul><li><a href="https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push">Capital Markets Mongolia</a></li><li><a href="https://www.euronews.com/2026/08/25/mongolia-positions-itself-as-asias-next-data-centre-hub">Euronews, 25 Aug 2026</a></li><li><a href="https://www.montsame.mn/en/read/410280">Montsame, Sept 2026</a> and <a href="https://www.great-fortune.org/en/news/20/">Great Fortune</a> (capacity, peaks)</li><li><a href="https://documents1.worldbank.org/curated/en/099062123053511517/pdf/P1781900f268cc010b6590592148fee6a1.pdf">World Bank, 2022</a> (renewable curtailment)</li><li><a href="https://nicholasinstitute.duke.edu/publications/rethinking-load-growth">Duke Nicholas Institute, 2025</a> (flexible load headroom)</li></ul></div>
-      <div><b>Related work</b><ul><li><a href="https://arxiv.org/abs/2501.16007">TOPLOC</a> (activation hashing)</li><li><a href="https://arxiv.org/abs/2502.19405">Verde</a> (refereed delegation)</li><li><a href="https://arxiv.org/abs/2507.00909">Emerald AI, Phoenix field trial</a> (grid-interactive AI)</li><li><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/demand-response-data-center-milestone/">Google data-centre demand response</a></li></ul></div>
+      <div><b>Mongolia (secondary reporting, checked December 2026)</b><ul><li><a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">Figures, periods and sources</a></li><li><a href="https://www.montsame.mn/en/read/410280">Montsame, September 2026</a></li><li><a href="https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push">Capital Markets Mongolia</a></li></ul></div>
+      <div><b>Related work</b><ul><li><a href="https://github.com/huggingface/transformers/pull/33317">transformers #33317</a> (the same FP16 failure class)</li><li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Defeating nondeterminism in LLM inference</a></li><li><a href="https://arxiv.org/abs/2501.16007">TOPLOC</a> and <a href="https://arxiv.org/abs/2502.19405">Verde</a> (stronger verification)</li><li><a href="https://github.com/Nomoo0603/steppe/blob/main/docs/study/protocol.md">Study protocol and more</a></li></ul></div>
     </div>
-    <p style="margin-top:1.5rem"><!--PRIVATE-->Private preview, 30 November 2026. Generated from the STEPPE repository by scripts/build_proof_page.py.<!--/PRIVATE--><!--PUBLIC-->Published 30 November 2026. Every number on this page is generated from saved evidence, and the audit runs in your browser.<!--/PUBLIC--> No customer, partner or Mongolian operator has participated yet.</p>
+    <p style="margin-top:1.5rem">Every number on this page is generated from saved evidence, and the audit runs in your browser. No customer, partner or Mongolian operator has participated yet.</p>
   </div>
   </section>
 </main>
@@ -598,67 +544,24 @@ $('season-summer').addEventListener('click', () => { winterSeason = false; setCh
 [12, 24, 36].forEach(d => $('dl-' + d).addEventListener('click', () => { deadlineHours = d; setChoice(['dl-12', 'dl-24', 'dl-36'], 'dl-' + d); timeline(); }));
 ['f-submit', 'f-len'].forEach(id => $(id).addEventListener('input', timeline));
 function renderPower() {
-  const G = D.grid, F = G.facts, d = G.derived, n = v => Math.round(v).toLocaleString('en-US');
-  $('gridfacts').innerHTML = [
-    [n(F.projected_peak_2026_27_mw.value) + ' MW', 'projected winter peak for 2026–27, ' + n(d.projected_peak_minus_installed_mw) + ' MW above the ' + n(F.installed_capacity_mw.value) + ' MW installed. Imports fill the gap.', F.projected_peak_2026_27_mw.source, 'Montsame'],
-    [n(F.peak_2025_26_mw.value) + ' MW', 'last winter\'s peak, with no reserve left and a ' + n(F.deficit_2025_26_mw.value) + ' MW deficit after plant accidents. Demand grew ' + n(d.peak_growth_one_winter_mw) + ' MW in one winter.', F.peak_2025_26_mw.source, 'Great Fortune'],
-    [pct(d.announced_share_of_installed, 0), 'of installed capacity is what the 863 MW of data-centre MoUs would add, if built as ordinary always-on load.', F.announced_datacentre_mw.source, 'Capital Markets Mongolia'],
-    [n(F.tpp5_mw.value) + ' MW', 'from Thermal Power Plant No. 5, listed for 2028–29. That is ' + pct(d.tpp5_share_of_announced, 0) + ' of the announced data-centre load, and household growth needs it first.', F.tpp5_mw.source, 'GTAI'],
-    ['Curtailed', 'wind and solar: the grid operator has cut renewable output it could not absorb and paused new projects. Flexible load can use that energy.', F.renewable_curtailment.source, 'World Bank, 2022'],
-  ].map(([b, p, href, who]) => '<div class="fact"><b>' + b + '</b><p>' + p + '</p><a href="' + href + '">' + who + '</a></div>').join('');
+  const G = D.grid;
+
   const R = G.rules, rows = G.fleet.rows, cls = v => v >= 0.995 ? 'good' : v >= 0.95 ? 'mid' : 'bad';
   $('fleet-caption').textContent = 'Simulated year for a ' + G.fleet.capacity_gpus + '-GPU fleet running batch jobs with ' + G.fleet.deadline_hours + '-hour deadlines (synthetic workload: about ' + G.fleet.mean_job_gpu_hours + ' GPU-hours per job, up to ' + G.fleet.max_gpus_per_job + ' GPUs each). Share of jobs finished on time:';
   $('fleet').innerHTML = '<thead><tr><th>Capacity sold</th><th>No shutdowns</th><th>' + R.light.label + ' (' + R.light.shed_hours + ' h/yr)</th><th>' + R.conservative.label + ' (' + R.conservative.shed_hours + ' h/yr)</th></tr></thead><tbody>' +
     rows.map(r => '<tr><td>' + pct(r.utilization, 0) + '</td>' + ['none', 'light', 'conservative'].map(k => '<td class="c ' + cls(r[k].on_time) + '">' + pct(r[k].on_time, r[k].on_time === 1 ? 0 : r[k].on_time >= 0.99 ? 2 : 1) + '</td>').join('') + '</tr>').join('') + '</tbody>';
   const at70 = rows.find(r => r.utilization === 0.7);
   $('fleet-reading').innerHTML = [
-    '<b>At the 70% utilization the economics below assume</b>, the fleet shuts down every winter evening, ' + R.conservative.shed_hours + ' hours a year, and still finishes ' + pct(at70.conservative.on_time, 0) + ' of jobs on time. Checkpoint reloads cost ' + pct(at70.conservative.overhead_fraction_of_work, 2) + ' of the work.',
+    '<b>At 70% utilization</b>, the simulated fleet shuts down every winter evening, ' + R.conservative.shed_hours + ' hours a year, and still finishes ' + pct(at70.conservative.on_time, 0) + ' of jobs on time. Checkpoint reloads cost ' + pct(at70.conservative.overhead_fraction_of_work, 2) + ' of the work.',
     '<b>Winter sets the limit.</b> Those hours are ' + pct(R.conservative.shed_hours / 8760, 1) + ' of the year but ' + pct(1 - G.winter_available_fraction_conservative, 0) + ' of every winter day, so winter is where capacity runs out. Sell about 75% of capacity in winter and more in summer.',
-    '<b>Interactive serving cannot do this.</b> A chatbot loses all ' + R.conservative.shed_hours + ' hours outright, at the times its users are awake. That is why STEPPE starts with batch work.',
-    '<b>How many megawatts fit?</b> Given one year of hourly load and capacity, the tested headroom method (after Duke University\'s 2025 study, which found about ' + F.duke_us_headroom_gw_at_half_percent.value + ' GW of US headroom at 0.5% curtailment) returns how much flexible compute Mongolia\'s grid can host.',
+    '<b>Interactive serving cannot do this.</b> A chatbot loses all ' + R.conservative.shed_hours + ' hours outright, at the times its users are awake. That is why the scheduling targets batch work.',
+    '<b>What it cannot tell you.</b> How much of this a real grid could host needs a year of hourly load and capacity data from the grid operator, which this study does not have.',
   ].map(t => '<p>' + t + '</p>').join('');
 }
 
-/* Economics: same formula as scripts/site_economics.py. */
-const A = D.economics.assumptions;
-const crf = (r, y) => r ? r / (1 - Math.pow(1 + r, -y)) : 1 / y;
-function gpuHour(power, pue, wacc, u) {
-  const cap = A.capex_per_gpu_usd * crf(wacc, A.life_years) / (8760 * u), ops = A.capex_per_gpu_usd * A.other_opex_fraction / (8760 * u), pow = A.gpu_it_kw * pue * power;
-  return { cap, ops, pow, total: cap + ops + pow };
-}
-const presets = { 'p-pitch': [0.08, 0.04, 70, 8], 'p-risk': [0.08, 0.04, 60, 12], 'p-proof': [0.08, 0.04, 75, 9] };
-function setPreset(id) {
-  const [r, m, u, w] = presets[id]; $('e-ref').value = r; $('e-mnp').value = m; $('e-util').value = u; $('e-wacc').value = w;
-  Object.keys(presets).forEach(p => $(p).setAttribute('aria-pressed', p === id)); econ();
-}
-Object.keys(presets).forEach(id => $(id).addEventListener('click', () => setPreset(id)));
-['e-ref', 'e-mnp', 'e-util', 'e-wacc'].forEach(id => $(id).addEventListener('input', () => { Object.keys(presets).forEach(p => $(p).setAttribute('aria-pressed', 'false')); econ(); }));
-function bar(el, h, max) {
-  el.innerHTML = ['cap', 'ops', 'pow'].map(k => '<div class="seg ' + k + '" style="width:' + (100 * h[k] / max) + '%" title="' + k + ' $' + fmt(h[k]) + '"></div>').join('');
-}
-function econ() {
-  const ref = +$('e-ref').value, mnp = +$('e-mnp').value, u = +$('e-util').value / 100, w = +$('e-wacc').value / 100;
-  $('e-ref-o').textContent = '$' + fmt(ref) + '/kWh'; $('e-mnp-o').textContent = '$' + fmt(mnp, 3) + '/kWh';
-  $('e-util-o').textContent = Math.round(u * 100) + '%'; $('e-wacc-o').textContent = fmt(w * 100, 1) + '%';
-  const R = gpuHour(ref, A.reference_pue, A.reference_wacc, A.reference_utilization);
-  const M = gpuHour(mnp, A.mongolia_pue, w, u);
-  const same = gpuHour(mnp, A.mongolia_pue, A.reference_wacc, A.reference_utilization);
-  const max = Math.max(4, Math.ceil(Math.max(R.total, M.total)));
-  bar($('b-ref'), R, max); bar($('b-mn'), M, max);
-  $('b-ref-t').textContent = '$' + fmt(R.total) + ' per GPU-hour'; $('b-mn-t').textContent = '$' + fmt(M.total) + ' per GPU-hour';
-  $('axis').innerHTML = Array.from({ length: max + 1 }, (_, i) => '<span style="left:' + (100 * i / max) + '%">$' + i + '</span>').join('');
-  const adv = R.total - same.total;
-  const fixed = A.capex_per_gpu_usd * (crf(w, A.life_years) + A.other_opex_fraction) / 8760;
-  const breakeven = R.total > M.pow ? fixed / (R.total - M.pow) : Infinity;
-  const diff = (M.total - R.total) / R.total;
-  const verdict = diff < 0 ? 'cheaper by <b>' + pct(-diff) + '</b>' : 'more expensive by <b>' + pct(diff) + '</b>';
-  $('e-answer').innerHTML = 'Cheaper power and cooling save <b>$' + fmt(adv) + '</b> per GPU-hour, <b>' + pct(adv / R.total) + '</b> of the cost. ' +
-    (breakeven <= 1 ? 'At this cost of capital, that saving is gone below <b>' + pct(breakeven, 0) + '</b> utilization. ' : 'At this cost of capital, no utilization recovers the saving. ') +
-    'With these settings Mongolia is ' + verdict + '.';
-}
 
 function render() {
-  const E = D.evidence, eb = D.economics.base, ec = D.economics, lo = Math.min(...eb.map(b => b.points)), hi = Math.max(...eb.map(b => b.points));
+  const E = D.evidence;
   const s99 = D.scale.find(r => r.items === 1000000 && r.fault_rate === 0.005 && r.target_detection === 0.99);
   const lazy10 = D.lazy.find(r => r.bad_items === 10);
   $('audit-facts').innerHTML = [
@@ -666,44 +569,35 @@ function render() {
     [pct(lazy10.empirical_detection, 0), 'of ' + lazy10.trials.toLocaleString() + ' recorded audits caught a provider guessing 10 of 100 answers, with only 10 checks (theory ' + pct(lazy10.theoretical_detection, 0) + ')'],
     ['≤ ' + pct(E.agreement_bound, 1), 'honest cross-hardware disagreement, the 95% bound from 100 unique items. A larger agreement study is the next measurement'],
   ].map(([b, p]) => '<div class="fact"><b>' + b + '</b><p>' + p + '</p></div>').join('');
-  const r = ec.robustness, t = ec.transfer;
-  $('econ-facts').innerHTML = [
-    [pct(r.advantage_share_range[0], 1) + '–' + pct(r.advantage_share_range[1], 0), 'power and cooling advantage as a share of GPU-hour cost, across ' + r.grid_points + ' scenarios of hardware price, power draw and lifetime'],
-    ['~' + Math.round(ec.scale.b300_class_gpus_if_all_ai / 1000) + 'k GPUs', 'if all 863 MW hosted B300-class accelerators: about $' + Math.round(ec.scale.implied_capex_usd / 1e9) + 'B of hardware, ' + Math.round(ec.scale.implied_capex_to_financing_headline) + '× the $2B financing headline'],
-    [Math.round(t.million_item_payload_megabytes) + ' MB', 'to move one million batch requests (about ' + Math.round(t.seconds_at_100_mbps) + ' s at 100 Mbps), against ' + fmt(t.measured_rtx2000_seconds_for_million_items / 3600, 1) + ' GPU-hours to compute them. Batch work is not limited by the link'],
-  ].map(([b, p]) => '<div class="fact"><b>' + b + '</b><p>' + p + '</p></div>').join('');
   $('ledger').innerHTML = [
-    ['29 Nov 2026', 'Real local inference on an Apple M2', 'Qwen2.5-1.5B classified 100 public Banking77 requests with pinned model, data, prompt and decoding. ' + pct(E.accuracy, 0) + ' accuracy, every output valid.'],
-    ['30 Nov 2026', 'Exact model recreated on a rented NVIDIA GPU', 'A Linux CPU export failed the original file hashes. CUDA conversion with the recorded byte order reproduced every original hash. The model was never replaced.'],
-    ['30 Nov 2026', 'A silent fault, caught and kept', '<span class="fail-note">The first GPU run returned 100 invalid answers.</span> Diagnosis: FP16 attention scores overflowed. Fix: FP32 scores, recorded as a new runtime contract. The failed run stays in the evidence.'],
-    ['30 Nov 2026', E.accepted_runs + ' accepted runs, zero disagreement', 'Direct handler and durable STEPPE path both delivered 100 of 100 with ' + pct(E.accuracy, 0) + ' accuracy, about ' + fmt(E.warm_cli_new_work_seconds_median) + ' s per 100 requests warm. Checkpoint replay recovered all 100 results with no new model calls.'],
-    ['30 Nov 2026', 'Cost reconciled to the cent', 'Total reported usage $' + fmt(E.spend_usd, 4) + ' against a $' + E.cap_usd + ' cap. Resources deleted, spend rate $0 per hour.'],
-    ['30 Nov 2026', 'Audit protocol and site economics', 'Commit-then-audit acceptance replayed on the real outputs, and the GPU-hour cost model.'],
-    ['30 Nov 2026', 'Grid-interactive delivery', 'A scheduler that pauses for peak windows at a checkpoint and still meets deadlines, a year-long fleet study and a tested grid-headroom method. ' + E.tests + ' automated tests; every number on this page regenerates from the repository.'],
+    ['29 Nov 2026', 'Reference run on an Apple M2', 'Qwen2.5-1.5B classified the 100 public Banking77 requests with pinned model files, prompt and greedy decoding: ' + pct(E.accuracy, 0) + ' accuracy, every answer valid. The 4-bit and FP16 versions agreed on all 100.'],
+    ['30 Nov 2026', 'Model files recreated on a rented NVIDIA GPU', 'A Linux CPU export did not reproduce the pinned file hashes. Conversion with MLX on CUDA plus the recorded byte order reproduced all five. The model was never replaced.'],
+    ['30 Nov 2026', 'A silent failure, caught and kept', '<span class="fail-note">The first GPU run returned “!!!!” for all 100 requests, with no error.</span> Its pre-registered acceptance check rejected it. Cause: attention scores computed in FP16 before scaling overflowed, a known failure class in Qwen2-family eager attention. Fix: FP32 scores, recorded as runtime contract version 2. <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/fp16-attention-incident.md">Incident report</a>.'],
+    ['30 Nov 2026', E.accepted_runs + ' corrected runs, zero disagreement', 'Four direct and four durable-runner repeats on the same GPU: ' + E.agreement + ' of 100 answers matched the reference in every run, ' + pct(E.accuracy, 0) + ' accurate, about ' + fmt(E.warm_cli_new_work_seconds_median) + ' s per 100 requests warm. A completed checkpoint replayed 100 results with no new model calls.'],
+    ['30 Nov 2026', 'Cost reconciled', 'Total reported usage $' + fmt(E.spend_usd, 4) + ', including setup and the failed run, against a $' + E.cap_usd + ' cap. The machine was deleted afterwards.'],
+    ['Dec 2026', 'Sampling audit, provider check and report format', 'The commit-then-audit protocol on this page, a command that checks any OpenAI-compatible endpoint against a reference, an operator pilot kit and the reproducibility report format. ' + E.tests + ' automated tests; every number here regenerates from the repository.'],
   ].map(([w, h, p]) => '<li><span class="when">' + w + '</span><div><h3>' + h + '</h3><p class="muted">' + p + '</p></div></li>').join('');
   const H = D.hashes;
   $('certs').innerHTML =
-    '<article class="cert"><header><div><p class="eyebrow">Certificate 000 · reference</p><h3>International reference GPU</h3></div><span class="stamp">Verified</span></header><dl class="kv">' +
-    [['Hardware', 'NVIDIA RTX 2000 Ada, rented, EU region'], ['Workload', '100 Banking77 requests, 4 intents'], ['Model artifact', '<span class="mono">' + short(H.artifact) + '</span>'], ['Runtime contract', '<span class="mono">' + short(H.contract) + '</span>'],
-     ['Agreement with reference', E.agreement + ' / 100 vs Apple M2'], ['Accepted runs', E.accepted_runs + ' of ' + E.accepted_runs], ['Accuracy · valid', pct(E.accuracy, 0) + ' · 100%'], ['Throughput', '100 requests in ' + fmt(E.warm_cli_new_work_seconds_median) + ' s (warm)'],
-     ['Recovery', 'Checkpoint replay 100 / 100'], ['Peak behaviour', 'Not tested with a shed signal'], ['Reconciled cost', '$' + fmt(E.spend_usd, 4) + ' whole experiment']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>' +
-    '<article class="cert pending"><header><div><p class="eyebrow">Certificate 001 · Mongolia</p><h3>First Mongolian GPU</h3></div><span class="stamp">Awaiting run</span></header><dl class="kv">' +
-    [['Hardware', 'One compatible NVIDIA GPU at a Mongolian site'], ['Workload', 'Same frozen contract, then the 3,080-item, 77-intent set'], ['Model artifact', 'Same hashes, verified before execution'], ['Run by', "The operator's own engineer"],
-     ['Agreement with reference', 'To be measured'], ['Audited fault bound', 'To be measured'], ['Throughput', 'To be measured'], ['Recovery', 'Controlled interruption, if approved'],
-     ['Peak behaviour', "Pauses on the operator's peak signal"], ['Reconciled cost', "From the operator's quote"], ['Published', "Only with the operator's consent"]].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>';
+    '<article class="cert"><header><div><p class="eyebrow">Reference report · rented GPU</p><h3>NVIDIA RTX 2000 Ada, Runpod, EU region</h3></div><span class="stamp">Accepted after fix</span></header><dl class="kv">' +
+    [['Workload', '100 Banking77 requests, 4 intents, greedy'], ['Model files', '<span class="mono">' + short(H.artifact) + '</span>'], ['Runtime contract', '<span class="mono">' + short(H.contract) + '</span>'],
+     ['First run (FP16 eager)', 'REJECT · 0 of 100 valid'], ['Agreement after fix', E.agreement + ' / 100 in each of ' + E.accepted_runs + ' runs'], ['Accuracy', pct(E.accuracy, 0) + ', same as the reference'],
+     ['Repeat stability', '0 of 100 answers changed across 8 runs'], ['Recovery', 'Checkpoint replay 100 / 100'], ['Cost', '$' + fmt(E.spend_usd, 4) + ', whole session']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') +
+    '</dl><p class="muted" style="margin:0"><a href="https://github.com/Nomoo0603/steppe/blob/main/docs/pilot/reference-report.md">Full reference report</a></p></article>' +
+    '<article class="cert pending"><header><div><p class="eyebrow">Next · an operator&#8217;s GPU</p><h3>One GPU at a data centre in Mongolia</h3></div><span class="stamp">Not yet run</span></header><dl class="kv">' +
+    [['Run by', 'The operator&#8217;s own engineer'], ['Access needed', 'None: no credentials, no inbound connection'], ['Workload', 'The same frozen 100 requests and model files'], ['Time', 'About an hour attended; minutes of GPU time'],
+     ['Cost to the operator', 'Free'], ['Data collected', 'Answers, timings, GPU and library versions'], ['Published', 'Only with written consent']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>';
   $('limit-list').innerHTML = [
-    ['No Mongolian GPU has run it yet.', 'The certificate above is waiting for one operator-controlled slot.'],
-    ['Agreement is measured on 100 unique items.', 'That bounds honest disagreement at ' + pct(E.agreement_bound, 1) + ', too loose for tight audit allowances. The prepared 3,080-item study fixes this.'],
-    ['The reference here is replayed.', 'This page compares against saved Apple M2 outputs. In production the reference re-executes sampled items live.'],
-    ['An output audit checks answers, not internals.', 'It shows the delivered answers match a faithful run. Activation-level checks such as TOPLOC can be added for long-form generation.'],
-    ['The economics are scenarios.', 'Hardware price, power draw, PUE and financing are assumptions to be replaced with quotes and metered data. The 4¢/kWh figure is an official claim, not verified.'],
-    ['The peak window is a rule.', "November to February, 17:00 to 22:00 stands in for the grid operator's real peak-risk hours. Grid figures come from secondary reporting."],
-    ['The fleet study uses a synthetic workload.', 'Job sizes, arrivals and deadlines are assumptions. Real buyer batches may be larger or more urgent.'],
-    ['No buyer or partner has signed.', 'Commercial value is a hypothesis until one operator runs the kit and one buyer or lender pays for a certificate.'],
+    ['Agreement is not identity or correctness.', 'Matching answers do not prove which model or hardware ran, or that the answers are right. Here the reference shares the model&#8217;s 9 errors.'],
+    ['Short labels are a coarse signal.', 'Small numerical differences often leave a label unchanged. Logprobs or long greedy generations are more sensitive.'],
+    ['100 items, one GPU type.', 'Zero disagreements bound the true rate at about ' + pct(E.agreement_bound, 0) + ' (95%). The 8 runs repeat one configuration; the 3,080-request study is designed, not run.'],
+    ['The reference here is replayed.', 'This page compares against saved Apple M2 outputs. In an operator evaluation the reference is fixed in advance and sampled answers are re-run on trusted hardware.'],
+    ['The sampling audit came later.', 'It was written in December and replayed on these outputs. The original failure was caught by the run&#8217;s own acceptance check.'],
+    ['No operator, provider or customer has taken part.', 'No network provider has been checked and no Mongolian GPU has run the workload. The scheduling section is a simulation.'],
   ].map(([b, p]) => '<li><b>' + b + '</b>' + p + '</li>').join('');
-  $('foot-hashes').textContent = 'audit ' + short(H.audit_evidence) + ' · economics ' + short(H.economics_evidence);
+  $('foot-hashes').textContent = 'audit ' + short(H.audit_evidence);
 }
 
-render(); renderPower(); timeline(); econ();
+render(); renderPower(); timeline();
 selfCheck().then(ok => { if (ok) runAudit(); });
 </script>

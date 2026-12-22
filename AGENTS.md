@@ -1,21 +1,38 @@
-# STEPPE engineering instructions
-Read PRODUCT.md, PLANS.md and ARCHITECTURE.md before changes. Preserve the compute delivery thesis.
-Cloud budget is zero. No outreach, paid services, publishing or external execution without authorization.
-Active exception authorized by the user on 2026-11-29: create/push private Nomoo0603/steppe; transfer the necessary worker/public-data bundle; recreate the exact pinned artifact on one disposable prebuilt Runpod GPU Pod; execute the comparison and collect performance/billing evidence; terminate the owned Pod and verify no experiment-created billable resources remain. Total experiment spend <=$5, compute <=$0.60/hour, no auto-top-ups/subscriptions/unnecessary persistent storage. Billing/cleanup limitations acknowledged. No public exposure, research publication or outreach. The authorization persists: do not ask for it again. Funding and scoped credential setup were completed by the user; read the dedicated STEPPE_RUNPOD_API_KEY item (account steppe) from macOS Keychain into process memory only, never display it. See docs/milestone3/AUTHORIZATION.md. The 8GB Mac resource contract still applies.
-Resource contract (Milestone 3 continuation): this Apple M2 MacBook Air has 8 GB unified memory. Treat it as a lightweight development/orchestration client. Never repeat local model-inclusive CUDA builds, unnecessary x86 emulation, duplicate full-model exports, or memory-intensive parallel jobs. Do not regenerate the removed FP16 artifact locally. Use a prebuilt remote GPU environment and separately verified assets after authorization; no larger computer is required for preparation.
-Before substantial local work check free disk and memory pressure, estimate temporary storage and memory, and use concurrency one. Stop rather than risk host instability. Do not delete user files, volumes or important caches, or change Docker resource settings without authorization. Lightweight stdlib tests and UI builds are appropriate; skip repeated real inference/browser benchmarks when their unchanged evidence suffices. Offload CUDA and large builds. scripts/package_pilot_image.py is intentionally disabled.
-Read docs/history/MILESTONE3_REMOTE_SPEC.md and docs/milestone3/REMOTE-SETUP.md for the active experiment route. Historical Serverless packaging/protocol documents are retained as deferred work, not the next prerequisite. Pod measurements do not validate Serverless behavior. Preserve shared-model-lock.json exactly; remote conversion must match every recorded file hash or stop. Never substitute an upstream FP16 checkpoint.
-Run `python3 -m unittest discover -s tests -v` and `python3 -m steppe demo --out artifacts/demo`.
-Use real inference for execution evidence. Label synthetic datasets and fault injection. Never call local CPU measurements GPU benchmarks.
-Keep model/data/config hashes, durable checkpoints, explicit approval and auditable transitions. Unknown price or authorization blocks providers.
-No secrets or arbitrary submitted commands. Support only public/non-sensitive data initially.
-Update PLANS.md after milestones. Never equate local tests with commercial validation.
-Milestone 2: Naive Bayes is regression only. Read docs/history/MILESTONE2_SPEC.md, data/llm-lock.json and evidence/milestone2/REPORT.md. Use planner.py as the authoritative constrained optimizer; do not duplicate it in UI/adapters.
-Run `python3 scripts/verify_milestone2.py`; build UI with `npm run build --prefix ui`. For browser tests, start the loopback service and run `npm test --prefix ui` (one actual local LLM run). Optional MLX setup and exact commands are in README.md.
-Never tune against held-out data. Keep synthetic provider experiments separate from real MLX measurements. The single Runpod NVIDIA reference has executed and been terminated; final itemized billing remains pending. Default new paid execution remains denied. Align precision before any cross-provider economic comparison.
-Milestone 3: read docs/history/MILESTONE3_SPEC.md and docs/milestone3/{AUDIT,EXPERIMENT,SETUP}.md. Verify scripts/verify_milestone3.py. Do not accept compiled CUDA libraries or x86 imports as NVIDIA execution. Shared artifact source/derivation is pinned in data/shared-model-lock.json. Preserve separation of measured local, container compatibility, mock control-plane tests, synthetic planning and unperformed GPU comparisons.
-Default permit is unapproved/budget0. Before paid work obtain explicit experiment budget, dedicated-resource deletion consent and private artifact-upload permission. Store keys only in environment/secret manager. Cleanup must verify owned endpoint and workers absent; delayed/unknown billing remains null and commercial acceptance pending.
+# Steppe engineering instructions
 
-Current handoff: read reports/STEPPE-NVIDIA-Reference-Results.md, docs/milestone3/NVIDIA-RUNBOOK.md and evidence/milestone3/nvidia-reference/compute-receipt.json. Private origin Nomoo0603/steppe is connected. One authorized RTX 2000 Ada Pod ran eight accepted 100-item repetitions with 91% accuracy, 100% valid and zero disagreement, plus a completed-checkpoint replay; it is deleted and the Pod list is empty. Billing/API volume-list limitations remain explicit. Do not create a second paid resource. Remote CUDA MLX plus canonical serialization reproduced the original model bytes; CPU export failed. The eager FP32-score correction is an explicit runtime contract change; preserve the original rejected run and all authoritative model hashes. Run python3 scripts/verify_nvidia_experiment.py. Old readiness/preparation text is historical, not current state. Skip repeated local real-model inference under the 8GB resource contract; dependency-free demo/tests and read-only browser checks suffice for this evidence/documentation change.
+Read README.md, PLANS.md, ARCHITECTURE.md and docs/claims-and-evidence.md before changing anything.
 
-Milestone 4: follow docs/history/MILESTONE4_SPEC.md and docs/milestone4/NEXT-ACTIONS.md. No additional GPU spending, outreach, publication or deployment is authorized. Preserve cd0eb0e NVIDIA receipt/lock/worker bytes; append newer billing observations under evidence/milestone4. Provider preparation lives in pilot/ and reuses the same handler/CLI; do not rebuild the architecture or add unrelated product features. The offline external-review demo and reviewed package contain no account/Pod/SSH/credential identifiers. Check python3 scripts/audit_reference_release.py and python3 scripts/pilot_economics.py; tests are 62 and no model load is needed. Commercial completion requires actual external partner participation, signed permissions/price and a real prospective buyer. Preparation documents never authorize a run or message.
+## What Steppe is
+Steppe checks whether AI workloads run on third-party infrastructure produce the same outputs as a trusted reference. Mongolia is the proposed first deployment. Grid-peak scheduling is secondary and simulated. Do not turn it into a marketplace, an electricity product or a blockchain.
+
+## Hard rules
+- No spending, paid APIs, GPU rental, outreach, posting, deployment or publication unless the user authorizes that specific action. Preparation documents never authorize a run or a message.
+- Never commit secrets, account or machine identifiers, private contacts or recipient-specific outreach. Keys live only in environment variables or a secret manager. Moving sensitive text to another public folder does not make it private.
+- Never rewrite public Git history without asking.
+- Preserve the November NVIDIA evidence byte for byte:
+  - `evidence/milestone3/nvidia-reference/`
+  - `data/shared-model-lock.json`
+  - `worker/`
+  - every file hashed in `evidence/closeout/preservation.json` that is still in the tree. That snapshot describes the 30 November tree. Files moved or removed since then are listed in docs/history/README.md and remain in Git history.
+- Remote conversions must match every recorded model file hash or stop. Never substitute an upstream checkpoint. New observations go in new evidence folders.
+- Label every claim as measured, replayed, unit-tested, simulated or hypothetical. Never call local CPU measurements GPU benchmarks. Label synthetic data and fault injection.
+- Output agreement is not model identity, hardware authenticity or correctness. Say so wherever agreement is reported.
+- Never tune against held-out data. `steppe/planner.py` is the only constrained optimizer; do not duplicate it.
+- No arbitrary submitted commands. Public, non-sensitive data only.
+
+## Resource contract
+The user's laptop is an 8 GB Apple M2. Treat it as a light client. Use concurrency one, check free disk and memory before heavy work, and do not repeat full model exports or local CUDA builds. Skip repeated real-model inference when the saved evidence suffices.
+
+## Checks
+Run before every commit:
+```
+python3 -m unittest discover -s tests
+python3 scripts/verify_milestone2.py
+python3 scripts/verify_milestone3.py
+python3 scripts/verify_nvidia_experiment.py
+python3 scripts/audit_repository.py
+python3 -m steppe demo --out artifacts/demo
+```
+The website is generated: edit `scripts/templates/`, then run `python3 scripts/build_proof_page.py` (see docs/website.md). Tests fail if `site/` is stale.
+
+Update PLANS.md when the state of the project changes. Never present local tests as commercial validation.

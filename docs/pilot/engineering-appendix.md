@@ -1,6 +1,6 @@
-# FIBO engineering appendix - operator-controlled pilot
+# Operator engineering appendix: one-GPU reproducibility evaluation
 
-Prepared 30 November 2026. Private draft, not sent. This package needs no private repository access. No FIBO execution, price agreement or deployment has occurred. The engineer retains control of installation, networking, execution and cleanup.
+Prepared 30 November 2026, revised 22 December 2026. No operator has run this yet; the summary for operators is [docs/pilot/README.md](README.md). The engineer retains control of installation, networking, execution and cleanup.
 
 ## 1. Scope and trust boundary
 
@@ -10,11 +10,11 @@ Before scheduling, agree named operator, legal entity/location, compatible GPU, 
 
 ## 2. Requirements and compatibility gate
 
-The measured reference is one NVIDIA RTX 2000 Ada,16 GB advertised VRAM,31 GB allocated host RAM, PyTorch 2.8.0+cu128, Transformers 4.57.1, CUDA runtime 12.8, Linux x86-64/Python 3.12.3. Preparation needs >=24 GB allocated RAM and >=12 GiB available RAM/free disk;50 GB disposable workspace was sufficient. No large build/model export belongs on the 8 GB Mac.
+The measured reference is one NVIDIA RTX 2000 Ada, 16 GB advertised VRAM, 31 GB allocated host RAM, PyTorch 2.8.0+cu128, Transformers 4.57.1, CUDA runtime 12.8, Linux x86-64/Python 3.12.3. Preparation needs >=24 GB allocated RAM and >=12 GiB available RAM/free disk; 50 GB disposable workspace was sufficient. No large build/model export belongs on the 8 GB Mac.
 
 Use an existing compatible environment or an operator-approved prebuilt runtime. Measured image: `runpod/pytorch@sha256:4d1721e62b56d345c83b4fd6090664be6daf9312caab5b2e76f23d8231941851`. It is a reference, not an instruction to give STEPPE Docker administrator access. Existing provider SLURM/rootless-container isolation is acceptable. Select one authorized device with CUDA_VISIBLE_DEVICES.
 
-Do not assume an advertised B300 supports the frozen software stack. The preflight checks exact primary package versions, actual CUDA availability, artifact hashes and a tiny finite-math kernel. A different GPU/driver or failing kernel is a real compatibility result. Stop; a common-runtime revision and both-environment requalification need separate approval. Do not silently upgrade the stack, change the model or present a new configuration as matched reference.
+Do not assume an advertised GPU supports the frozen software stack. The preflight checks exact primary package versions, actual CUDA availability, artifact hashes and a tiny finite-math kernel. A different GPU/driver or failing kernel is a real compatibility result. Stop; a common-runtime revision and both-environment requalification need separate approval. Do not silently upgrade the stack, change the model or present a new configuration as matched reference.
 
 ## 3. Inspect and prepare
 
@@ -57,6 +57,6 @@ Review JSON/logs locally. Export reference/, durable-cli/ and completed-replay/ 
 
 Record separately supplier location/allocation, setup and transfer timestamps/bytes, operator minutes, actual invoice/usage components and any failures. Unknown charges remain null. Counts, quality and receipt hashes can be verified without loading a model. Hashes are not remote attestation.
 
-Stop the owned worker/job and confirm no child process or scheduler reservation remains. Revoke any temporary access through the provider's own controls; operator-run execution needs no STEPPE SSH access. End the agreed allocation and check final usage/storage. Do NOT terminate an existing FIBO machine or delete other workloads. After approved evidence retention, the operator removes only the explicitly agreed staging/model/output directory. No script recursively deletes host data. Proposed retention:30 days for approved public-data evidence, subject to agreement; never auto-delete evidence before review. External attribution/publication requires separate permission.
+Stop the owned worker/job and confirm no child process or scheduler reservation remains. Revoke any temporary access through the provider's own controls; operator-run execution needs no STEPPE SSH access. End the agreed allocation and check final usage/storage. Do not terminate existing machines or delete other workloads. After approved evidence retention, the operator removes only the explicitly agreed staging/model/output directory. No script recursively deletes host data. Proposed retention:30 days for approved public-data evidence, subject to agreement; never auto-delete evidence before review. External attribution/publication requires separate permission.
 
 Licenses: model derivative Apache-2.0; Banking77 CC-BY-4.0 with source/revision attribution in data/llm-lock.json and THIRD_PARTY_NOTICES.md. Legal/resale/data-transfer gates are in LEGAL-AND-PERMISSIONS.md; workload success does not establish those permissions.

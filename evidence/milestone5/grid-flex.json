@@ -8,57 +8,172 @@
   "facts": {
     "facts": {
       "announced_datacentre_mw": {
-        "label": "Ten non-binding MoUs signed 25 August 2026",
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Secondary source (1 Sep 2026). Source says \"roughly\"; the event was 25 August. It does not say \"non-binding\" or describe the legal status of the MoUs.",
+          "quote": "Ten MoUs came out of that event ... adding up to a pipeline of roughly 863 MW.",
+          "url_read": "https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push",
+          "verdict": "confirmed"
+        },
+        "label": "Proposed package of roughly 863 MW of data-centre and related infrastructure in ten memoranda of understanding, 25 August 2026",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "Ten memoranda (\u0441\u0430\u043d\u0430\u043c\u0436 \u0431\u0438\u0447\u0438\u0433) signed on 25 August 2026 under the Ministry of Digital Development, Innovation and Communications initiative \"Sovereign by Design\"; the package covers data centres and related infrastructure (energy included), so 863 MW is not pure data-centre load. Named signatories found: NOVVA Group, Blaize. Legal status not stated.",
+          "verdict": "confirmed, scope corrected"
+        },
         "source": "https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push",
         "value": 863
       },
       "deficit_2025_26_mw": {
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Secondary source; it cites energy.gov.mn/post/172208, which could not be fetched (TLS certificate error).",
+          "quote": "unexpected accidents during the 2025-2026 winter caused a power deficit of 227 MW",
+          "url_read": "https://www.great-fortune.org/en/news/20/",
+          "verdict": "confirmed"
+        },
         "label": "Winter 2025-26 deficit after unexpected accidents",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "Single secondary source; not shown on the public site.",
+          "verdict": "not used publicly"
+        },
         "source": "https://www.great-fortune.org/en/news/20/",
         "value": 227
       },
       "duke_us_headroom_gw_at_half_percent": {
-        "label": "US: about 98 GW of new flexible load integrable at 0.5% annual curtailment, about 177 curtailment hours per year, average event about 2 hours (Norris et al., February 2025)",
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Listed Duke pages blocked by a bot check. Confirmed in lead author Tyler Norris's House testimony (5 Mar 2025) summarizing the study. The \"about 177 curtailment hours per year\" in the label was not found and is not verified.",
+          "quote": "98 GW could be integrated at a 0.5% curtailment rate ... The average curtailment event lasts about two hours",
+          "url_read": "https://democrats-energycommerce.house.gov/sites/evo-subsites/democrats-energycommerce.house.gov/files/evo-media-document/witness-testimony_norris_eng_electricity_03.05.2025.pdf",
+          "verdict": "confirmed"
+        },
+        "label": "US: about 98 GW of new flexible load integrable at 0.5% annual curtailment, average event about 2 hours (Norris et al., February 2025)",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "Label limited to what was confirmed: 98 GW at 0.5% curtailment, average event about 2 hours.",
+          "verdict": "confirmed"
+        },
         "source": "https://nicholasinstitute.duke.edu/publications/rethinking-load-growth",
         "value": 98
       },
       "import_share": {
-        "label": "Imports meet over 20% of demand; more than 400 MW of demand reported unmet",
-        "source": "https://www.worldenergy.org/assets/downloads/Asia_Trilemma_MONGOLIA_Profile_Template.pdf",
-        "value": 0.2
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Listed WEC PDF downloaded but its text could not be extracted; figures not confirmed there. The same figures appear in a secondary source: \"While electricity imports from Russia and China currently meet over 20 percent of the country's demand, there are still more than 400 megawatts of unmet demand for electricity\" (GIS Reports, Zorigt Dashdorj, 22 Aug 2025, https://www.gisreportsonline.com/?p=80020).",
+          "quote": null,
+          "url_read": "https://www.worldenergy.org/assets/downloads/Asia_Trilemma_MONGOLIA_Profile_Template.pdf",
+          "verdict": "not verifiable"
+        },
+        "label": "Share of 2025 electricity consumption that was imported (Energy Regulatory Commission)",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "ERC: 2025 consumption 12.6 bn kWh, 21.4% imported (erc.gov.mn/en/about). The \"400 MW unmet demand\" phrase rests on one undated secondary article and is not used.",
+          "verdict": "replaced with official figure"
+        },
+        "source": "https://erc.gov.mn/en/about",
+        "value": 0.214
       },
       "installed_capacity_mw": {
-        "label": "National installed electrical capacity, September 2026, including 150 MW battery storage",
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Listed Montsame page returned HTTP 403. Confirmed at a secondary source: The Star, 23 Sep 2026, credited to Go Go Mongolia/ANN.",
+          "quote": "Installed generation capacity currently stands at 1,836 MW. ... and 150 MW by battery energy storage systems.",
+          "url_read": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/23/thermal-energy-shortage-expected-in-mongolia-this-winter",
+          "verdict": "confirmed"
+        },
+        "label": "Installed generating capacity stated by the Energy Minister in September 2026 (other official totals differ: 1,808 MW end-2025, 1,936.4 MW on the ERC site)",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "Stated by Energy Minister B. Naidalaa (ikon.mn/n/3qgk; Montsame 21 Sep 2026). No source says it includes 150 MW of batteries: 1,410 thermal + 30 wind + 5 hydro + 150 battery is the planned winter-peak supply (1,595 MW), not a breakdown of 1,836 MW. Other totals exist: ERC about page 1,936.4 MW; end-2025 1,808 MW.",
+          "verdict": "confirmed, label corrected"
+        },
         "source": "https://www.montsame.mn/en/read/410280",
         "value": 1836
       },
       "peak_2025_26_mw": {
-        "label": "Winter 2025-26 maximum load; system ran at maximum installed capacity with no reserve, and unexpected accidents caused a 227 MW deficit",
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Secondary source (great-fortune.org, 5 Aug 2026). This passage carries no citation to a primary source.",
+          "quote": "reaching a maximum load of 1,803 MW ... operated at maximum installed capacity without reserve equipment under emergency mode",
+          "url_read": "https://www.great-fortune.org/en/news/20/",
+          "verdict": "confirmed"
+        },
+        "label": "Observed winter 2025-26 maximum load, 19 January 2026, central system; domestic plants ran with little or no reserve",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "Reached 19 January 2026 in the central system (Energy Minister B. Choijilsuren; gogo.mn/r/58x45w); ERC gives 1,803.2 MW, +8.9% year on year, with domestic plants at full capacity and little or no reserve. \"Emergency mode\" is not substantiated.",
+          "verdict": "confirmed, date added"
+        },
         "source": "https://www.great-fortune.org/en/news/20/",
         "value": 1803
       },
       "projected_peak_2026_27_mw": {
-        "label": "Projected winter 2026-27 peak; shortfall covered by imports including up to 80 MW from China",
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Listed Montsame page returned HTTP 403. Secondary source says \"next year\" (article dated 23 Sep 2026) without naming the winter, and names no country or MW for imports. The 80 MW from China figure was found separately: \"Up to 80 MW of electricity can now be imported from China during peak demand.\" (ARD News, 3 Aug 2026, https://ardnews.beehiiv.com/p/ardnews-5ecc, citing energy.gov.mn).",
+          "quote": "Experts project that peak electricity demand will reach 1,956 MW next year.",
+          "url_read": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/23/thermal-energy-shortage-expected-in-mongolia-this-winter",
+          "verdict": "confirmed"
+        },
+        "label": "Projected peak for winter 2026-27, cited by the Energy Minister in September 2026",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "Projected for winter 2026-27 by experts, as cited by Energy Minister B. Naidalaa (ikon.mn/n/3qgk); about 153 MW above the 2025-26 peak. \"Next year\" in The Star is a translation artefact.",
+          "verdict": "confirmed, period corrected"
+        },
         "source": "https://www.montsame.mn/en/read/410280",
         "value": 1956
       },
       "projected_shortfall_2026_27_mw": {
-        "label": "Minister of Energy: realistic risk of a 150 MW shortfall in winter 2026-27",
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Secondary source. Its cited original, gogo.mn (10 May 2026), headline: \"\u0411.\u041d\u0430\u0439\u0434\u0430\u043b\u0430\u0430: \u042d\u0440\u0447\u0438\u043c \u0445\u04af\u0447\u043d\u0438\u0439 \u0441\u0430\u043b\u0431\u0430\u0440\u0442 \u0438\u0440\u044d\u0445 \u04e9\u0432\u04e9\u043b 150 \u041c\u0412\u0442-\u044b\u043d \u0447\u0430\u0434\u043b\u044b\u043d \u0434\u0443\u0442\u0430\u0433\u0434\u0430\u043b \u04af\u04af\u0441\u044d\u0445 \u0431\u043e\u0434\u0438\u0442 \u044d\u0440\u0441\u0434\u044d\u043b \u04af\u04af\u0441\u0441\u044d\u043d\" (https://gogo.mn/r/2m73x3).",
+          "quote": "posing a realistic risk of a 150 MW capacity deficit in the energy sector",
+          "url_read": "https://www.great-fortune.org/en/news/20/",
+          "verdict": "confirmed"
+        },
+        "label": "B. Naidalaa: realistic risk of a 150 MW shortfall in winter 2026-27",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "Appears only as an interviewer's paraphrase in an undated gogo.mn interview with Energy Minister B. Naidalaa.",
+          "verdict": "low confidence, not used publicly"
+        },
         "source": "https://www.great-fortune.org/en/news/20/",
         "value": 150
       },
       "renewable_curtailment": {
-        "label": "The National Dispatching Center began curtailing wind and solar plants for grid stability and put new solar and wind projects on hold until grid capacity increases (2022 report; current figures not found)",
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "Read via the World Bank text version of the same PDF. Document: Mongolia Third Energy Sector Project (P178190), PID Concept Stage, dated 13-Jun-2023 (page footers read Sep 07, 2022).",
+          "quote": "NDC started to curtail VRE plants to maintain grid stability and put on hold all new solar and wind projects until the capacity of the grid will be increased.",
+          "url_read": "https://documents1.worldbank.org/curated/en/099062123053511517/txt/P1781900f268cc010b6590592148fee6a1.txt",
+          "verdict": "confirmed"
+        },
+        "label": "The National Dispatching Center curtailed wind and solar and put new projects on hold (World Bank documents, about 2023-24); a 2026 solar-plus-storage auction followed",
+        "recheck_2026_12_22": {
+          "method": "search-engine excerpts of the named pages; pages not read directly",
+          "note": "World Bank P178190 documents (about 2023-24): up to 250 MW of variable renewables could be integrated reliably; curtailment and a hold on new projects followed. In June 2026 a 110 MW solar plus 52 MW/188 MWh battery auction was launched, so the hold should not be described as current.",
+          "verdict": "confirmed as historical"
+        },
         "source": "https://documents1.worldbank.org/curated/en/099062123053511517/pdf/P1781900f268cc010b6590592148fee6a1.pdf",
         "value": true
       },
       "tpp5_mw": {
+        "fact_check": {
+          "checked": "2026-12-04",
+          "note": "GTAI, 23 Oct 2026, table \"Ausgewaehlte Kraftwerksprojekte in der Mongolei\". Source calls it Heizkraftwerk (combined heat and power plant) No. 5.",
+          "quote": "Heizkraftwerk Nr. 5 | 2x 150 | Neubau | Phase 1: Mai 2028, Phase 2: Oktober 2029",
+          "url_read": "https://www.gtai.de/de/trade/mongolei/branchen/energie-2036506",
+          "verdict": "confirmed"
+        },
         "label": "Ulaanbaatar Thermal Power Plant No. 5, 2 x 150 MW, listed for 2028-2029",
         "source": "https://www.gtai.de/de/trade/mongolei/branchen/energie-2036506",
         "value": 300
       }
     },
-    "method": "Secondary reporting from web search summaries; full pages were not reachable from the build environment. Verify against the original pages or Ministry of Energy / National Dispatching Center data before external use.",
+    "method": "Secondary reporting from web search summaries; full pages were not reachable from the build environment. Verify against the original pages or Ministry of Energy / National Dispatching Center data before external use. Fact check done on 2026-12-04 against the listed sources (or, where a listed page could not be read, a labelled secondary source); per-fact verdicts in each fact_check field and in docs/history/mongolia-fact-check-2026-12-04.md. No values changed. Re-checked on 2026-12-22 from search-engine excerpts (pages could not be read directly from the build environment); see recheck_2026_12_22 on each fact and docs/mongolia.md. Read the original pages before quoting.",
     "retrieved": "2026-11-30"
   },
   "fleet": {
@@ -324,6 +439,6 @@
       "shed_hours": 0
     }
   },
-  "sha256": "8065d98b01ae875949fd6dd838f4adf115a01c1568110fae1071837c882f040e",
+  "sha256": "83940ab714e1ce375d3c662172b3cd11f868a43193b43c86f452196d1b1ecf95",
   "winter_available_fraction_conservative": 0.7916666666666666
 }
