@@ -25,6 +25,7 @@ import json
 import os
 import secrets
 import statistics
+from collections import Counter
 import time
 import urllib.error
 import urllib.request
@@ -91,32 +92,63 @@ def http_post(url, payload, headers, timeout):
         return json.loads(response.read().decode())
 
 
+EMPTY_CALL = {'prompt_tokens': None, 'completion_tokens': None, 'finish_reason': None, 'top_logprobs': None}
+
+
+def first_token_logprobs(choice):
+    """Top alternatives for the first generated token, if the endpoint returned logprobs."""
+    try:
+        first = choice['logprobs']['content'][0]
+        return [[alt['token'], alt['logprob']] for alt in first.get('top_logprobs') or [first]]
+    except (KeyError, IndexError, TypeError):
+        return None
+
+
 class ChatProvider:
-    """An OpenAI-compatible /chat/completions endpoint, called at temperature 0."""
+    """An OpenAI-compatible /chat/completions endpoint, called at temperature 0 and top_p 1.
+
+    system: an explicit system message. Without one, some chat templates insert their own
+    default (Qwen2.5's does), which may differ between a provider and your reference.
+    logprobs: request this many top alternatives for each generated token, where supported.
+    route: OpenRouter only; pin one upstream provider and disable fallbacks so a run does
+    not silently mix endpoints."""
 
     network = True
 
-    def __init__(self, base_url, model, api_key, timeout=60, retries=2, post=http_post):
+    def __init__(self, base_url, model, api_key, timeout=60, retries=2, post=http_post, system=None, logprobs=0, route=None):
         self.url = base_url.rstrip('/') + '/chat/completions'
         self.model, self.api_key, self.timeout, self.retries, self.post = model, api_key, timeout, retries, post
+        self.system, self.logprobs, self.route = system, logprobs, route
+
+    def payload(self, row, task):
+        messages = ([{'role': 'system', 'content': self.system}] if self.system else []) + \
+                   [{'role': 'user', 'content': task['prompt'] + row['text']}]
+        payload = {'model': self.model, 'temperature': 0, 'top_p': 1, 'max_tokens': task['max_tokens'], 'messages': messages}
+        if self.logprobs:
+            payload.update(logprobs=True, top_logprobs=self.logprobs)
+        if self.route:
+            payload['provider'] = {'order': [self.route], 'allow_fallbacks': False}
+        return payload
 
     def predict(self, row, task):
-        payload = {'model': self.model, 'temperature': 0, 'max_tokens': task['max_tokens'],
-                   'messages': [{'role': 'user', 'content': task['prompt'] + row['text']}]}
+        payload = self.payload(row, task)
         headers = {'Authorization': 'Bearer ' + self.api_key} if self.api_key else {}
         error = None
         for attempt in range(self.retries + 1):
             started = time.perf_counter()
             try:
                 data = self.post(self.url, payload, headers, self.timeout)
-                raw = data['choices'][0]['message'].get('content') or ''
-                return {'raw': raw, 'seconds': time.perf_counter() - started, 'error': None,
-                        'served_model': data.get('model'), 'provider_note': data.get('provider')}
+                choice = data['choices'][0]
+                usage = data.get('usage') or {}
+                return {'raw': choice['message'].get('content') or '', 'seconds': time.perf_counter() - started, 'error': None,
+                        'served_model': data.get('model'), 'provider_note': data.get('provider'),
+                        'prompt_tokens': usage.get('prompt_tokens'), 'completion_tokens': usage.get('completion_tokens'),
+                        'finish_reason': choice.get('finish_reason'), 'top_logprobs': first_token_logprobs(choice)}
             except (urllib.error.URLError, OSError, ValueError, KeyError, IndexError, TypeError) as exc:
                 error = type(exc).__name__
                 if attempt < self.retries:
                     time.sleep(min(2 ** attempt, 8))
-        return {'raw': '', 'seconds': None, 'error': error, 'served_model': None, 'provider_note': None}
+        return {'raw': '', 'seconds': None, 'error': error, 'served_model': None, 'provider_note': None, **EMPTY_CALL}
 
 
 def load_outputs(path):
@@ -151,7 +183,7 @@ class ReplayProvider:
         label = self.outputs.get(row['id'])
         number = task['labels'].index(label) + 1 if label in task['labels'] else None
         return {'raw': str(number) if number else '', 'seconds': 0.0, 'error': None if row['id'] in self.outputs else 'missing',
-                'served_model': None, 'provider_note': 'replay'}
+                'served_model': None, 'provider_note': 'replay', **EMPTY_CALL}
 
 
 DEFAULT_REFERENCE = 'evidence/milestone3/local-fp16.json'
@@ -167,6 +199,8 @@ def run_check(provider, task, reference, *, provider_name, model, limit=None, sa
     input_hashes = [hashlib.sha256(r['text'].encode()).hexdigest() for r in rows]
     contract = {'kind': 'steppe-provider-check-contract', 'workload': task['name'], 'model': model,
                 'dataset_hash': digest(rows), 'prompt_sha256': hashlib.sha256(task['prompt'].encode()).hexdigest(),
+                'system_sha256': hashlib.sha256(getattr(provider, 'system', None).encode()).hexdigest() if getattr(provider, 'system', None) else None,
+                'decoding': {'temperature': 0, 'top_p': 1, 'max_tokens': task['max_tokens']},
                 'items': len(rows), 'sample_size': k, 'max_mismatches': max_mismatches,
                 'valid_outputs': task['labels'] + ['INVALID'], 'input_hashes': input_hashes,
                 'nonce_commitment': audit.nonce_commitment(nonce)}
@@ -201,9 +235,14 @@ def run_check(provider, task, reference, *, provider_name, model, limit=None, sa
         'errors': sum(c['error'] is not None for c in calls),
         'median_seconds': statistics.median(seconds) if seconds else None,
         'served_models': sorted({c['served_model'] for c in calls if c['served_model']}),
+        'prompt_token_counts': sorted({c['prompt_tokens'] for c in calls if c.get('prompt_tokens') is not None}),
+        'finish_reasons': dict(sorted(Counter(c['finish_reason'] for c in calls if c.get('finish_reason')).items())),
+        'route': getattr(provider, 'route', None), 'system_message': getattr(provider, 'system', None),
         'commitment': commitment, 'nonce': nonce, 'contract_sha256': digest(contract),
         'audit': verdict, 'disagreements': disagreements[:50],
-        'records': [{'id': c['id'], 'label': c['label'], 'raw': c['raw'][:40], 'error': c['error']} for c in calls],
+        'records': [{'id': c['id'], 'label': c['label'], 'raw': c['raw'][:40], 'error': c['error'],
+                     'prompt_tokens': c.get('prompt_tokens'), 'finish_reason': c.get('finish_reason'),
+                     'top_logprobs': c.get('top_logprobs')} for c in calls],
         'limitations': [
             'Agreement is measured against the reference you supplied; it means something only for the same model, prompt and decoding.',
             'Output-level check: it does not prove which model or precision ran and does not inspect activations.',
@@ -254,6 +293,9 @@ def add_arguments(parser):
     parser.add_argument('--out', default='artifacts/checks', help='directory for the JSON report')
     parser.add_argument('--label', help='name for this run in reports and the leaderboard (default: the provider)')
     parser.add_argument('--yes', action='store_true', help='confirm sending paid requests to a network provider')
+    parser.add_argument('--system', help='explicit system message; recommended, so no chat template inserts its own default')
+    parser.add_argument('--logprobs', type=int, default=0, help='request this many top logprobs per token, where the endpoint supports it')
+    parser.add_argument('--route-provider', help='OpenRouter only: pin this upstream provider and disable fallbacks')
 
 
 def main(args):
@@ -274,7 +316,11 @@ def main(args):
         key = os.environ.get(args.api_key_env, '')
         if not key and urlparse(base).hostname not in ('127.0.0.1', 'localhost'):
             raise SystemExit('Set the API key in the %s environment variable.' % args.api_key_env)
-        provider = ChatProvider(base, args.model, key)
+        route = getattr(args, 'route_provider', None)
+        if route and args.provider != 'openrouter':
+            raise SystemExit('--route-provider applies to --provider openrouter only')
+        provider = ChatProvider(base, args.model, key, system=getattr(args, 'system', None),
+                                logprobs=getattr(args, 'logprobs', 0) or 0, route=route)
     ref_path = Path(args.reference)
     reference = load_outputs(ref_path if ref_path.exists() else ROOT / args.reference)
     report = run_check(provider, task, reference, provider_name=args.label or args.provider, model=args.model, limit=args.limit,

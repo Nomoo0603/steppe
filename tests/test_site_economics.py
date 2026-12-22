@@ -28,7 +28,7 @@ class SiteEconomicsTests(unittest.TestCase):
         self.assertAlmostEqual(mn, row['reference']['total'], places=6)
 
     def test_strategy_claims_hold_across_sensitivity_grid(self):
-        # Claims in docs/milestone5/STRATEGY.md: the power-and-cooling advantage stays a minor share
+        # Claim in docs/claims-and-evidence.md: the power-and-cooling advantage stays a minor share
         # of GPU-hour cost and is erased by modest utilization or financing gaps.
         for capex in (35_000, 50_000, 65_000):
             for kw in (1.2, 1.75, 2.2):

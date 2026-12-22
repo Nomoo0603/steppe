@@ -24,6 +24,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python scripts/verify_milestone2.py
       - run: python scripts/verify_milestone3.py
+      - run: python scripts/verify_nvidia_experiment.py
   ui-build:
     if: github.event_name == 'workflow_dispatch'
     needs: engine

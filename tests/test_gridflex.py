@@ -50,7 +50,7 @@ class FleetTests(unittest.TestCase):
     def test_published_study_claims(self):
         _, rows = study.study()
         by_u = {r['utilization']: r for r in rows}
-        # Claims in docs/milestone5/STRATEGY.md and the proof page.
+        # Claims in docs/mongolia.md and evidence/milestone5/grid-flex.json.
         self.assertEqual(by_u[0.7]['conservative']['on_time'], 1.0)
         self.assertEqual(by_u[0.8]['light']['on_time'], 1.0)
         self.assertLess(by_u[0.85]['conservative']['on_time'], 0.7)

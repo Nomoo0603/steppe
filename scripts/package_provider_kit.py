@@ -7,9 +7,8 @@ import tarfile
 from pathlib import Path
 from package_remote_worker import ROOT, FILES
 
-EXTRA = ('pilot/preflight.py', 'pilot/run.py', 'pilot/verify.py', 'pilot/authorization.example.json',
-         'scripts/verify_pod_reference.py', 'docs/milestone4/TECHNICAL-APPENDIX.md',
-         'docs/milestone4/COMPARATIVE-PROTOCOL.md', 'docs/milestone4/LEGAL-AND-PERMISSIONS.md',
+EXTRA = ('pilot/preflight.py', 'pilot/run.py', 'pilot/verify.py', 'pilot/authorization.example.json', 'docs/pilot/README.md',
+         'scripts/verify_pod_reference.py', 'docs/pilot/engineering-appendix.md', 'docs/pilot/reference-report.md',
          'evidence/milestone3/nvidia-reference/raw/conversion-packages.txt',
          'evidence/milestone3/nvidia-reference/raw/runtime-packages.txt')
 

@@ -66,13 +66,18 @@ class FakeProvider(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         FakeProvider.seen.append({'body': body, 'auth': self.headers.get('Authorization')})
         task = check.workload('banking77-4')
-        text = body['messages'][0]['content'][len(task['prompt']):]
+        text = body['messages'][-1]['content'][len(task['prompt']):]
         row = next(r for r in task['rows'] if r['text'] == text)
         label = REFERENCE[row['id']]
         answer = str(task['labels'].index(label) + 1) if label in task['labels'] else '!'
         if row['id'] == 'test-0':
             answer = '4' if answer != '4' else '3'
-        data = json.dumps({'model': body['model'], 'choices': [{'message': {'content': answer}}]}).encode()
+        choice = {'message': {'content': answer}, 'finish_reason': 'stop'}
+        if body.get('logprobs'):
+            choice['logprobs'] = {'content': [{'token': answer, 'logprob': -0.01,
+                                               'top_logprobs': [{'token': answer, 'logprob': -0.01}, {'token': '9', 'logprob': -5.0}]}]}
+        data = json.dumps({'model': body['model'], 'choices': [choice],
+                           'usage': {'prompt_tokens': 100 + len(text) // 4, 'completion_tokens': 2}}).encode()
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', str(len(data)))
@@ -108,6 +113,30 @@ class ChatProviderTests(unittest.TestCase):
         self.assertEqual(first['body']['model'], 'test-model')
         self.assertEqual(first['auth'], 'Bearer secret-key')
         self.assertNotIn('secret-key', json.dumps(report))
+
+    def test_study_controls_are_sent_and_recorded(self):
+        task = check.workload('banking77-4')
+        provider = check.ChatProvider(self.base, 'test-model', 'k', timeout=5, system='You are a classifier.', logprobs=2, route='SomeHost')
+        report = check.run_check(provider, task, REFERENCE, provider_name='fake', model='test-model', limit=3, sample_size=3, nonce='n')
+        body = FakeProvider.seen[0]['body']
+        self.assertEqual(body['messages'][0], {'role': 'system', 'content': 'You are a classifier.'})
+        self.assertEqual((body['temperature'], body['top_p']), (0, 1))
+        self.assertEqual((body['logprobs'], body['top_logprobs']), (True, 2))
+        self.assertEqual(body['provider'], {'order': ['SomeHost'], 'allow_fallbacks': False})
+        record = report['records'][0]
+        self.assertEqual(record['finish_reason'], 'stop')
+        self.assertIsNotNone(record['prompt_tokens'])
+        self.assertEqual(record['top_logprobs'][1], ['9', -5.0])
+        self.assertEqual(report['finish_reasons'], {'stop': 3})
+        self.assertEqual(report['system_message'], 'You are a classifier.')
+
+    def test_defaults_send_no_system_message_or_routing(self):
+        task = check.workload('banking77-4')
+        check.run_check(check.ChatProvider(self.base, 'm', 'k', timeout=5), task, REFERENCE, provider_name='fake', model='m', limit=1, sample_size=1, nonce='n')
+        body = FakeProvider.seen[0]['body']
+        self.assertEqual([m['role'] for m in body['messages']], ['user'])
+        self.assertNotIn('provider', body)
+        self.assertNotIn('logprobs', body)
 
     def test_cli_writes_report_and_leaderboard(self):
         with TemporaryDirectory() as out:

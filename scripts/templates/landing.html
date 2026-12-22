@@ -3,40 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Steppe: catch AI providers that get it wrong</title>
-<meta name="description" content="Steppe re-runs a random sample of an AI provider's answers on hardware you trust and tells you how often they disagree. Open source.">
+<title>Steppe: reproducibility tests for AI inference on other people's GPUs</title>
+<meta name="description" content="A rented NVIDIA GPU returned 100 invalid answers and raised no error. Steppe is an open-source check that compares AI inference on third-party hardware with a trusted reference and keeps the evidence.">
+<link rel="canonical" href="{{SITE}}/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Steppe: catch AI providers that get it wrong">
-<meta property="og:description" content="Our first rented GPU run returned 100 wrong answers with no error. Steppe flagged it. Open source, one command.">
-<meta property="og:url" content="https://steppe.works/">
-<meta property="og:image" content="https://steppe.works/og.png">
+<meta property="og:site_name" content="Steppe">
+<meta property="og:title" content="A rented GPU returned 100 wrong answers. Nothing crashed.">
+<meta property="og:description" content="Steppe checks whether AI inference on someone else's hardware reproduces a trusted reference, and keeps the evidence so anyone can re-check it.">
+<meta property="og:url" content="{{SITE}}/">
+<meta property="og:image" content="{{SITE}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{SITE}}/og.png">
 <!--SHARED_HEAD-->
 <style>
 /*BRAND_CSS*/
-.hero { padding: 3rem 0 4.5rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
-.runs { background: var(--paper); border-radius: 14px; padding: 1.6rem; margin: 0; }
-.run + .run { margin-top: 1.6rem; }
-.run p { margin: 0.1rem 0 0.75rem; color: var(--muted); font-size: 0.93rem; }
+.eyebrow { font: 500 0.8rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+.hero { padding: 2.5rem 0 4rem; display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; }
+.hero h1 { max-width: 15ch; }
+.hero .lede { max-width: 44ch; }
+.links { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
+.links .text { color: var(--muted); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; padding: 0.8rem 0.4rem; }
+.runs { background: var(--paper); border-radius: 14px; padding: 1.6rem 1.6rem 1.2rem; margin: 0; box-shadow: 0 1px 0 var(--line); }
+.run + .run { margin-top: 1.5rem; }
+.run h3 { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.run h3 code { font: 500 0.85rem var(--mono); color: var(--muted); }
+.run p { margin: 0.15rem 0 0.7rem; color: var(--muted); font-size: 0.93rem; }
 .cells { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
 .cells i { aspect-ratio: 1; border-radius: 2px; background: var(--line); }
 .ok i.on { background: var(--blue); }
 .bad i.on { background: var(--red); }
+.runs figcaption { margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) { .cells i { transition: background-color 0.25s ease; } }
-ol.how { list-style: none; counter-reset: step; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-ol.how li { counter-increment: step; }
-ol.how li::before { content: counter(step); display: block; font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--blue); margin-bottom: 0.8rem; }
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+ol.steps li { counter-increment: step; border-top: 3px solid var(--ink); padding-top: 1rem; }
+ol.steps li.bad { border-top-color: var(--red); }
+ol.steps li.good { border-top-color: var(--blue); }
+ol.steps li::before { content: counter(step); font: 500 0.8rem var(--mono); color: var(--muted); }
+ol.steps b { display: block; font-size: 1.15rem; margin: 0.2rem 0 0.4rem; }
+ol.steps span { color: var(--muted); font-size: 0.97rem; }
+.note { color: var(--muted); margin: 2rem 0 0; max-width: 70ch; }
+.table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+table.results { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--paper); border-radius: 12px; overflow: hidden; font-variant-numeric: tabular-nums; }
+table.results th, table.results td { text-align: left; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--line); }
+table.results th { font: 500 0.78rem/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+table.results td.num { text-align: right; font-family: var(--mono); font-size: 0.95rem; }
+table.results th.num { text-align: right; }
+table.results tr.bad td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+table.results tr.good td:first-child { box-shadow: inset 3px 0 0 var(--blue); }
+table.results tr:last-child td { border-bottom: 0; }
+ol.how { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
 ol.how b { display: block; font-size: 1.15rem; margin-bottom: 0.35rem; }
 ol.how span { color: var(--muted); }
-.note { color: var(--muted); margin: 1rem 0 0; }
+ol.how code, .note code { font: 0.9em var(--mono); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
-.two ul { padding-left: 1.1rem; margin: 0; color: var(--muted); }
-.two li { margin-bottom: 0.5rem; }
+.two ul, .offer { padding-left: 1.1rem; margin: 0; color: var(--muted); }
+.two li, .offer li { margin-bottom: 0.55rem; }
+.two li b, .offer li b { color: var(--ink); font-weight: 600; }
+.offer { margin: 1.2rem 0 1.8rem; columns: 2; column-gap: 2.5rem; }
+.offer li { break-inside: avoid; }
+.small { font-size: 0.93rem; color: var(--muted); max-width: 66ch; margin: 0 0 1.8rem; }
+@media (max-width: 900px) { ol.steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 820px) {
   .hero, .two { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero { padding-top: 1rem; }
-  ol.how { grid-template-columns: 1fr; gap: 1.8rem; }
+  .hero { padding-top: 0.5rem; }
+  ol.how { grid-template-columns: 1fr; gap: 1.6rem; }
+  .offer { columns: 1; }
 }
+@media (max-width: 520px) { ol.steps { grid-template-columns: 1fr; } section { padding: 3rem 0; } }
 </style>
 </head>
 <body>
@@ -44,73 +79,117 @@ ol.how span { color: var(--muted); }
 <main class="wrap">
   <div class="hero">
     <div>
-      <h1>You can't see when your AI provider gets it wrong.</h1>
-      <p class="lede">Steppe re-runs a random sample of any provider's answers on hardware you trust, and tells you how often they disagree.</p>
-      <a class="button primary" href="/audit">Try the live audit</a>
+      <p class="eyebrow">Open-source reproducibility test for AI inference</p>
+      <h1>A rented GPU returned 100 wrong answers. Nothing crashed.</h1>
+      <p class="lede">Steppe checks whether AI inference on someone else's hardware reproduces a trusted reference, and keeps the evidence so anyone can re-check it. Its acceptance check rejected that run. After a precision fix, eight runs matched the reference on all 100 requests.</p>
+      <div class="links">
+        <a class="button primary" href="#what-happened">What happened</a>
+        <a class="button ghost" href="/audit">Replay the audit</a>
+        <a class="text" href="https://github.com/Nomoo0603/steppe">Code and evidence</a>
+      </div>
     </div>
-    <figure class="runs" aria-label="Two runs of the same model on the same rented NVIDIA GPU">
+    <figure class="runs" aria-label="Two runs of the same model and files on the same rented NVIDIA GPU">
       <div class="run bad">
-        <h3>First run on a rented NVIDIA GPU</h3>
-        <p>0 of 100 valid answers, and no error message</p>
+        <h3>First run, FP16 attention <code>!!!!</code></h3>
+        <p>0 of 100 answers valid. No error was raised.</p>
         <div class="cells" data-on="100" aria-hidden="true"></div>
       </div>
       <div class="run ok">
-        <h3>Same GPU, after the fix</h3>
-        <p>100 of 100 match the reference</p>
+        <h3>After the fix, FP32 scores <code>1–4</code></h3>
+        <p>100 of 100 matched the reference, in each of 8 runs.</p>
         <div class="cells" data-on="100" aria-hidden="true"></div>
       </div>
+      <figcaption>Recorded outputs, not a simulation: Qwen2.5-1.5B-Instruct, 100 public Banking77 requests, one NVIDIA RTX 2000 Ada, 30 November 2026.</figcaption>
     </figure>
   </div>
 
-  <section>
-    <h2>It happened to us first.</h2>
-    <div class="prose">
-      <p>We rented an NVIDIA GPU and ran a small open model on 100 customer-support requests. A number overflowed inside the model, and every answer came back wrong. Nothing crashed. Steppe's audit rejected the batch.</p>
-      <p>It isn't only us. In November 2026, Vals.ai measured one open model at 53.5% on its maker's API and 30.6% through another provider (<a href="https://www.vals.ai/benchmarks/inference_provider">source</a>).</p>
+  <section id="what-happened">
+    <h2>What happened</h2>
+    <ol class="steps">
+      <li><b>Pinned</b><span>I recreated the model files byte for byte on the rented GPU. All five SHA-256 hashes matched. The prompt, data and greedy decoding were the same as the reference run on an Apple M2.</span></li>
+      <li class="bad"><b>Failed silently</b><span>Attention scores were computed in FP16 before scaling. A diagnostic on the same GPU found them reaching 262,995, with synthetic input. FP16 stops at 65,504. The overflow became NaN, so greedy decoding picked token 0, which is “!”. The process exited normally.</span></li>
+      <li class="bad"><b>Caught</b><span>The run's acceptance check, fixed in advance, requires 95% valid answers and at most 5% disagreement with the reference. It rejected the run, kept the outputs and stopped further repetitions.</span></li>
+      <li class="good"><b>Fixed</b><span>Attention scores now run in FP32; the weights stay FP16 and unchanged. Eight runs then matched the reference on all 100 requests. The whole session cost $0.15.</span></li>
+    </ol>
+    <p class="note">This failure class has been reported before for Qwen2-family models (<a href="https://github.com/huggingface/transformers/pull/33317">transformers #33317</a>). What this adds is an independent reproduction, caught by comparing outputs, with every step kept as evidence: the <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/fp16-attention-incident.md">incident report</a> and the <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/claims-and-evidence.md">claims and evidence</a> behind each number.</p>
+  </section>
+
+  <section id="results">
+    <h2>Measured results</h2>
+    <div class="table-wrap">
+      <table class="results">
+        <thead><tr><th>Run</th><th class="num">Valid answers</th><th class="num">Agreement with reference</th><th class="num">Accuracy</th></tr></thead>
+        <tbody>
+          <tr class="bad"><td>First GPU run, FP16 eager attention</td><td class="num">0 / 100</td><td class="num">0 / 100</td><td class="num">0%</td></tr>
+          <tr class="good"><td>8 runs after the fix, same GPU</td><td class="num">100 / 100</td><td class="num">100 / 100</td><td class="num">91%</td></tr>
+          <tr><td>Reference: Apple M2, MLX, same files</td><td class="num">100 / 100</td><td class="num">n/a</td><td class="num">91%</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p class="note">Agreement and accuracy measure different things. Agreement says the GPU reproduced the reference. Accuracy says how often the model is right, and the same 9 requests are wrong on both machines. A checkpoint replay also recovered all 100 results with no new model calls.</p>
   </section>
 
   <section id="how">
-    <h2>How it works</h2>
+    <h2>How the check works</h2>
     <ol class="how">
-      <li><b>Lock</b><span>The provider commits to every answer before any are checked.</span></li>
-      <li><b>Sample</b><span>Your secret picks which answers get re-checked. The provider can't guess which.</span></li>
-      <li><b>Compare</b><span>Those answers are re-run on hardware you trust. Any mismatch fails the batch.</span></li>
+      <li><b>Freeze</b><span>Model files, prompt, chat template, decoding settings and public data are pinned by hash.</span></li>
+      <li><b>Run</b><span>An operator runs the workload on their own GPU, with no credentials shared. Or <code>steppe check</code> calls any OpenAI-compatible endpoint.</span></li>
+      <li><b>Compare</b><span>Every answer is compared with a reference run on trusted hardware. Validity, agreement and accuracy are reported separately.</span></li>
     </ol>
+    <p class="note">When re-running everything is too expensive, the operator commits to all answers with a Merkle root, and a secret sealed in advance picks which ones to re-run. If 0.5% of a million answers are wrong, re-running 919 of them catches it 99% of the time. That holds only if the reference is right and honest runs reproduce it. <a href="/audit">Try it on the real outputs.</a></p>
   </section>
 
-  <section>
-    <h2>Run it in one command</h2>
-<pre class="term"><span class="dim">$</span> python3 -m steppe check --provider openrouter --model &lt;model&gt; --yes
-  agreement with reference <span class="yes">100.0%</span>, valid answers 100.0%
+  <section id="try">
+    <h2>Run it yourself</h2>
+    <p class="note" style="margin-top:0">No GPU, model or API key needed. These replay the two saved GPU runs.</p>
+<pre class="term"><span class="dim">$</span> python3 -m steppe check --provider replay --label nvidia-fixed --model Qwen2.5-1.5B \
+    --replay evidence/milestone3/nvidia-reference/raw/reference-stable-eager/run-1.json
+  agreement with reference <span class="yes">100.0%</span>, valid answers 100.0%, accuracy vs labels 91.0%
+  no disagreements; 95% upper bound on disagreement 3.0%
   sealed-sample audit: <span class="yes">ACCEPT</span> (20 sampled, 0 mismatched)
 
-<span class="dim">$</span> python3 -m steppe leaderboard artifacts/checks/*.json
-| nvidia-accepted            | 100 | <span class="yes">100.0%</span> | <span class="yes">ACCEPT</span> |
-| nvidia-fp16-silent-failure | 100 |   <span class="no">0.0%</span> | <span class="no">REJECT</span> |</pre>
-    <p class="note">Works with OpenRouter, Together, Fireworks, DeepInfra, Groq or any OpenAI-compatible endpoint. Open source.</p>
+<span class="dim">$</span> python3 -m steppe check --provider replay --label nvidia-fp16-eager --model Qwen2.5-1.5B \
+    --replay evidence/milestone3/nvidia-reference/raw/reference/run-0.json
+  agreement with reference <span class="no">0.0%</span>, valid answers 0.0%, accuracy vs labels 0.0%
+  sealed-sample audit: <span class="no">REJECT</span> (20 sampled, 20 mismatched)</pre>
+    <p class="note">The same command checks a live provider against a reference you trust. No live provider has been checked yet.</p>
   </section>
 
   <section class="two">
     <div>
-      <h2>First site: Mongolia</h2>
-      <div class="prose"><p>Mongolia signed MoUs for roughly 863 MW of data centres in August 2026. Buyers abroad will want proof before they send work there. No Mongolian GPU has run Steppe yet, and the first operator to try it gets a free published result.</p></div>
+      <h2>What this does not show</h2>
+      <ul>
+        <li><b>Which model or hardware ran.</b> Matching answers don't prove identity.</li>
+        <li><b>That answers are correct.</b> The reference can be wrong too.</li>
+        <li><b>Small numerical drift.</b> Short labels hide it; logprobs or long generations show more.</li>
+        <li><b>Anything beyond 100 requests on one GPU type.</b> Zero disagreements bound the true rate at about 3%.</li>
+        <li><b>Use by others.</b> No operator, provider or customer has taken part yet.</li>
+      </ul>
     </div>
     <div>
-      <h2>Limits today</h2>
+      <h2>What I want to find out next</h2>
       <ul>
-        <li>It checks short answers like labels, not long-form text.</li>
-        <li>It compares answers. It doesn't prove which model ran.</li>
-        <li>No customer or operator has used it yet.</li>
+        <li><b>Does the same frozen workload reproduce across GPU types and inference providers, and where does it diverge?</b> <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/study/protocol.md">Study protocol</a>.</li>
+        <li><b>Is an acceptance test like this useful to the people who run GPUs?</b> That starts with one operator.</li>
       </ul>
     </div>
   </section>
 
-  <section>
-    <h2>Want your provider checked?</h2>
+  <section id="mongolia">
+    <h2>First deployment: one GPU in Mongolia</h2>
+    <div class="prose">
+      <p>Mongolia is building data-centre capacity. In August 2026 the government signed memoranda for a proposed package of roughly 863 MW of data-centre and related infrastructure. New sites will need a way to show buyers abroad what their GPUs actually produce. I am Mongolian, and I would like the first operator-run evaluation to happen there.</p>
+    </div>
+    <ul class="offer">
+      <li><b>Free</b>, and run by your own engineer.</li>
+      <li><b>No access</b> to your systems and no credentials.</li>
+      <li><b>About an hour</b> attended; minutes of GPU time.</li>
+      <li><b>Private</b> unless you agree in writing.</li>
+    </ul>
+    <p class="small">The grid there is short at winter evening peaks, so Steppe's scheduler can pause batch work for those hours. So far that part is only a simulation. <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">Figures and sources</a>.</p>
     <div class="actions">
-      <a class="button primary" href="https://github.com/Nomoo0603/steppe/issues/new?title=Check%20my%20provider">Ask for a check</a>
-      <a class="button ghost" href="https://github.com/Nomoo0603/steppe">Read the code</a>
+      <a class="button primary" href="https://github.com/Nomoo0603/steppe/tree/main/docs/pilot">Pilot guide for operators</a>
+      <a class="button ghost" href="https://github.com/Nomoo0603/steppe/issues">Open an issue</a>
     </div>
   </section>
 </main>
