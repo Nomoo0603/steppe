@@ -63,16 +63,15 @@ To check a network provider (paid; it refuses to send without `--yes` and reads 
 python3 -m steppe check --provider openrouter --model <model-id> --reference <trusted-run.json> --yes
 ```
 
-Agreement only means something against a reference for the same model, prompt and decoding. No network provider has been checked yet.
+Agreement only means something against a reference for the same model, prompt and decoding.
 
-## Limits
+## Scope
 
 - **Output agreement does not prove which model or hardware ran**, that answers are correct, or that anyone acted in bad faith. Disagreement can come from precision, kernels, batching, chat templates or quantization.
 - **Short labels are a coarse signal.** Small numerical drift often leaves a label unchanged. Logprobs or long greedy generations are more sensitive.
 - **100 requests on one GPU.** Zero disagreements in 100 bounds the true rate at about 3% (95%). The 8 runs repeat one configuration.
 - **The reference can be wrong too.** Here it shares the model's 9 errors.
-- **Not yet done:** no network provider or Mongolian site has been checked, and no operator or customer has taken part.
-- **Secondary parts are simulated or use a stand-in model.** `steppe deliver` runs end to end with a small regression classifier; its language-model path has been tested only with a fake model. Grid-aware scheduling is a simulation.
+- **Secondary parts are simulated or use a stand-in model.** `steppe deliver` runs end to end with a small regression classifier; its language-model path is unit-tested with a stand-in model. Grid-aware scheduling is a simulation.
 
 ## What I want to find out next
 
