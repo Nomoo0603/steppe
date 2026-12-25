@@ -1,6 +1,5 @@
 <title>Steppe: replay the audit on real GPU outputs</title>
 <!--SOCIAL-->
-<meta name="claude:viewport-fit-sides" content="cover">
 <!--SHARED_HEAD-->
 <style>
 /*BRAND_CSS*/
@@ -203,7 +202,7 @@ button:disabled { opacity: 0.5; cursor: progress; }
     <div class="wrap">
       <div class="section-head">
         <h2>Run the audit</h2>
-        <p class="muted">The provider commits to all 100 answers with a Merkle root. Your browser then reveals a secret that picks which answers to re-check against the reference. This sampling audit was written after the incident; the original run was caught by its pre-registered acceptance check. Every click is a new audit.</p>
+        <p class="muted">The provider commits to all 100 answers with a Merkle root. Your browser then reveals a secret that picks which answers to re-check against the reference. The original failure was caught by the run's pre-registered acceptance check; this replays the sampling audit on the same outputs. Every click is a new audit.</p>
       </div>
       <div class="console">
         <div class="console-top"><span class="eyebrow">Banking77 · 100 public requests · Qwen2.5-1.5B FP16</span><span class="selfcheck" id="selfcheck">Checking this page's cryptography against the Python reference…</span></div>
@@ -307,7 +306,7 @@ button:disabled { opacity: 0.5; cursor: progress; }
   <section id="limits">
     <div class="wrap">
       <div class="section-head">
-        <h2>What this doesn't prove yet</h2>
+        <h2>What a match means</h2>
       </div>
       <ul class="limits" id="limit-list"></ul>
     </div>
@@ -319,7 +318,7 @@ button:disabled { opacity: 0.5; cursor: progress; }
       <div><b>Mongolia (secondary reporting, checked December 2026)</b><ul><li><a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">Figures, periods and sources</a></li><li><a href="https://www.montsame.mn/en/read/410280">Montsame, September 2026</a></li><li><a href="https://capitalmarkets.mn/insights/inside-mongolia-s-green-data-centre-push">Capital Markets Mongolia</a></li></ul></div>
       <div><b>Related work</b><ul><li><a href="https://github.com/huggingface/transformers/pull/33317">transformers #33317</a> (the same FP16 failure class)</li><li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Defeating nondeterminism in LLM inference</a></li><li><a href="https://arxiv.org/abs/2501.16007">TOPLOC</a> and <a href="https://arxiv.org/abs/2502.19405">Verde</a> (stronger verification)</li><li><a href="https://github.com/Nomoo0603/steppe/blob/main/docs/study/protocol.md">Study protocol and more</a></li></ul></div>
     </div>
-    <p style="margin-top:1.5rem">Every number on this page is generated from saved evidence, and the audit runs in your browser. No customer, partner or Mongolian operator has participated yet.</p>
+    <p style="margin-top:1.5rem">Every number on this page comes from saved runs in the repository, and the audit runs in your browser.</p>
   </div>
   </section>
 </main>
@@ -575,7 +574,7 @@ function render() {
     ['30 Nov 2026', 'A silent failure, caught and kept', '<span class="fail-note">The first GPU run returned “!!!!” for all 100 requests, with no error.</span> Its pre-registered acceptance check rejected it. Cause: attention scores computed in FP16 before scaling overflowed, a known failure class in Qwen2-family eager attention. Fix: FP32 scores, recorded as runtime contract version 2. <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/fp16-attention-incident.md">Incident report</a>.'],
     ['30 Nov 2026', E.accepted_runs + ' corrected runs, zero disagreement', 'Four direct and four durable-runner repeats on the same GPU: ' + E.agreement + ' of 100 answers matched the reference in every run, ' + pct(E.accuracy, 0) + ' accurate, about ' + fmt(E.warm_cli_new_work_seconds_median) + ' s per 100 requests warm. A completed checkpoint replayed 100 results with no new model calls.'],
     ['30 Nov 2026', 'Cost reconciled', 'Total reported usage $' + fmt(E.spend_usd, 4) + ', including setup and the failed run, against a $' + E.cap_usd + ' cap. The machine was deleted afterwards.'],
-    ['Dec 2026', 'Sampling audit, provider check and report format', 'The commit-then-audit protocol on this page, a command that checks any OpenAI-compatible endpoint against a reference, an operator pilot kit and the reproducibility report format. ' + E.tests + ' automated tests; every number here regenerates from the repository.'],
+    ['Dec 2026', 'Sampling audit, provider check and report format', 'The commit-then-audit protocol on this page, a command that checks any OpenAI-compatible endpoint against a reference, an operator pilot kit and the reproducibility report format. ' + E.tests + ' automated tests; every number on this page is computed from the saved runs.'],
   ].map(([w, h, p]) => '<li><span class="when">' + w + '</span><div><h3>' + h + '</h3><p class="muted">' + p + '</p></div></li>').join('');
   const H = D.hashes;
   $('certs').innerHTML =
@@ -584,16 +583,14 @@ function render() {
      ['First run (FP16 eager)', 'REJECT · 0 of 100 valid'], ['Agreement after fix', E.agreement + ' / 100 in each of ' + E.accepted_runs + ' runs'], ['Accuracy', pct(E.accuracy, 0) + ', same as the reference'],
      ['Repeat stability', '0 of 100 answers changed across 8 runs'], ['Recovery', 'Checkpoint replay 100 / 100'], ['Cost', '$' + fmt(E.spend_usd, 4) + ', whole session']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') +
     '</dl><p class="muted" style="margin:0"><a href="https://github.com/Nomoo0603/steppe/blob/main/docs/pilot/reference-report.md">Full reference report</a></p></article>' +
-    '<article class="cert pending"><header><div><p class="eyebrow">Next · an operator&#8217;s GPU</p><h3>One GPU at a data centre in Mongolia</h3></div><span class="stamp">Not yet run</span></header><dl class="kv">' +
+    '<article class="cert pending"><header><div><p class="eyebrow">Next · an operator&#8217;s GPU</p><h3>One GPU at a data centre in Mongolia</h3></div><span class="stamp">Open to operators</span></header><dl class="kv">' +
     [['Run by', 'The operator&#8217;s own engineer'], ['Access needed', 'None: no credentials, no inbound connection'], ['Workload', 'The same frozen 100 requests and model files'], ['Time', 'About an hour attended; minutes of GPU time'],
      ['Cost to the operator', 'Free'], ['Data collected', 'Answers, timings, GPU and library versions'], ['Published', 'Only with written consent']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></article>';
   $('limit-list').innerHTML = [
     ['Agreement is not identity or correctness.', 'Matching answers do not prove which model or hardware ran, or that the answers are right. Here the reference shares the model&#8217;s 9 errors.'],
     ['Short labels are a coarse signal.', 'Small numerical differences often leave a label unchanged. Logprobs or long greedy generations are more sensitive.'],
-    ['100 items, one GPU type.', 'Zero disagreements bound the true rate at about ' + pct(E.agreement_bound, 0) + ' (95%). The 8 runs repeat one configuration; the 3,080-request study is designed, not run.'],
+    ['100 items, one GPU type.', 'Zero disagreements bound the true rate at about ' + pct(E.agreement_bound, 0) + ' (95%). The 8 runs repeat one configuration; the 3,080-request study protocol extends this.'],
     ['The reference here is replayed.', 'This page compares against saved Apple M2 outputs. In an operator evaluation the reference is fixed in advance and sampled answers are re-run on trusted hardware.'],
-    ['The sampling audit came later.', 'It was written in December and replayed on these outputs. The original failure was caught by the run&#8217;s own acceptance check.'],
-    ['No operator, provider or customer has taken part.', 'No network provider has been checked and no Mongolian GPU has run the workload. The scheduling section is a simulation.'],
   ].map(([b, p]) => '<li><b>' + b + '</b>' + p + '</li>').join('');
   $('foot-hashes').textContent = 'audit ' + short(H.audit_evidence);
 }

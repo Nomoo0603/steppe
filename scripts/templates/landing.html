@@ -152,18 +152,17 @@ ol.how code, .note code { font: 0.9em var(--mono); }
     --replay evidence/milestone3/nvidia-reference/raw/reference/run-0.json
   agreement with reference <span class="no">0.0%</span>, valid answers 0.0%, accuracy vs labels 0.0%
   sealed-sample audit: <span class="no">REJECT</span> (20 sampled, 20 mismatched)</pre>
-    <p class="note">The same command checks a live provider against a reference you trust. No live provider has been checked yet.</p>
+    <p class="note">The same command checks any OpenAI-compatible endpoint against a reference you trust.</p>
   </section>
 
   <section class="two">
     <div>
-      <h2>What this does not show</h2>
+      <h2>What a match means</h2>
       <ul>
-        <li><b>Which model or hardware ran.</b> Matching answers don't prove identity.</li>
-        <li><b>That answers are correct.</b> The reference can be wrong too.</li>
-        <li><b>Small numerical drift.</b> Short labels hide it; logprobs or long generations show more.</li>
-        <li><b>Anything beyond 100 requests on one GPU type.</b> Zero disagreements bound the true rate at about 3%.</li>
-        <li><b>Use by others.</b> No operator, provider or customer has taken part yet.</li>
+        <li><b>Same outputs, not same identity.</b> Matching answers don't prove which model or hardware ran.</li>
+        <li><b>Agreement, not correctness.</b> Accuracy is measured separately against the labels.</li>
+        <li><b>Label-level signal.</b> Logprobs and long generations detect smaller numerical drift.</li>
+        <li><b>100 requests, one GPU type.</b> Zero disagreements bound the true rate at about 3% (95%).</li>
       </ul>
     </div>
     <div>
@@ -186,7 +185,7 @@ ol.how code, .note code { font: 0.9em var(--mono); }
       <li><b>About an hour</b> attended; minutes of GPU time.</li>
       <li><b>Private</b> unless you agree in writing.</li>
     </ul>
-    <p class="small">The grid there is short at winter evening peaks, so Steppe's scheduler can pause batch work for those hours. So far that part is only a simulation. <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">Figures and sources</a>.</p>
+    <p class="small">The grid there is short at winter evening peaks, so Steppe's scheduler can pause batch work for those hours, shown in a simulation. <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">Figures and sources</a>.</p>
     <div class="actions">
       <a class="button primary" href="https://github.com/Nomoo0603/steppe/tree/main/docs/pilot">Pilot guide for operators</a>
       <a class="button ghost" href="https://github.com/Nomoo0603/steppe/issues">Open an issue</a>

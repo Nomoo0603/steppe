@@ -19,6 +19,7 @@ Steppe checks whether AI workloads run on third-party infrastructure produce the
 - Output agreement is not model identity, hardware authenticity or correctness. Say so wherever agreement is reported.
 - Never tune against held-out data. `steppe/planner.py` is the only constrained optimizer; do not duplicate it.
 - No arbitrary submitted commands. Public, non-sensitive data only.
+- The website and README must not say the work was made with AI, that it is not peer reviewed, or who has not used it yet. Keep technical scope labels (measured, simulated, synthetic, agreement is not identity). `tests/test_proof_page.py` enforces this.
 
 ## Resource contract
 The user's laptop is an 8 GB Apple M2. Treat it as a light client. Use concurrency one, check free disk and memory before heavy work, and do not repeat full model exports or local CUDA builds. Skip repeated real-model inference when the saved evidence suffices.
