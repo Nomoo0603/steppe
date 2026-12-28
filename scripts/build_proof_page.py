@@ -8,7 +8,9 @@ as static files; /audit redirects to the home page (vercel.json).
 """
 import argparse
 import hashlib
+import html
 import json
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -153,6 +155,67 @@ def scale_rows(scale):
     return ''.join(rows)
 
 
+CALC_SIZES = (1_000, 10_000, 100_000, 1_000_000, 10_000_000, 100_000_000)
+CALC_RATES = (0.0001, 0.0005, 0.001, 0.005, 0.01, 0.05)
+CALC_DEFAULT = (1_000_000, 0.005)
+CALC_TARGET = 0.99
+
+
+def sample_needed(n, bad_fraction, target=CALC_TARGET):
+    """The quantity steppe.audit.required_sample computes, with the same hypergeometric product and the same
+    rounding of the wrong count, found by one linear pass instead of a binary search so 100 million stays fast."""
+    bad = max(1, math.ceil(n * bad_fraction))
+    miss = 1.0
+    for i in range(n):
+        if n - bad - i <= 0:
+            return i + 1
+        miss *= (n - bad - i) / (n - i)
+        if 1 - miss >= target:
+            return i + 1
+    return n
+
+
+def calculator():
+    """Figure 3's calculator: answers to re-run for every batch size and wrong share it offers."""
+    return {'sizes': list(CALC_SIZES), 'rates': list(CALC_RATES), 'target': CALC_TARGET,
+            'k': [[sample_needed(n, r) for r in CALC_RATES] for n in CALC_SIZES],
+            'bad': [[max(1, math.ceil(n * r)) for r in CALC_RATES] for n in CALC_SIZES]}
+
+
+def share_text(x):
+    """Percentages as the page's script prints them: one decimal from 1% up, two significant digits below."""
+    p = 100 * x
+    text = ('%.1f' % p) if p >= 1 else ('%.2g' % p)
+    if 'e' in text:
+        text = format(float(text), 'f')
+    return (text.rstrip('0').rstrip('.') if '.' in text else text) + '%'
+
+
+def calc_values(calc):
+    si, ri = calc['sizes'].index(CALC_DEFAULT[0]), calc['rates'].index(CALC_DEFAULT[1])
+    n, k, bad = calc['sizes'][si], calc['k'][si][ri], calc['bad'][si][ri]
+    short_size = lambda v: '%gK' % (v / 1e3) if v < 1e6 else '%gM' % (v / 1e6)
+    return {
+        '{{CALC_SIZE}}': format(n, ','), '{{CALC_SIZE_I}}': str(si), '{{CALC_SIZE_MAX}}': str(len(calc['sizes']) - 1),
+        '{{CALC_RATE}}': share_text(calc['rates'][ri]), '{{CALC_RATE_I}}': str(ri), '{{CALC_RATE_MAX}}': str(len(calc['rates']) - 1),
+        '{{CALC_SIZE_TICKS}}': ''.join('<span>%s</span>' % short_size(v) for v in calc['sizes']),
+        '{{CALC_RATE_TICKS}}': ''.join('<span>%s</span>' % share_text(v) for v in calc['rates']),
+        '{{CALC_OUT}}': 'Re-run <b>%s</b><span>of %s answers (%s) for a 99%% chance of catching %s wrong %s.</span>' % (
+            format(k, ','), format(n, ','), share_text(k / n), format(bad, ','), 'answer' if bad == 1 else 'answers'),
+    }
+
+
+# The commands each "Run it yourself" tab copies: the same replay commands as the README's quick start.
+COPY_COMMANDS = {
+    'fail': 'git clone https://github.com/Nomoo0603/steppe && cd steppe\n'
+            'python3 -m steppe check --provider replay --label nvidia-fp16-eager --model Qwen2.5-1.5B \\\n'
+            '  --replay evidence/milestone3/nvidia-reference/raw/reference/run-0.json',
+    'fixed': 'git clone https://github.com/Nomoo0603/steppe && cd steppe\n'
+             'python3 -m steppe check --provider replay --label nvidia-fixed --model Qwen2.5-1.5B \\\n'
+             '  --replay evidence/milestone3/nvidia-reference/raw/reference-stable-eager/run-1.json',
+}
+
+
 def fill(page, values):
     for key, value in values.items():
         if key not in page:
@@ -173,7 +236,8 @@ def contact(subject=None):
 def render_landing(data, site_url=SITE_URL):
     items, order = data['items'], intent_order(data['items'])
     reference = [it['mac'] for it in items]
-    hero = {'order': order, 'labels': data['labels'], 'roots': data['roots'], 'vector': data['vector'],
+    calc = calculator()
+    hero = {'order': order, 'labels': data['labels'], 'roots': data['roots'], 'vector': data['vector'], 'calc': calc,
             'hashes': {'artifact': data['hashes']['artifact']},
             'items': [{k: it[k] for k in ('id', 'text', 'mac', 'nvidia', 'fp16', 'fp16_raw')} for it in items]}
     page = fill(shared(LANDING.read_text()), {
@@ -188,6 +252,9 @@ def render_landing(data, site_url=SITE_URL):
         '{{SCALE_ROWS}}': scale_rows(data['scale']),
         '/*__STEPPE_DATA__*/null': blob(hero),
         '{{CONTACT_MAILTO}}': contact('Test my GPUs')['{{CONTACT_MAILTO}}'],
+        '{{COPY_FAIL}}': html.escape(COPY_COMMANDS['fail'], quote=True).replace('\n', '&#10;'),
+        '{{COPY_FIXED}}': html.escape(COPY_COMMANDS['fixed'], quote=True).replace('\n', '&#10;'),
+        **calc_values(calc),
     })
     return page
 

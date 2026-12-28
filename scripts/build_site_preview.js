@@ -43,6 +43,45 @@ h1 { margin: 34px 0 0; font-stretch: 118%; font-weight: 700; font-size: 70px; li
 </body></html>`;
 }
 
+// Use each interaction on the home page the way a visitor would, and report anything that does not behave.
+async function interactions(page) {
+  const issues = [];
+  const shift = await page.evaluate(() => window.__shift);
+  if (shift > 0.001) issues.push(`layout shift on load ${shift.toFixed(4)}`);
+  // Figure 1: the 100 columns are one tab stop; arrow keys and End move the inspected request.
+  const stops = await page.evaluate(() => [...document.querySelectorAll('#audit [tabindex], #audit button, #audit a, #audit summary')].filter(e => e.tabIndex >= 0).length);
+  if (stops > 8) issues.push(`${stops} tab stops in Figure 1`);
+  await page.focus('.hit'); await page.keyboard.press('End'); await page.keyboard.press('ArrowLeft');
+  const now = await page.getAttribute('.hit', 'aria-valuenow'), text = await page.textContent('#readout');
+  if (now !== '99' || !text.includes('Reference')) issues.push(`inspect by keyboard gave ${now}: ${text}`);
+  const before = await page.evaluate(() => document.getElementById('readout').getBoundingClientRect().height);
+  await page.keyboard.press('Home');
+  const after = await page.evaluate(() => document.getElementById('readout').getBoundingClientRect().height);
+  if (before !== after) issues.push('the inspect readout changes height');
+  // Figure 3: the calculator gives the table's numbers.
+  const rows = await page.evaluate(() => {
+    const C = JSON.parse(JSON.stringify(D.calc)), out = [];
+    for (const tr of document.querySelectorAll('.scale tbody tr')) {
+      const cells = [...tr.children].map(td => td.textContent), rate = parseFloat(cells[0]) / 100;
+      for (const [col, n] of [[1, 10000], [2, 1000000]]) {
+        for (const [id, v] of [['c-size', C.sizes.indexOf(n)], ['c-rate', C.rates.findIndex(r => Math.abs(r - rate) < 1e-12)]]) {
+          const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input'));
+        }
+        out.push([cells[col], document.querySelector('#c-out b').textContent]);
+      }
+    }
+    return out;
+  });
+  if (rows.length !== 6 || rows.some(([want, got]) => want !== got)) issues.push(`calculator differs from the table: ${JSON.stringify(rows)}`);
+  // Run it yourself: tabs switch panels, and the copy button confirms.
+  await page.click('#tab-fixed');
+  const shown = await page.evaluate(() => [getComputedStyle(document.getElementById('panel-fail')).display, getComputedStyle(document.getElementById('panel-fixed')).display]);
+  if (shown[0] !== 'none' || shown[1] === 'none') issues.push(`tabs show ${shown}`);
+  await page.click('#copy');
+  await page.waitForFunction(() => document.getElementById('copy').textContent === 'Copied', null, { timeout: 3000 }).catch(() => issues.push('copy did not confirm'));
+  return issues;
+}
+
 function serve() {
   return new Promise(resolve => {
     const server = http.createServer((req, res) => {
@@ -74,10 +113,12 @@ function serve() {
       page.on('pageerror', e => problems.push(`${route} ${width}px error: ${e.message}`));
       page.on('requestfailed', r => problems.push(`${route} ${width}px failed request: ${r.url()}`));
       page.on('response', r => { if (r.status() >= 400) problems.push(`${route} ${width}px ${r.status()}: ${r.url()}`); });
+      await page.addInitScript(() => { window.__shift = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
       await page.goto(base + route);
       if (route === '/') {
         await page.waitForFunction(() => !document.getElementById('run-audit').disabled && /Rejected/.test(document.getElementById('verdict').textContent)
           && document.getElementById('p-check').textContent, null, { timeout: 30000 });
+        for (const issue of await interactions(page)) problems.push(`/ ${width}px: ${issue}`);
       }
       const ok = route === '/about' || await page.evaluate(() => document.getElementById('selfcheck').className.includes('ok'));
       if (!ok) problems.push(`${route} ${width}px: in-browser code does not match the Python reference`);
@@ -91,5 +132,5 @@ function serve() {
   await browser.close();
   server.close();
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-  console.log('wrote site/og.png; /, /grid and /about render at 1280, 768 and 390 px with no console errors, failed requests or overflow, and both in-browser self-checks pass');
+  console.log('wrote site/og.png; /, /grid and /about render at 1280, 768 and 390 px with no console errors, failed requests or overflow; both in-browser self-checks pass; on the home page the load causes no layout shift, Figure 1 is one tab stop, the calculator matches the table, and the tabs and copy button work');
 })();

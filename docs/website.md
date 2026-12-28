@@ -32,6 +32,17 @@ The public contact address is set once, as `CONTACT_EMAIL` in `scripts/build_pro
 - **Figures 2 and 3** are the saved evidence hashes and the sampling arithmetic from `evidence/milestone5/audit-demo.json`, labelled as arithmetic.
 - **The grid page** is a simulation throughout and says so in its title, figure labels and text. Its scheduler is checked against the Python scheduler on load.
 
+## Interactions
+
+Four small interactions, each of which explains something about the product. Nothing loops or plays on its own.
+
+- **Inspect any answer (Figure 1).** Hover, tap or drag across the plot, or tab to it once and use the arrow keys, Home, End, Page Up and Page Down. A fixed-height line under the plot shows that request's text, the reference answer and the provider's answer. The 100 columns are one tab stop: the script adds a single slider over the plot, and screen readers hear each request through its value text.
+- **Switching runs (Figure 1).** The provider bars move to their new heights once, in 320 ms. Then the audit reveals its sampled markers one by one and gives its verdict. The audit that fills the figure on load runs without animation.
+- **Try your own numbers (Figure 3).** Two sliders choose the batch size and the share of wrong answers. The answers are computed at build time in `scripts/build_proof_page.py` with the same hypergeometric formula and rounding as the table (`steppe.audit.required_sample`), and a test checks them against every table row. The table is the fallback without JavaScript.
+- **Run it yourself.** "Failed run" and "Fixed run" tabs, and a button that copies the active tab's commands. Without JavaScript both runs show.
+
+All of them work with a keyboard. With reduced motion, the bars and markers change at once. A class set in the page head before first paint reserves room for the JavaScript-only controls, so loading the page causes no layout shift. `node scripts/build_site_preview.js` uses each interaction at 1280, 768 and 390 px and fails if any misbehaves.
+
 ## Design
 
 - **Type.** Archivo, a variable grotesque with a width axis: wide (118%) for headlines and verdicts, normal width for reading. JetBrains Mono only for hashes, commands and sample indices. Both are self-hosted (about 120 KB together), so there is no third-party font request.

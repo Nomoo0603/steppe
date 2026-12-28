@@ -189,6 +189,59 @@ class WebsiteTests(unittest.TestCase):
             for html, _ in self.pages:
                 self.assertNotIn(word, html.lower())
 
+    def test_calculator_uses_the_table_formula(self):
+        # Figure 3's calculator is computed in Python with the same hypergeometric formula and rounding as the table.
+        from steppe import audit
+        calc = page.calculator()
+        for row in self.data['scale']:
+            if row['target_detection'] == 0.99:
+                si, ri = calc['sizes'].index(row['items']), calc['rates'].index(row['fault_rate'])
+                self.assertEqual(calc['k'][si][ri], row['sample_size'], row)
+        for n in (50, 1_000, 4_321):
+            for rate in (0.0005, 0.003, 0.02, 0.3):
+                self.assertEqual(page.sample_needed(n, rate), audit.required_sample(n, rate, 0.99), (n, rate))
+        hero = json.loads(re.search(r'const D = (\{.*?\});\n', self.landing).group(1))
+        self.assertEqual(hero['calc'], json.loads(json.dumps(calc)))
+        # The default reading is the one the text beside it quotes, and the label and the table fallback stay.
+        self.assertIn('Re-run <b>919</b><span>of 1,000,000 answers (0.092%) for a 99% chance of catching 5,000 wrong answers.</span>', self.landing)
+        self.assertIn('re-running 919 of them catches it 99% of the time', self.landing)
+        self.assertIn('Arithmetic from the sampling formula, not a measurement', self.landing)
+        self.assertIn('<td class="num">4,593</td>', self.landing)
+
+    def test_inspect_has_its_data_and_one_tab_stop(self):
+        hero = json.loads(re.search(r'const D = (\{.*?\});\n', self.landing).group(1))
+        self.assertEqual(len(hero['items']), 100)
+        for item in hero['items']:
+            self.assertTrue(item['text'] and item['mac'] in hero['order'] and item['nvidia'] in hero['order'])
+            self.assertIsNone(item['fp16'])
+            self.assertTrue(item['fp16_raw'])
+        figure = self.landing[self.landing.index('<figure class="fig" id="audit"'):self.landing.index('</figure>')]
+        self.assertNotIn('tabindex', figure)  # 100 columns are not 100 tab stops; the script adds one slider
+        self.assertIn("hit.setAttribute('role', 'slider')", self.landing)
+        self.assertIn('Each column is one request', figure)  # readout text that is true without JavaScript
+
+    def test_run_tabs_copy_the_readme_commands(self):
+        readme = ' '.join((ROOT / 'README.md').read_text().split())
+        for key in ('fail', 'fixed'):
+            attr = re.search(r'id="panel-%s" data-copy="([^"]*)"' % key, self.landing).group(1)
+            command = page.html.unescape(attr)
+            self.assertEqual(command, page.COPY_COMMANDS[key])
+            for line in command.split('\n'):
+                self.assertIn(' '.join(line.rstrip(' \\').split()), readme)
+        # Without JavaScript both runs show; the tabs appear only once the script has marked the page.
+        self.assertIn("document.documentElement.classList.add('js')", self.landing.split('</head>')[0])
+        self.assertIn('.js .term-panel:not(.active) { display: none; }', self.landing)
+        self.assertIn('REJECT', self.landing)
+        self.assertIn('ACCEPT', self.landing)
+
+    def test_motion_is_brief_and_respects_reduced_motion(self):
+        brand = (ROOT / 'scripts/templates/shared/brand.css').read_text()
+        self.assertIn('@media (prefers-reduced-motion: reduce)', brand)
+        self.assertIn('transition: height 320ms', self.landing)
+        self.assertIn("matchMedia('(prefers-reduced-motion: reduce)')", self.landing)
+        self.assertNotIn('setInterval', self.landing)
+        self.assertNotIn('requestAnimationFrame', self.landing)
+
     def test_fonts_are_self_hosted(self):
         # No third-party font requests; every face the brand CSS names is in site/fonts with its licence.
         brand = (ROOT / 'scripts/templates/shared/brand.css').read_text()
