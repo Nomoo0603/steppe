@@ -13,6 +13,7 @@ Last updated 28 December 2026. The history through 21 December is in [docs/histo
   - the reproducibility report format (`scripts/reproducibility_report.py`);
   - the operator pilot kit ([docs/pilot/](docs/pilot/));
   - the grid-flex simulation.
+- **Repository map.** [ARCHITECTURE.md](ARCHITECTURE.md) maps the code and [evidence/README.md](evidence/README.md) indexes the evidence folders. Two working notes with private details were removed from the public tree; see [docs/history/README.md](docs/history/README.md).
 - **Website.** steppe.works now opens on the audit replay of the recorded GPU runs; the grid simulation has its own page at `/grid`, and `/audit` redirects to the home page. See [docs/website.md](docs/website.md).
 - **Designed, not started:** the cross-provider agreement study ([docs/study/protocol.md](docs/study/protocol.md)).
 - **No outside participation yet.** No operator, provider, buyer or research partner has taken part.

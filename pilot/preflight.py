@@ -36,7 +36,7 @@ def check(model, output):
         raise ValueError('Real compatible CUDA12.8 runtime required; CPU substitution forbidden')
     device = torch.cuda.get_device_properties(0)
     if device.total_memory < 15 * 1024**3:
-        raise ValueError('At least16GB advertised VRAM required for this protocol')
+        raise ValueError('At least 16 GB of advertised VRAM is required for this protocol')
     # Advertised GPU names alone do not establish runtime compatibility.
     probe = torch.ones((8, 8), device='cuda', dtype=torch.float16)
     if not torch.isfinite(probe @ probe).all().item():

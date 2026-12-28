@@ -28,6 +28,17 @@ Removed: unsent outreach drafts, pitch, strategy and business notes, provider-sp
 - They remain in Git history; history has not been rewritten.
 - The removed files include the `docs/milestone4/` FIBO and commercial drafts, `docs/milestone3/FIBO-PILOT-ADDENDUM.md` and `docs/milestone3/PROVIDER-PACKAGE.md`, `docs/milestone5/` strategy and outreach drafts, `reports/STEPPE-FIBO-*`, `reports/STEPPE-Proof-of-Delivery.html`, and the scripts that built them.
 
+## What was removed on 28 December 2026
+
+- `docs/milestone3/AUTHORIZATION.md`: the 29 November approval note for the Runpod experiment, with local credential-storage commands.
+- `docs/history/SPEC_RECOVERED.md`: the original project brief, recovered from a chat session.
+
+Both were working notes, not documentation, and neither is evidence. `docs/milestone3/REMOTE-SETUP.md` still links to the first. Both remain in Git history:
+
+```bash
+git show 788715b:docs/milestone3/AUTHORIZATION.md
+```
+
 ## Evidence that did not change
 
 The NVIDIA experiment evidence, `data/shared-model-lock.json`, the worker and the receipts are unchanged. `python3 scripts/verify_nvidia_experiment.py` checks them.

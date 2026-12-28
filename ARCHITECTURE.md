@@ -1,40 +1,65 @@
-# Current architecture status
-The single authorized prebuilt Runpod Pod experiment is complete and terminated. Exact artifact recreation used pinned Linux MLX CUDA plus streaming canonical serialization; CPU export failed original hashes. worker/safe_attention.py explicitly uses FP32 eager scores with FP16 weights, recorded in runtime contract v2. The direct handler and existing SQLite operator CLI passed real NVIDIA acceptance; the UI remains a loopback local executor with an archived evidence panel, not a cloud dispatch console. See reports/STEPPE-NVIDIA-Reference-Results.md and docs/milestone3/NVIDIA-RUNBOOK.md. Historical implementation descriptions below preserve earlier design boundaries; prepared Serverless/optimizer paths remain unqualified by the Pod result.
+# Architecture
 
-One Python engine package + SQLite WAL + local HTTP service + React/Radix UI. No hosted services, distributed control plane or external execution in the application.
+Steppe is a Python 3.10 package that uses only the standard library, plus a pinned CUDA worker. One path matters: freeze a workload, run it, compare the answers with a trusted reference, and accept or reject. Everything else in the repository is supporting evidence or earlier exploration, listed separately below.
 
-## Preserved engine
-`engine.py` retains canonical JSON, SHA-256 hashes, v1 validation, SQLite runs/work/events/observations, lease expiry, bounded attempts, token-checked idempotent ingestion, approval and terminal state transitions. Naive Bayes remains the small regression adapter. SQLite transactions reserve leases; completed inputs are not recomputed after checkpoint recovery.
+Each part is labelled the way [docs/claims-and-evidence.md](docs/claims-and-evidence.md) labels claims: measured, replayed, unit-tested or simulated.
 
-## Central planner
-`planner.py`: dataclass Contract/Provider, qualification, billing arithmetic and transparent enumeration. Costs are integer micro-USD rounded upward, each independently billed chunk attempt has startup and transfer. Allocations divide item counts across eligible providers; worker counts respect provider and global concurrency. Fixed chunk sizes are enumerated, final chunks may be smaller; greedy least-loaded lanes define the schedule family. Every possible attempt up to the retry bound is reserved conservatively. Slowdown/quality bounds are explicit scenario inputs, not probability estimates. Objective is total cost divided by format-accepted units; accuracy/quality is a separate hard constraint. Infeasible hard constraints reject a strategy. Unknown prices never become zero.
-Enumeration is exact only within this bounded family, not over every possible partition/schedule. Four unique providers maximum; search-size caps fail explicitly. Independent brute force of individual assignments confirms 50 small chunk-size-one problems. Baselines include advertised hourly price, naive estimated completion, fastest feasible, optimal single-provider and non-adaptive execution.
+## The check
 
-## LLM workflow
-`llm.py` extends the existing durable engine; it does not replace storage/lifecycle. Model manifest hashes tokenizer, prompt, inference config, revision and asset hashes. `MLXAdapter` uses trusted MLX model code, local safetensors and no remote custom code. The frozen model classifies four public Banking77 intents by generating a digit, then maps valid digits deterministically to label names; invalid raw text is rejected. No reference label is passed to inference.
-Calibration uses 12 train examples; held-out test contains the first 25 test examples of each of four predetermined intents. It is not all 77 classes and is not training-free historical model data. Runtime weights are verified before CLI/service execution.
-Initial planning includes measured weight-load startup plus 2x observed calibration duration. During work, the same planner evaluates remaining units with the maximum of the last 20 observed item durations ×2, current deadline and zero external-charge ledger. Replans are persisted every ten new items; feasibility is checked before every lease. New future runs may use separately stored observations; UI qualification currently retains the fixed train-split quality calibration. There is no claim of statistically validated latency or accuracy bounds.
-`metrics` stores per-item attempt, raw generated text, tokens, timings and RSS/MLX memory. Receipts v2 add these to existing contract, cost, event and revision evidence. `verify_llm_bundle` independently recomputes integrity, accuracy, raw-digit/label mapping, token sums, uniqueness, completeness and deadline acceptance. It is not remote attestation or a cryptographic proof of computation.
+| File | What it does | Status |
+| --- | --- | --- |
+| [steppe/check.py](steppe/check.py) | `python3 -m steppe check`. Sends the frozen Banking77 workload to an OpenAI-compatible endpoint (presets or `custom`), or replays a saved run, and compares every answer with a reference. Reports validity, agreement and accuracy separately. `leaderboard` tabulates saved reports. Network providers are paid: it refuses to send without `--yes` and reads the key from `STEPPE_API_KEY`. | Unit-tested; replayed on the November runs |
+| [steppe/audit.py](steppe/audit.py) | Commit-then-audit. Merkle root over every answer, a secret sealed before the run, sample selection after the commitment, inclusion proofs and the detection probability C(n−b, k)/C(n, k). | Unit-tested; replayed by [scripts/audit_demo.py](scripts/audit_demo.py) |
+| [steppe/study.py](steppe/study.py) | `python3 -m steppe agreement`. Agreement, accuracy and repeat stability across several runs of one frozen workload. | Unit-tested |
+| [scripts/reproducibility_report.py](scripts/reproducibility_report.py) | Writes a Markdown reproducibility report from saved runs. | Unit-tested |
 
-## Controlled experiments
-`experiments.py` runs virtual clocks, integer costs, observed slowdowns, an interruption and per-item retry limits. Work IDs are unique; reservations precede each dispatch wave, billed attempts have synthetic hard timeouts. Adaptive mode replans unfinished work; static modes preserve their initial allocation. Waves synchronize workers, a conservative simplification that can overestimate asynchronous makespan. These are synthetic algorithm tests, not cloud benchmarks. Status and charges are all derived from attempted work; no fake metrics are used in real mode.
+The website runs a JavaScript copy of the Merkle and sampling code in `steppe/audit.py`, and checks it against vectors from the Python on every load. See [docs/website.md](docs/website.md).
 
-## Application and external boundaries
-`server.py` binds only 127.0.0.1, validates Host/Origin/JSON/body size and fixes the model/dataset allowlist. One local model subprocess at a time. Approval precedes execution; worker failures become audited failed runs. Client never receives provider keys. React renders persisted state, not simulated progress. No multi-tenant security or production auth is claimed.
-`runpod.py` is a prepared isolated integration with injected HTTP transport for tests. Default budget zero disables calls. Live use requires explicit permit and billing-overrun acknowledgment. Stable work IDs prevent blind duplicate POSTs; uncertain responses move reservations to uncertain charges. Completed status does not release funds without invoice reconciliation. Provider billing overruns cannot be prevented absolutely.
-`worker/` is a prepared non-root Linux NVIDIA worker; model and tokenizer must match the trusted shared-artifact manifest. No arbitrary shell, model URLs or submitted code. Its image built on Linux ARM and passed an offline non-root smoke test. The corrected CUDA handler and durable CLI were executed on one real NVIDIA Pod. The shared dense FP16 control aligns artifact bytes; local batch 1 versus GPU batch 8 remains a material comparison difference.
+## The worker and the reference
 
-Accuracy and output-format acceptance yield are distinct provider inputs. Accuracy is a hard qualification bound; valid-output yield determines accepted-unit cost and completeness. The historical baseline receipt contains the original planning estimate (75 quality-adjusted units); final planner semantics use 100 format-accepted units for that calibration. Actual outputs and 91% measured accuracy are unchanged.
+| File | What it does | Status |
+| --- | --- | --- |
+| [worker/](worker/) | The Linux NVIDIA worker that ran on the rented GPU on 30 November 2026. `handler.py` is the allowlisted runtime (no shell, no model URLs, no submitted code). `safe_attention.py` computes attention scores in FP32 with FP16 weights, the fix for the overflow. `materialize_shared.py` and `canonical_artifact.py` recreate the pinned model files and stop on any hash mismatch. `pod_benchmark.py` runs the workload and applies the acceptance check fixed in advance. `batch_cli.py` checkpoints each item. | Measured on one GPU; frozen byte for byte |
+| [steppe/llm.py](steppe/llm.py) | The pinned MLX adapter that produced the Apple M2 reference, with weights verified before use. | Measured locally on Apple silicon (not a GPU benchmark) |
+| [data/shared-model-lock.json](data/shared-model-lock.json) | Hashes of every model and tokenizer file both machines used. | Frozen |
+| [pilot/](pilot/) | The operator kit: `preflight.py` checks the machine offline, `run.py` runs the frozen workload within stated bounds, `verify.py` reconciles the exported results offline. Guide in [docs/pilot/](docs/pilot/). | Unit-tested with mocked runs |
 
-## Milestone 3 audit changes
-Trusted shared-FP16 artifact, file hashes and standardized prompt/runtime settings replace arbitrary upstream revision selection in the Linux worker. CUDA results require a real device, synchronization and device/precision metadata. Offline x86 meta-model/tokenizer validation is separate from device/kernel validation. Transformers 4.57.1 needs an explicit empty extra-special-token dictionary for this newer tokenizer config; token IDs remain unchanged.
-`pilot.py` prepares a three-method bounded comparison with existing Runpod adapter. Execution API remains api.runpod.ai; management/billing uses documented api.runpod.io/v2. Each method uses a new explicitly approved disposable endpoint, avoiding false per-request cost attribution. No creation/provisioning is automatic. Dedicated deletion consent, exact identity/image/pool, worker bounds, no volumes and live quote are checked. A finally handler plus independent process watchdog perform scoped teardown; missing/lagging actual usage is null. Commercial acceptance remains pending settled billing. No local UI path authorizes paid execution.
-`worker/batch_cli.py` is an operator-run offline wrapper with SQLite item checkpoints bound to input/artifact hash; it is not another scheduler. `Dockerfile.cuda` is built for x86; `Dockerfile.pilot` and package_pilot_image.py prepare model-inclusive distribution but have not passed local disk-space preflight. Registry upload remains unauthorized; the later authorized Pod route used no private registry.
+## Evidence and verification
 
-## Milestone 5: grid-interactive verified delivery (integrated into the engine)
-- `planner.advance` and `Contract(blackouts, resume_seconds)`: the authoritative planner computes finish times across peak windows. Work caught by a window pauses at a checkpoint and pays a resume cost. With no windows, behaviour is exactly as before, and the existing planner tests are unchanged.
-- `engine.py`: an optional, validated contract `grid` term (peak windows in epoch seconds, resume cost). `plan()` accounts for windows on both the MLX and the conservative paths, so a contract whose deadline a peak would break is refused at planning. `Engine.grid_gate` is checked before every lease in `Engine` and `LLMEngine`, and stops work during a contract window or while an operator signal is off. Durable `grid_pause` and `grid_resume` events are recorded, and verification waits while work remains. Receipts add `output_commitment` (a Merkle root in the `steppe/audit.py` leaf format) and grid counts. `verify_receipt` checks the commitment and that nothing was leased or recorded between a pause and its resume. Older receipts without these fields still verify.
-- `LLMEngine` replanning passes peak windows to the planner, so its circuit breaker trips early if a peak makes the deadline infeasible.
-- `gridflex.run_job` delegates its timing to `planner.advance`; there is no duplicate scheduling logic.
-- `delivery.py` (`python3 -m steppe deliver`) is one pipeline: a sealed buyer audit secret in the contract, then plan, execute, pause on the operator signal, process restart, resume, receipt commitment, buyer audit with independent re-execution, and finally a Verified Compute Certificate (`verify_certificate`). The executor is the pinned Naive Bayes regression classifier (real local computation on the 100 Banking77 items, not the LLM). The LLM engine shares every hook.
-- Unchanged on purpose: `worker/` bytes and the NVIDIA evidence stay frozen. The worker's group checkpoints already provide stop-and-resume, as the completed-checkpoint replay evidence shows.
+The evidence folders are indexed in [evidence/README.md](evidence/README.md). These scripts recompute the claims from saved files, with no model, network or credentials:
+
+- `scripts/verify_nvidia_experiment.py`: the accepted and rejected NVIDIA runs and their receipts.
+- `scripts/verify_milestone3.py`: the local FP16 reference, the shared model manifest, the dataset hashes and the NVIDIA outputs, checkpoints and cleanup.
+- `scripts/verify_milestone2.py`: the earlier local language-model run, its token accounting and its cost arithmetic.
+- `scripts/audit_demo.py`: the sampling audit on the saved outputs.
+- `scripts/audit_repository.py`: a secret and large-file scan of the tracked tree and its history.
+
+## The engine
+
+| File | What it does | Status |
+| --- | --- | --- |
+| [steppe/engine.py](steppe/engine.py) | SQLite (WAL) contracts, leases, bounded attempts, idempotent ingestion, checkpoints and receipts. Receipts carry a Merkle commitment in the `audit.py` format. `python3 -m steppe demo` and `verify` use it. | Unit-tested |
+| [steppe/planner.py](steppe/planner.py) | The only constrained optimizer. Enumerates a bounded family of chunk sizes and provider allocations in integer micro-USD, including peak windows and resume costs. | Unit-tested; brute-force checked on small problems |
+| [steppe/delivery.py](steppe/delivery.py) | `python3 -m steppe deliver`. Plan, execute, pause, restart, resume, commit and audit, end to end. The executor is a small pinned regression classifier, a stand-in for a language model. | Runs end to end with a stand-in model |
+| [steppe/gridflex.py](steppe/gridflex.py), [scripts/grid_flex_study.py](scripts/grid_flex_study.py) | Pausing batch work during grid peak windows. Timing comes from `planner.advance`, so there is no second scheduler. Drives the [/grid](https://www.steppe.works/grid) page. | Simulated, synthetic workload |
+
+## The website
+
+`scripts/build_proof_page.py` builds `site/index.html` and `site/grid.html` from `scripts/templates/` and the saved evidence. `scripts/build_site_preview.js` draws the link preview and checks both pages in a browser. Details in [docs/website.md](docs/website.md).
+
+## Earlier exploration
+
+These parts are kept and tested but are not on the path above. They come from the period before the November run, when Steppe was planned as a scheduler across compute providers.
+
+- `steppe/experiments.py`: synthetic provider experiments on virtual clocks.
+- `steppe/runpod.py`, `steppe/pilot.py`, `steppe/pod_guard.py`: the Runpod adapter and the bounded lifecycle that prepared the November run. Disabled without a separately approved permit.
+- `steppe/server.py`, `steppe/appjob.py`, `ui/`: a loopback-only local app with a React interface.
+- `scripts/site_economics.py`, `scripts/pilot_economics.py`: scenario arithmetic, not measurements.
+- `scripts/package_*.py`, `scripts/prepare_*.py`, `scripts/lock_shared_model.py`, `scripts/local_precision_check.py`, `scripts/verify_pod_reference.py`, `scripts/audit_reference_release.py`: preparation for the November run.
+- [docs/milestone3/](docs/milestone3/): the November runbooks. [docs/history/](docs/history/): superseded documents.
+
+## Boundaries
+
+- Network access is limited to three places: `scripts/prepare_*.py` downloads pinned public assets; `steppe check` calls a network provider only with `--yes`; and the Runpod code needs a separately approved permit.
+- The worker runs an allowlisted runtime. No part of Steppe executes submitted commands.
+- A match between answers shows the same outputs. It does not show which model or hardware ran, or that the answers are correct.

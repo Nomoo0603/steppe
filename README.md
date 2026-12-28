@@ -43,6 +43,8 @@ Other results from the same session:
 | Operator-run pilot kit (preflight, bounded run, offline verify) | [pilot/](pilot/), [docs/pilot/](docs/pilot/) |
 | Durable checkpoints, receipts, planner | [steppe/engine.py](steppe/engine.py), [steppe/planner.py](steppe/planner.py) |
 | Recorded GPU evidence: accepted and rejected runs, hashes, billing | [evidence/milestone3/nvidia-reference/](evidence/milestone3/nvidia-reference/) |
+| What every evidence folder holds | [evidence/README.md](evidence/README.md) |
+| Map of the code | [ARCHITECTURE.md](ARCHITECTURE.md) |
 
 ## Quick start
 
@@ -72,7 +74,7 @@ Agreement only means something against a reference for the same model, prompt an
 - **The reference can be wrong too.** Here it shares the model's 9 errors.
 - **Secondary parts are simulated or use a stand-in model.** `steppe deliver` runs end to end with a small regression classifier; its language-model path is unit-tested with a stand-in model. Grid-aware scheduling is a simulation.
 
-## What I want to find out next
+## Open questions
 
 1. **Does the same frozen workload reproduce across GPU types and inference providers, and where does it diverge?** The protocol uses 3,080 Banking77 requests plus more sensitive signals: [docs/study/protocol.md](docs/study/protocol.md).
 2. **Is a workload acceptance test useful to the people who run GPUs?** The first deployment I am looking for is one GPU at a Mongolian data centre. Mongolia is building data-centre capacity, reported as roughly 863 MW across ten MoUs in August 2026, and new sites need a way to show buyers abroad what their hardware produces. The figures are in [docs/mongolia.md](docs/mongolia.md).
