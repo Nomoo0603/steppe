@@ -149,6 +149,9 @@ h1 { font-stretch: var(--wide); font-size: clamp(2.3rem, 4.5vw, 4.25rem); line-h
 /* Inspect strip: a fixed height, so nothing below it moves when it changes. */
 .readout { grid-area: readout; height: 4rem; padding: 0 1.5rem; background: var(--paper); border-top: 1px solid var(--hair); font-size: var(--t-sm); line-height: 1.4; color: var(--graphite); overflow: hidden; display: grid; grid-template-columns: 6.8rem minmax(0, 1fr) minmax(0, 21rem); gap: 0 1.25rem; align-items: center; }
 .readout .ro-hint { grid-column: 1 / -1; }
+.readout:has(.ro-hint) { align-content: center; }
+/* Without the script the recorded figure still reads; controls that need the script are not shown. */
+html:not(.js) .ctl, html:not(.js) .selfcheck, html:not(.js) .many { display: none; }
 .readout .ro-n { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .readout .ro-q { color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .readout .ro-a { display: grid; gap: 0.05rem; }
@@ -317,7 +320,8 @@ dl.offer dd { margin: 0; color: var(--graphite); }
 @media (max-width: 1180px) { .instrument { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); } }
 @media (max-width: 1000px) {
   .chain ol { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 0; }
-  .chain li { grid-row: auto; grid-template-rows: none; padding: 0 0 1.4rem 2.1rem; }
+  .chain li { grid-row: auto; grid-template-rows: none; grid-template-columns: 8.5rem minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: baseline; padding: 0 0 1.5rem 2.1rem; }
+  .chain li code { margin-top: 0; }
   .chain li::before { top: 0.4rem; }
   .chain li::after { left: 0; right: auto; top: 1.3rem; bottom: 0.25rem; width: 10px; height: auto;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 2l4 4 4-4' fill='none' stroke='%234F5964' stroke-width='1.3'/%3E%3C/svg%3E") center bottom / 10px 8px no-repeat,
@@ -340,7 +344,6 @@ dl.offer dd { margin: 0; color: var(--graphite); }
   .top .actions { display: none; }
   .sub { font-size: 1rem; }
   .fig > .figcap { font-size: var(--t-xs); }
-  .instrument { margin: 0 -0.5rem; }
   .tools, .plot-row, .verdict, .pfoot, details.how summary, .how-body, .calc { padding-left: 1rem; padding-right: 1rem; }
   .tools { padding-top: 1rem; padding-bottom: 1rem; }
   .plot-row { padding-top: 1.1rem; padding-bottom: 1.1rem; }
@@ -358,6 +361,8 @@ dl.offer dd { margin: 0; color: var(--graphite); }
   .lane { font-size: 0.75rem; }
   .lane b { font-size: var(--t-xs); }
   ol.timeline li { padding-bottom: 1.5rem; }
+  .chain li { grid-template-columns: minmax(0, 1fr); padding-bottom: 1.3rem; }
+  .chain li code { margin-top: 0.35rem; }
   .calc .ticks { font-size: 0.75rem; }
   .term { padding-left: 1rem; padding-right: 1rem; }
   .copy { width: 2.25rem; }
