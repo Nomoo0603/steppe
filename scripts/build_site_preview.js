@@ -36,10 +36,10 @@ h1 { margin: 34px 0 0; font-stretch: 118%; font-weight: 700; font-size: 70px; li
 .verdict { position: absolute; right: 0; top: -66px; font-stretch: 118%; font-weight: 700; font-size: 56px; letter-spacing: -0.03em; color: #C1351F; background: #F2F3EE; padding-left: 18px; }
 </style></head><body>
 <div class="brand"><svg viewBox="0 0 24 24"><rect class="root" x="10" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="1" y="16" width="4" height="4"/><rect x="7" y="16" width="4" height="4"/><rect x="13" y="16" width="4" height="4"/><rect x="19" y="16" width="4" height="4"/></svg>steppe</div>
-<h1>Check what rented GPUs actually return.</h1>
+<h1>Test the GPUs you&rsquo;re about to pay for.</h1>
 <div class="fig"><div class="verdict">Rejected</div>
 <div class="band ref">${band(html, 'ref')}</div><div class="axis"></div><div class="band prov">${band(html, 'prov')}</div>
-<div class="foot"><span><b>Recorded:</b> a rented NVIDIA GPU, 30 Nov 2026. 0 of 100 answers valid, no error raised.</span><span>steppe.works</span></div></div>
+<div class="foot"><span><b>Recorded:</b> a rented NVIDIA GPU. 0 of 100 answers valid, no error raised.</span><span>steppe.works</span></div></div>
 </body></html>`;
 }
 
@@ -67,7 +67,7 @@ function serve() {
   await cardPage.screenshot({ path: path.join(SITE, 'og.png') });
   await cardPage.close();
   const problems = [];
-  for (const route of ['/', '/grid']) {
+  for (const route of ['/', '/grid', '/about']) {
     for (const [width, height] of [[1280, 860], [768, 1024], [390, 844]]) {
       const page = await browser.newPage({ viewport: { width, height } });
       page.on('console', m => { if (m.type() === 'error') problems.push(`${route} ${width}px console: ${m.text()}`); });
@@ -79,7 +79,7 @@ function serve() {
         await page.waitForFunction(() => !document.getElementById('run-audit').disabled && /Rejected/.test(document.getElementById('verdict').textContent)
           && document.getElementById('p-check').textContent, null, { timeout: 30000 });
       }
-      const ok = await page.evaluate(() => document.getElementById('selfcheck').className.includes('ok'));
+      const ok = route === '/about' || await page.evaluate(() => document.getElementById('selfcheck').className.includes('ok'));
       if (!ok) problems.push(`${route} ${width}px: in-browser code does not match the Python reference`);
       const fonts = await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family); });
       if (!fonts.some(f => f.includes('Archivo'))) problems.push(`${route} ${width}px: Archivo did not load`);
@@ -91,5 +91,5 @@ function serve() {
   await browser.close();
   server.close();
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-  console.log('wrote site/og.png; / and /grid render at 1280, 768 and 390 px with no console errors, failed requests or overflow, and both self-checks pass');
+  console.log('wrote site/og.png; /, /grid and /about render at 1280, 768 and 390 px with no console errors, failed requests or overflow, and both in-browser self-checks pass');
 })();

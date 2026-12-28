@@ -1,0 +1,54 @@
+{
+  "kind": "planned_not_executed",
+  "authorized": false,
+  "note": "A plan only. Nothing here is authorized: paid calls, GPU rental and publishing named results each need the owner's explicit approval of a budget. Prices were read from public pages on the date shown and change often; re-check them before approval.",
+  "model": "Llama-3.1-8B-Instruct",
+  "workload": "banking77-77",
+  "items": 3080,
+  "calibration_items": 154,
+  "reference_run": "a100-bf16#0",
+  "runtime": "Transformers, BF16 weights, SDPA attention, greedy decoding, max_tokens 6, explicit system message",
+  "repeats": {"gpu": 3, "provider": 5},
+  "tokens": {
+    "input_per_request": 800,
+    "output_per_request": 6,
+    "basis": "Estimate: the 77-intent prompt is 2,216 characters of numbered labels, the mean request is 54 characters, plus the chat template. To be measured with the Llama tokenizer before approval."
+  },
+  "gpu_rows": [
+    {"prefix": "rtx4090-bf16", "label": "NVIDIA RTX 4090", "memory": "24 GB", "batch8": "rtx4090-bf16-b8"},
+    {"prefix": "l40s-bf16", "label": "NVIDIA L40S", "memory": "48 GB", "batch8": "l40s-bf16-b8"},
+    {"prefix": "a100-bf16", "label": "NVIDIA A100 80GB PCIe", "memory": "80 GB", "batch8": "a100-bf16-b8"},
+    {"prefix": "h100-bf16", "label": "NVIDIA H100 PCIe", "memory": "80 GB", "batch8": "h100-bf16-b8"}
+  ],
+  "provider_rows": [
+    {"prefix": "deepinfra", "label": "DeepInfra", "route": "OpenRouter, pinned to one provider, fallbacks off"},
+    {"prefix": "groq", "label": "Groq", "route": "OpenRouter, pinned to one provider, fallbacks off"},
+    {"prefix": "bedrock", "label": "Amazon Bedrock", "route": "OpenRouter, pinned to one provider, fallbacks off"},
+    {"prefix": "provider4", "label": "Fourth provider", "route": "CoreWeave or Together, whichever OpenRouter lists with pinning on the day; otherwise Together or Fireworks directly"}
+  ],
+  "floors": [
+    {"label": "Precision: the reference in BF16 and in FP32 on the same A100", "kind": "pair", "a": "a100-bf16#0", "b": "a100-fp32"},
+    {"label": "Two machines of the same type: two RTX 4090 pods", "kind": "pair", "a": "rtx4090-bf16#0", "b": "rtx4090b-bf16#0"},
+    {"label": "Same machine, repeated: the reference A100, 3 passes", "kind": "stability", "prefix": "a100-bf16"}
+  ],
+  "gpu_budget": [
+    {"item": "RTX 4090, 3 passes at batch 1 and 1 at batch 8", "hours": 2.0, "rate": 0.89, "source": "https://aliteq.com/runpod-review", "price_note": "Runpod Secure Cloud; Community Cloud listed at $0.34"},
+    {"item": "Second RTX 4090 machine, 1 pass (between-machine floor)", "hours": 1.5, "rate": 0.89, "source": "https://aliteq.com/runpod-review", "price_note": "Runpod Secure Cloud"},
+    {"item": "L40S, 3 passes at batch 1 and 1 at batch 8", "hours": 2.0, "rate": 1.09, "source": "https://www.runpod.io/articles/comparison/choosing-gpus", "price_note": "Runpod Secure Cloud; Community Cloud listed at $0.79"},
+    {"item": "A100 80GB PCIe: prompt calibration on the 154 training rows, the FP32 reference, then 3 passes at batch 1 and 1 at batch 8", "hours": 3.5, "rate": 2.09, "source": "https://www.runpod.io/articles/comparison/choosing-gpus", "price_note": "Runpod's own GPU page lists A100 PCIe from $1.39; the higher figure is budgeted"},
+    {"item": "H100 PCIe, 3 passes at batch 1 and 1 at batch 8", "hours": 2.0, "rate": 2.89, "source": "https://cloudgpuhub.com/pricing/runpod-pricing/", "price_note": "Runpod Secure Cloud; matches Runpod's own 'from' price"}
+  ],
+  "gpu_flat": [
+    {"item": "Container and volume disk for all pods", "amount": 1.00}
+  ],
+  "provider_budget_rate": 0.25,
+  "provider_prices": [
+    {"provider": "DeepInfra", "input": 0.02, "output": 0.04, "source": "https://artificialanalysis.ai/models/llama-3-1-instruct-8b/providers"},
+    {"provider": "Groq", "input": 0.05, "output": 0.08, "source": "https://artificialanalysis.ai/models/llama-3-1-instruct-8b/providers"},
+    {"provider": "Amazon Bedrock", "input": 0.22, "output": 0.22, "source": "https://www.getmaxim.ai/bifrost/llm-cost-calculator/provider/bedrock/model/meta.llama3-1-8b-instruct-v1-0"},
+    {"provider": "Fourth provider (Together listing)", "input": 0.18, "output": 0.18, "source": "https://pricepertoken.com/pricing-page/model/meta-llama-llama-3.1-8b-instruct"}
+  ],
+  "prices_checked": "2026-12-28",
+  "margin": 0.5,
+  "proposed_cap": 50
+}

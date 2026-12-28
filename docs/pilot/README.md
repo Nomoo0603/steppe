@@ -15,6 +15,12 @@ No operator has run this yet. The first evaluation would be the first one.
 - **For your team:** an early check for silent numerical problems. The same model and files returned 100 invalid answers on a rented NVIDIA GPU, with no error ([incident report](../fp16-attention-incident.md)).
 - **For later:** a baseline to repeat after driver, CUDA or hardware changes.
 
+## Mongolia
+
+Mongolia is the proposed first deployment. In August 2026 the government signed memoranda for a proposed package of roughly 863 MW of data-centre and related infrastructure. New sites there will need to show buyers abroad what their hardware produces, and this evaluation is one way to do it. Figures and sources are in [docs/mongolia.md](../mongolia.md).
+
+The grid is short at winter evening peaks. A [simulation](https://www.steppe.works/grid) shows batch work pausing for those hours and still finishing on time. It uses a synthetic workload and rule-based peak windows, not real dispatch data.
+
 ## What runs
 
 | | |
@@ -91,4 +97,4 @@ The runner stops at the first failed check and starts no further phase. It bound
 
 ## Contact
 
-Reply to the message that brought you here, or open an issue at [github.com/Nomoo0603/steppe](https://github.com/Nomoo0603/steppe/issues).
+Use the contact details at [steppe.works/about](https://www.steppe.works/about), or open an issue at [github.com/Nomoo0603/steppe](https://github.com/Nomoo0603/steppe/issues).

@@ -112,6 +112,8 @@ This is an estimate to check against current price pages before approval.
 - **Provider cost:** at small-model list prices of a few cents per million input tokens, that is a few dollars.
 - **Reference GPU:** 1–2 hours on one 24 GB GPU.
 
+The priced plan for a first full run, with checked prices and sources, is [plan.md](plan.md).
+
 **Nothing here is authorized yet.** Paid calls need my explicit approval of a budget, and so do GPU rentals and publishing any provider's results. Providers named in results should be told first.
 
 ## Already runnable today, at no cost

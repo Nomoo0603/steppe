@@ -14,14 +14,14 @@ Last updated 28 December 2026. The history through 21 December is in [docs/histo
   - the operator pilot kit ([docs/pilot/](docs/pilot/));
   - the grid-flex simulation.
 - **Repository map.** [ARCHITECTURE.md](ARCHITECTURE.md) maps the code and [evidence/README.md](evidence/README.md) indexes the evidence folders. Two working notes with private details were removed from the public tree; see [docs/history/README.md](docs/history/README.md).
-- **Website.** steppe.works now opens on the audit replay of the recorded GPU runs; the grid simulation has its own page at `/grid`, and `/audit` redirects to the home page. See [docs/website.md](docs/website.md).
-- **Designed, not started:** the cross-provider agreement study ([docs/study/protocol.md](docs/study/protocol.md)).
+- **Website.** steppe.works leads with the buyer: test the GPUs you're about to pay for. It has two actions (run the replay yourself, or ask for a test), the audit replay of the recorded GPU runs, a short scope section and an About page. The grid simulation keeps its page at `/grid` but is no longer linked from the home page or footer; the pilot guide links to it. The public contact address is a placeholder until the owner chooses one. See [docs/website.md](docs/website.md).
+- **Designed and priced, not started:** the agreement study across four GPU types and four inference providers on Llama-3.1-8B-Instruct, 3,080 requests with repeats and measured noise floors ([protocol](docs/study/protocol.md), [plan and budget](docs/study/plan.md)). Budgeted at $31.93 with a proposed $50 cap; not authorized. Its results page renders outside `site/` and reads "Not run" until results exist (`scripts/study_plan.py`).
 - **No outside participation yet.** No operator, provider, buyer or research partner has taken part.
 
 ## Next, in order
 
 1. One operator-run evaluation on a GPU the operator controls, ideally at a Mongolian data centre. The pilot guide and kit are ready. It needs an operator who agrees to run it.
-2. The Tier A and Tier B agreement study. Tier B needs a small, explicitly approved API budget. Tier A configurations 2 to 4 need a worker option that does not exist yet.
+2. The multi-GPU, multi-provider study in [docs/study/plan.md](docs/study/plan.md). Before any spend: accept the Llama licence, lock the weight hashes, build and unit-test a study runner outside `worker/`, add a calibration workload, and measure the prompt's token count. Then it needs the owner's approval of the budget.
 3. Keep the evidence honest. New results go under new evidence folders and never overwrite the November evidence.
 
 ## Standing rules

@@ -1,8 +1,9 @@
-"""Build the public website (site/index.html and site/grid.html) from templates and saved evidence.
+"""Build the public website (site/index.html, site/grid.html, site/about.html) from templates and saved evidence.
 
 The home page's audit figure, hashes and sampling table are read from repository evidence or
 computed by the same functions the tests cover; nothing in them is typed in by hand. The grid
-page is a labelled simulation built from evidence/milestone5/grid-flex.json. Vercel serves site/
+page is a labelled simulation built from evidence/milestone5/grid-flex.json; it is not linked from the home
+page. CONTACT_EMAIL is the one place the public contact address is set. Vercel serves site/
 as static files; /audit redirects to the home page (vercel.json).
 """
 import argparse
@@ -21,6 +22,9 @@ GRID = ROOT / 'scripts/templates/grid.html'
 SHARED = ROOT / 'scripts/templates/shared'
 SITE = ROOT / 'site'
 SITE_URL = 'https://www.steppe.works'
+ABOUT = ROOT / 'scripts/templates/about.html'
+# Placeholder until the owner picks the public contact address. example.com is reserved and never delivers mail.
+CONTACT_EMAIL = 'contact@example.com'
 NV = ROOT / 'evidence/milestone3/nvidia-reference'
 
 
@@ -92,6 +96,8 @@ def build_data():
     }
 
 
+ABOUT_TITLE = 'About Steppe'
+ABOUT_DESCRIPTION = 'Steppe checks what rented GPUs and inference providers return, and rejects batches that differ from a reference you trust.'
 GRID_TITLE = 'Steppe: scheduling batch AI work around grid peaks (simulation)'
 GRID_DESCRIPTION = ("A simulation of batch AI work pausing at a checkpoint during winter evening grid peaks and still finishing "
                     "on time. Synthetic workload and rule-based peak windows, not real dispatch data.")
@@ -159,6 +165,11 @@ def code(digest):
     return '<span title="%s">%s</span>' % (digest, short(digest))
 
 
+def contact(subject=None):
+    mailto = 'mailto:' + CONTACT_EMAIL + ('?subject=' + subject.replace(' ', '%20') if subject else '')
+    return {'{{CONTACT_EMAIL}}': CONTACT_EMAIL, '{{CONTACT_MAILTO}}': mailto}
+
+
 def render_landing(data, site_url=SITE_URL):
     items, order = data['items'], intent_order(data['items'])
     reference = [it['mac'] for it in items]
@@ -176,8 +187,14 @@ def render_landing(data, site_url=SITE_URL):
         '{{HASH_CONTRACT}}': code(data['hashes']['contract']),
         '{{SCALE_ROWS}}': scale_rows(data['scale']),
         '/*__STEPPE_DATA__*/null': blob(hero),
+        '{{CONTACT_MAILTO}}': contact('Test my GPUs')['{{CONTACT_MAILTO}}'],
     })
     return page
+
+
+def render_about(site_url=SITE_URL):
+    return fill(shared(ABOUT.read_text(), current='/about'), {
+        '<!--SOCIAL-->': social(site_url, '/about', ABOUT_TITLE, ABOUT_DESCRIPTION), **contact()})
 
 
 def render_grid(data, site_url=SITE_URL):
@@ -195,10 +212,11 @@ def main():
     SITE.mkdir(exist_ok=True)
     (SITE / 'index.html').write_text(render_landing(data, args.site_url))
     (SITE / 'grid.html').write_text(render_grid(data, args.site_url))
+    (SITE / 'about.html').write_text(render_about(args.site_url))
     stale = SITE / 'audit.html'
     if stale.exists():
         stale.unlink()
-    print('wrote site/index.html and site/grid.html (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
+    print('wrote site/index.html, site/grid.html and site/about.html (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
 
 
 if __name__ == '__main__':

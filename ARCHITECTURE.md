@@ -10,7 +10,8 @@ Each part is labelled the way [docs/claims-and-evidence.md](docs/claims-and-evid
 | --- | --- | --- |
 | [steppe/check.py](steppe/check.py) | `python3 -m steppe check`. Sends the frozen Banking77 workload to an OpenAI-compatible endpoint (presets or `custom`), or replays a saved run, and compares every answer with a reference. Reports validity, agreement and accuracy separately. `leaderboard` tabulates saved reports. Network providers are paid: it refuses to send without `--yes` and reads the key from `STEPPE_API_KEY`. | Unit-tested; replayed on the November runs |
 | [steppe/audit.py](steppe/audit.py) | Commit-then-audit. Merkle root over every answer, a secret sealed before the run, sample selection after the commitment, inclusion proofs and the detection probability C(n−b, k)/C(n, k). | Unit-tested; replayed by [scripts/audit_demo.py](scripts/audit_demo.py) |
-| [steppe/study.py](steppe/study.py) | `python3 -m steppe agreement`. Agreement, accuracy and repeat stability across several runs of one frozen workload. | Unit-tested |
+| [steppe/study.py](steppe/study.py) | `python3 -m steppe agreement`. Agreement, accuracy and repeat stability across several runs of one frozen workload. `--json` saves the full result. | Unit-tested |
+| [scripts/study_plan.py](scripts/study_plan.py), [data/study-plan.json](data/study-plan.json) | The planned multi-GPU, multi-provider study: its budget, computed from hours, rates and token counts, and the results page, which fills only from `steppe agreement --json` output and is written outside `site/`. | Unit-tested; nothing has run |
 | [scripts/reproducibility_report.py](scripts/reproducibility_report.py) | Writes a Markdown reproducibility report from saved runs. | Unit-tested |
 
 The website runs a JavaScript copy of the Merkle and sampling code in `steppe/audit.py`, and checks it against vectors from the Python on every load. See [docs/website.md](docs/website.md).
