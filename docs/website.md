@@ -48,7 +48,11 @@ All of them work with a keyboard. With reduced motion, the bars and markers chan
 - **Type.** Archivo, a variable grotesque with a width axis: wide (118%) for headlines and verdicts, normal width for reading. JetBrains Mono only for hashes, commands and sample indices. Both are self-hosted (about 120 KB together), so there is no third-party font request.
 - **Colour.** Paper `#F2F3EE`, ink `#111A24`, graphite `#4F5964` for secondary text, cobalt `#1F4FD6` for agreement and actions, signal red `#C1351F` for a mismatch or rejection. Every text pair meets WCAG AA (signal red on paper is 4.96:1).
 - **Mark.** Seven squares stacked 1, 2, 4: a Merkle tree, which is how Steppe commits to answers, read as a stepped hill. The root square is cobalt.
-- **Motion.** One moment: the sampled answers are marked one by one when the audit runs. With reduced motion it completes at once.
+- **Surfaces and lines.** Figure 1 is the one instrument on the page: a lighter panel (`#FAFBF7`) with a 1px border, a 12px radius and the only shadow on the site. Its toolbar holds the run picker, Run the audit and the verdict; the protocol hashes, the 1,000-audit test and the sampled answers sit in one "How this audit works" disclosure. The calculator and the terminal reuse the panel shape without the shadow. Heavy ink is kept for headlines, bars and primary buttons; every other line is a 1px hairline.
+- **Steps.** Squares on a line, after the mark: vertical for the incident timeline, horizontal for Figure 2's chain from data to verdict.
+- **Type scale.** 13, 15, 17 and 19 px for text (`--t-xs`, `--t-sm`, body, `--t-md`), then the display sizes.
+- **Controls.** The run picker is a segmented control whose white thumb slides to the chosen run; the calculator's sliders fill in cobalt up to the thumb; the terminal has tabs and a copy button in its title bar. Each has hover, pressed, focus and disabled states.
+- **Motion.** Only in answer to an action: the run picker's thumb and the provider bars move once when the run changes, then the sampled answers are marked one by one. With reduced motion each change completes at once.
 
 Before and after screenshots of the December 2026 redesign, at 1440, 768 and 390 px, are in [docs/website/redesign/](website/redesign/).
 
