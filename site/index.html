@@ -29,6 +29,12 @@
 :root {
   --paper: #F2F3EE; --ink: #111A24; --graphite: #4F5964; --rule: #C9CEC6;
   --cobalt: #1F4FD6; --signal: #C1351F;
+  /* Surfaces and lines: heavy ink is kept for headlines, bars and primary buttons; everything else is a hairline. */
+  --surface: #FAFBF7; --hair: #DADED5; --line: rgba(17, 26, 36, 0.24); --tint: rgba(17, 26, 36, 0.055);
+  --shadow: 0 1px 2px rgba(17, 26, 36, 0.05), 0 12px 32px -18px rgba(17, 26, 36, 0.22);
+  --r-ctl: 6px; --r-panel: 12px;
+  /* One type scale: 13 / 15 / 17 / 19 px, then the display sizes. */
+  --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-md: 1.1875rem;
   --band-muted: #A8B1BC; --band-accept: #8FB0FF; --band-reject: #FF8B78;
   --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -39,7 +45,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 3px; }
 code, .mono { font-family: var(--mono); font-size: 0.9em; }
 h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 h2 { font-stretch: var(--wide); font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em; }
@@ -60,21 +66,25 @@ p { margin: 0; }
 .site-nav ul a:hover, .site-nav ul a[aria-current="page"] { color: var(--ink); }
 @media (max-width: 760px) { .site-nav ul { gap: 1rem; } .site-nav .hide-sm { display: none; } }
 
-.button { display: inline-flex; align-items: center; font: 600 1rem/1.2 var(--sans); padding: 0.7rem 1.15rem; border-radius: 6px; border: 1.5px solid var(--ink); text-decoration: none; cursor: pointer; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.625rem; font: 600 1rem/1.2 var(--sans); padding: 0 1.1rem; border-radius: var(--r-ctl); border: 1px solid var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 120ms, border-color 120ms, color 120ms; }
 .button.solid { background: var(--ink); color: var(--paper); }
 .button.solid:hover { background: var(--cobalt); border-color: var(--cobalt); }
-.button.line { background: transparent; color: var(--ink); }
-.button.line:hover { background: var(--ink); color: var(--paper); }
-.site-nav .button { padding: 0.5rem 0.9rem; }
+.button.line { background: transparent; color: var(--ink); border-color: var(--line); }
+.button.line:hover { border-color: var(--ink); background: var(--tint); }
+.button:active:not(:disabled) { transform: translateY(1px); }
+.button:disabled { opacity: 0.5; cursor: progress; }
+.button.solid:disabled:hover { background: var(--ink); border-color: var(--ink); }
+.site-nav .button { min-height: 2.375rem; padding: 0 0.95rem; font-size: var(--t-sm); }
 
-.figcap { font-size: 0.9rem; color: var(--graphite); }
+.figcap { font-size: var(--t-sm); line-height: 1.5; color: var(--graphite); }
 .figcap b { color: var(--ink); font-weight: 600; }
 .tag { display: inline-block; font: 600 0.82rem/1 var(--sans); padding: 0.32rem 0.5rem; border: 1.5px solid currentColor; border-radius: 4px; vertical-align: 0.35em; letter-spacing: 0; }
 
-.site-footer { border-top: 2px solid var(--ink); margin-top: 5rem; padding: 1.6rem 0 3rem; font-size: 0.93rem; color: var(--graphite); }
-.site-footer .row { display: flex; justify-content: space-between; gap: 1.2rem 2rem; flex-wrap: wrap; align-items: baseline; }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; }
-.site-footer nav a { color: var(--ink); }
+.site-footer { border-top: 1px solid var(--hair); margin-top: 6rem; padding: 2rem 0 3rem; font-size: var(--t-sm); color: var(--graphite); }
+.site-footer .row { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.site-footer nav a { color: var(--ink); text-decoration: none; }
+.site-footer nav a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 .top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem 3.5rem; align-items: end; padding: 1.6rem 0 2.2rem; }
 h1 { font-stretch: var(--wide); font-size: clamp(2.3rem, 4.5vw, 4.25rem); line-height: 0.98; letter-spacing: -0.035em; }
@@ -307,7 +317,7 @@ dl.offer dd { margin: 0; color: var(--graphite); }
       <li class="hide-sm"><a href="/#how">How it works</a></li>
       <li class="hide-sm"><a href="/#test">Test your GPUs</a></li>
       <li class="hide-sm"><a href="https://github.com/Nomoo0603/steppe">GitHub</a></li>
-      <li><a class="button solid" href="/#run">Run it yourself</a></li>
+      <li><a class="button line" href="/#run">Run it yourself</a></li>
     </ul>
   </header>
 </div>

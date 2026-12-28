@@ -12,24 +12,23 @@
 h1 { font-stretch: var(--wide); font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; }
 h1 .tag { color: var(--signal); font-stretch: 100%; margin-left: 0.35rem; }
 .sub { color: var(--graphite); max-width: 52ch; }
-.fig { margin: 0; border-top: 2px solid var(--ink); }
+.fig { margin: 0; border-top: 1px solid var(--line); }
 .fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.3rem 2rem; flex-wrap: wrap; padding: 0.7rem 0 1.1rem; }
 .source { font-size: 0.9rem; font-weight: 600; color: var(--signal); }
 .flex { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); gap: 1.6rem 3rem; }
 .flex-controls { display: grid; gap: 1.1rem; align-content: start; }
-.seg { display: inline-flex; flex-wrap: wrap; }
-.seg button { font: 500 0.92rem/1.2 var(--sans); background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 0.55rem 0.8rem; cursor: pointer; margin-left: -1.5px; }
-.seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
-.seg button:last-child { border-radius: 0 6px 6px 0; }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.seg button:focus-visible { position: relative; z-index: 1; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--tint); border-radius: 8px; width: fit-content; }
+.seg button { font: 500 var(--t-sm)/1.2 var(--sans); min-height: 2.25rem; padding: 0 0.85rem; color: var(--graphite); background: transparent; border: 0; border-radius: var(--r-ctl); cursor: pointer; transition: color 120ms, background-color 120ms; }
+.seg button:hover:not([aria-pressed="true"]) { color: var(--ink); background: var(--tint); }
+.seg button[aria-pressed="true"] { color: var(--ink); background: #fff; box-shadow: 0 0 0 1px rgba(17, 26, 36, 0.09), 0 1px 3px rgba(17, 26, 36, 0.14); }
+.seg button:focus-visible { outline-offset: 1px; position: relative; z-index: 1; }
 .range { display: grid; gap: 0.3rem; }
 .range label { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.92rem; }
 .range output { font-family: var(--mono); font-size: 0.85rem; }
 input[type="range"] { width: 100%; accent-color: var(--cobalt); }
 .note { font-size: 0.88rem; color: var(--graphite); }
 .flex-view { display: grid; gap: 0.7rem; min-width: 0; align-content: start; }
-.timeline { position: relative; height: 5.6rem; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.timeline { position: relative; height: 5.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
 .tl-shed { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(193, 53, 31, 0.16) 6px 8px); border-inline: 1px solid var(--signal); }
 .tl-shed span { position: absolute; top: 0.35rem; left: 0.35rem; font-size: 0.75rem; font-weight: 600; color: var(--signal); white-space: nowrap; }
 .tl-seg { position: absolute; top: 2.3rem; height: 1.5rem; background: var(--cobalt); }
