@@ -63,3 +63,4 @@ p { margin: 0; }
 .site-footer nav a { color: var(--ink); text-decoration: none; }
 .site-footer nav a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

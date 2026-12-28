@@ -7,6 +7,7 @@ page. CONTACT_EMAIL is the one place the public contact address is set. Vercel s
 as static files; /audit redirects to the home page (vercel.json).
 """
 import argparse
+import urllib.parse
 import hashlib
 import html
 import json
@@ -25,8 +26,11 @@ SHARED = ROOT / 'scripts/templates/shared'
 SITE = ROOT / 'site'
 SITE_URL = 'https://www.steppe.works'
 ABOUT = ROOT / 'scripts/templates/about.html'
-# Placeholder until the owner picks the public contact address. example.com is reserved and never delivers mail.
-CONTACT_EMAIL = 'contact@example.com'
+# The owner's public contact address, chosen by the owner for the website.
+CONTACT_EMAIL = 'noah.lkhagvajav@gmail.com'
+# A GPU test request starts with an email that already asks for what the pilot needs.
+TEST_SUBJECT = 'GPU test with Steppe'
+TEST_BODY = 'Provider:\nGPU type:\nModel you plan to run:\nWhen you would like to test:\n'
 NV = ROOT / 'evidence/milestone3/nvidia-reference'
 
 
@@ -228,8 +232,9 @@ def code(digest):
     return '<span title="%s">%s</span>' % (digest, short(digest))
 
 
-def contact(subject=None):
-    mailto = 'mailto:' + CONTACT_EMAIL + ('?subject=' + subject.replace(' ', '%20') if subject else '')
+def contact(subject=None, body=None):
+    query = [k + '=' + urllib.parse.quote(v) for k, v in (('subject', subject), ('body', body)) if v]
+    mailto = 'mailto:' + CONTACT_EMAIL + ('?' + '&amp;'.join(query) if query else '')
     return {'{{CONTACT_EMAIL}}': CONTACT_EMAIL, '{{CONTACT_MAILTO}}': mailto}
 
 
@@ -251,7 +256,7 @@ def render_landing(data, site_url=SITE_URL):
         '{{HASH_CONTRACT}}': code(data['hashes']['contract']),
         '{{SCALE_ROWS}}': scale_rows(data['scale']),
         '/*__STEPPE_DATA__*/null': blob(hero),
-        '{{CONTACT_MAILTO}}': contact('Test my GPUs')['{{CONTACT_MAILTO}}'],
+        **contact(TEST_SUBJECT, TEST_BODY),
         '{{COPY_FAIL}}': html.escape(COPY_COMMANDS['fail'], quote=True).replace('\n', '&#10;'),
         '{{COPY_FIXED}}': html.escape(COPY_COMMANDS['fixed'], quote=True).replace('\n', '&#10;'),
         **calc_values(calc),

@@ -85,6 +85,7 @@ p { margin: 0; }
 .site-footer nav a { color: var(--ink); text-decoration: none; }
 .site-footer nav a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem 4rem; padding: 2.4rem 0 1rem; border-top: 1px solid var(--hair); margin-top: 1.6rem; }
 h1 { font-stretch: var(--wide); font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; }
 .about p + p { margin-top: 1rem; }
@@ -120,7 +121,7 @@ dl.contact dd { margin: 0; }
       <p>Steppe is built by Noah, from Mongolia.</p>
       <div class="contact-block">
         <dl class="contact">
-          <div><dt>Email</dt><dd><a href="mailto:contact@example.com">contact@example.com</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:noah.lkhagvajav@gmail.com">noah.lkhagvajav@gmail.com</a></dd></div>
           <div><dt>Code</dt><dd><a href="https://github.com/Nomoo0603/steppe">github.com/Nomoo0603/steppe</a></dd></div>
           <div><dt>Issues</dt><dd><a href="https://github.com/Nomoo0603/steppe/issues">Open an issue on GitHub</a></dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>

@@ -155,9 +155,23 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn('band ref', self.grid)
 
     def test_home_page_leads_with_the_buyer_and_two_actions(self):
-        # One main action and one second action, wherever buttons appear.
-        buttons = {re.sub(r'<[^>]+>', '', b).strip() for b in re.findall(r'<a class="button[^"]*"[^>]*>(.*?)</a>', self.landing)}
-        self.assertEqual(buttons, {'Run it yourself', 'Test your GPUs'})
+        # Two actions in the hero, both on the page: the replay commands and the GPU test section.
+        hero = self.landing[self.landing.index('<div class="top">'):self.landing.index('<figure')]
+        self.assertIn('<a class="button solid" href="#run">Run it yourself</a>', hero)
+        self.assertIn('<a class="button line" href="#test">Test your GPUs</a>', hero)
+        # No button opens an email unless it says so: every mailto button reads "Write an email",
+        # next to the address it writes to.
+        links = re.findall(r'<a class="button[^"]*" href="mailto:[^"]*">(.*?)</a>', self.landing)
+        self.assertEqual([re.sub(r'<[^>]+>', '', b) for b in links], ['Write an email'])
+        test = self.landing[self.landing.index('<section id="test"'):]
+        self.assertIn('<p class="contact-addr">%s</p>' % page.CONTACT_EMAIL, test)
+        self.assertIn('data-copy="%s"' % page.CONTACT_EMAIL, test)
+        self.assertIn('subject=GPU%20test%20with%20Steppe', test)
+        # Every contact link uses the one address set in the build script.
+        for html, _ in self.pages:
+            for address in re.findall(r'href="mailto:([^"?]+)', html):
+                self.assertEqual(address, page.CONTACT_EMAIL)
+        self.assertIn('href="mailto:%s' % page.CONTACT_EMAIL, self.about)
         self.assertIn("Test the GPUs you're about to pay for.", self.landing)
         # Every contact link uses the one address set in the build script.
         for html, _ in self.pages:

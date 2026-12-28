@@ -86,6 +86,7 @@ p { margin: 0; }
 .site-footer nav a { color: var(--ink); text-decoration: none; }
 .site-footer nav a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem 3.5rem; align-items: end; padding: 1.6rem 0 3.25rem; }
 h1 { font-stretch: var(--wide); font-size: clamp(2.3rem, 4.5vw, 4.25rem); line-height: 0.98; letter-spacing: -0.035em; }
 .sub { font-size: var(--t-md); line-height: 1.5; color: var(--graphite); max-width: 40ch; }
@@ -310,6 +311,18 @@ dl.means dt { font-weight: 700; font-size: 1.0625rem; }
 dl.means dd { margin: 0.4rem 0 0; color: var(--graphite); }
 
 #test .split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.contact { margin-top: 1.6rem; padding: 1.25rem 1.5rem 1.4rem; max-width: 30rem; }
+.contact-addr { font-size: var(--t-md); font-weight: 600; overflow-wrap: anywhere; }
+.contact-note { margin-top: 0.35rem; font-size: var(--t-sm); color: var(--graphite); }
+.contact .actions { margin-top: 1.1rem; }
+.i-mail { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; flex: none; }
+.copy-addr { width: 9.25rem; }
+html:not(.js) .copy-addr { display: none; }
+@media (max-width: 560px) {
+  .contact { padding: 1.1rem 1rem 1.2rem; }
+  .contact .actions { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+  .contact .actions .button { width: 100%; justify-content: center; }
+}
 dl.offer { margin: 0; border-top: 1px solid var(--line); }
 dl.offer div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--hair); }
 dl.offer dt { font-weight: 700; }
@@ -390,7 +403,7 @@ dl.offer dd { margin: 0; color: var(--graphite); }
     <h1>Test the GPUs you're about to pay for.</h1>
     <div>
       <p class="sub">Steppe runs a frozen workload on a provider's GPUs and compares every answer with a reference you trust. If they differ, it rejects the batch before you commit. Below, a rented GPU returned 100 invalid answers and no error.</p>
-      <div class="actions"><a class="button solid" href="#run">Run it yourself</a><a class="button line" href="mailto:contact@example.com?subject=Test%20my%20GPUs">Test your GPUs</a></div>
+      <div class="actions"><a class="button solid" href="#run">Run it yourself</a><a class="button line" href="#test">Test your GPUs</a></div>
     </div>
   </div>
 
@@ -555,7 +568,12 @@ dl.offer dd { margin: 0; color: var(--graphite); }
     <div>
       <h2>Test your GPUs</h2>
       <p class="lede-sm">Before you sign for capacity, have the GPUs you'd rent run the same frozen workload. You get a report: valid answers, agreement with the reference, accuracy and every disagreement.</p>
-      <div class="actions"><a class="button solid" href="mailto:contact@example.com?subject=Test%20my%20GPUs">Test your GPUs</a></div>
+      <div class="contact panel">
+        <p class="contact-addr">noah.lkhagvajav@gmail.com</p>
+        <p class="contact-note">Say which provider, GPU type and model you plan to rent, and when you'd like to test.</p>
+        <div class="actions"><a class="button solid" href="mailto:noah.lkhagvajav@gmail.com?subject=GPU%20test%20with%20Steppe&amp;body=Provider%3A%0AGPU%20type%3A%0AModel%20you%20plan%20to%20run%3A%0AWhen%20you%20would%20like%20to%20test%3A%0A"><svg class="i-mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.5 4.5L8 8.75l5.5-4.25"/></svg>Write an email</a><button type="button" class="button line copy-addr" id="copy-email" data-copy="noah.lkhagvajav@gmail.com">Copy address</button></div>
+        <p class="vh" id="copy-email-status" aria-live="polite"></p>
+      </div>
       <p class="more"><a href="https://github.com/Nomoo0603/steppe/tree/main/docs/pilot">Pilot guide</a></p>
     </div>
     <dl class="offer">
@@ -847,14 +865,24 @@ tabs.forEach((t, i) => {
     e.preventDefault(); selectTab(tabs[(to + tabs.length) % tabs.length], true);
   });
 });
-let copied;
-$('copy').addEventListener('click', async () => {
-  const text = document.querySelector('.term-panel.active').dataset.copy, btn = $('copy');
+async function copyText(text) {
   try { await navigator.clipboard.writeText(text); }
   catch (err) {
     const area = document.createElement('textarea'); area.value = text; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.opacity = '0';
     document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove();
   }
+}
+let copied, copiedAddr;
+$('copy-email').addEventListener('click', async () => {
+  const btn = $('copy-email');
+  await copyText(btn.dataset.copy);
+  btn.textContent = 'Copied'; $('copy-email-status').textContent = 'Email address copied to the clipboard.';
+  clearTimeout(copiedAddr);
+  copiedAddr = setTimeout(() => { btn.textContent = 'Copy address'; $('copy-email-status').textContent = ''; }, 1600);
+});
+$('copy').addEventListener('click', async () => {
+  const text = document.querySelector('.term-panel.active').dataset.copy, btn = $('copy');
+  await copyText(text);
   btn.querySelector('.copy-label').textContent = 'Copied'; btn.classList.add('done'); $('copy-status').textContent = 'Commands copied to the clipboard.';
   clearTimeout(copied);
   copied = setTimeout(() => { btn.querySelector('.copy-label').textContent = 'Copy commands'; btn.classList.remove('done'); $('copy-status').textContent = ''; }, 1600);
