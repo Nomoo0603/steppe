@@ -4,8 +4,7 @@
 
 **Steppe tests whether AI inference on someone else's GPUs reproduces a trusted reference.** A GPU site or inference provider runs a frozen public workload. Steppe compares every answer with a reference run and writes a report anyone can re-check.
 
-- **Website:** [steppe.works](https://www.steppe.works)
-- **Audit replay in your browser:** [steppe.works/audit](https://www.steppe.works/audit)
+- **Website, with the audit replay in your browser:** [steppe.works](https://www.steppe.works)
 - **What happened:** [incident report](docs/fp16-attention-incident.md)
 - **What every number rests on:** [claims and evidence](docs/claims-and-evidence.md)
 

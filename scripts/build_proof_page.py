@@ -1,7 +1,9 @@
-"""Build the public website (site/index.html and site/audit.html) from templates and saved evidence.
+"""Build the public website (site/index.html and site/grid.html) from templates and saved evidence.
 
-Every number on the audit page is read from repository evidence or computed by the same
-functions the tests cover; nothing is typed in by hand. Vercel serves site/ as static files.
+The home page's audit figure, hashes and sampling table are read from repository evidence or
+computed by the same functions the tests cover; nothing in them is typed in by hand. The grid
+page is a labelled simulation built from evidence/milestone5/grid-flex.json. Vercel serves site/
+as static files; /audit redirects to the home page (vercel.json).
 """
 import argparse
 import hashlib
@@ -14,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from steppe import audit  # noqa: E402
 
-TEMPLATE = ROOT / 'scripts/templates/proof_of_delivery.html'
 LANDING = ROOT / 'scripts/templates/landing.html'
+GRID = ROOT / 'scripts/templates/grid.html'
 SHARED = ROOT / 'scripts/templates/shared'
 SITE = ROOT / 'site'
 SITE_URL = 'https://www.steppe.works'
@@ -23,22 +25,19 @@ NV = ROOT / 'evidence/milestone3/nvidia-reference'
 
 
 def shared(page, current=None):
-    """Insert the pieces both pages share: fonts, brand styles, nav and footer."""
-    nav = (SHARED / 'nav.html').read_text()
+    """Insert the pieces both pages share: fonts, brand styles, nav and footer, marking the current page's links."""
+    nav, footer = (SHARED / 'nav.html').read_text(), (SHARED / 'footer.html').read_text()
     if current:
-        nav = nav.replace('href="%s">' % current, 'href="%s" aria-current="page">' % current, 1)
+        mark = lambda html: html.replace('href="%s">' % current, 'href="%s" aria-current="page">' % current)
+        nav, footer = mark(nav), mark(footer)
     for marker, value in (('<!--SHARED_HEAD-->', (SHARED / 'head.html').read_text().rstrip('\n')),
                           ('/*BRAND_CSS*/', (SHARED / 'brand.css').read_text().rstrip('\n')),
                           ('<!--NAV-->', nav.rstrip('\n')),
-                          ('<!--FOOTER-->', (SHARED / 'footer.html').read_text().rstrip('\n'))):
+                          ('<!--FOOTER-->', footer.rstrip('\n'))):
         if page.count(marker) != 1:
             raise ValueError('template needs exactly one %s' % marker)
         page = page.replace(marker, value)
     return page
-
-
-def render_landing():
-    return shared(LANDING.read_text()).replace('{{SITE}}', SITE_URL)
 
 
 def payload(path):
@@ -93,11 +92,12 @@ def build_data():
     }
 
 
-DESCRIPTION = ("The saved answers from a rented NVIDIA GPU, including a run that silently failed, re-checked in your browser "
-               "against a trusted reference. Part of Steppe, an open-source reproducibility test for AI inference.")
+GRID_TITLE = 'Steppe: scheduling batch AI work around grid peaks (simulation)'
+GRID_DESCRIPTION = ("A simulation of batch AI work pausing at a checkpoint during winter evening grid peaks and still finishing "
+                    "on time. Synthetic workload and rule-based peak windows, not real dispatch data.")
 
 
-def social(site_url=SITE_URL, path='/audit', title='Steppe: replay the audit on real GPU outputs', description=DESCRIPTION):
+def social(site_url, path, title, description):
     url = site_url.rstrip('/')
     return '\n'.join([
         '<meta name="description" content="%s">' % description,
@@ -109,15 +109,82 @@ def social(site_url=SITE_URL, path='/audit', title='Steppe: replay the audit on 
         '<meta name="twitter:card" content="summary_large_image">', '<meta name="twitter:image" content="%s/og.png">' % url])
 
 
-def render(data, site_url=SITE_URL):
-    page = shared(TEMPLATE.read_text(), current='/audit')
-    blob = json.dumps(data, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
-    page = page.replace('/*__STEPPE_DATA__*/null', blob)
-    page = page.replace('<!--SOCIAL-->', social(site_url))
-    head, body = page.split('<!--__BODY__-->', 1)
-    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-            + head + '</head>\n<body>\n' + body + '</body>\n</html>\n')
+def blob(obj):
+    """Inline JSON that cannot close the surrounding script element."""
+    return json.dumps(obj, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
+
+
+def short(digest):
+    return digest[:16] + '\u2026'
+
+
+def intent_order(items):
+    """Intents in the order the dataset groups its requests, so the reference reads as a staircase."""
+    return list(dict.fromkeys(it['truth'] for it in items))
+
+
+def bars(outputs, order, reference=None):
+    """One <i> per answer. Height class l1-l4 is the chosen intent; x is no valid answer; d differs from the reference."""
+    out = []
+    for i, value in enumerate(outputs):
+        if value is None:
+            out.append('<i class="x"></i>')
+            continue
+        cls = 'l%d' % (order.index(value) + 1)
+        if reference is not None and value != reference[i]:
+            cls += ' d'
+        out.append('<i class="%s"></i>' % cls)
+    return ''.join(out)
+
+
+def scale_rows(scale):
+    """Figure 3: sample sizes for a 99% chance of catching the fault, from evidence/milestone5/audit-demo.json."""
+    rows = []
+    for rate in (0.01, 0.005, 0.001):
+        size = {r['items']: r['sample_size'] for r in scale if r['fault_rate'] == rate and r['target_detection'] == 0.99}
+        rows.append('<tr%s><td>%s%%</td><td class="num">%s</td><td class="num">%s</td></tr>' % (
+            ' class="hl"' if rate == 0.005 else '', '%g' % (rate * 100), format(size[10_000], ','), format(size[1_000_000], ',')))
+    return ''.join(rows)
+
+
+def fill(page, values):
+    for key, value in values.items():
+        if key not in page:
+            raise ValueError('template is missing %s' % key)
+        page = page.replace(key, value)
+    return page
+
+
+def code(digest):
+    return '<span title="%s">%s</span>' % (digest, short(digest))
+
+
+def render_landing(data, site_url=SITE_URL):
+    items, order = data['items'], intent_order(data['items'])
+    reference = [it['mac'] for it in items]
+    hero = {'order': order, 'labels': data['labels'], 'roots': data['roots'], 'vector': data['vector'],
+            'hashes': {'artifact': data['hashes']['artifact']},
+            'items': [{k: it[k] for k in ('id', 'text', 'mac', 'nvidia', 'fp16', 'fp16_raw')} for it in items]}
+    page = fill(shared(LANDING.read_text()), {
+        '{{SITE}}': site_url.rstrip('/'),
+        '{{REF_BARS}}': bars(reference, order),
+        '{{PROV_BARS}}': bars([it['fp16'] for it in items], order, reference),
+        '{{ROOT_FP16}}': short(data['roots']['fp16']),
+        '{{ROOT_NVIDIA}}': code(data['roots']['nvidia']),
+        '{{HASH_DATASET}}': code(data['hashes']['dataset']),
+        '{{HASH_ARTIFACT}}': code(data['hashes']['artifact']),
+        '{{HASH_CONTRACT}}': code(data['hashes']['contract']),
+        '{{SCALE_ROWS}}': scale_rows(data['scale']),
+        '/*__STEPPE_DATA__*/null': blob(hero),
+    })
+    return page
+
+
+def render_grid(data, site_url=SITE_URL):
+    return fill(shared(GRID.read_text(), current='/grid'), {
+        '<!--SOCIAL-->': social(site_url, '/grid', GRID_TITLE, GRID_DESCRIPTION),
+        '/*__STEPPE_DATA__*/null': blob({'grid': data['grid']}),
+    })
 
 
 def main():
@@ -126,9 +193,12 @@ def main():
     args = parser.parse_args()
     data = build_data()
     SITE.mkdir(exist_ok=True)
-    (SITE / 'audit.html').write_text(render(data, args.site_url))
-    (SITE / 'index.html').write_text(render_landing())
-    print('wrote site/index.html and site/audit.html (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
+    (SITE / 'index.html').write_text(render_landing(data, args.site_url))
+    (SITE / 'grid.html').write_text(render_grid(data, args.site_url))
+    stale = SITE / 'audit.html'
+    if stale.exists():
+        stale.unlink()
+    print('wrote site/index.html and site/grid.html (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
 
 
 if __name__ == '__main__':

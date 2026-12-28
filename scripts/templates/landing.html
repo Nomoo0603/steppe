@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Steppe: reproducibility tests for AI inference on other people's GPUs</title>
-<meta name="description" content="A rented NVIDIA GPU returned 100 invalid answers and raised no error. Steppe is an open-source check that compares AI inference on third-party hardware with a trusted reference and keeps the evidence.">
+<title>Steppe: check what rented GPUs actually return</title>
+<meta name="description" content="Steppe compares a GPU provider's AI inference answers with a trusted reference and rejects batches that differ. Replay a real rejected batch in your browser.">
 <link rel="canonical" href="{{SITE}}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Steppe">
-<meta property="og:title" content="A rented GPU returned 100 wrong answers. Nothing crashed.">
-<meta property="og:description" content="Steppe checks whether AI inference on someone else's hardware reproduces a trusted reference, and keeps the evidence so anyone can re-check it.">
+<meta property="og:title" content="Check what rented GPUs actually return">
+<meta property="og:description" content="A rented NVIDIA GPU returned 100 invalid answers and raised no error. Steppe compares inference outputs with a trusted reference and rejects batches that differ.">
 <meta property="og:url" content="{{SITE}}/">
 <meta property="og:image" content="{{SITE}}/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,190 +19,517 @@
 <!--SHARED_HEAD-->
 <style>
 /*BRAND_CSS*/
-.eyebrow { font: 500 0.8rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
-.hero { padding: 2.5rem 0 4rem; display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; }
-.hero h1 { max-width: 15ch; }
-.hero .lede { max-width: 44ch; }
-.links { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
-.links .text { color: var(--muted); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; padding: 0.8rem 0.4rem; }
-.runs { background: var(--paper); border-radius: 14px; padding: 1.6rem 1.6rem 1.2rem; margin: 0; box-shadow: 0 1px 0 var(--line); }
-.run + .run { margin-top: 1.5rem; }
-.run h3 { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
-.run h3 code { font: 500 0.85rem var(--mono); color: var(--muted); }
-.run p { margin: 0.15rem 0 0.7rem; color: var(--muted); font-size: 0.93rem; }
-.cells { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
-.cells i { aspect-ratio: 1; border-radius: 2px; background: var(--line); }
-.ok i.on { background: var(--blue); }
-.bad i.on { background: var(--red); }
-.runs figcaption { margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
-@media (prefers-reduced-motion: no-preference) { .cells i { transition: background-color 0.25s ease; } }
-ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-ol.steps li { counter-increment: step; border-top: 3px solid var(--ink); padding-top: 1rem; }
-ol.steps li.bad { border-top-color: var(--red); }
-ol.steps li.good { border-top-color: var(--blue); }
-ol.steps li::before { content: counter(step); font: 500 0.8rem var(--mono); color: var(--muted); }
-ol.steps b { display: block; font-size: 1.15rem; margin: 0.2rem 0 0.4rem; }
-ol.steps span { color: var(--muted); font-size: 0.97rem; }
-.note { color: var(--muted); margin: 2rem 0 0; max-width: 70ch; }
-.table-wrap { overflow-x: auto; margin-top: 1.5rem; }
-table.results { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--paper); border-radius: 12px; overflow: hidden; font-variant-numeric: tabular-nums; }
-table.results th, table.results td { text-align: left; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--line); }
-table.results th { font: 500 0.78rem/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-table.results td.num { text-align: right; font-family: var(--mono); font-size: 0.95rem; }
-table.results th.num { text-align: right; }
-table.results tr.bad td:first-child { box-shadow: inset 3px 0 0 var(--red); }
-table.results tr.good td:first-child { box-shadow: inset 3px 0 0 var(--blue); }
-table.results tr:last-child td { border-bottom: 0; }
-ol.how { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-ol.how b { display: block; font-size: 1.15rem; margin-bottom: 0.35rem; }
-ol.how span { color: var(--muted); }
-ol.how code, .note code { font: 0.9em var(--mono); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
-.two ul, .offer { padding-left: 1.1rem; margin: 0; color: var(--muted); }
-.two li, .offer li { margin-bottom: 0.55rem; }
-.two li b, .offer li b { color: var(--ink); font-weight: 600; }
-.offer { margin: 1.2rem 0 1.8rem; columns: 2; column-gap: 2.5rem; }
-.offer li { break-inside: avoid; }
-.small { font-size: 0.93rem; color: var(--muted); max-width: 66ch; margin: 0 0 1.8rem; }
-@media (max-width: 900px) { ol.steps { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 820px) {
-  .hero, .two { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero { padding-top: 0.5rem; }
-  ol.how { grid-template-columns: 1fr; gap: 1.6rem; }
-  .offer { columns: 1; }
+.top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem 3.5rem; align-items: end; padding: 1.6rem 0 2.2rem; }
+h1 { font-stretch: var(--wide); font-size: clamp(2.3rem, 4.5vw, 4.25rem); line-height: 0.98; letter-spacing: -0.035em; }
+.sub { font-size: 1.125rem; color: var(--graphite); max-width: 40ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+/* Figure 1: reference answers point up, the provider's point down. Bar height is the intent chosen. */
+.fig { margin: 0; border-top: 2px solid var(--ink); }
+.fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.3rem 2rem; flex-wrap: wrap; padding: 0.7rem 0 1.1rem; }
+.fig-head .figcap { max-width: 78ch; }
+.source { font-size: 0.9rem; font-weight: 600; }
+.source.sim { color: var(--signal); }
+.plot { position: relative; }
+.band, .probes { display: grid; grid-template-columns: repeat(100, minmax(0, 1fr)); column-gap: 2px; }
+.band { height: 118px; position: relative; z-index: 1; }
+.band.ref { align-items: end; }
+.band.prov { align-items: start; }
+.band i { display: block; background: var(--ink); }
+.band.prov i { background: var(--cobalt); }
+.band i.l1 { height: 25%; } .band i.l2 { height: 50%; } .band i.l3 { height: 75%; } .band i.l4 { height: 100%; }
+.band.prov i.d { background: var(--signal); }
+.band.prov i.x { background: var(--signal); height: 5px; }
+.axis { height: 2px; background: var(--ink); margin: 2px 0; position: relative; z-index: 1; }
+.lane { position: absolute; left: 0; z-index: 2; font-size: 0.85rem; line-height: 1.25; color: var(--graphite); pointer-events: none; background: var(--paper); padding: 0 0.5rem 0.15rem 0; }
+.lane b { display: block; color: var(--ink); font-weight: 600; font-size: 0.95rem; }
+.lane.ref { top: 0; }
+.lane.prov { bottom: 0; padding: 0.15rem 0.5rem 0 0; }
+.empty { position: absolute; z-index: 2; left: 50%; top: calc(50% + 1.9rem); transform: translateX(-50%); margin: 0; padding: 0.1rem 0.5rem; background: var(--paper); color: var(--signal); font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+.probes { position: absolute; inset: 0; pointer-events: none; }
+.probes span { position: relative; }
+.probes span.on::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1.5px dashed var(--graphite); }
+.probes span.on::after { content: ""; position: absolute; z-index: 3; top: 50%; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -5.5px; box-sizing: border-box; background: var(--paper); border: 3px solid var(--cobalt); }
+.probes span.miss::after { border-color: var(--signal); }
+.key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.3rem; margin-top: 0.8rem; font-size: 0.84rem; color: var(--graphite); }
+.key span { display: inline-flex; align-items: flex-end; gap: 0.4rem; }
+.key i { display: inline-block; width: 6px; background: var(--ink); }
+.key .k1 { height: 4px; } .key .k2 { height: 8px; } .key .k3 { height: 12px; } .key .k4 { height: 16px; }
+.key .kd { height: 12px; background: var(--signal); }
+.key .kp { height: 10px; width: 10px; background: var(--paper); border: 2.5px solid var(--graphite); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.25rem; }
+.seg { display: inline-flex; flex-wrap: wrap; }
+.seg button { font: 500 0.95rem/1.2 var(--sans); background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 0.6rem 0.85rem; cursor: pointer; margin-left: -1.5px; }
+.seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible { position: relative; z-index: 1; }
+button:disabled { opacity: 0.55; cursor: progress; }
+.verdict { margin-left: auto; text-align: right; min-height: 3.6rem; }
+.verdict strong { display: block; font-stretch: var(--wide); font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; letter-spacing: -0.03em; }
+.verdict.reject strong { color: var(--signal); }
+.verdict.accept strong { color: var(--cobalt); }
+.verdict span { font-size: 0.92rem; color: var(--graphite); }
+
+ol.proto { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem 1.5rem; margin: 1.3rem 0 0; padding: 0; }
+ol.proto li { counter-increment: step; font-size: 0.88rem; color: var(--graphite); border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+ol.proto li b { color: var(--ink); font-weight: 600; }
+ol.proto li b::before { content: counter(step) "  "; font-family: var(--mono); font-weight: 400; color: var(--graphite); white-space: pre; }
+ol.proto code { display: block; color: var(--ink); margin-top: 0.25rem; font-size: 0.82rem; overflow-wrap: anywhere; min-height: 1.3em; }
+.fig-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem 2rem; margin-top: 1.1rem; font-size: 0.88rem; color: var(--graphite); }
+.selfcheck::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 0.5rem; background: var(--rule); }
+.selfcheck.ok::before { background: var(--cobalt); }
+.selfcheck.bad { color: var(--signal); font-weight: 600; }
+.selfcheck.bad::before { background: var(--signal); }
+.many { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+.many button { font-size: 0.88rem; padding: 0.45rem 0.7rem; }
+.many output b { color: var(--ink); font-variant-numeric: tabular-nums; }
+details.opened { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 0.8rem; }
+details.opened summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; width: fit-content; }
+.table-scroll { overflow-x: auto; margin-top: 0.8rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; font-size: 0.88rem; }
+.opened table { font-size: 0.9rem; min-width: 640px; }
+.opened td.no { color: var(--signal); font-weight: 600; }
+.opened td.n { font-family: var(--mono); font-size: 0.82rem; color: var(--graphite); }
+.limit { margin-top: 1.3rem; font-size: 0.95rem; max-width: 72ch; }
+
+section { padding-top: 6rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.5rem 4rem; align-items: start; }
+.lede-sm { margin-top: 0.9rem; color: var(--graphite); max-width: 38ch; }
+
+ol.timeline { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+ol.timeline li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.3rem 2rem; padding: 1.05rem 0; border-top: 1px solid var(--rule); }
+ol.timeline b { font-stretch: var(--wide); font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.01em; }
+ol.timeline .bad b { color: var(--signal); }
+ol.timeline .good b { color: var(--cobalt); }
+.after { margin-top: 1.2rem; font-size: 0.95rem; color: var(--graphite); max-width: 70ch; }
+
+.chain { margin: 2.2rem 0 0; }
+.chain ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1.5px solid var(--ink); border-radius: 6px; }
+.chain li { padding: 0.9rem 1rem 1rem; display: grid; gap: 0.2rem; align-content: start; }
+.chain li + li { border-left: 1.5px solid var(--ink); }
+.chain li b { font-size: 1.02rem; }
+.chain li span { font-size: 0.88rem; color: var(--graphite); }
+.chain li code { font-size: 0.82rem; margin-top: 0.35rem; }
+.chain li.last code { color: var(--cobalt); font-weight: 500; }
+.chain .figcap { margin-top: 0.7rem; }
+.how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; margin-top: 2.6rem; align-items: start; }
+.how-grid p + p { margin-top: 1rem; }
+.scale table { font-size: 0.98rem; }
+.scale th, .scale td { padding-right: 1.2rem; }
+.scale td.num, .scale th.num { text-align: right; }
+.scale td.num { font-family: var(--mono); font-size: 0.92rem; }
+.scale tr.hl td { font-weight: 700; }
+.scale tr.hl td.num:last-child { color: var(--cobalt); }
+.scale .figcap { margin-top: 0.7rem; }
+
+#run { margin-top: 6rem; padding: 4.5rem 0 4.8rem; background: var(--ink); color: var(--paper); }
+#run .split { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.5rem 3rem; }
+#run p { color: var(--band-muted); }
+#run a:not(.button) { color: var(--paper); }
+.button.light { border-color: var(--paper); color: var(--paper); margin-top: 1.4rem; }
+.button.light:hover { background: var(--paper); color: var(--ink); }
+.term { margin: 0; font: 400 0.8rem/1.7 var(--mono); color: var(--paper); overflow-x: auto; padding: 1.2rem 0 1.2rem 1.2rem; border-left: 2px solid var(--band-muted); }
+.term .dim { color: var(--band-muted); }
+.term .yes { color: var(--band-accept); font-weight: 700; }
+.term .no { color: var(--band-reject); font-weight: 700; }
+.term:focus-visible { outline-color: var(--band-accept); }
+.term-note { margin-top: 1rem; font-size: 0.95rem; }
+
+dl.means { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 2rem 0 0; }
+dl.means div { border-top: 2px solid var(--ink); padding-top: 0.8rem; }
+dl.means dt { font-weight: 700; font-size: 1.05rem; }
+dl.means dd { margin: 0.35rem 0 0; color: var(--graphite); }
+
+#pilot .split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+dl.offer { margin: 0; border-top: 2px solid var(--ink); }
+dl.offer div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+dl.offer dt { font-weight: 700; }
+dl.offer dd { margin: 0; color: var(--graphite); }
+.mongolia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 4rem; margin-top: 3.2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+
+@media (max-width: 1000px) {
+  dl.means { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chain ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chain li + li { border-left: 0; }
+  .chain li:nth-child(even) { border-left: 1.5px solid var(--ink); }
+  .chain li:nth-child(n+3) { border-top: 1.5px solid var(--ink); }
+  .chain li.last { grid-column: 1 / -1; }
 }
-@media (max-width: 520px) { ol.steps { grid-template-columns: 1fr; } section { padding: 3rem 0; } }
+@media (max-width: 820px) {
+  .top, .split, #run .split, #pilot .split, .how-grid { grid-template-columns: minmax(0, 1fr); }
+  .top { padding-top: 0.6rem; gap: 1rem; }
+  ol.proto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  ol.timeline li { grid-template-columns: minmax(0, 1fr); }
+  section { padding-top: 4.5rem; }
+  #run { margin-top: 4.5rem; padding: 3.5rem 0; }
+  .fig { display: flex; flex-direction: column; }
+  .controls { display: contents; }
+  .verdict { order: 1; margin: 0.9rem 0 0; text-align: left; min-height: 0; }
+  .key { order: 2; }
+  .ctl { order: 3; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  ol.proto { order: 4; }
+  .fig-foot { order: 5; }
+  details.opened { order: 6; }
+}
+@media (max-width: 560px) {
+  .top .actions { display: none; }
+  .sub { font-size: 1rem; }
+  .fig-head .figcap { font-size: 0.84rem; }
+  .fig-head { padding-bottom: 0.8rem; }
+  .empty { font-size: 0.82rem; top: calc(50% + 1.1rem); }
+  .mongolia { grid-template-columns: minmax(0, 1fr); }
+  .band, .probes { column-gap: 1px; }
+  .band { height: 86px; }
+  .lane { font-size: 0.78rem; }
+  .lane b { font-size: 0.86rem; }
+  .seg button { padding: 0.55rem 0.7rem; font-size: 0.9rem; }
+  dl.means { grid-template-columns: minmax(0, 1fr); }
+  .chain li { padding: 0.75rem 0.8rem 0.85rem; }
+  dl.offer div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+}
 </style>
 </head>
 <body>
 <!--NAV-->
-<main class="wrap">
-  <div class="hero">
+<main id="main" class="wrap">
+  <div class="top">
+    <h1>Check what rented GPUs actually return.</h1>
     <div>
-      <p class="eyebrow">Open-source reproducibility test for AI inference</p>
-      <h1>A rented GPU returned 100 wrong answers. Nothing crashed.</h1>
-      <p class="lede">Steppe checks whether AI inference on someone else's hardware reproduces a trusted reference, and keeps the evidence so anyone can re-check it. Its acceptance check rejected that run. After a precision fix, eight runs matched the reference on all 100 requests.</p>
-      <div class="links">
-        <a class="button primary" href="#what-happened">What happened</a>
-        <a class="button ghost" href="/audit">Replay the audit</a>
-        <a class="text" href="https://github.com/Nomoo0603/steppe">Code and evidence</a>
-      </div>
+      <p class="sub">Steppe compares a provider's answers with a trusted reference and rejects batches that differ. Below is a real batch that failed without an error.</p>
+      <div class="actions"><a class="button solid" href="#run">Run it yourself</a><a class="button line" href="https://github.com/Nomoo0603/steppe/tree/main/docs/pilot">Pilot guide</a></div>
     </div>
-    <figure class="runs" aria-label="Two runs of the same model and files on the same rented NVIDIA GPU">
-      <div class="run bad">
-        <h3>First run, FP16 attention <code>!!!!</code></h3>
-        <p>0 of 100 answers valid. No error was raised.</p>
-        <div class="cells" data-on="100" aria-hidden="true"></div>
-      </div>
-      <div class="run ok">
-        <h3>After the fix, FP32 scores <code>1–4</code></h3>
-        <p>100 of 100 matched the reference, in each of 8 runs.</p>
-        <div class="cells" data-on="100" aria-hidden="true"></div>
-      </div>
-      <figcaption>Recorded outputs, not a simulation: Qwen2.5-1.5B-Instruct, 100 public Banking77 requests, one NVIDIA RTX 2000 Ada, 30 November 2026.</figcaption>
-    </figure>
   </div>
 
-  <section id="what-happened">
-    <h2>What happened</h2>
-    <ol class="steps">
-      <li><b>Pinned</b><span>I recreated the model files byte for byte on the rented GPU. All five SHA-256 hashes matched. The prompt, data and greedy decoding were the same as the reference run on an Apple M2.</span></li>
-      <li class="bad"><b>Failed silently</b><span>Attention scores were computed in FP16 before scaling. A diagnostic on the same GPU found them reaching 262,995, with synthetic input. FP16 stops at 65,504. The overflow became NaN, so greedy decoding picked token 0, which is “!”. The process exited normally.</span></li>
-      <li class="bad"><b>Caught</b><span>The run's acceptance check, fixed in advance, requires 95% valid answers and at most 5% disagreement with the reference. It rejected the run, kept the outputs and stopped further repetitions.</span></li>
-      <li class="good"><b>Fixed</b><span>Attention scores now run in FP32; the weights stay FP16 and unchanged. Eight runs then matched the reference on all 100 requests. The whole session cost $0.15.</span></li>
-    </ol>
-    <p class="note">This failure class has been reported before for Qwen2-family models (<a href="https://github.com/huggingface/transformers/pull/33317">transformers #33317</a>). What this adds is an independent reproduction, caught by comparing outputs, with every step kept as evidence: the <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/fp16-attention-incident.md">incident report</a> and the <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/claims-and-evidence.md">claims and evidence</a> behind each number.</p>
-  </section>
-
-  <section id="results">
-    <h2>Measured results</h2>
-    <div class="table-wrap">
-      <table class="results">
-        <thead><tr><th>Run</th><th class="num">Valid answers</th><th class="num">Agreement with reference</th><th class="num">Accuracy</th></tr></thead>
-        <tbody>
-          <tr class="bad"><td>First GPU run, FP16 eager attention</td><td class="num">0 / 100</td><td class="num">0 / 100</td><td class="num">0%</td></tr>
-          <tr class="good"><td>8 runs after the fix, same GPU</td><td class="num">100 / 100</td><td class="num">100 / 100</td><td class="num">91%</td></tr>
-          <tr><td>Reference: Apple M2, MLX, same files</td><td class="num">100 / 100</td><td class="num">n/a</td><td class="num">91%</td></tr>
-        </tbody>
-      </table>
+  <figure class="fig" id="audit" aria-labelledby="fig1">
+    <div class="fig-head">
+      <p class="figcap" id="fig1"><b>Figure 1.</b> 100 Banking77 answers from Qwen2.5-1.5B on a rented NVIDIA RTX 2000 Ada, 30 November 2026. Each column is one request; bar height is the intent the model chose.</p>
+      <p class="source" id="source">Recorded outputs, audit replayed in your browser</p>
     </div>
-    <p class="note">Agreement and accuracy measure different things. Agreement says the GPU reproduced the reference. Accuracy says how often the model is right, and the same 9 requests are wrong on both machines. A checkpoint replay also recovered all 100 results with no new model calls.</p>
+    <div class="plot" id="plot" role="img" aria-label="Reference answers above the line, the provider's first GPU run below it: all 100 provider answers are invalid.">
+      <div class="lane ref"><b>Reference</b>Apple M2</div>
+      <div class="band ref" id="ref">{{REF_BARS}}</div>
+      <div class="axis"></div>
+      <div class="band prov" id="prov">{{PROV_BARS}}</div>
+      <div class="lane prov" id="lane-prov"><b>Provider</b><span>RTX 2000 Ada, FP16</span></div>
+      <p class="empty" id="empty">100 of 100 came back “!!!!”, no error</p>
+      <div class="probes" id="probes" aria-hidden="true"></div>
+    </div>
+    <div class="key" aria-hidden="true"><span><i class="k1"></i>Card arrival</span><span><i class="k2"></i>Wrong exchange rate</span><span><i class="k3"></i>Lost or stolen card</span><span><i class="k4"></i>ATM withdrawal fee</span><span><i class="kd"></i>Differs from the reference</span><span><i class="kp"></i>Sampled for the audit</span></div>
+
+    <div class="controls">
+      <div class="ctl">
+        <div class="seg" role="group" aria-label="Provider batch">
+          <button type="button" id="b-fp16" aria-pressed="true">First GPU run</button>
+          <button type="button" id="b-fixed" aria-pressed="false">After the fix</button>
+          <button type="button" id="b-faked" aria-pressed="false">5 faked, simulated</button>
+        </div>
+        <button type="button" class="button solid" id="run-audit">Run the audit</button>
+      </div>
+      <div class="verdict reject" id="verdict" aria-live="polite"><strong>Rejected</strong><span>The run's acceptance check rejected all 100 answers.</span></div>
+    </div>
+    <ol class="proto">
+      <li><b>Seal</b><br>Hash of a secret from your browser<code id="p-seal"></code></li>
+      <li><b>Commit</b><br>Merkle root of the 100 answers<code id="p-root">{{ROOT_FP16}}</code></li>
+      <li><b>Sample</b><br>Answers the secret picks<code id="p-sample"></code></li>
+      <li><b>Check</b><br>Proofs, then the comparison<code id="p-check"></code></li>
+    </ol>
+    <div class="fig-foot">
+      <p class="selfcheck" id="selfcheck">Checking the in-browser code against the Python reference…</p>
+      <div class="many"><button type="button" class="button line" id="run-many">Run 1,000 audits</button><output id="many" aria-live="polite">How often does a 10-answer sample catch this batch?</output></div>
+    </div>
+    <details class="opened">
+      <summary>Show the 10 sampled answers</summary>
+      <div class="table-scroll"><table><thead><tr><th>#</th><th>Request</th><th>Reference</th><th>Provider</th><th>Proof</th></tr></thead><tbody id="opened"></tbody></table></div>
+    </details>
+  </figure>
+  <p class="limit">A match means the same outputs, not the same model or hardware, and not correct answers. The reference here is the saved Apple M2 run; a live audit re-runs the sampled requests on trusted hardware.</p>
+
+  <section id="what" class="split">
+    <h2>What happened on 30 November</h2>
+    <div>
+      <ol class="timeline">
+        <li><b>Pinned</b><span>Model files recreated byte for byte on the rented GPU; all five hashes matched.</span></li>
+        <li class="bad"><b>Failed silently</b><span>Attention scores overflowed FP16: 262,995 on synthetic input, against a maximum of 65,504. Every answer was “!!!!”, 0 of 100 answers valid, and no error was raised.</span></li>
+        <li class="bad"><b>Caught</b><span>The run's pre-registered acceptance check rejected the batch and stopped further repetitions.</span></li>
+        <li class="good"><b>Fixed</b><span>Attention scores in FP32, weights unchanged: 100 of 100 matched the reference, in each of 8 runs. Cost: $0.15.</span></li>
+      </ol>
+      <p class="after">Same failure class as <a href="https://github.com/huggingface/transformers/pull/33317">transformers #33317</a>, reproduced independently. Both machines are 91% accurate, wrong on the same 9 requests. See the <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/fp16-attention-incident.md">incident report</a> and <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/claims-and-evidence.md">claims and evidence</a>.</p>
+    </div>
   </section>
 
   <section id="how">
-    <h2>How the check works</h2>
-    <ol class="how">
-      <li><b>Freeze</b><span>Model files, prompt, chat template, decoding settings and public data are pinned by hash.</span></li>
-      <li><b>Run</b><span>An operator runs the workload on their own GPU, with no credentials shared. Or <code>steppe check</code> calls any OpenAI-compatible endpoint.</span></li>
-      <li><b>Compare</b><span>Every answer is compared with a reference run on trusted hardware. Validity, agreement and accuracy are reported separately.</span></li>
-    </ol>
-    <p class="note">When re-running everything is too expensive, the operator commits to all answers with a Merkle root, and a secret sealed in advance picks which ones to re-run. If 0.5% of a million answers are wrong, re-running 919 of them catches it 99% of the time. That holds only if the reference is right and honest runs reproduce it. <a href="/audit">Try it on the real outputs.</a></p>
+    <h2>How it works</h2>
+    <figure class="chain">
+      <ol>
+        <li><b>Data</b><span>100 public Banking77 requests</span><code>{{HASH_DATASET}}</code></li>
+        <li><b>Model files</b><span>Qwen2.5-1.5B, FP16</span><code>{{HASH_ARTIFACT}}</code></li>
+        <li><b>Contract</b><span>Decoding, runtime, acceptance rule</span><code>{{HASH_CONTRACT}}</code></li>
+        <li><b>Answers</b><span>Merkle root of the fixed run</span><code>{{ROOT_NVIDIA}}</code></li>
+        <li class="last"><b>Verdict</b><span>Sampled answers against the reference</span><code>accept or reject</code></li>
+      </ol>
+      <figcaption class="figcap"><b>Figure 2.</b> SHA-256 hashes from the November run's evidence files. The Merkle root was computed later from its saved answers.</figcaption>
+    </figure>
+    <div class="how-grid">
+      <div>
+        <p>Steppe pins model files, prompt, decoding and data by hash, then compares every answer with a reference run on trusted hardware. Operators run it on their own GPUs; <code>steppe check</code> calls any OpenAI-compatible endpoint.</p>
+        <p>To avoid re-running everything, the operator commits to all answers with a Merkle root and a sealed secret picks which to re-run. If 0.5% of a million answers are wrong, re-running 919 of them catches it 99% of the time, provided the reference is right and honest runs reproduce it.</p>
+      </div>
+      <figure class="scale">
+        <div class="table-scroll"><table>
+          <thead><tr><th>Wrong answers in the batch</th><th class="num">Batch of 10,000</th><th class="num">Batch of 1,000,000</th></tr></thead>
+          <tbody>{{SCALE_ROWS}}</tbody>
+        </table></div>
+        <figcaption class="figcap"><b>Figure 3.</b> Answers to re-run for a 99% chance of catching the fault. Arithmetic from the sampling formula, not a measurement.</figcaption>
+      </figure>
+    </div>
   </section>
+</main>
 
-  <section id="try">
-    <h2>Run it yourself</h2>
-    <p class="note" style="margin-top:0">No GPU, model or API key needed. These replay the two saved GPU runs.</p>
-<pre class="term"><span class="dim">$</span> python3 -m steppe check --provider replay --label nvidia-fixed --model Qwen2.5-1.5B \
-    --replay evidence/milestone3/nvidia-reference/raw/reference-stable-eager/run-1.json
-  agreement with reference <span class="yes">100.0%</span>, valid answers 100.0%, accuracy vs labels 91.0%
-  no disagreements; 95% upper bound on disagreement 3.0%
-  sealed-sample audit: <span class="yes">ACCEPT</span> (20 sampled, 0 mismatched)
+<section id="run">
+  <div class="wrap split">
+    <div>
+      <h2>Run it yourself</h2>
+      <p class="lede-sm">No GPU, model or API key: Python 3.10 and the standard library. These replay the two saved GPU runs.</p>
+      <a class="button light" href="https://github.com/Nomoo0603/steppe#quick-start">Quick start</a>
+    </div>
+    <div>
+<pre class="term" tabindex="0" aria-label="Terminal commands and their output"><span class="dim">$</span> git clone https://github.com/Nomoo0603/steppe &amp;&amp; cd steppe
 
 <span class="dim">$</span> python3 -m steppe check --provider replay --label nvidia-fp16-eager --model Qwen2.5-1.5B \
     --replay evidence/milestone3/nvidia-reference/raw/reference/run-0.json
   agreement with reference <span class="no">0.0%</span>, valid answers 0.0%, accuracy vs labels 0.0%
-  sealed-sample audit: <span class="no">REJECT</span> (20 sampled, 20 mismatched)</pre>
-    <p class="note">The same command checks any OpenAI-compatible endpoint against a reference you trust.</p>
+  sealed-sample audit: <span class="no">REJECT</span> (20 sampled, 20 mismatched)
+
+<span class="dim">$</span> python3 -m steppe check --provider replay --label nvidia-fixed --model Qwen2.5-1.5B \
+    --replay evidence/milestone3/nvidia-reference/raw/reference-stable-eager/run-1.json
+  agreement with reference <span class="yes">100.0%</span>, valid answers 100.0%, accuracy vs labels 91.0%
+  sealed-sample audit: <span class="yes">ACCEPT</span> (20 sampled, 0 mismatched)</pre>
+      <p class="term-note">Point the same command at any OpenAI-compatible endpoint and a reference you trust.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="limits">
+    <h2>What a match means</h2>
+    <dl class="means">
+      <div><dt>Same outputs, not same identity.</dt><dd>Matching answers don't prove which model or hardware ran.</dd></div>
+      <div><dt>Agreement, not correctness.</dt><dd>Accuracy is measured separately, against labels.</dd></div>
+      <div><dt>Label-level signal.</dt><dd>Logprobs and long generations detect smaller numerical drift.</dd></div>
+      <div><dt>100 requests, one GPU type.</dt><dd>Zero disagreements bound the true rate at about 3% (95%). The <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/study/protocol.md">study protocol</a> widens this.</dd></div>
+    </dl>
   </section>
 
-  <section class="two">
+  <section id="pilot" class="split">
     <div>
-      <h2>What a match means</h2>
-      <ul>
-        <li><b>Same outputs, not same identity.</b> Matching answers don't prove which model or hardware ran.</li>
-        <li><b>Agreement, not correctness.</b> Accuracy is measured separately against the labels.</li>
-        <li><b>Label-level signal.</b> Logprobs and long generations detect smaller numerical drift.</li>
-        <li><b>100 requests, one GPU type.</b> Zero disagreements bound the true rate at about 3% (95%).</li>
-      </ul>
+      <h2>Pilot it on your GPUs</h2>
+      <p class="lede-sm">Your engineer runs the frozen workload on your hardware. You get a report you can show buyers.</p>
+      <div class="actions"><a class="button solid" href="https://github.com/Nomoo0603/steppe/tree/main/docs/pilot">Pilot guide</a><a class="button line" href="https://github.com/Nomoo0603/steppe/issues">Open an issue</a></div>
     </div>
-    <div>
-      <h2>What I want to find out next</h2>
-      <ul>
-        <li><b>Does the same frozen workload reproduce across GPU types and inference providers, and where does it diverge?</b> <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/study/protocol.md">Study protocol</a>.</li>
-        <li><b>Is an acceptance test like this useful to the people who run GPUs?</b> That starts with one operator.</li>
-      </ul>
-    </div>
+    <dl class="offer">
+      <div><dt>Free</dt><dd>Run by your own engineer.</dd></div>
+      <div><dt>No access</dt><dd>No credentials and no access to your systems.</dd></div>
+      <div><dt>About an hour</dt><dd>Attended, with minutes of GPU time.</dd></div>
+      <div><dt>Private</dt><dd>Unless you agree in writing.</dd></div>
+    </dl>
   </section>
-
-  <section id="mongolia">
-    <h2>First deployment: one GPU in Mongolia</h2>
-    <div class="prose">
-      <p>Mongolia is building data-centre capacity. In August 2026 the government signed memoranda for a proposed package of roughly 863 MW of data-centre and related infrastructure. New sites will need a way to show buyers abroad what their GPUs actually produce. I am Mongolian, and I would like the first operator-run evaluation to happen there.</p>
-    </div>
-    <ul class="offer">
-      <li><b>Free</b>, and run by your own engineer.</li>
-      <li><b>No access</b> to your systems and no credentials.</li>
-      <li><b>About an hour</b> attended; minutes of GPU time.</li>
-      <li><b>Private</b> unless you agree in writing.</li>
-    </ul>
-    <p class="small">The grid there is short at winter evening peaks, so Steppe's scheduler can pause batch work for those hours, shown in a simulation. <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">Figures and sources</a>.</p>
-    <div class="actions">
-      <a class="button primary" href="https://github.com/Nomoo0603/steppe/tree/main/docs/pilot">Pilot guide for operators</a>
-      <a class="button ghost" href="https://github.com/Nomoo0603/steppe/issues">Open an issue</a>
-    </div>
-  </section>
-</main>
+  <div class="mongolia">
+    <p>Mongolia is the proposed first deployment: in August 2026 the government signed memoranda for a proposed package of roughly 863 MW of data-centre and related infrastructure. <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">Figures and sources</a>.</p>
+    <p>Its grid is short at winter evening peaks. The <a href="/grid">grid simulation</a> shows batch work pausing for those hours and still finishing on time.</p>
+  </div>
+</div>
 <!--FOOTER-->
 <script>
-  // Fill both runs cell by cell on load. Real counts from the saved runs; no animation when reduced motion is on.
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.cells').forEach((grid, g) => {
-    const on = Number(grid.dataset.on);
-    for (let i = 0; i < 100; i++) grid.appendChild(document.createElement('i'));
-    const cells = [...grid.children].slice(0, on);
-    if (still) { cells.forEach(c => c.classList.add('on')); return; }
-    cells.forEach((c, i) => setTimeout(() => c.classList.add('on'), 250 + g * 900 + i * 8));
+const D = /*__STEPPE_DATA__*/null;
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduced ? 0 : ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = h => h.slice(0, 16) + '…';
+const LABEL = { card_arrival: 'Card arrival', cash_withdrawal_charge: 'ATM withdrawal fee', lost_or_stolen_card: 'Lost or stolen card', card_payment_wrong_exchange_rate: 'Wrong exchange rate' };
+const K = 10, GUESS = 'card_arrival', FAKED = 5;
+
+/* SHA-256 Merkle commitment and sampling: byte-for-byte the same as steppe/audit.py. */
+async function sha(bytes) { return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)); }
+const hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+function cat(...parts) { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; }
+function canonical(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+  return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+}
+const digest = async v => hex(await sha(enc.encode(canonical(v))));
+const leaf = r => sha(cat(Uint8Array.of(0), enc.encode(canonical({ id: r.id, input_sha256: r.input_sha256, output: r.output }))));
+const node = (l, r) => sha(cat(Uint8Array.of(1), l, r));
+async function levels(records) {
+  const out = [await Promise.all(records.map(leaf))];
+  while (out[out.length - 1].length > 1) {
+    const cur = out[out.length - 1], up = [];
+    for (let i = 0; i < cur.length; i += 2) up.push(i + 1 < cur.length ? await node(cur[i], cur[i + 1]) : cur[i]);
+    out.push(up);
+  }
+  return out;
+}
+function proofFrom(lv, index) {
+  const path = [];
+  for (const level of lv.slice(0, -1)) {
+    const s = index ^ 1;
+    path.push(s < level.length ? { side: s < index ? 'left' : 'right', hash: level[s] } : { side: 'none' });
+    index = Math.floor(index / 2);
+  }
+  return path;
+}
+async function verifyProof(record, path, rootHex) {
+  let h = await leaf(record);
+  for (const step of path) {
+    if (step.side === 'left') h = await node(step.hash, h);
+    else if (step.side === 'right') h = await node(h, step.hash);
+  }
+  return hex(h) === rootHex;
+}
+async function sampleIndices(contractHash, root, nonce, n, k) {
+  const seed = await sha(enc.encode(canonical({ contract: contractHash, root, nonce })));
+  const TWO256 = 1n << 256n; let counter = 0n;
+  async function below(bound) {
+    const b = BigInt(bound), limit = TWO256 - (TWO256 % b);
+    for (;;) {
+      const c = new Uint8Array(8); new DataView(c.buffer).setBigUint64(0, counter); counter++;
+      const v = BigInt('0x' + hex(await sha(cat(seed, c))));
+      if (v < limit) return Number(v % b);
+    }
+  }
+  const pool = Array.from({ length: n }, (_, i) => i);
+  for (let i = 0; i < k; i++) { const j = i + await below(n - i); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.slice(0, k).sort((a, b) => a - b);
+}
+function detection(n, bad, k) { if (!bad) return 0; let miss = 1; for (let i = 0; i < k; i++) { if (n - bad - i <= 0) return 1; miss *= (n - bad - i) / (n - i); } return 1 - miss; }
+const randomHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+
+const items = D.items, N = items.length;
+let inputHashes = [], faked = new Set(), batch = 'fp16', busy = false, ready = false;
+const provBars = [...$('prov').children];
+const probes = $('probes');
+for (let i = 0; i < N; i++) probes.appendChild(document.createElement('span'));
+const probeCells = [...probes.children];
+
+function chooseFaked() {
+  const pool = items.map((_, i) => i).filter(i => items[i].mac !== GUESS);
+  const rnd = crypto.getRandomValues(new Uint32Array(pool.length));
+  for (let i = pool.length - 1; i > 0; i--) { const j = rnd[i] % (i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  faked = new Set(pool.slice(0, FAKED));
+}
+function output(i) {
+  if (batch === 'fp16') return items[i].fp16;
+  if (batch === 'faked' && faked.has(i)) return GUESS;
+  return items[i].nvidia;
+}
+const records = () => items.map((it, i) => ({ id: it.id, input_sha256: inputHashes[i], output: output(i) }));
+const wrong = () => items.reduce((n, it, i) => n + (output(i) !== it.mac), 0);
+const BATCH = {
+  fp16: { lane: 'RTX 2000 Ada, FP16', source: 'Recorded outputs, audit replayed in your browser', aria: 'all 100 provider answers are invalid.' },
+  fixed: { lane: 'RTX 2000 Ada, FP32 scores', source: 'Recorded outputs, audit replayed in your browser', aria: 'all 100 provider answers match the reference.' },
+  faked: { lane: '5 answers faked', source: 'Simulated: 5 recorded answers replaced with a guess', aria: '5 provider answers were replaced with a guess.' },
+};
+function drawProvider() {
+  provBars.forEach((bar, i) => {
+    const out = output(i);
+    bar.className = out === null ? 'x' : 'l' + (D.order.indexOf(out) + 1) + (out !== items[i].mac ? ' d' : '');
   });
+  const b = BATCH[batch];
+  $('lane-prov').querySelector('span').textContent = b.lane;
+  $('source').textContent = b.source;
+  $('source').className = 'source' + (batch === 'faked' ? ' sim' : '');
+  $('empty').hidden = batch !== 'fp16';
+  $('plot').setAttribute('aria-label', 'Reference answers above the line, the provider\'s answers below it: ' + b.aria);
+}
+function clearAudit() {
+  probeCells.forEach(c => c.className = '');
+  ['p-seal', 'p-sample', 'p-check'].forEach(id => $(id).textContent = '');
+  $('opened').innerHTML = '';
+}
+async function contractFor(nonce) {
+  return digest({ version: 1, kind: 'steppe-commit-audit-v1', items: N, input_hashes: inputHashes, artifact_hash: D.hashes.artifact,
+    valid_outputs: D.labels, sample_size: K, max_mismatches: 0, nonce_commitment: hex(await sha(enc.encode(nonce))) });
+}
+const lock = on => { busy = on; ['run-audit', 'run-many', 'b-fp16', 'b-fixed', 'b-faked'].forEach(id => $(id).disabled = on); };
+
+async function runAudit(first) {
+  if (busy || !ready) return; lock(true);
+  clearAudit();
+  const v = $('verdict');
+  if (!first) { v.className = 'verdict'; v.innerHTML = '<strong>Auditing</strong><span>Hashing 100 committed answers in your browser.</span>'; }
+  const nonce = randomHex();
+  $('p-seal').textContent = short(hex(await sha(enc.encode(nonce))));
+  const recs = records(), lv = await levels(recs), root = hex(lv[lv.length - 1][0]);
+  $('p-root').textContent = short(root);
+  const sample = await sampleIndices(await contractFor(nonce), root, nonce, N, K);
+  $('p-sample').textContent = sample.map(i => i + 1).join(', ');
+  let differ = 0, broken = 0, rows = '';
+  for (const i of sample) {
+    const ok = await verifyProof(recs[i], proofFrom(lv, i), root);
+    const match = recs[i].output === items[i].mac;
+    if (!ok) broken++; else if (!match) differ++;
+    probeCells[i].className = 'on' + (ok && match ? '' : ' miss');
+    const shown = recs[i].output === null ? 'no valid answer (“' + esc(items[i].fp16_raw) + '”)' : LABEL[recs[i].output];
+    rows += '<tr><td class="n">' + (i + 1) + '</td><td>' + esc(items[i].text) + '</td><td>' + LABEL[items[i].mac] + '</td><td class="' + (match ? '' : 'no') + '">' + shown + '</td><td>' + (ok ? 'valid' : 'fails root') + '</td></tr>';
+    await sleep(first ? 90 : 60);
+  }
+  $('opened').innerHTML = rows;
+  $('p-check').textContent = (K - broken) + ' of ' + K + ' proofs valid, ' + differ + ' differ';
+  if (broken || differ) {
+    v.className = 'verdict reject';
+    v.innerHTML = '<strong>Rejected</strong><span>' + (broken ? 'An opened answer does not match the committed root.' : differ + ' of ' + K + ' sampled answers differ from the reference.') + '</span>';
+  } else {
+    v.className = 'verdict accept';
+    v.innerHTML = '<strong>Accepted</strong><span>' + K + ' of ' + K + ' sampled answers match the reference.' + (batch === 'faked' ? ' This sample missed all 5 faked answers.' : '') + '</span>';
+  }
+  lock(false);
+}
+async function runMany() {
+  if (busy || !ready) return; lock(true);
+  const recs = records(), root = hex((await levels(recs)).pop()[0]), bad = wrong();
+  let caught = 0;
+  for (let t = 1; t <= 1000; t++) {
+    const nonce = randomHex();
+    const sample = await sampleIndices(await contractFor(nonce), root, nonce, N, K);
+    if (sample.some(i => recs[i].output !== items[i].mac)) caught++;
+    if (t % 100 === 0) $('many').innerHTML = 'Running… <b>' + t + '</b>';
+  }
+  $('many').innerHTML = 'Caught in <b>' + caught.toLocaleString('en-US') + ' of 1,000</b> audits. Formula: <b>' + (100 * detection(N, bad, K)).toFixed(1) + '%</b> for ' + bad + ' wrong of ' + N + '.';
+  lock(false);
+}
+function pick(b) {
+  if (busy || b === batch) return;
+  batch = b;
+  ['fp16', 'fixed', 'faked'].forEach(x => $('b-' + x).setAttribute('aria-pressed', String(x === b)));
+  if (b === 'faked') chooseFaked();
+  drawProvider(); clearAudit();
+  $('p-root').textContent = '';
+  $('many').textContent = 'How often does a 10-answer sample catch this batch?';
+  runAudit(false);
+}
+['fp16', 'fixed', 'faked'].forEach(b => $('b-' + b).addEventListener('click', () => pick(b)));
+$('run-audit').addEventListener('click', () => runAudit(false));
+$('run-many').addEventListener('click', runMany);
+
+async function selfCheck() {
+  inputHashes = await Promise.all(items.map(async it => hex(await sha(enc.encode(it.text)))));
+  const rootOf = async key => hex((await levels(items.map((it, i) => ({ id: it.id, input_sha256: inputHashes[i], output: it[key] })))).pop()[0]);
+  const v = D.vector;
+  const ok = (await rootOf('nvidia')) === D.roots.nvidia && (await rootOf('fp16')) === D.roots.fp16 &&
+    (await sampleIndices(v.contract_hash, v.root, v.nonce, v.n, v.k)).join() === v.indices.join();
+  const el = $('selfcheck');
+  el.className = 'selfcheck ' + (ok ? 'ok' : 'bad');
+  el.textContent = ok ? 'In-browser hashing and sampling match the Python reference exactly.' : 'In-browser code does not match the Python reference. Do not rely on this page.';
+  return ok;
+}
+selfCheck().then(ok => { ready = ok; if (ok) runAudit(true); });
 </script>
 </body>
 </html>

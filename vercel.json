@@ -3,5 +3,12 @@
   "framework": null,
   "buildCommand": "echo 'Static site: serving only the site/ folder'",
   "outputDirectory": "site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/audit",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }
