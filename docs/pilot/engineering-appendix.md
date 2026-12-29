@@ -36,7 +36,7 @@ The base Python environment must already contain the approved Torch 2.8.0+cu128 
 
 ## 4. Bounded execution and acceptance
 
-Copy pilot/authorization.example.json to a private operator file. Record actual written approval, a 30-900second execution limit, known all-in hourly rate and sufficient execution budget (including 10 seconds termination reserve), or confirmed sponsored access. Separately cap setup/allocation at an agreed total window, proposed 45 minutes. Unknown price blocks execution. The operator must attend and enforce provider-side limits where supported; the supervisor cannot end host billing.
+Copy pilot/authorization.example.json to a private operator file. Record actual written approval, a 30–900 second execution limit, known all-in hourly rate and sufficient execution budget (including 10 seconds termination reserve), or confirmed sponsored access. Separately cap setup/allocation at an agreed total window, proposed 45 minutes. Unknown price blocks execution. The operator must attend and enforce provider-side limits where supported; the supervisor cannot end host billing.
 
 ```sh
 mkdir preflight-output

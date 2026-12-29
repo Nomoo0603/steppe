@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steppe: scheduling batch AI work around grid peaks (simulation)</title>
+<meta name="description" content="A simulation of batch AI work pausing at a checkpoint during winter evening grid peaks and still finishing on time. Synthetic workload and rule-based peak windows, not real dispatch data.">
+<link rel="canonical" href="https://www.steppe.works/grid">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steppe">
+<meta property="og:title" content="Steppe: scheduling batch AI work around grid peaks (simulation)">
+<meta property="og:description" content="A simulation of batch AI work pausing at a checkpoint during winter evening grid peaks and still finishing on time. Synthetic workload and rule-based peak windows, not real dispatch data.">
+<meta property="og:url" content="https://www.steppe.works/grid">
+<meta property="og:image" content="https://www.steppe.works/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.steppe.works/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23F2F3EE'/%3E%3Cg fill='%23111A24'%3E%3Crect x='4' y='10' width='4' height='4'/%3E%3Crect x='16' y='10' width='4' height='4'/%3E%3Crect x='1' y='16' width='4' height='4'/%3E%3Crect x='7' y='16' width='4' height='4'/%3E%3Crect x='13' y='16' width='4' height='4'/%3E%3Crect x='19' y='16' width='4' height='4'/%3E%3C/g%3E%3Crect x='10' y='4' width='4' height='4' fill='%231F4FD6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Shared by the home page and /grid. Archivo carries the voice (wide for display, normal for text);
+   JetBrains Mono is used only for hashes, commands and indices. Cobalt marks agreement and actions,
+   signal red marks a mismatch. Both fonts are self-hosted from site/fonts (SIL OFL 1.1). */
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  --paper: #F2F3EE; --ink: #111A24; --graphite: #4F5964; --rule: #C9CEC6;
+  --cobalt: #1F4FD6; --signal: #C1351F;
+  /* Surfaces and lines: heavy ink is kept for headlines, bars and primary buttons; everything else is a hairline. */
+  --surface: #FAFBF7; --hair: #DADED5; --line: rgba(17, 26, 36, 0.24); --tint: rgba(17, 26, 36, 0.055);
+  --shadow: 0 1px 2px rgba(17, 26, 36, 0.05), 0 12px 32px -18px rgba(17, 26, 36, 0.22);
+  --r-ctl: 6px; --r-panel: 12px;
+  /* One type scale: 13 / 15 / 17 / 19 px, then the display sizes. */
+  --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-md: 1.1875rem;
+  --band-muted: #A8B1BC; --band-accept: #8FB0FF; --band-reject: #FF8B78;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wide: 118%;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
+h2 { font-stretch: var(--wide); font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em; }
+h3 { font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(1.25rem, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(1.25rem, 4vw, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1440px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
+.muted { color: var(--graphite); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: 0.5rem 0.8rem; z-index: 10; }
+
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; font-weight: 700; font-stretch: 112%; font-size: 1.3rem; letter-spacing: -0.02em; }
+.brand svg { width: 22px; height: 22px; fill: var(--ink); flex: none; }
+.brand svg .root { fill: var(--cobalt); }
+.site-nav ul { list-style: none; display: flex; align-items: center; gap: 1.7rem; margin: 0; padding: 0; font-weight: 500; }
+.site-nav ul a { color: var(--graphite); text-decoration: none; }
+.site-nav ul a:hover, .site-nav ul a[aria-current="page"] { color: var(--ink); }
+@media (max-width: 760px) { .site-nav ul { gap: 1rem; } .site-nav .hide-sm { display: none; } }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.625rem; font: 600 1rem/1.2 var(--sans); padding: 0 1.1rem; border-radius: var(--r-ctl); border: 1px solid var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 120ms, border-color 120ms, color 120ms; }
+.button.solid { background: var(--ink); color: var(--paper); }
+.button.solid:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.button.line { background: transparent; color: var(--ink); border-color: var(--line); }
+.button.line:hover { border-color: var(--ink); background: var(--tint); }
+.button:active:not(:disabled) { transform: translateY(1px); }
+.button:disabled { opacity: 0.5; cursor: progress; }
+.button.solid:disabled:hover { background: var(--ink); border-color: var(--ink); }
+.site-nav .button { min-height: 2.375rem; padding: 0 0.95rem; font-size: var(--t-sm); }
+
+.figcap { font-size: var(--t-sm); line-height: 1.5; color: var(--graphite); }
+.figcap b { color: var(--ink); font-weight: 600; }
+.tag { display: inline-block; font: 600 0.82rem/1 var(--sans); padding: 0.32rem 0.5rem; border: 1.5px solid currentColor; border-radius: 4px; vertical-align: 0.35em; letter-spacing: 0; }
+
+.site-footer { border-top: 1px solid var(--hair); margin-top: 6rem; padding: 2rem 0 3rem; font-size: var(--t-sm); color: var(--graphite); }
+.site-footer .row { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.site-footer nav a { color: var(--ink); text-decoration: none; }
+.site-footer nav a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem 3.5rem; align-items: end; padding: 1.6rem 0 2.2rem; }
+h1 { font-stretch: var(--wide); font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; }
+h1 .tag { color: var(--signal); font-stretch: 100%; margin-left: 0.35rem; }
+.sub { color: var(--graphite); max-width: 52ch; }
+.fig { margin: 0; border-top: 1px solid var(--line); }
+.fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.3rem 2rem; flex-wrap: wrap; padding: 0.7rem 0 1.1rem; }
+.source { font-size: 0.9rem; font-weight: 600; color: var(--signal); }
+.flex { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); gap: 1.6rem 3rem; }
+.flex-controls { display: grid; gap: 1.1rem; align-content: start; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--tint); border-radius: 8px; width: fit-content; }
+.seg button { font: 500 var(--t-sm)/1.2 var(--sans); min-height: 2.25rem; padding: 0 0.85rem; color: var(--graphite); background: transparent; border: 0; border-radius: var(--r-ctl); cursor: pointer; transition: color 120ms, background-color 120ms; }
+.seg button:hover:not([aria-pressed="true"]) { color: var(--ink); background: var(--tint); }
+.seg button[aria-pressed="true"] { color: var(--ink); background: #fff; box-shadow: 0 0 0 1px rgba(17, 26, 36, 0.09), 0 1px 3px rgba(17, 26, 36, 0.14); }
+.seg button:focus-visible { outline-offset: 1px; position: relative; z-index: 1; }
+.range { display: grid; gap: 0.3rem; }
+.range label { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.92rem; }
+.range output { font-family: var(--mono); font-size: 0.85rem; }
+input[type="range"] { width: 100%; accent-color: var(--cobalt); }
+.note { font-size: 0.88rem; color: var(--graphite); }
+.flex-view { display: grid; gap: 0.7rem; min-width: 0; align-content: start; }
+.timeline { position: relative; height: 5.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.tl-shed { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(193, 53, 31, 0.16) 6px 8px); border-inline: 1px solid var(--signal); }
+.tl-shed span { position: absolute; top: 0.35rem; left: 0.35rem; font-size: 0.75rem; font-weight: 600; color: var(--signal); white-space: nowrap; }
+.tl-seg { position: absolute; top: 2.3rem; height: 1.5rem; background: var(--cobalt); }
+.tl-mark { position: absolute; top: 1.6rem; bottom: 0.4rem; width: 0; border-left: 2px solid var(--ink); }
+.tl-mark.deadline { border-left: 2px dashed var(--ink); }
+.tl-mark.late { border-left-color: var(--signal); }
+.tl-dot { position: absolute; top: 2.55rem; width: 1rem; height: 1rem; transform: translateX(-50%); background: var(--ink); border: 2px solid var(--paper); }
+.tl-dot.late { background: var(--signal); }
+.axis { position: relative; height: 1.2rem; font: 400 0.72rem/1 var(--mono); color: var(--graphite); }
+.axis span { position: absolute; transform: translateX(-50%); top: 0.2rem; }
+.axis span:first-child { transform: none; }
+.axis span:last-child { transform: translateX(-100%); }
+.key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; font-size: 0.84rem; color: var(--graphite); }
+.key i { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.35rem; vertical-align: -0.08rem; }
+.answer { font-size: 1.05rem; border-left: 3px solid var(--cobalt); padding-left: 0.9rem; }
+.answer b { font-variant-numeric: tabular-nums; }
+section { padding-top: 5rem; }
+.table-scroll { overflow-x: auto; }
+table.fleet { border-collapse: collapse; width: 100%; min-width: 560px; font-variant-numeric: tabular-nums; }
+.fleet th, .fleet td { text-align: left; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
+.fleet th { font-weight: 600; font-size: 0.88rem; }
+.fleet td.c { font-family: var(--mono); font-size: 0.92rem; }
+.fleet td.mid { color: var(--graphite); }
+.fleet td.bad { color: var(--signal); font-weight: 600; }
+.fleet td.good { color: var(--cobalt); font-weight: 600; }
+.reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 3rem; margin-top: 2rem; max-width: 1100px; }
+.reading p b { font-weight: 700; }
+.elsewhere { margin-top: 2.5rem; max-width: 75ch; color: var(--graphite); font-size: 0.95rem; }
+.selfcheck { margin-top: 1.4rem; font-size: 0.88rem; color: var(--graphite); }
+.selfcheck::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 0.5rem; background: var(--rule); }
+.selfcheck.ok::before { background: var(--cobalt); }
+.selfcheck.bad { color: var(--signal); font-weight: 600; }
+.selfcheck.bad::before { background: var(--signal); }
+@media (max-width: 860px) { .head, .flex, .reading { grid-template-columns: minmax(0, 1fr); } .head { padding-top: 0.6rem; } section { padding-top: 4rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site-nav">
+    <a class="brand" href="/" aria-label="Steppe home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="root" x="10" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="1" y="16" width="4" height="4"/><rect x="7" y="16" width="4" height="4"/><rect x="13" y="16" width="4" height="4"/><rect x="19" y="16" width="4" height="4"/></svg>steppe</a>
+    <ul>
+      <li class="hide-sm"><a href="/#how">How it works</a></li>
+      <li class="hide-sm"><a href="/evidence">Evidence</a></li>
+      <li class="hide-sm"><a href="/#run">Run it yourself</a></li>
+      <li><a class="button solid" href="/#test">Test your GPUs</a></li>
+    </ul>
+  </header>
+</div>
+<main id="main" class="wrap">
+  <div class="head">
+    <h1>Scheduling around grid peaks <span class="tag">Simulation</span></h1>
+    <p class="sub">Mongolia's grid is short at winter evening peaks. Batch AI work can pause at a checkpoint for those hours and catch up overnight. Everything here is simulated with a synthetic workload and rule-based peak windows, not real dispatch data. <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">Figures and sources</a>.</p>
+  </div>
+
+  <figure class="fig" aria-labelledby="g1">
+    <div class="fig-head">
+      <p class="figcap" id="g1"><b>Figure 1.</b> One batch job over 48 hours, scheduled by the same algorithm as <code>steppe/gridflex.py</code>.</p>
+      <p class="source">Simulated</p>
+    </div>
+    <div class="flex">
+      <div class="flex-controls">
+        <div class="seg" role="group" aria-label="Season">
+          <button type="button" id="season-winter" aria-pressed="true">Winter evening peak</button>
+          <button type="button" id="season-summer" aria-pressed="false">Summer</button>
+        </div>
+        <div class="range"><label for="f-submit">Job submitted at <output id="f-submit-o"></output></label><input type="range" id="f-submit" min="12" max="23" step="1" value="16"></div>
+        <div class="range"><label for="f-len">Work needed <output id="f-len-o"></output></label><input type="range" id="f-len" min="1" max="16" step="1" value="6"></div>
+        <div class="seg" role="group" aria-label="Deadline">
+          <button type="button" id="dl-12" aria-pressed="false">12 h deadline</button>
+          <button type="button" id="dl-24" aria-pressed="true">24 h deadline</button>
+          <button type="button" id="dl-36" aria-pressed="false">36 h deadline</button>
+        </div>
+        <p class="note">Peak window: 17:00 to 22:00 local time, a rule standing in for the grid operator's real peak-risk hours. Each resume reloads the model from its checkpoint (2 minutes assumed).</p>
+      </div>
+      <div class="flex-view">
+        <div class="timeline" id="timeline" role="img" aria-label="48-hour timeline of one batch job"></div>
+        <div class="axis" id="tl-axis" aria-hidden="true"></div>
+        <div class="key" aria-hidden="true"><span><i style="background:var(--cobalt)"></i>GPU running</span><span><i style="background:repeating-linear-gradient(135deg, transparent 0 3px, rgba(193,53,31,.35) 3px 5px);border:1px solid var(--signal)"></i>Peak window, compute off</span><span><i style="border-left:2px solid var(--ink);width:0"></i>Submitted</span><span><i style="border-left:2px dashed var(--ink);width:0"></i>Deadline</span></div>
+        <p class="answer" id="f-answer" aria-live="polite"></p>
+      </div>
+    </div>
+  </figure>
+
+  <section>
+    <figure class="fig" aria-labelledby="g2">
+      <div class="fig-head">
+        <p class="figcap" id="g2"><b>Figure 2.</b> <span id="fleet-caption"></span></p>
+        <p class="source">Simulated, synthetic workload</p>
+      </div>
+      <div class="table-scroll"><table class="fleet" id="fleet"></table></div>
+    </figure>
+    <div class="reading" id="fleet-reading"></div>
+    <p class="elsewhere">Grid-flexible AI compute is in use elsewhere: <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/demand-response-data-center-milestone/">Google</a> reports about 1 GW of data-centre demand response with US utilities, and <a href="https://arxiv.org/abs/2507.00909">Emerald AI's Phoenix field trial</a> cut a 256-GPU cluster's power by 25% for three hours.</p>
+    <p class="selfcheck" id="selfcheck">Checking the in-browser scheduler against the Python reference…</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap row">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/incident">Incident report</a><a href="/evidence">Claims and evidence</a><a href="/pilot">Pilot guide</a><a href="/sample-report">Sample report</a><a href="/about">About</a><a href="https://github.com/Nomoo0603/steppe">GitHub</a></nav>
+    <p>Steppe. Open source under the MIT license.</p>
+  </div>
+</footer>
+<script>
+const D = {"grid":{"rules":{"conservative":{"label":"November-February, 17:00-22:00","shed_hours":600},"light":{"label":"December-January, 18:00-21:00","shed_hours":186},"none":{"label":"no shedding","shed_hours":0}},"fleet":{"capacity_gpus":200,"deadline_hours":24,"max_gpus_per_job":8,"mean_job_gpu_hours":48,"resume_overhead_minutes_per_gpu":2,"rows":[{"conservative":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0004203700640842339,"shed_hours":600},"jobs":21300,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.00021490316092937986,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.5},{"conservative":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0004342956150277795,"shed_hours":600},"jobs":25519,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0002168941301686702,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.6},{"conservative":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0004685459213003347,"shed_hours":600},"jobs":29741,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0002209014645202594,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.7},{"conservative":{"mean_hours_late_when_late":3.2222222222222223,"on_time":0.9954739753583103,"overhead_fraction_of_work":0.0004933362423194828,"shed_hours":600},"jobs":31816,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.00022708484374970038,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.75},{"conservative":{"mean_hours_late_when_late":9.601348098218585,"on_time":0.8775173227185611,"overhead_fraction_of_work":0.0005252936302185649,"shed_hours":600},"jobs":33915,"light":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.00022925708961006643,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.8},{"conservative":{"mean_hours_late_when_late":45.03355916180873,"on_time":0.6489491150442478,"overhead_fraction_of_work":0.0005072956862906872,"shed_hours":600},"jobs":36160,"light":{"mean_hours_late_when_late":1.5714285714285714,"on_time":0.9998064159292035,"overhead_fraction_of_work":0.00023529351633815173,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.85},{"conservative":{"mean_hours_late_when_late":87.46263866208683,"on_time":0.5361610990675686,"overhead_fraction_of_work":0.0004960032165843826,"shed_hours":600},"jobs":38287,"light":{"mean_hours_late_when_late":5.83903743315508,"on_time":0.9511583566223523,"overhead_fraction_of_work":0.00024182904865860435,"shed_hours":186},"none":{"mean_hours_late_when_late":0.0,"on_time":1.0,"overhead_fraction_of_work":0.0,"shed_hours":0},"utilization":0.9}]},"winter_available_fraction_conservative":0.7916666666666666,"job_vectors":[{"wall":6,"submit":16,"deadline":40,"finish":27.03333333333333,"pauses":1},{"wall":3,"submit":10,"deadline":34,"finish":13.0,"pauses":0},{"wall":10,"submit":20,"deadline":32,"finish":32.0,"pauses":0},{"wall":16,"submit":0,"deadline":48,"finish":16.0,"pauses":0},{"wall":2,"submit":18,"deadline":24,"finish":24.0,"pauses":0}],"evidence_sha256":"83940ab714e1ce375d3c662172b3cd11f868a43193b43c86f452196d1b1ecf95"}};
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 1) => fmt(100 * x, d) + '%';
+
+/* Grid-interactive schedule: same algorithm as steppe/gridflex.run_job. */
+function runJob(wall, submit, deadline, available, overhead = 2 / 60) {
+  let t = submit, remaining = wall, pauses = 0, wasRunning = null; const segs = [];
+  while (remaining > 1e-12) {
+    if (t > submit + 24 * 400) throw new Error('Job cannot finish within the calendar horizon');
+    const hour = Math.floor(t), end = hour + 1;
+    if (available[hour % available.length]) {
+      if (wasRunning === false) { pauses++; remaining += overhead; }
+      const step = Math.min(remaining, end - t);
+      if (segs.length && Math.abs(segs[segs.length - 1][1] - t) < 1e-9) segs[segs.length - 1][1] = t + step; else segs.push([t, t + step]);
+      remaining -= step; t += step; wasRunning = true;
+    } else { if (wasRunning) wasRunning = false; t = end; }
+  }
+  return { finish: t, deadline: submit + deadline, met: t <= submit + deadline + 1e-9, pauses, segments: segs };
+}
+const cycle = winter => Array.from({ length: 24 * 30 }, (_, h) => !(winter && 17 <= h % 24 && h % 24 < 22));
+function clock(h) {
+  const total = Math.round(h * 60), hh = Math.floor(total / 60) % 24, mm = total % 60, day = Math.floor(total / 1440);
+  return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + (day === 1 ? ' next day' : day > 1 ? ' on day ' + (day + 1) : '');
+}
+const span = h => { const m = Math.round(h * 60); return ((m >= 60 ? Math.floor(m / 60) + ' h ' : '') + (m % 60 ? (m % 60) + ' min' : '')).trim(); };
+let winterSeason = true, deadlineHours = 24;
+function timeline() {
+  const W0 = 12, SPAN = 48, x = h => Math.max(0, Math.min(100, 100 * (h - W0) / SPAN));
+  const submit = +$('f-submit').value, len = +$('f-len').value;
+  $('f-submit-o').textContent = clock(submit); $('f-len-o').textContent = len + ' h of GPU time';
+  const job = runJob(len, submit, deadlineHours, cycle(winterSeason));
+  let html = '';
+  if (winterSeason) for (const s of [17, 41]) html += '<div class="tl-shed" style="left:' + x(s) + '%;width:' + (x(s + 5) - x(s)) + '%"><span>Peak, off</span></div>';
+  for (const [a, b] of job.segments) html += '<div class="tl-seg" style="left:' + x(a) + '%;width:' + Math.max(0.3, x(b) - x(a)) + '%"></div>';
+  html += '<div class="tl-mark" style="left:' + x(submit) + '%"></div>';
+  html += '<div class="tl-mark deadline' + (job.met ? '' : ' late') + '" style="left:' + x(job.deadline) + '%"></div>';
+  html += '<div class="tl-dot' + (job.met ? '' : ' late') + '" style="left:' + x(job.finish) + '%"></div>';
+  $('timeline').innerHTML = html;
+  $('tl-axis').innerHTML = [12, 18, 24, 30, 36, 42, 48, 54, 60].map(h => '<span style="left:' + x(h) + '%">' + String(h % 24).padStart(2, '0') + ':00</span>').join('');
+  const gap = job.segments.length > 1 ? 'Paused at ' + clock(job.segments[0][1]) + ' for the peak and resumed at ' + clock(job.segments[1][0]) + ' from its checkpoint. ' : '';
+  const slack = job.deadline - job.finish;
+  $('f-answer').innerHTML = gap + 'Finished at <b>' + clock(job.finish) + '</b>, ' + (job.met ? (Math.round(slack * 60) === 0 ? '<b>exactly at</b> its ' + deadlineHours + '-hour deadline.' : '<b>' + span(slack) + ' before</b> its ' + deadlineHours + '-hour deadline.') : '<b>' + span(-slack) + ' after</b> its ' + deadlineHours + '-hour deadline. The planner would refuse this contract or price a firm slot.');
+}
+function setChoice(ids, active) { ids.forEach(id => $(id).setAttribute('aria-pressed', String(id === active))); }
+$('season-winter').addEventListener('click', () => { winterSeason = true; setChoice(['season-winter', 'season-summer'], 'season-winter'); timeline(); });
+$('season-summer').addEventListener('click', () => { winterSeason = false; setChoice(['season-winter', 'season-summer'], 'season-summer'); timeline(); });
+[12, 24, 36].forEach(d => $('dl-' + d).addEventListener('click', () => { deadlineHours = d; setChoice(['dl-12', 'dl-24', 'dl-36'], 'dl-' + d); timeline(); }));
+['f-submit', 'f-len'].forEach(id => $(id).addEventListener('input', timeline));
+
+function renderFleet() {
+  const G = D.grid, R = G.rules, rows = G.fleet.rows, cls = v => v >= 0.995 ? 'good' : v >= 0.95 ? 'mid' : 'bad';
+  $('fleet-caption').textContent = 'A simulated year for a ' + G.fleet.capacity_gpus + '-GPU fleet running batch jobs with ' + G.fleet.deadline_hours + '-hour deadlines (synthetic workload: about ' + G.fleet.mean_job_gpu_hours + ' GPU-hours per job, up to ' + G.fleet.max_gpus_per_job + ' GPUs each). Share of jobs finished on time.';
+  $('fleet').innerHTML = '<thead><tr><th>Capacity sold</th><th>No shutdowns</th><th>' + R.light.label + ' (' + R.light.shed_hours + ' h/yr)</th><th>' + R.conservative.label + ' (' + R.conservative.shed_hours + ' h/yr)</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + pct(r.utilization, 0) + '</td>' + ['none', 'light', 'conservative'].map(k => '<td class="c ' + cls(r[k].on_time) + '">' + pct(r[k].on_time, r[k].on_time === 1 ? 0 : r[k].on_time >= 0.99 ? 2 : 1) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+  const at70 = rows.find(r => r.utilization === 0.7);
+  $('fleet-reading').innerHTML = [
+    '<b>At 70% utilization</b>, the simulated fleet shuts down every winter evening, ' + R.conservative.shed_hours + ' hours a year, and still finishes ' + pct(at70.conservative.on_time, 0) + ' of jobs on time. Checkpoint reloads cost ' + pct(at70.conservative.overhead_fraction_of_work, 2) + ' of the work.',
+    '<b>Winter sets the limit.</b> Those hours are ' + pct(R.conservative.shed_hours / 8760, 1) + ' of the year but ' + pct(1 - G.winter_available_fraction_conservative, 0) + ' of every winter day, so winter is where capacity runs out. Sell about 75% of capacity in winter and more in summer.',
+    '<b>Batch work only.</b> A chatbot would lose all ' + R.conservative.shed_hours + ' hours outright, while its users are awake.',
+    '<b>What it cannot tell you.</b> How much a real grid could host needs a year of the grid operator\'s hourly load and capacity data, which this study does not have.',
+  ].map(t => '<p>' + t + '</p>').join('');
+}
+function selfCheck() {
+  const ok = D.grid.job_vectors.every(j => { const r = runJob(j.wall, j.submit, j.deadline - j.submit, cycle(true)); return Math.abs(r.finish - j.finish) < 1e-9 && r.pauses === j.pauses; });
+  const el = $('selfcheck');
+  el.className = 'selfcheck ' + (ok ? 'ok' : 'bad');
+  el.textContent = ok ? 'The in-browser scheduler reproduces the Python scheduler on ' + D.grid.job_vectors.length + ' saved test jobs.' : 'The in-browser scheduler does not match the Python reference. Do not rely on this page.';
+  return ok;
+}
+renderFleet(); timeline(); selfCheck();
+</script>
+</body>
+</html>

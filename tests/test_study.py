@@ -56,6 +56,18 @@ class RecordedRunTests(unittest.TestCase):
         self.assertEqual(result['stability'], [dict(result['stability'][0], items_that_changed=0)])
         self.assertTrue(all(p['disagree'] == (100 if 'fp16-eager' in (p['a'], p['b']) else 0) for p in result['pairs']))
 
+    def test_json_output_for_the_results_page(self):
+        import json
+        import tempfile
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'agreement.json'
+            args = SimpleNamespace(runs=['m2=%s' % (ROOT / 'evidence/milestone3/local-fp16.json'), 'rtx#0=%s' % (NV / 'reference-stable-eager/run-0.json')],
+                                   truth='banking77-4', reference='m2', json=str(out))
+            study.main(args)
+            saved = json.loads(out.read_text())
+        self.assertEqual({r['run']: r['agree'] for r in saved['runs']}, {'m2': 100, 'rtx#0': 100})
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -255,7 +255,7 @@ def run_check(provider, task, reference, *, provider_name, model, limit=None, sa
 
 def summary(report):
     pct = lambda v: 'n/a' if v is None else '%.1f%%' % (100 * v)
-    lines = ['STEPPE provider check: %s / %s' % (report['provider'], report['model']),
+    lines = ['Steppe provider check: %s / %s' % (report['provider'], report['model']),
              '  requests %d, compared with reference %d, errors %d' % (report['requests'], report['compared_with_reference'], report['errors']),
              '  agreement with reference %s, valid answers %s, accuracy vs labels %s' % (
                  pct(report['agreement']), pct(report['valid_fraction']), pct(report['accuracy']))]

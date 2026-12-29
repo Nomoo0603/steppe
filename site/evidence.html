@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steppe: claims and evidence</title>
+<meta name="description" content="Every claim Steppe makes, labelled measured, replayed, synthetic or arithmetic, with the files that support it and what output agreement does not establish.">
+<link rel="canonical" href="https://www.steppe.works/evidence">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steppe">
+<meta property="og:title" content="Steppe: claims and evidence">
+<meta property="og:description" content="Every claim Steppe makes, labelled measured, replayed, synthetic or arithmetic, with the files that support it and what output agreement does not establish.">
+<meta property="og:url" content="https://www.steppe.works/evidence">
+<meta property="og:image" content="https://www.steppe.works/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.steppe.works/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23F2F3EE'/%3E%3Cg fill='%23111A24'%3E%3Crect x='4' y='10' width='4' height='4'/%3E%3Crect x='16' y='10' width='4' height='4'/%3E%3Crect x='1' y='16' width='4' height='4'/%3E%3Crect x='7' y='16' width='4' height='4'/%3E%3Crect x='13' y='16' width='4' height='4'/%3E%3Crect x='19' y='16' width='4' height='4'/%3E%3C/g%3E%3Crect x='10' y='4' width='4' height='4' fill='%231F4FD6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Shared by the home page and /grid. Archivo carries the voice (wide for display, normal for text);
+   JetBrains Mono is used only for hashes, commands and indices. Cobalt marks agreement and actions,
+   signal red marks a mismatch. Both fonts are self-hosted from site/fonts (SIL OFL 1.1). */
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  --paper: #F2F3EE; --ink: #111A24; --graphite: #4F5964; --rule: #C9CEC6;
+  --cobalt: #1F4FD6; --signal: #C1351F;
+  /* Surfaces and lines: heavy ink is kept for headlines, bars and primary buttons; everything else is a hairline. */
+  --surface: #FAFBF7; --hair: #DADED5; --line: rgba(17, 26, 36, 0.24); --tint: rgba(17, 26, 36, 0.055);
+  --shadow: 0 1px 2px rgba(17, 26, 36, 0.05), 0 12px 32px -18px rgba(17, 26, 36, 0.22);
+  --r-ctl: 6px; --r-panel: 12px;
+  /* One type scale: 13 / 15 / 17 / 19 px, then the display sizes. */
+  --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-md: 1.1875rem;
+  --band-muted: #A8B1BC; --band-accept: #8FB0FF; --band-reject: #FF8B78;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wide: 118%;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
+h2 { font-stretch: var(--wide); font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em; }
+h3 { font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(1.25rem, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(1.25rem, 4vw, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1440px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
+.muted { color: var(--graphite); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: 0.5rem 0.8rem; z-index: 10; }
+
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; font-weight: 700; font-stretch: 112%; font-size: 1.3rem; letter-spacing: -0.02em; }
+.brand svg { width: 22px; height: 22px; fill: var(--ink); flex: none; }
+.brand svg .root { fill: var(--cobalt); }
+.site-nav ul { list-style: none; display: flex; align-items: center; gap: 1.7rem; margin: 0; padding: 0; font-weight: 500; }
+.site-nav ul a { color: var(--graphite); text-decoration: none; }
+.site-nav ul a:hover, .site-nav ul a[aria-current="page"] { color: var(--ink); }
+@media (max-width: 760px) { .site-nav ul { gap: 1rem; } .site-nav .hide-sm { display: none; } }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.625rem; font: 600 1rem/1.2 var(--sans); padding: 0 1.1rem; border-radius: var(--r-ctl); border: 1px solid var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 120ms, border-color 120ms, color 120ms; }
+.button.solid { background: var(--ink); color: var(--paper); }
+.button.solid:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.button.line { background: transparent; color: var(--ink); border-color: var(--line); }
+.button.line:hover { border-color: var(--ink); background: var(--tint); }
+.button:active:not(:disabled) { transform: translateY(1px); }
+.button:disabled { opacity: 0.5; cursor: progress; }
+.button.solid:disabled:hover { background: var(--ink); border-color: var(--ink); }
+.site-nav .button { min-height: 2.375rem; padding: 0 0.95rem; font-size: var(--t-sm); }
+
+.figcap { font-size: var(--t-sm); line-height: 1.5; color: var(--graphite); }
+.figcap b { color: var(--ink); font-weight: 600; }
+.tag { display: inline-block; font: 600 0.82rem/1 var(--sans); padding: 0.32rem 0.5rem; border: 1.5px solid currentColor; border-radius: 4px; vertical-align: 0.35em; letter-spacing: 0; }
+
+.site-footer { border-top: 1px solid var(--hair); margin-top: 6rem; padding: 2rem 0 3rem; font-size: var(--t-sm); color: var(--graphite); }
+.site-footer .row { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.site-footer nav a { color: var(--ink); text-decoration: none; }
+.site-footer nav a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Evidence pages: one doc from docs/ per page, in the site's design. The page head is written for a
+   buyer; the doc below it carries the technical detail, every limit and every date. */
+.doc-head { padding: 2.2rem 0 2.4rem; border-bottom: 1px solid var(--hair); }
+.doc-head h1 { font-stretch: var(--wide); font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 20ch; }
+.lead { margin-top: 1.1rem; max-width: 58ch; font-size: var(--t-md); line-height: 1.5; color: var(--graphite); }
+.doc-grid { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 4rem; margin-top: 2.6rem; align-items: start; }
+.toc { position: sticky; top: 1.5rem; font-size: var(--t-sm); }
+.toc p { font-weight: 600; margin-bottom: 0.7rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--hair); }
+.toc li a { display: block; padding: 0.3rem 0 0.3rem 0.9rem; margin-left: -1px; border-left: 1px solid transparent; color: var(--graphite); text-decoration: none; line-height: 1.35; }
+.toc li a:hover { color: var(--ink); border-left-color: var(--ink); }
+.doc { max-width: 46rem; min-width: 0; }
+.doc > * + * { margin-top: 1rem; }
+.doc.wide { max-width: none; }
+.doc.wide > p, .doc.wide > ul, .doc.wide > ol { max-width: 46rem; }
+.doc p, .doc li { line-height: 1.62; }
+.doc h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin-top: 3.2rem; padding-top: 1.6rem; border-top: 1px solid var(--hair); scroll-margin-top: 1rem; }
+.doc > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.doc h2 + * { margin-top: 1.1rem; }
+.doc h3 { margin-top: 2rem; scroll-margin-top: 1rem; }
+.doc ul, .doc ol { padding-left: 1.3rem; }
+.doc li + li, .doc li > ul, .doc li > ol { margin-top: 0.4rem; }
+.doc li::marker { color: var(--graphite); }
+.doc a { text-decoration-color: var(--line); }
+.doc a:hover { text-decoration-color: currentColor; }
+.doc code { background: var(--tint); padding: 0.08em 0.32em; border-radius: 4px; overflow-wrap: break-word; }
+.doc a > code { background: none; padding: 0; color: var(--cobalt); }
+.doc pre.code { margin-top: 1.2rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; overflow-x: auto; font-size: var(--t-xs); line-height: 1.65; }
+.doc pre.code code { background: none; padding: 0; overflow-wrap: normal; font-size: 1em; }
+.table-wrap { margin-top: 1.3rem; overflow-x: auto; }
+.doc table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); line-height: 1.5; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--hair); }
+.doc th:last-child, .doc td:last-child { padding-right: 0; }
+.doc thead th { font-size: var(--t-xs); font-weight: 600; color: var(--graphite); border-bottom-color: var(--line); white-space: nowrap; }
+.doc .num { text-align: right; font-variant-numeric: tabular-nums; }
+.v-accept, .v-reject { font-weight: 600; }
+.v-accept { color: var(--cobalt); }
+.v-reject { color: var(--signal); }
+.doc table.facts th { width: 11.5rem; font-weight: 600; }
+.doc.wide table.stack td:first-child { min-width: 8.5rem; }
+.doc table.facts tr:first-child > * { border-top: 1px solid var(--line); }
+.doc-cta { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem 2rem; flex-wrap: wrap; margin-top: 4.5rem; padding: 1.5rem 1.6rem; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-panel); }
+.doc-cta h2 { font-size: 1.4rem; }
+.doc-cta p { margin-top: 0.4rem; color: var(--graphite); max-width: 52ch; }
+.doc-cta .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1000px) {
+  .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 1.8rem; }
+  .toc { display: none; }
+}
+@media (max-width: 720px) {
+  /* Tables become one block per row, each value under its column name. */
+  .doc table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc table.stack tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--hair); }
+  .doc table.stack tr:first-child { border-top: 1px solid var(--line); }
+  .doc table.stack td { display: block; padding: 0.1rem 0; border: 0; text-align: left; }
+  .doc table.stack td::before { content: attr(data-label); display: block; margin-top: 0.45rem; font-size: var(--t-xs); font-weight: 600; color: var(--graphite); }
+  .doc table.stack td:first-child { font-weight: 600; }
+  .doc table.stack td:first-child::before { display: none; }
+  .doc table.facts th, .doc table.facts td { display: block; width: auto; padding: 0; border: 0; }
+  .doc table.facts tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--hair); }
+  .doc table.facts tr:first-child { border-top: 1px solid var(--line); }
+  .doc table.facts tr:first-child > * { border-top: 0; }
+  .doc table.facts td { margin-top: 0.2rem; }
+}
+@media (max-width: 560px) {
+  .doc-head { padding: 1.4rem 0 1.8rem; }
+  .lead { font-size: 1.0625rem; }
+  .doc-cta { padding: 1.2rem 1rem; }
+  .doc-cta .actions, .doc-cta .button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site-nav">
+    <a class="brand" href="/" aria-label="Steppe home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="root" x="10" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="1" y="16" width="4" height="4"/><rect x="7" y="16" width="4" height="4"/><rect x="13" y="16" width="4" height="4"/><rect x="19" y="16" width="4" height="4"/></svg>steppe</a>
+    <ul>
+      <li class="hide-sm"><a href="/#how">How it works</a></li>
+      <li class="hide-sm"><a href="/evidence" aria-current="page">Evidence</a></li>
+      <li class="hide-sm"><a href="/#run">Run it yourself</a></li>
+      <li><a class="button solid" href="/#test">Test your GPUs</a></li>
+    </ul>
+  </header>
+</div>
+<main id="main" class="wrap">
+  <header class="doc-head">
+    <h1>Claims and evidence</h1>
+    <p class="lead">Every claim on this site, with its status and the files that support it. The status says whether a number was measured on real hardware, replayed from saved outputs, synthetic, arithmetic, or not done.</p>
+  </header>
+  <div class="doc-grid">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#the-nvidia-experiment-30-november-2026">The NVIDIA experiment (30 November 2026)</a></li>
+        <li><a href="#what-was-built-afterwards">What was built afterwards</a></li>
+        <li><a href="#mongolia">Mongolia</a></li>
+        <li><a href="#what-output-agreement-does-not-establish">What output agreement does not establish</a></li>
+      </ol>
+    </nav>
+    <article class="doc wide">
+<p>Every public statement about Steppe should trace to a row in this table. Paths are relative to the repository root; <a href="https://github.com/Nomoo0603/steppe/tree/main/evidence/milestone3/nvidia-reference/raw"><code>raw/<wbr></code></a>, <a href="https://github.com/Nomoo0603/steppe/tree/main/evidence/milestone3/nvidia-reference/control"><code>control/<wbr></code></a> and <a href="https://github.com/Nomoo0603/steppe/tree/main/evidence/milestone3/nvidia-reference/execution-history"><code>execution-history/<wbr></code></a> are under <a href="https://github.com/Nomoo0603/steppe/tree/main/evidence/milestone3/nvidia-reference"><code>evidence/<wbr>milestone3/<wbr>nvidia-reference/<wbr></code></a>. Last checked 22 December 2026 by recomputing each number from the raw files.</p>
+<p><strong>Status labels</strong></p>
+<ul><li><strong>Measured</strong>: observed on real hardware during an experiment.</li><li><strong>Replayed</strong>: saved real outputs, processed again by code written later.</li><li><strong>Synthetic</strong>: fault injection or a simulation with made-up inputs.</li><li><strong>Fixture</strong>: end-to-end run with the small regression classifier, not a language model.</li><li><strong>Unit-tested</strong>: exercised only with fake components.</li><li><strong>Arithmetic</strong>: follows from stated assumptions.</li><li><strong>Secondary</strong>: third-party reporting, not checked against primary data.</li><li><strong>Not done</strong>: proposed only.</li></ul>
+<h2 id="the-nvidia-experiment-30-november-2026">The NVIDIA experiment (30 November 2026)</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Claim</th><th scope="col">Status</th><th scope="col">Precise statement</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td data-label="Claim">Workload</td><td data-label="Status">Measured</td><td data-label="Precise statement">Qwen2.5-1.5B-Instruct as a dense FP16 derivative, dequantized from <code>mlx-community/<wbr>Qwen2.5-1.5B-Instruct-4bit</code> at revision <code>8b403126</code>. 100 Banking77 test requests in 4 intents, 25 each, revision <code>57ec275d</code>. Fixed prompt, chat template SHA-256 <code>d5495a1e…</code>, greedy decoding, at most 4 new tokens, GPU batch size 8.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/data/shared-model-lock.json"><code>data/<wbr>shared-model-lock.json</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/contract.json"><code>evidence/<wbr>milestone3/<wbr>nvidia-reference/<wbr>contract.json</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/data/banking77-evaluation.json"><code>data/<wbr>banking77-evaluation.json</code></a></td></tr><tr><td data-label="Claim">Exact model recreation</td><td data-label="Status">Measured</td><td data-label="Precise statement">On the rented GPU, Linux MLX with CUDA plus canonical serialization reproduced all 5 pinned file hashes of the FP16 derivative. A CPU export did not. This is the project's derivative; the upstream checkpoint is BF16.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/artifact-verification.json"><code>raw/<wbr>artifact-verification.json</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/cuda-export-verification.json"><code>raw/<wbr>cuda-export-verification.json</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/artifact-mismatch.json"><code>raw/<wbr>artifact-mismatch.json</code></a></td></tr><tr><td data-label="Claim">Hardware</td><td data-label="Status">Measured</td><td data-label="Precise statement">One NVIDIA RTX 2000 Ada (16 GB), driver 595.112.07, PyTorch 2.8.0+cu128, Transformers 4.57.1, rented from Runpod (EU region).</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/environment.json"><code>raw/<wbr>environment.json</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/runtime-packages.txt"><code>raw/<wbr>runtime-packages.txt</code></a></td></tr><tr><td data-label="Claim">Silent failure</td><td data-label="Status">Measured</td><td data-label="Precise statement">The first run, with FP16 weights and Transformers eager attention in FP16, returned <code>!!!!</code> for 100 of 100 requests. No exception was raised. 0% valid, 0/100 agreement with the reference.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/reference/run-0.json"><code>raw/<wbr>reference/<wbr>run-0.json</code></a></td></tr><tr><td data-label="Claim">How it was caught</td><td data-label="Status">Measured</td><td data-label="Precise statement">The run's pre-registered acceptance check in <a href="https://github.com/Nomoo0603/steppe/blob/main/worker/pod_benchmark.py"><code>worker/<wbr>pod_benchmark.py</code></a> (≥95% valid, ≤5% disagreement with the reference, accuracy within 3 points) rejected it automatically. The harness stopped further repetitions and kept the outputs. The commit-then-audit protocol did not exist yet; it was written in December and rejects these outputs on replay.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/execution-history/steppe-operation.log"><code>execution-history/<wbr>steppe-operation.log</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/worker/pod_benchmark.py"><code>worker/<wbr>pod_benchmark.py</code></a> lines 47–51, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/status.json"><code>raw/<wbr>status.json</code></a></td></tr><tr><td data-label="Claim">Root cause</td><td data-label="Status">Measured (synthetic input)</td><td data-label="Precise statement">Q·Kᵀ was computed in FP16 before scaling. A diagnostic on synthetic input, run on the same GPU, found unscaled scores up to 262,995, four times FP16's 65,504 maximum. Scaled, they would have been 23,246.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/attention-diagnostic.json"><code>raw/<wbr>attention-diagnostic.json</code></a></td></tr><tr><td data-label="Claim">Novelty</td><td data-label="Status">Prior reports</td><td data-label="Precise statement">The same class of failure is already reported for Qwen2-family eager attention in FP16: Transformers PR #33317 (2024) and issues #51079 and #52103 (2026). This incident is an independent reproduction caught by a reference check, not a new bug.</td><td data-label="Evidence"><a href="/incident#prior-reports"><code>docs/<wbr>fp16-attention-incident.md#prior-reports</code></a></td></tr><tr><td data-label="Claim">Why every answer was <code>!!!!</code></td><td data-label="Status">Inference</td><td data-label="Precise statement">Consistent with non-finite logits under greedy decoding: argmax over NaN returns index 0, which is <code>!</code> in the Qwen2.5 vocabulary. Each failed output used all 4 new tokens (400 in total, against 200 in good runs). Not instrumented directly.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/reference/run-0.json"><code>raw/<wbr>reference/<wbr>run-0.json</code></a> token counts, Qwen2.5 <code>vocab.json</code></td></tr><tr><td data-label="Claim">Fix</td><td data-label="Status">Measured</td><td data-label="Precise statement">A small patch computes attention scores in FP32. Weights, softmax output and values stay FP16, and the model bytes and acceptance thresholds did not change. Recorded as runtime contract version 2. The original rejected run is kept.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/worker/safe_attention.py"><code>worker/<wbr>safe_attention.py</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/control/runtime-correction.json"><code>control/<wbr>runtime-correction.json</code></a></td></tr><tr><td data-label="Claim">Eight corrected runs</td><td data-label="Status">Measured</td><td data-label="Precise statement">4 runs through the direct handler and 4 through the durable CLI, on the same GPU and configuration. All 8 produced identical predictions. They are repeats of one configuration, not 8 independent hardware samples.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/tree/main/evidence/milestone3/nvidia-reference/raw/reference-stable-eager"><code>raw/<wbr>reference-stable-eager/<wbr></code></a>, <a href="https://github.com/Nomoo0603/steppe/tree/main/evidence/milestone3/nvidia-reference/raw/durable-cli"><code>raw/<wbr>durable-cli/<wbr></code></a></td></tr><tr><td data-label="Claim">100/100 agreement</td><td data-label="Status">Measured</td><td data-label="Precise statement">Every corrected-run label equals the reference label for all 100 requests.</td><td data-label="Evidence">same, against <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/local-fp16.json"><code>evidence/<wbr>milestone3/<wbr>local-fp16.json</code></a></td></tr><tr><td data-label="Claim">91% accuracy</td><td data-label="Status">Measured</td><td data-label="Precise statement">91 of 100 labels match Banking77's own labels. The same 9 requests are wrong in all 8 GPU runs and in the reference.</td><td data-label="Evidence">same, against <a href="https://github.com/Nomoo0603/steppe/blob/main/data/banking77-evaluation.json"><code>data/<wbr>banking77-evaluation.json</code></a></td></tr><tr><td data-label="Claim">Reference</td><td data-label="Status">Measured</td><td data-label="Precise statement">An Apple M2 running MLX with the same FP16 derivative, batch size 1. It matched the local 4-bit model 100/100. It is a different runtime from the GPU run (Transformers, CUDA, batch 8).</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/local-fp16.json"><code>evidence/<wbr>milestone3/<wbr>local-fp16.json</code></a></td></tr><tr><td data-label="Claim">Checkpoint replay</td><td data-label="Status">Measured</td><td data-label="Precise statement">A completed checkpoint was replayed: 100 results recovered, zero new model calls. No mid-batch crash was injected on the GPU.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/completed-replay/receipt.json"><code>raw/<wbr>completed-replay/<wbr>receipt.json</code></a></td></tr><tr><td data-label="Claim">Speed</td><td data-label="Status">Measured, small sample</td><td data-label="Precise statement">Warm wrapper time for 100 requests: median 2.206 s direct and 2.245 s through the durable CLI, 3 warm runs each.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/reports/STEPPE-NVIDIA-Reference-Results.md"><code>reports/<wbr>STEPPE-NVIDIA-Reference-Results.md</code></a></td></tr><tr><td data-label="Claim">Cost</td><td data-label="Status">Measured</td><td data-label="Precise statement">$0.1516 of reported usage: $0.1476 GPU and $0.0041 temporary disk. It reconciles to the prepaid balance change within $0.00000001 and includes setup and troubleshooting time.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/closeout/billing-reconciliation.json"><code>evidence/<wbr>closeout/<wbr>billing-reconciliation.json</code></a></td></tr></tbody></table></div>
+<p><strong>Accuracy and agreement are different measurements.</strong> Accuracy compares the model's labels with the dataset's labels; it says how good the model is at the task. Agreement compares one run's labels with a reference run's labels; it says whether the infrastructure reproduced the reference. A run can agree 100% with a reference that is itself 91% accurate, as here. Agreement says nothing about whether those answers are right.</p>
+<h2 id="what-was-built-afterwards">What was built afterwards</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Claim</th><th scope="col">Status</th><th scope="col">Precise statement</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td data-label="Claim">Commit-then-audit protocol</td><td data-label="Status">Unit-tested, replayed</td><td data-label="Precise statement">Merkle commitment over every answer. A secret sealed before the run picks the sample after the commitment is fixed, and sampled answers are re-checked against a reference. On replay it accepts the corrected run and rejects the FP16 run.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/steppe/audit.py"><code>steppe/<wbr>audit.py</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/tests/test_audit.py"><code>tests/<wbr>test_audit.py</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone5/audit-demo.json"><code>evidence/<wbr>milestone5/<wbr>audit-demo.json</code></a></td></tr><tr><td data-label="Claim">Detection probability</td><td data-label="Status">Arithmetic</td><td data-label="Precise statement">For <em>b</em> wrong answers among <em>n</em>, a uniform sample of <em>k</em> misses all of them with probability C(n−b, k)/C(n, k). Example: in a 1,000,000-answer batch, 919 samples catch a 0.5% error rate with 99% probability. This holds only if the reference is right for the sampled items and honest runs reproduce it.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/steppe/audit.py"><code>steppe/<wbr>audit.py</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone5/audit-demo.json"><code>evidence/<wbr>milestone5/<wbr>audit-demo.json</code></a></td></tr><tr><td data-label="Claim">Fault-injection cases</td><td data-label="Status">Synthetic</td><td data-label="Precise statement">A provider that changes an answer after committing, or answers some requests without running the model. Measured detection rates match the formula.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/scripts/audit_demo.py"><code>scripts/<wbr>audit_demo.py</code></a></td></tr><tr><td data-label="Claim">Honest disagreement bound</td><td data-label="Status">Arithmetic</td><td data-label="Precise statement">0 disagreements in 100 unique requests bounds the true disagreement rate at about 2.95% (95% one-sided). That is too loose to set tight allowances.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone5/audit-demo.json"><code>evidence/<wbr>milestone5/<wbr>audit-demo.json</code></a></td></tr><tr><td data-label="Claim"><code>steppe check</code></td><td data-label="Status">Unit-tested, replayed</td><td data-label="Precise statement">Sends a frozen workload to an OpenAI-compatible endpoint at temperature 0 and compares every answer with a reference. It is demonstrated offline by replaying the two saved NVIDIA runs. <strong>No network provider has been checked.</strong> When one person runs the check and holds the full reference, the sampled audit adds nothing beyond the full comparison; it matters when an operator produces the answers.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/steppe/check.py"><code>steppe/<wbr>check.py</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/tests/test_check.py"><code>tests/<wbr>test_check.py</code></a></td></tr><tr><td data-label="Claim"><code>steppe deliver</code></td><td data-label="Status">Fixture</td><td data-label="Precise statement">An end-to-end run of plan, execute, pause on a simulated grid signal, restart, resume, commit, buyer re-execution audit and report. The executor is the Naive Bayes regression classifier (73% on the 100 requests), not a language model.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/steppe/delivery.py"><code>steppe/<wbr>delivery.py</code></a>, <a href="https://github.com/Nomoo0603/steppe/tree/main/evidence/milestone5/delivery"><code>evidence/<wbr>milestone5/<wbr>delivery/<wbr></code></a></td></tr><tr><td data-label="Claim"><code>steppe deliver --llm</code></td><td data-label="Status">Unit-tested</td><td data-label="Precise statement">The same flow through the language-model engine. It has been tested with a fake model only, and has not run with the real model.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/tests/test_grid_delivery.py"><code>tests/<wbr>test_grid_delivery.py</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone5/llm-delivery-status.md"><code>evidence/<wbr>milestone5/<wbr>llm-delivery-status.md</code></a></td></tr><tr><td data-label="Claim">Grid-aware scheduling</td><td data-label="Status">Synthetic</td><td data-label="Precise statement">A year-long simulation with a synthetic workload and rule-based peak windows (November–February, 17:00–22:00). At 70% utilization every 24-hour job finished on time. Real dispatch data was not used.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/steppe/gridflex.py"><code>steppe/<wbr>gridflex.py</code></a>, <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone5/grid-flex.json"><code>evidence/<wbr>milestone5/<wbr>grid-flex.json</code></a></td></tr><tr><td data-label="Claim">Power share of GPU-hour cost</td><td data-label="Status">Arithmetic</td><td data-label="Precise statement">1.6–16% across 36 scenarios of assumed hardware price, power draw, lifetime and power price. These are assumptions, not quotes or meter readings.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/scripts/site_economics.py"><code>scripts/<wbr>site_economics.py</code></a></td></tr><tr><td data-label="Claim">3,080-request set</td><td data-label="Status">Not done</td><td data-label="Precise statement">3,080 Banking77 test requests in 77 intents, hashed and licensed CC-BY-4.0. The prompt is not calibrated and the set has never been run.</td><td data-label="Evidence"><a href="https://github.com/Nomoo0603/steppe/blob/main/data/expanded-workload-lock.json"><code>data/<wbr>expanded-workload-lock.json</code></a></td></tr></tbody></table></div>
+<h2 id="mongolia">Mongolia</h2>
+<p>All figures are secondary reporting found through search results and checked on 4 and 22 December 2026. Read the original before quoting any of them. Details, periods and links: <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/mongolia.md">docs/mongolia.md</a> and <a href="https://github.com/Nomoo0603/steppe/blob/main/data/mongolia-grid-facts.json"><code>data/<wbr>mongolia-grid-facts.json</code></a>. The earlier fact check is in <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/history/mongolia-fact-check-2026-12-04.md"><code>docs/<wbr>history/<wbr>mongolia-fact-check-2026-12-04.md</code></a>.</p>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Claim</th><th scope="col">Status</th></tr></thead><tbody><tr><td data-label="Claim">On 25 August 2026, ten memoranda were signed for a proposed package of about 863 MW of data-centre and related infrastructure, under the ministry of digital development's green AI data-centre initiative</td><td data-label="Status">Reported. Memoranda are not built, financed or contracted capacity, and the sources found do not state their legal status.</td></tr><tr><td data-label="Claim">Installed capacity of 1,836 MW (stated September 2026)</td><td data-label="Status">Reported. The 150 MW of batteries is part of a separate planned winter supply figure (1,595 MW) and is not described as included in 1,836 MW. Other totals exist (1,808 MW at the end of 2025, 1,936 MW from the regulator), so always state the date and source.</td></tr><tr><td data-label="Claim">A peak load of 1,803 MW on 19 January 2026, with little or no reserve</td><td data-label="Status">Reported observation, from the energy regulator and news reports.</td></tr><tr><td data-label="Claim">A peak of 1,956 MW expected in winter 2026–27</td><td data-label="Status">Projection, attributed to experts cited by the energy minister. Not an observation.</td></tr><tr><td data-label="Claim">About 21.4% of 2025 electricity consumption was imported</td><td data-label="Status">Reported by the energy regulator.</td></tr><tr><td data-label="Claim">Mongolian power is cheaper for data centres</td><td data-label="Status">Not claimed. Steppe has no verified tariff, and the cost arithmetic in <a href="https://github.com/Nomoo0603/steppe/blob/main/scripts/site_economics.py"><code>scripts/<wbr>site_economics.py</code></a> is scenario arithmetic only.</td></tr></tbody></table></div>
+<h2 id="what-output-agreement-does-not-establish">What output agreement does not establish</h2>
+<ul><li><strong>Which model ran.</strong> Two different models can give the same label. Use model-equality tests or activation checks (for example TOPLOC) for identity.</li><li><strong>Which hardware ran.</strong> Nothing here attests to the device.</li><li><strong>Task correctness.</strong> Agreement with a wrong reference is still wrong; see accuracy above.</li><li><strong>Misconduct.</strong> A disagreement can come from precision, kernels, batching, chat templates or quantization. It is not evidence of bad faith.</li><li><strong>Long-form outputs.</strong> Short labels hide small numerical differences. Logprobs or long greedy generations are more sensitive.</li></ul>
+    </article>
+  </div>
+  <aside class="doc-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Before you sign for capacity</h2>
+      <p>Have the GPUs you're about to rent run the same frozen workload, with every answer compared against a reference.</p>
+    </div>
+    <div class="actions"><a class="button solid" href="/#test">Test your GPUs</a><a class="button line" href="/pilot">Read the pilot guide</a></div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap row">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/incident">Incident report</a><a href="/evidence" aria-current="page">Claims and evidence</a><a href="/pilot">Pilot guide</a><a href="/sample-report">Sample report</a><a href="/about">About</a><a href="https://github.com/Nomoo0603/steppe">GitHub</a></nav>
+    <p>Steppe. Open source under the MIT license.</p>
+  </div>
+</footer>
+</body>
+</html>

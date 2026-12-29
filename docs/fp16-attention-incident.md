@@ -142,4 +142,4 @@ python3 -m steppe check --provider replay --label fp16-failure --model Qwen2.5-1
 
 To reproduce the failure itself, you need a CUDA GPU and the recipe in `docs/milestone3/NVIDIA-RUNBOOK.md`. Run the pinned model with the original eager FP16 attention, then with `worker/safe_attention.py` enabled.
 
-Related work on numerical precision and reproducibility of LLM inference is collected in [docs/study/protocol.md](study/protocol.md).
+Related work on numerical precision and reproducibility of LLM inference is collected in [docs/study/protocol.md](study/protocol.md). <!-- site:omit -->

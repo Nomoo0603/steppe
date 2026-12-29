@@ -25,7 +25,7 @@ def authorization(value):
     if (value.get('operator_authorized') is not True or value.get('attended_billing_limit_ack') is not True
             or not isinstance(value.get('approval_reference'), str) or not value['approval_reference'].strip()
             or type(seconds) is not int or not 30 <= seconds <= 900):
-        raise ValueError('Operator approval, attended limit acknowledgment and30-900second bound required')
+        raise ValueError('Operator approval, an attended-limit acknowledgment and a 30 to 900 second bound are required')
     try:
         rate = Decimal(str(value.get('all_in_supplier_usd_hour')))
         budget = Decimal(str(value.get('authorized_execution_usd')))

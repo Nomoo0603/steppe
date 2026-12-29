@@ -15,6 +15,7 @@ whether two runs differ in accuracy beyond what their discordant items allow.
 What it does not do: it does not say why two runs disagree. See docs/study/protocol.md.
 """
 import argparse
+import json
 import math
 from pathlib import Path
 
@@ -117,6 +118,7 @@ def add_arguments(parser):
     parser.add_argument('runs', nargs='+', help='NAME=PATH for each saved run; NAME#k marks repeats of one configuration')
     parser.add_argument('--truth', default='banking77-4', choices=['banking77-4', 'banking77-77'], help='workload whose dataset labels count as truth')
     parser.add_argument('--reference', help='NAME of the run to measure agreement against')
+    parser.add_argument('--json', help='also write the full result to this JSON file (read by scripts/study_plan.py)')
 
 
 def main(args):
@@ -133,6 +135,8 @@ def main(args):
     truth = {r['id']: r['label'] for r in workload(args.truth)['rows']}
     result = analyse(runs, truth, args.reference)
     print(markdown(result))
+    if getattr(args, 'json', None):
+        Path(args.json).write_text(json.dumps(result, indent=1) + '\n')
     return result
 
 

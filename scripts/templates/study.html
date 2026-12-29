@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Steppe study: one workload across GPU types and inference providers</title>
+<!--SHARED_HEAD-->
+<style>
+/*BRAND_CSS*/
+.head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem 4rem; padding: 2.4rem 0 2rem; border-top: 2px solid var(--ink); margin-top: 1.6rem; align-items: end; }
+h1 { font-stretch: var(--wide); font-size: clamp(2.1rem, 4.2vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; }
+.status { display: inline-block; margin-bottom: 1rem; font-weight: 700; color: var(--signal); }
+.status.measured { color: var(--cobalt); }
+.lede { font-size: 1.1rem; color: var(--graphite); max-width: 52ch; }
+.lede + .lede { margin-top: 0.8rem; }
+dl.design { margin: 0 0 3.2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
+dl.design div { border-top: 2px solid var(--ink); padding-top: 0.8rem; }
+dl.design dt { font-weight: 700; margin-bottom: 0.3rem; }
+dl.design dd { margin: 0; color: var(--graphite); font-size: 0.95rem; }
+section { margin-top: 3.4rem; }
+section > h2 { margin-bottom: 0.5rem; }
+section > .figcap { margin-bottom: 1.2rem; max-width: 70ch; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+thead th { text-align: left; font-weight: 600; font-size: 0.88rem; color: var(--graphite); padding: 0 1rem 0.6rem 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+tbody th, tbody td { text-align: left; padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tbody th { font-weight: 700; min-width: 11rem; }
+.sub, .ci { display: block; font-weight: 400; font-size: 0.85rem; color: var(--graphite); }
+td.result { font-variant-numeric: tabular-nums; min-width: 8.5rem; }
+.none { color: var(--graphite); }
+ul.scope { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+ul.scope li { border-top: 1px solid var(--rule); padding: 0.8rem 0; }
+ul.scope b { display: block; }
+@media (max-width: 900px) { .head { grid-template-columns: minmax(0, 1fr); } dl.design { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; } }
+@media (max-width: 640px) {
+  dl.design, ul.scope { grid-template-columns: minmax(0, 1fr); }
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; }
+  table.stack tr { border-bottom: 1px solid var(--rule); padding: 0.8rem 0; }
+  table.stack tbody th, table.stack tbody td { border: 0; padding: 0.15rem 0; }
+  table.stack tbody th { margin-bottom: 0.3rem; }
+  table.stack td.result { display: flex; justify-content: space-between; gap: 1rem; min-width: 0; text-align: right; }
+  table.stack td.result::before { content: attr(data-label); font-size: 0.88rem; color: var(--graphite); text-align: left; }
+}
+</style>
+</head>
+<body>
+<!--NAV-->
+<main id="main" class="wrap">
+  <div class="head">
+    <div>
+      <span class="status">{{STATUS}}</span>
+      <h1>One workload, four GPU types, four providers.</h1>
+    </div>
+    <div>
+      <p class="lede">The same open model answers the same {{ITEMS}} public Banking77 requests on four GPU types and through four inference providers. Every answer is compared with one reference run.</p>
+      <p class="lede">{{STATUS_TEXT}}</p>
+    </div>
+  </div>
+
+  <dl class="design">
+    <div><dt>Model</dt><dd>{{MODEL}}, the same weights everywhere, checked by file hash before each GPU run.</dd></div>
+    <div><dt>Workload</dt><dd>{{ITEMS}} requests, 77 intents, frozen prompt and system message.</dd></div>
+    <div><dt>Reference</dt><dd>The first batch-1 pass on the A100 (<code>{{REFERENCE}}</code>).</dd></div>
+    <div><dt>Repeats</dt><dd>{{GPU_REPEATS}} passes per GPU type and {{PROVIDER_REPEATS}} per provider, at different times.</dd></div>
+  </dl>
+
+  <section aria-labelledby="gpus">
+    <h2 id="gpus">GPU types</h2>
+    <p class="figcap"><b>Table 1.</b> Rented GPUs, one runtime held fixed: {{RUNTIME}}.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th scope="col">GPU</th><th scope="col">Valid answers</th><th scope="col">Agreement with reference</th><th scope="col">Accuracy vs labels</th><th scope="col">Answers that changed across repeats</th><th scope="col">Batch 8 vs batch 1</th></tr></thead>
+        <tbody><!--GPU_ROWS--></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="providers">
+    <h2 id="providers">Inference providers</h2>
+    <p class="figcap"><b>Table 2.</b> Shared APIs serving the same model name. Each provider's own runtime, precision and hardware are not visible from outside; any self-reported quantization is recorded as reported.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th scope="col">Provider</th><th scope="col">Valid answers</th><th scope="col">Agreement with reference</th><th scope="col">Accuracy vs labels</th><th scope="col">Answers that changed across repeats</th></tr></thead>
+        <tbody><!--PROVIDER_ROWS--></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="floors">
+    <h2 id="floors">Noise floors</h2>
+    <p class="figcap"><b>Table 3.</b> How much answers move with no change of model. A difference in Tables 1 and 2 counts only if it is larger than these.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th scope="col">Floor</th><th scope="col">Result</th></tr></thead>
+        <tbody><!--FLOOR_ROWS--></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="scope">
+    <h2 id="scope">What this can and cannot show</h2>
+    <ul class="scope">
+      <li><b>Agreement is not identity.</b> Matching answers do not prove which model, precision or hardware served them.</li>
+      <li><b>Agreement is not correctness.</b> Accuracy against the dataset labels is reported separately.</li>
+      <li><b>Short labels are a coarse signal.</b> Small numerical drift often leaves a label unchanged, so zero disagreements here do not rule out small differences.</li>
+      <li><b>A difference is a difference.</b> It does not say whether hardware, kernels, quantization or templates caused it, or that anyone acted in bad faith.</li>
+    </ul>
+  </section>
+</main>
+<!--FOOTER-->
+</body>
+</html>

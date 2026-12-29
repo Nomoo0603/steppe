@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Steppe</title>
+<meta name="description" content="Steppe checks what rented GPUs and inference providers return, and rejects batches that differ from a reference you trust.">
+<link rel="canonical" href="https://www.steppe.works/about">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steppe">
+<meta property="og:title" content="About Steppe">
+<meta property="og:description" content="Steppe checks what rented GPUs and inference providers return, and rejects batches that differ from a reference you trust.">
+<meta property="og:url" content="https://www.steppe.works/about">
+<meta property="og:image" content="https://www.steppe.works/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.steppe.works/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23F2F3EE'/%3E%3Cg fill='%23111A24'%3E%3Crect x='4' y='10' width='4' height='4'/%3E%3Crect x='16' y='10' width='4' height='4'/%3E%3Crect x='1' y='16' width='4' height='4'/%3E%3Crect x='7' y='16' width='4' height='4'/%3E%3Crect x='13' y='16' width='4' height='4'/%3E%3Crect x='19' y='16' width='4' height='4'/%3E%3C/g%3E%3Crect x='10' y='4' width='4' height='4' fill='%231F4FD6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Shared by the home page and /grid. Archivo carries the voice (wide for display, normal for text);
+   JetBrains Mono is used only for hashes, commands and indices. Cobalt marks agreement and actions,
+   signal red marks a mismatch. Both fonts are self-hosted from site/fonts (SIL OFL 1.1). */
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  --paper: #F2F3EE; --ink: #111A24; --graphite: #4F5964; --rule: #C9CEC6;
+  --cobalt: #1F4FD6; --signal: #C1351F;
+  /* Surfaces and lines: heavy ink is kept for headlines, bars and primary buttons; everything else is a hairline. */
+  --surface: #FAFBF7; --hair: #DADED5; --line: rgba(17, 26, 36, 0.24); --tint: rgba(17, 26, 36, 0.055);
+  --shadow: 0 1px 2px rgba(17, 26, 36, 0.05), 0 12px 32px -18px rgba(17, 26, 36, 0.22);
+  --r-ctl: 6px; --r-panel: 12px;
+  /* One type scale: 13 / 15 / 17 / 19 px, then the display sizes. */
+  --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-md: 1.1875rem;
+  --band-muted: #A8B1BC; --band-accept: #8FB0FF; --band-reject: #FF8B78;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wide: 118%;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
+h2 { font-stretch: var(--wide); font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em; }
+h3 { font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(1.25rem, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(1.25rem, 4vw, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1440px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
+.muted { color: var(--graphite); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: 0.5rem 0.8rem; z-index: 10; }
+
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; font-weight: 700; font-stretch: 112%; font-size: 1.3rem; letter-spacing: -0.02em; }
+.brand svg { width: 22px; height: 22px; fill: var(--ink); flex: none; }
+.brand svg .root { fill: var(--cobalt); }
+.site-nav ul { list-style: none; display: flex; align-items: center; gap: 1.7rem; margin: 0; padding: 0; font-weight: 500; }
+.site-nav ul a { color: var(--graphite); text-decoration: none; }
+.site-nav ul a:hover, .site-nav ul a[aria-current="page"] { color: var(--ink); }
+@media (max-width: 760px) { .site-nav ul { gap: 1rem; } .site-nav .hide-sm { display: none; } }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.625rem; font: 600 1rem/1.2 var(--sans); padding: 0 1.1rem; border-radius: var(--r-ctl); border: 1px solid var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 120ms, border-color 120ms, color 120ms; }
+.button.solid { background: var(--ink); color: var(--paper); }
+.button.solid:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.button.line { background: transparent; color: var(--ink); border-color: var(--line); }
+.button.line:hover { border-color: var(--ink); background: var(--tint); }
+.button:active:not(:disabled) { transform: translateY(1px); }
+.button:disabled { opacity: 0.5; cursor: progress; }
+.button.solid:disabled:hover { background: var(--ink); border-color: var(--ink); }
+.site-nav .button { min-height: 2.375rem; padding: 0 0.95rem; font-size: var(--t-sm); }
+
+.figcap { font-size: var(--t-sm); line-height: 1.5; color: var(--graphite); }
+.figcap b { color: var(--ink); font-weight: 600; }
+.tag { display: inline-block; font: 600 0.82rem/1 var(--sans); padding: 0.32rem 0.5rem; border: 1.5px solid currentColor; border-radius: 4px; vertical-align: 0.35em; letter-spacing: 0; }
+
+.site-footer { border-top: 1px solid var(--hair); margin-top: 6rem; padding: 2rem 0 3rem; font-size: var(--t-sm); color: var(--graphite); }
+.site-footer .row { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.site-footer nav a { color: var(--ink); text-decoration: none; }
+.site-footer nav a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem 4rem; padding: 2.4rem 0 1rem; border-top: 1px solid var(--hair); margin-top: 1.6rem; }
+h1 { font-stretch: var(--wide); font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; }
+.about p + p { margin-top: 1rem; }
+dl.contact { margin: 0; border-top: 1px solid var(--line); }
+dl.contact div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+dl.contact dt { font-weight: 700; }
+dl.contact dd { margin: 0; }
+.text { max-width: 60ch; }
+.contact-block { margin-top: 2.4rem; }
+@media (max-width: 820px) { .about { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { dl.contact div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site-nav">
+    <a class="brand" href="/" aria-label="Steppe home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="root" x="10" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="1" y="16" width="4" height="4"/><rect x="7" y="16" width="4" height="4"/><rect x="13" y="16" width="4" height="4"/><rect x="19" y="16" width="4" height="4"/></svg>steppe</a>
+    <ul>
+      <li class="hide-sm"><a href="/#how">How it works</a></li>
+      <li class="hide-sm"><a href="/evidence">Evidence</a></li>
+      <li class="hide-sm"><a href="/#run">Run it yourself</a></li>
+      <li><a class="button solid" href="/#test">Test your GPUs</a></li>
+    </ul>
+  </header>
+</div>
+<main id="main" class="wrap">
+  <div class="about">
+    <h1>About</h1>
+    <div class="text">
+      <p>Steppe checks what rented GPUs and inference providers return. It runs a frozen workload, compares every answer with a reference you trust and rejects batches that differ.</p>
+      <p>Its first recorded result is a rented NVIDIA GPU that returned 100 invalid answers and raised no error. The cause was a common software setting, not the hardware. The <a href="/incident">incident report</a> has the details and the <a href="/evidence">claims and evidence</a> page labels every number.</p>
+      <p>Steppe is built by Noah, from Mongolia.</p>
+      <div class="contact-block">
+        <dl class="contact">
+          <div><dt>Email</dt><dd><a href="mailto:hello@steppe.works">hello@steppe.works</a></dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/Nomoo0603/steppe">github.com/Nomoo0603/steppe</a></dd></div>
+          <div><dt>Issues</dt><dd><a href="https://github.com/Nomoo0603/steppe/issues">Open an issue on GitHub</a></dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap row">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/incident">Incident report</a><a href="/evidence">Claims and evidence</a><a href="/pilot">Pilot guide</a><a href="/sample-report">Sample report</a><a href="/about" aria-current="page">About</a><a href="https://github.com/Nomoo0603/steppe">GitHub</a></nav>
+    <p>Steppe. Open source under the MIT license.</p>
+  </div>
+</footer>
+</body>
+</html>
