@@ -1,5 +1,7 @@
 # Study plan: one workload across four GPU types and four inference providers
 
+**Paused on 29 December 2026.** The owner paused this study in favour of two steps that come first: measuring which checks catch which faults, for free on a CPU ([docs/catch-study/](../catch-study/)), and a plan-only census of rented GPUs ([docs/census/plan.md](../census/plan.md)). This page is kept unchanged below so the study can resume.
+
 **Status: planned. Nothing here has run, and nothing here is authorized.** Paid API calls, GPU rental and publishing named results each need the owner's explicit approval of a budget. This page plans the run; it does not approve it.
 
 The protocol behind it is [protocol.md](protocol.md). The machine-readable plan, with every price, source and run name, is [data/study-plan.json](../../data/study-plan.json).

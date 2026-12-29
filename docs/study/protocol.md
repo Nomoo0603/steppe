@@ -1,5 +1,7 @@
 # Study protocol: does a frozen workload reproduce across GPUs and inference providers?
 
+**Paused on 29 December 2026.** The owner paused this study in favour of two steps that come first: measuring which checks catch which faults, for free on a CPU ([docs/catch-study/](../catch-study/)), and a plan-only census of rented GPUs ([docs/census/plan.md](../census/plan.md)). This page is kept unchanged below so the study can resume.
+
 Status: **designed, not started.** No GPU has been rented and no paid API has been called for this study. Running it needs an explicit budget approval.
 
 ## Question

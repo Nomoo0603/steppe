@@ -1,6 +1,6 @@
 # Plans and current state
 
-Last updated 28 December 2026. The history through 21 December is in [docs/history/PLANS-through-2026-12-21.md](docs/history/PLANS-through-2026-12-21.md).
+Last updated 29 December 2026. The history through 21 December is in [docs/history/PLANS-through-2026-12-21.md](docs/history/PLANS-through-2026-12-21.md).
 
 ## Where things stand
 
@@ -15,14 +15,16 @@ Last updated 28 December 2026. The history through 21 December is in [docs/histo
   - the grid-flex simulation.
 - **Repository map.** [ARCHITECTURE.md](ARCHITECTURE.md) maps the code and [evidence/README.md](evidence/README.md) indexes the evidence folders. Two working notes with private details were removed from the public tree; see [docs/history/README.md](docs/history/README.md).
 - **Website.** steppe.works leads with the buyer: test the GPUs you're about to pay for. Test your GPUs is the main action, in the hero and as the nav's button; it leads to the section with the contact address. Run it yourself, the replay commands, is second. The incident report, claims and evidence, pilot guide and sample report are site pages rendered from their docs, so the evidence reads without GitHub; GitHub stays in the footer and Run it yourself, and no popularity counts are shown. Four small interactions explain the product: inspecting any answer in Figure 1, the provider bars moving when the run changes, a calculator for how many answers to re-run, and copyable replay commands. The grid simulation keeps its page at `/grid` but is not linked from the home page or footer; the pilot guide links to it. See [docs/website.md](docs/website.md).
-- **Designed and priced, not started:** the agreement study across four GPU types and four inference providers on Llama-3.1-8B-Instruct, 3,080 requests with repeats and measured noise floors ([protocol](docs/study/protocol.md), [plan and budget](docs/study/plan.md)). Budgeted at $31.93 with a proposed $50 cap; not authorized. Its results page renders outside `site/` and reads "Not run" until results exist (`scripts/study_plan.py`).
+- **Paused on 29 December 2026:** the agreement study across four GPU types and four inference providers on Llama-3.1-8B-Instruct, 3,080 requests with repeats and measured noise floors ([protocol](docs/study/protocol.md), [plan and budget](docs/study/plan.md)). Budgeted at $31.93 with a proposed $50 cap; not authorized. Its documents are kept and marked paused. Its results page renders outside `site/` and reads "Not run" until results exist (`scripts/study_plan.py`).
 - **No outside participation yet.** No operator, provider, buyer or research partner has taken part.
 
 ## Next, in order
 
-1. One operator-run evaluation on a GPU the operator controls, ideally at a Mongolian data centre. The pilot guide and kit are ready. It needs an operator who agrees to run it.
-2. The multi-GPU, multi-provider study in [docs/study/plan.md](docs/study/plan.md). Before any spend: accept the Llama licence, lock the weight hashes, build and unit-test a study runner outside `worker/`, add a calibration workload, and measure the prompt's token count. Then it needs the owner's approval of the budget.
-3. Keep the evidence honest. New results go under new evidence folders and never overwrite the November evidence.
+1. **Measure what Steppe can catch, for free on a CPU** ([docs/catch-study/](docs/catch-study/)). Inject pre-registered faults into the pinned model and compare four checks: label agreement, first-token logprobs, long greedy output and hashes of intermediate values. Report catch rate, false alarms and time for each. Needs the pinned model on this machine with every recorded hash matching; it stops otherwise.
+2. **Plan, not run, a census of rented GPUs** ([docs/census/plan.md](docs/census/plan.md)): how often a rented GPU that looks healthy returns wrong answers. Priced with a $50 hard cap; renting needs the owner's yes.
+3. One operator-run evaluation on a GPU the operator controls, ideally at a Mongolian data centre. The pilot guide and kit are ready. It needs an operator who agrees to run it.
+4. The multi-GPU, multi-provider study in [docs/study/plan.md](docs/study/plan.md), now paused. Before any spend: accept the Llama licence, lock the weight hashes, build and unit-test a study runner outside `worker/`, add a calibration workload, and measure the prompt's token count. Then it needs the owner's approval of the budget.
+5. Keep the evidence honest. New results go under new evidence folders and never overwrite the November evidence.
 
 ## Standing rules
 
