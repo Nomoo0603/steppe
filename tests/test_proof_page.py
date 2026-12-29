@@ -182,6 +182,22 @@ class WebsiteTests(unittest.TestCase):
             self.assertNotIn('github.com/Nomoo0603/steppe/blob/main/docs/claims-and-evidence.md', html)
         self.assertNotIn('github.com/Nomoo0603/steppe/tree/main/docs/pilot', self.landing)
 
+    def test_no_star_fork_or_user_counts(self):
+        # Popularity counts are never shown: no badges, no star, fork, watcher, user or download numbers.
+        readme = (ROOT / 'README.md').read_text()
+        for text in [html for html, _ in self.pages] + [readme]:
+            self.assertNotIn('shields.io', text)
+            self.assertNotIn('stargazers', text)
+            visible = re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)>.*?</\1>', ' ', text, flags=re.S)).lower()
+            self.assertIsNone(re.search(r'\b(stars?|forks?|stargazers|watchers)\b', visible))
+            self.assertIsNone(re.search(r'\b\d[\d,.]*k?\+?\s+(users|downloads|customers|companies|teams)\b', visible))
+
+    def test_build_refuses_a_placeholder_contact_address(self):
+        self.assertEqual(page.public_address(page.CONTACT_EMAIL), page.CONTACT_EMAIL)
+        for placeholder in ('contact@example.com', 'hello@example.org', 'me@steppe.invalid', 'a@b.test', 'nobody'):
+            with self.assertRaises(ValueError):
+                page.public_address(placeholder)
+
     def test_sitemap_lists_every_public_page(self):
         sitemap = page.sitemap()
         for route in page.ROUTES:

@@ -281,9 +281,21 @@ def code(digest):
     return '<span title="%s">%s</span>' % (digest, short(digest))
 
 
+RESERVED_DOMAINS = ('example.com', 'example.org', 'example.net')
+RESERVED_SUFFIXES = ('.example', '.invalid', '.test', '.localhost')
+
+
+def public_address(address):
+    """The contact address, refused if it is a reserved placeholder domain that never delivers mail."""
+    domain = address.rsplit('@', 1)[-1].lower()
+    if '@' not in address or domain in RESERVED_DOMAINS or domain.endswith(RESERVED_SUFFIXES):
+        raise ValueError('CONTACT_EMAIL %r is a placeholder; set the real public address before building the site' % address)
+    return address
+
+
 def contact(subject=None, body=None):
     query = [k + '=' + urllib.parse.quote(v) for k, v in (('subject', subject), ('body', body)) if v]
-    mailto = 'mailto:' + CONTACT_EMAIL + ('?' + '&amp;'.join(query) if query else '')
+    mailto = 'mailto:' + public_address(CONTACT_EMAIL) + ('?' + '&amp;'.join(query) if query else '')
     return {'{{CONTACT_EMAIL}}': CONTACT_EMAIL, '{{CONTACT_MAILTO}}': mailto}
 
 

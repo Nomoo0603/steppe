@@ -15,9 +15,9 @@ The public site is the static `site/` folder. Vercel serves it at https://www.st
 
 All pages share the nav, footer, palette, fonts and logo mark in `scripts/templates/shared/`.
 
-The public contact address is set once, as `CONTACT_EMAIL` in `scripts/build_proof_page.py`.
+The public contact address is set once, as `CONTACT_EMAIL` in `scripts/build_proof_page.py`. The build refuses a placeholder address on a reserved domain such as `example.com`, so one cannot reach the live site.
 
-GitHub is where the code lives, not where the proof is read. The top menu has no GitHub link; the footer and Run it yourself keep one. The home and About pages link the evidence pages, not GitHub files. A test enforces this.
+GitHub is where the code lives, not where the proof is read. The top menu has no GitHub link; the footer and Run it yourself keep one. The home and About pages link the evidence pages, not GitHub files. No page shows star, fork, user or download counts, and tests enforce both.
 
 ## Evidence pages
 
