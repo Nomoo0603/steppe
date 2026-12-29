@@ -8,6 +8,7 @@
 
 ## What it does
 
+- **Checks a GPU you just rented.** `steppe accept` runs on the machine and answers KEEP, RETURN or CAN'T TELL, with one sentence why. It checks that the machine computes, is the advertised hardware, runs at the expected speed and gives the reference's answers. When the answers are wrong, it reruns them under a safe runtime to tell a software setting from a machine fault. It writes a receipt anyone can re-check, with no addresses, device IDs or your own prompts in it. So far it has run on a CPU, with planted faults, not on a rented GPU. See the [design note](docs/accept/design.md).
 - **Checks an inference endpoint.** `steppe check` sends a frozen public workload to any OpenAI-compatible API and compares each answer with a reference run. Valid answers, agreement and accuracy are reported separately.
 - **Checks a machine.** The pilot kit runs the same workload on a GPU the operator controls and verifies the results offline. No credentials change hands.
 - **Audits a sample when re-running everything costs too much.** The provider commits to every answer with a Merkle root, and a secret sealed before the run picks which answers to re-run.
@@ -36,6 +37,13 @@ python3 -m steppe check --provider openrouter --model <model-id> --reference <tr
 
 Agreement only means something against a reference for the same model, prompt and decoding.
 
+**A machine you just rented.** On the machine, with PyTorch, Transformers and the pinned model files (`scripts/rebuild_pinned_model.py` rebuilds them on any CPU):
+
+```sh
+python3 -m steppe accept --advertised "RTX 4090 24GB" --model-dir /models/steppe-fp16
+python3 -m steppe accept-verify steppe-receipt.json   # anyone can re-check the receipt
+```
+
 **A machine.** The [pilot guide](docs/pilot/) covers running the kit on a GPU the operator controls: requirements, setup and how to read the report.
 
 ## How it works
@@ -48,6 +56,7 @@ Agreement only means something against a reference for the same model, prompt an
 
 | Part | Where |
 | --- | --- |
+| Keep-or-return check for a rented machine | [steppe/accept.py](steppe/accept.py), [steppe/accept_runtime.py](steppe/accept_runtime.py) |
 | Provider check and comparison | [steppe/check.py](steppe/check.py) |
 | Commitment, sealed sampling, detection maths | [steppe/audit.py](steppe/audit.py) |
 | Agreement statistics across runs | [steppe/study.py](steppe/study.py) |

@@ -112,12 +112,18 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(receipt['verdict'], accept.KEEP)
         self.assertEqual(receipt['checks']['answers']['software_setting'], 'fp16-eager')
         self.assertIn('software setting, not this machine', receipt['checks']['answers']['reason'])
-        self.assertIn('Your fp16-eager setting gives wrong answers on any GPU', receipt['sentence'])
+        self.assertIn('Your fp16-eager setting gave wrong answers here', receipt['sentence'])
         self.assertEqual(probe.calls, [('fp16-eager', 0), ('safe', 1)])
 
     def test_wrong_under_both_settings_is_still_returned(self):
         receipt = go(FakeProbe(answers=lambda runtime, attempt: wrong(GOOD, 100, '!!!!')), runtime='fp16-eager')
         self.assertEqual(receipt['verdict'], accept.RETURN)
+
+    def test_a_wrong_or_non_finite_matrix_multiply_is_returned(self):
+        for fact in ('matmul_finite', 'matmul_matches_cpu'):
+            receipt = go(FakeProbe(facts=dict(HEALTHY, **{fact: False})))
+            self.assertEqual(receipt['verdict'], accept.RETURN, fact)
+            self.assertEqual(receipt['checks']['works']['cause'], 'machine', fact)
 
     def test_model_hash_mismatch_is_software_and_cannot_tell(self):
         receipt = go(FakeProbe(facts=dict(HEALTHY, model_hashes_ok=False)))
@@ -160,6 +166,14 @@ class Receipts(unittest.TestCase):
         body = {k: v for k, v in forged.items() if k != 'seal'}
         forged['seal'] = accept.seal(body)
         self.assertIn('the receipt says the answers passed but they differ from the reference', accept.verify_receipt(forged)['problems'])
+
+    def test_a_cpu_run_says_so_in_its_receipt(self):
+        cpu = dict(HEALTHY, device='cpu', device_name='CPU Intel(R) Xeon(R) Processor @ 2.10GHz', memory_gb=None, sm_count=None,
+                   compute_capability=None, driver_version=None, cuda_version=None, power_limit_w=None, power_default_limit_w=None)
+        receipt = go(FakeProbe(facts=cpu, rps=1.0), advertised='Intel Xeon')
+        self.assertEqual(receipt['device_note'], 'Run on a CPU, not a GPU. Its speed is not a GPU benchmark.')
+        self.assertTrue(accept.verify_receipt(receipt)['ok'])
+        self.assertNotIn('device_note', go(FakeProbe()))
 
     def test_receipt_refuses_addresses_and_device_uuids(self):
         for name in ('NVIDIA L4 10.0.0.12', 'GPU-1a2b3c4d-0000', '/home/someone/model'):

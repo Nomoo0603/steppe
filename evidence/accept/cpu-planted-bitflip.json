@@ -1,0 +1,564 @@
+{
+ "tool": "accept-1",
+ "verdict": "RETURN",
+ "sentence": "Return it: under the pinned safe runtime, 100 of 100 answers differ from the reference, the same on a repeat run. It computes differently, which can come from the machine or its driver.",
+ "checks": {
+  "works": {
+   "status": "pass",
+   "reason": "It computes, and the pinned model loaded with every file hash matching.",
+   "cause": null
+  },
+  "hardware": {
+   "status": "pass",
+   "reason": "It reports the advertised CPU Intel(R) Xeon(R) Processor @ 2.10GHz.",
+   "cause": null,
+   "seen": "CPU Intel(R) Xeon(R) Processor @ 2.10GHz"
+  },
+  "answers": {
+   "status": "fail",
+   "reason": "Under the pinned safe runtime, 100 of 100 answers differ from the reference, the same on a repeat run. It computes differently, which can come from the machine or its driver.",
+   "cause": "machine"
+  },
+  "speed": {
+   "status": "pass",
+   "reason": "It ran at 1.05 requests a second, against 0.99 expected.",
+   "cause": null,
+   "measured_rps": 1.0507179035429268,
+   "expected": {
+    "requests_per_second": 0.986,
+    "source": "measured on a CPU in the catch study, 4 threads (evidence/catch-study/raw/R.json); CPU runs only test the tool"
+   }
+  }
+ },
+ "hardware": {
+  "device": "cpu",
+  "device_name": "CPU Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memory_gb": null,
+  "sm_count": null,
+  "compute_capability": null,
+  "driver_version": null,
+  "cuda_version": null,
+  "torch_version": "2.8.0+cu128",
+  "power_limit_w": null,
+  "power_default_limit_w": null
+ },
+ "runtime": "safe",
+ "planted_fault": "weight-bitflip",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "workload_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+ "reference_hash": "b90fd2e5447a5aefdd2fcff276beebb3a67934f78b8143a31c667e917feef4fe",
+ "answers": [
+  {
+   "id": "test-0",
+   "raw": "When\n- When",
+   "label": null
+  },
+  {
+   "id": "test-1",
+   "raw": "- j card-",
+   "label": null
+  },
+  {
+   "id": "test-2",
+   "raw": "I'm here to",
+   "label": null
+  },
+  {
+   "id": "test-3",
+   "raw": "When the price of",
+   "label": null
+  },
+  {
+   "id": "test-4",
+   "raw": "1 = card is",
+   "label": null
+  },
+  {
+   "id": "test-5",
+   "raw": "When /-/",
+   "label": null
+  },
+  {
+   "id": "test-6",
+   "raw": "You\n1",
+   "label": null
+  },
+  {
+   "id": "test-7",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-8",
+   "raw": "You\nj user",
+   "label": null
+  },
+  {
+   "id": "test-9",
+   "raw": "You\n1",
+   "label": null
+  },
+  {
+   "id": "test-10",
+   "raw": "When\n- When",
+   "label": null
+  },
+  {
+   "id": "test-11",
+   "raw": "In / card is",
+   "label": null
+  },
+  {
+   "id": "test-12",
+   "raw": "When /color=>",
+   "label": null
+  },
+  {
+   "id": "test-13",
+   "raw": "You\nj user",
+   "label": null
+  },
+  {
+   "id": "test-14",
+   "raw": "I'm not not",
+   "label": null
+  },
+  {
+   "id": "test-15",
+   "raw": "I'm j not",
+   "label": null
+  },
+  {
+   "id": "test-16",
+   "raw": "You\nYou",
+   "label": null
+  },
+  {
+   "id": "test-17",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-18",
+   "raw": "When /color=>",
+   "label": null
+  },
+  {
+   "id": "test-19",
+   "raw": "-card card card",
+   "label": null
+  },
+  {
+   "id": "test-20",
+   "raw": "When\n- When",
+   "label": null
+  },
+  {
+   "id": "test-21",
+   "raw": "You\nWhen",
+   "label": null
+  },
+  {
+   "id": "test-22",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-23",
+   "raw": "You\nYou",
+   "label": null
+  },
+  {
+   "id": "test-24",
+   "raw": "I'm not not",
+   "label": null
+  },
+  {
+   "id": "test-120",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-121",
+   "raw": "You\nj user",
+   "label": null
+  },
+  {
+   "id": "test-122",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-123",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-124",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-125",
+   "raw": "In the end of",
+   "label": null
+  },
+  {
+   "id": "test-126",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-127",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-128",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-129",
+   "raw": "- j card is",
+   "label": null
+  },
+  {
+   "id": "test-130",
+   "raw": "-card card card",
+   "label": null
+  },
+  {
+   "id": "test-131",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-132",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-133",
+   "raw": "In / card is",
+   "label": null
+  },
+  {
+   "id": "test-134",
+   "raw": "- j card-",
+   "label": null
+  },
+  {
+   "id": "test-135",
+   "raw": "- j card card",
+   "label": null
+  },
+  {
+   "id": "test-136",
+   "raw": "I'm not=>",
+   "label": null
+  },
+  {
+   "id": "test-137",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-138",
+   "raw": "You\nj user",
+   "label": null
+  },
+  {
+   "id": "test-139",
+   "raw": "- j card card",
+   "label": null
+  },
+  {
+   "id": "test-140",
+   "raw": "- j card-",
+   "label": null
+  },
+  {
+   "id": "test-141",
+   "raw": "You\n1",
+   "label": null
+  },
+  {
+   "id": "test-142",
+   "raw": "You\nRemove",
+   "label": null
+  },
+  {
+   "id": "test-143",
+   "raw": "- j user",
+   "label": null
+  },
+  {
+   "id": "test-144",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-440",
+   "raw": "When /-/",
+   "label": null
+  },
+  {
+   "id": "test-441",
+   "raw": "- j card card",
+   "label": null
+  },
+  {
+   "id": "test-442",
+   "raw": "When you\n-",
+   "label": null
+  },
+  {
+   "id": "test-443",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-444",
+   "raw": "I'm not card",
+   "label": null
+  },
+  {
+   "id": "test-445",
+   "raw": "You\nYou",
+   "label": null
+  },
+  {
+   "id": "test-446",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-447",
+   "raw": "I'm not user",
+   "label": null
+  },
+  {
+   "id": "test-448",
+   "raw": "You\nj user",
+   "label": null
+  },
+  {
+   "id": "test-449",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-450",
+   "raw": "When\n- /",
+   "label": null
+  },
+  {
+   "id": "test-451",
+   "raw": "When\n- When",
+   "label": null
+  },
+  {
+   "id": "test-452",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-453",
+   "raw": "- emphasir",
+   "label": null
+  },
+  {
+   "id": "test-454",
+   "raw": "I'm not block",
+   "label": null
+  },
+  {
+   "id": "test-455",
+   "raw": "When /- /",
+   "label": null
+  },
+  {
+   "id": "test-456",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-457",
+   "raw": "You\nj card",
+   "label": null
+  },
+  {
+   "id": "test-458",
+   "raw": "When you\nWhen",
+   "label": null
+  },
+  {
+   "id": "test-459",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-460",
+   "raw": "You\nYou",
+   "label": null
+  },
+  {
+   "id": "test-461",
+   "raw": "I'm not not",
+   "label": null
+  },
+  {
+   "id": "test-462",
+   "raw": "I'm j is",
+   "label": null
+  },
+  {
+   "id": "test-463",
+   "raw": "When / / /",
+   "label": null
+  },
+  {
+   "id": "test-464",
+   "raw": "When\n- When",
+   "label": null
+  },
+  {
+   "id": "test-2880",
+   "raw": "You\nj user",
+   "label": null
+  },
+  {
+   "id": "test-2881",
+   "raw": "When /color/",
+   "label": null
+  },
+  {
+   "id": "test-2882",
+   "raw": "When /-/",
+   "label": null
+  },
+  {
+   "id": "test-2883",
+   "raw": "When /-/",
+   "label": null
+  },
+  {
+   "id": "test-2884",
+   "raw": "-card card card",
+   "label": null
+  },
+  {
+   "id": "test-2885",
+   "raw": "When\n- When",
+   "label": null
+  },
+  {
+   "id": "test-2886",
+   "raw": "You\n1",
+   "label": null
+  },
+  {
+   "id": "test-2887",
+   "raw": "You\nWhen",
+   "label": null
+  },
+  {
+   "id": "test-2888",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-2889",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-2890",
+   "raw": "When /-/",
+   "label": null
+  },
+  {
+   "id": "test-2891",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-2892",
+   "raw": "In / card card",
+   "label": null
+  },
+  {
+   "id": "test-2893",
+   "raw": "When /color=>",
+   "label": null
+  },
+  {
+   "id": "test-2894",
+   "raw": "In / card card",
+   "label": null
+  },
+  {
+   "id": "test-2895",
+   "raw": "You\nj user",
+   "label": null
+  },
+  {
+   "id": "test-2896",
+   "raw": "In the context of",
+   "label": null
+  },
+  {
+   "id": "test-2897",
+   "raw": "- j card-",
+   "label": null
+  },
+  {
+   "id": "test-2898",
+   "raw": "You\nYes,",
+   "label": null
+  },
+  {
+   "id": "test-2899",
+   "raw": "When you\nWhen",
+   "label": null
+  },
+  {
+   "id": "test-2900",
+   "raw": "When\n- [",
+   "label": null
+  },
+  {
+   "id": "test-2901",
+   "raw": "In / card is",
+   "label": null
+  },
+  {
+   "id": "test-2902",
+   "raw": "-card card card",
+   "label": null
+  },
+  {
+   "id": "test-2903",
+   "raw": "- card is not",
+   "label": null
+  },
+  {
+   "id": "test-2904",
+   "raw": "- card is not",
+   "label": null
+  }
+ ],
+ "answers_root": "df9d39385cee83cb3830af82f50ebc3116c11596e07f5f959b118aaf5b889299",
+ "buyer_prompts": null,
+ "timing_seconds": {
+  "facts": 3.8920840680002584,
+  "answers": 104.34668580300058,
+  "rerun": 91.94159935700009,
+  "total": 200.18099646200062
+ },
+ "scope": "Output agreement is not model identity, hardware authenticity or correctness.",
+ "device_note": "Run on a CPU, not a GPU. Its speed is not a GPU benchmark.",
+ "label": "Planted (synthetic) fault for testing; not an observation of a real machine.",
+ "seal": "af3081844fa280201b31627d55f8cef6b68a0b7f8e8c57619eff1e20c74aacb3"
+}

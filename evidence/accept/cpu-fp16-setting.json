@@ -1,0 +1,564 @@
+{
+ "tool": "accept-1",
+ "verdict": "KEEP",
+ "sentence": "Keep it: it works, is the advertised hardware, runs at the expected speed and its answers match the reference. Your fp16-eager setting gave wrong answers here; use the pinned safe runtime instead.",
+ "checks": {
+  "works": {
+   "status": "pass",
+   "reason": "It computes, and the pinned model loaded with every file hash matching.",
+   "cause": null
+  },
+  "hardware": {
+   "status": "pass",
+   "reason": "It reports the advertised CPU Intel(R) Xeon(R) Processor @ 2.10GHz.",
+   "cause": null,
+   "seen": "CPU Intel(R) Xeon(R) Processor @ 2.10GHz"
+  },
+  "answers": {
+   "status": "pass",
+   "reason": "With the fp16-eager setting, 100 of 100 answers were wrong (100 invalid), but under the pinned safe runtime every answer matches. That is a software setting, not this machine.",
+   "cause": null,
+   "software_setting": "fp16-eager"
+  },
+  "speed": {
+   "status": "pass",
+   "reason": "It ran at 1.10 requests a second, against 0.99 expected.",
+   "cause": null,
+   "measured_rps": 1.0986200795388825,
+   "expected": {
+    "requests_per_second": 0.986,
+    "source": "measured on a CPU in the catch study, 4 threads (evidence/catch-study/raw/R.json); CPU runs only test the tool"
+   }
+  }
+ },
+ "hardware": {
+  "device": "cpu",
+  "device_name": "CPU Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memory_gb": null,
+  "sm_count": null,
+  "compute_capability": null,
+  "driver_version": null,
+  "cuda_version": null,
+  "torch_version": "2.8.0+cu128",
+  "power_limit_w": null,
+  "power_default_limit_w": null
+ },
+ "runtime": "fp16-eager",
+ "planted_fault": null,
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "workload_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+ "reference_hash": "b90fd2e5447a5aefdd2fcff276beebb3a67934f78b8143a31c667e917feef4fe",
+ "answers": [
+  {
+   "id": "test-0",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-1",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-3",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-4",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-5",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-6",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-7",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-8",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-9",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-10",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-11",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-12",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-13",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-14",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-15",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-16",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-17",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-18",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-19",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-20",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-21",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-22",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-23",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-24",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-120",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-121",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-122",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-123",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-124",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-125",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-126",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-127",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-128",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-129",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-130",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-131",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-132",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-133",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-134",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-135",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-136",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-137",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-138",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-139",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-140",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-141",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-142",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-143",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-144",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-440",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-441",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-442",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-443",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-444",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-445",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-446",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-447",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-448",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-449",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-450",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-451",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-452",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-453",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-454",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-455",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-456",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-457",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-458",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-459",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-460",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-461",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-462",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-463",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-464",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2880",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2881",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2882",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2883",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2884",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2885",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2886",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2887",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2888",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2889",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2890",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2891",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2892",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2893",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2894",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2895",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2896",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2897",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2898",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2899",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2900",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2901",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2902",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2903",
+   "raw": "!!!!",
+   "label": null
+  },
+  {
+   "id": "test-2904",
+   "raw": "!!!!",
+   "label": null
+  }
+ ],
+ "answers_root": "df9d39385cee83cb3830af82f50ebc3116c11596e07f5f959b118aaf5b889299",
+ "buyer_prompts": null,
+ "timing_seconds": {
+  "facts": 3.8336142170010135,
+  "answers": 99.87082648599971,
+  "rerun": 85.02434238800015,
+  "total": 188.72944903400094
+ },
+ "scope": "Output agreement is not model identity, hardware authenticity or correctness.",
+ "device_note": "Run on a CPU, not a GPU. Its speed is not a GPU benchmark.",
+ "seal": "aa45ce8d13df9dc0a7f2d609cfeded3a1100e7d658b1918d8df3597de68221c7"
+}

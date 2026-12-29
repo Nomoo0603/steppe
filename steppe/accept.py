@@ -170,7 +170,7 @@ def decide(checks):
     note = checks['answers'].get('software_setting')
     sentence = 'Keep it: it works, is the advertised hardware, runs at the expected speed and its answers match the reference.'
     if note:
-        sentence += ' Your %s setting gives wrong answers on any GPU; use the pinned safe runtime instead.' % note
+        sentence += ' Your %s setting gave wrong answers here; use the pinned safe runtime instead.' % note
     return KEEP, sentence
 
 
@@ -201,6 +201,8 @@ def build_receipt(checks, verdict, sentence, facts, answers, workload_hash, refe
             'answers_root': audit.merkle_root(leaves(answers)) if answers else None,
             'buyer_prompts': buyer, 'timing_seconds': timing,
             'scope': 'Output agreement is not model identity, hardware authenticity or correctness.'}
+    if hardware['device'] == 'cpu':
+        body['device_note'] = 'Run on a CPU, not a GPU. Its speed is not a GPU benchmark.'
     if body['planted_fault']:
         body['label'] = 'Planted (synthetic) fault for testing; not an observation of a real machine.'
     text = canonical(body)
