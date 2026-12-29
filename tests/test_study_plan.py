@@ -91,8 +91,8 @@ class PlanTests(unittest.TestCase):
         self.assertFalse((ROOT / 'site/study.html').exists())
         for page in (ROOT / 'site').glob('*.html'):
             text = re.sub(r'<script>.*?</script>', '', page.read_text(), flags=re.S).lower()
-            # The CPU catch study is finished and on the claims page; the paused GPU study is not.
-            self.assertNotIn('study', re.sub(r'catch[- ]study', '', text), page)
+            # The CPU catch and cheat studies are finished and on the claims page; the paused GPU study is not.
+            self.assertNotIn('study', re.sub(r'(catch|cheat)[- ]study', '', text), page)
         with self.assertRaises(SystemExit):
             study_plan.main(['page', '--out', str(ROOT / 'site/study.html')])
         self.assertFalse((ROOT / 'site/study.html').exists())

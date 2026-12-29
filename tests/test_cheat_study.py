@@ -108,3 +108,111 @@ class Thresholds(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def synthetic_study(seed=3):
+    """Fake runs over the real request set: the substitute agrees with R most of the time."""
+    rng = random.Random(seed)
+    rows = ch.load_requests()
+    model = {'linear_parameters': 1000, 'hidden': 10, 'vocabulary': 100}
+    runs, difr = {}, {'answers': {}, 'seconds': 12.0}
+    labels = ['card_arrival', 'cash_withdrawal_charge', 'lost_or_stolen_card', 'card_payment_wrong_exchange_rate']
+    base = {}
+    for r in rows:
+        digit = rng.randrange(4)
+        logits = [rng.gauss(0, 1) for _ in range(4)]
+        logits[digit] += 4
+        base[r['id']] = (digit, logits)
+
+    def record(rid, digit, logits, conf):
+        total = math.log(sum(math.exp(x) for x in logits))
+        return {'id': rid, 'raw': str(digit + 1), 'label': labels[digit], 'answer_tokens': [16 + digit, 151645],
+                'option_logprobs': [x - total for x in logits], 'option_logits': logits, 'top_token': 16 + digit,
+                'top_logit': max(logits), 'first_prob': conf, 'prompt_tokens': 150}
+
+    for name in ('R', 'S', 'H-batch1', 'H-fp32', 'H-sdpa'):
+        recs = []
+        for r in rows:
+            if name.startswith('H') and r['split'] == 'cheater':
+                continue
+            digit, logits = base[r['id']]
+            conf = 1.0
+            if name == 'S':
+                conf = rng.random() ** 0.2
+                logits = [x + rng.gauss(0, 1) for x in logits]
+                if rng.random() > conf:
+                    digit = (digit + 1) % 4
+            elif name.startswith('H'):
+                logits = [x + rng.gauss(0, 0.01) for x in logits]
+            rec = record(r['id'], digit, logits, conf)
+            recs.append(rec)
+            key = ch.answer_key(r['id'], rec['answer_tokens'])
+            difr['answers'][key] = {'scores': [0.0 if digit == base[r['id']][0] else 3.0, 0.0]}
+        runs[name] = {'run': name, 'model': dict(model, linear_parameters=1000 if name != 'S' else 300),
+                      'records': recs, 'timing_seconds': {'test': 379.0 if name != 'S' else 130.0}}
+    return rows, runs, difr
+
+
+class EndToEnd(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        rows, runs, difr = synthetic_study()
+        cls.summary = ch.analyse(ch.load_config(), rows, runs, difr, resamples=30)
+
+    def test_savings_follow_the_cost_model(self):
+        s = self.summary
+        never = next(g for g in s['gated'] if g['theta'] == 1.01 and not g['mimicked'])
+        self.assertEqual(never['substituted'], 0)
+        self.assertLess(never['saving_flops'], 0)
+        self.assertAlmostEqual(s['full']['saving_flops'], 1 - s['compute']['flop_ratio'])
+        self.assertAlmostEqual(s['random'][0]['saving_flops'], 0)
+
+    def test_honest_variants_raise_no_alarm_and_report_renders(self):
+        for fa in self.summary['false_alarms'].values():
+            self.assertEqual(fa['labels_changed'], 0)
+        text = ch.render(self.summary)
+        self.assertIn('Registered decision', text)
+        svg = ch.chart(self.summary)
+        self.assertTrue(svg.startswith('<svg') and svg.rstrip().endswith('</svg>'))
+        self.assertIn(self.summary['go']['decision'], ('GO', 'NO-GO'))
+
+    def test_audit_size_columns_follow_their_headers(self):
+        text = ch.render(self.summary)
+        header = next(l for l in text.splitlines() if l.startswith('| Cheat | Saved (FLOPs) | Caught at k = 20'))
+        names = {'labels': 'L-labels', 'Token-DiFR': 'D-token-difr', 'logprobs': 'P-logprobs', 'Steppe': 'S-steppe'}
+        columns = [names[c.strip().split(': ')[-1]] for c in header.strip('|').split('|')[2:]]
+        row = next(l for l in text.splitlines() if l.startswith('| random, 5% substituted |'))
+        point = next(r for r in self.summary['random'] if r['rho'] == 0.05)
+        cells = [c.strip() for c in row.strip('|').split('|')[2:]]
+        self.assertNotEqual(cells[columns.index('D-token-difr')], cells[columns.index('P-logprobs')],
+                            'the test needs distinct columns to catch a swap')
+        for check, cell in zip(columns, cells):
+            expected = ' / '.join(ch.pct(point['catch'][str(k)][check], 0) for k in ch.KS)
+            self.assertEqual(cell, expected, check)
+
+    def test_cheater_never_picks_a_gate_its_own_estimate_says_is_caught(self):
+        for check, choice in self.summary['choices'].items():
+            self.assertLessEqual(choice['estimated_catch'], 0.05, check)
+
+
+SUMMARY = ch.OUT / 'summary.json'
+
+
+@unittest.skipUnless(SUMMARY.exists(), 'cheat study not run')
+class SavedEvidence(unittest.TestCase):
+    def test_saved_summary_recomputes_from_the_raw_runs(self):
+        saved = json.loads(SUMMARY.read_text())
+        rows = ch.load_requests()
+        runs = ch.saved_runs()
+        for run_ in runs.values():
+            self.assertEqual(run_['config_sha256'], ch.CONFIG_SHA256)
+        difr = json.loads((ch.OUT / 'difr.json').read_text())
+        fresh = json.loads(json.dumps(ch.analyse(ch.load_config(), rows, runs, difr, resamples=10)))
+        for key in ('thresholds', 'compute', 'accuracy', 'substitute_agrees_with_honest', 'gated', 'random', 'full',
+                    'choices', 'false_alarms', 'go'):
+            self.assertEqual(fresh[key], saved[key], key)
+
+    def test_results_page_holds_the_generated_tables(self):
+        saved = json.loads(SUMMARY.read_text())
+        self.assertIn(ch.render(saved), ch.RESULTS.read_text())
+        self.assertEqual(ch.CHART.read_text(), ch.chart(saved))
