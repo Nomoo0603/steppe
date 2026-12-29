@@ -1,0 +1,19 @@
+{
+ "status": "borrowed: measured by others on two other models, not yet on Steppe's GPUs or its pinned model",
+ "source": {
+  "title": "The Noise Floor of a Quantization Comparison: Engine, restart, batch and kernel drift, measured against 8-bit and 4-bit effects in two decision models",
+  "arxiv": "2611.15671",
+  "authors": ["Aleks Blagojevich", "Trevor Sunderland"],
+  "date": "2026-11-11",
+  "what_was_measured": "changed decisions on the same 2,400 public decisions, two decision models (9B and 27B), one GPU"
+ },
+ "honest_rate": 0.0092,
+ "honest_rate_note": "the top of the 0 to 0.92% range moved by restarts, engine, batch size and kernel changes",
+ "bad_rates": {
+  "8-bit": [0.0088, 0.0212],
+  "4-bit": [0.035, 0.0579]
+ },
+ "false_reject_target": 0.01,
+ "rule": "the allowance is the smallest number of differing answers that rejects a supplier at the honest rate no more than false_reject_target of the time (binomial)",
+ "own_measurements_so_far": "On the pinned model and the 100-request workload, the safe runtime gave 100 of 100 matching labels on an M2, an NVIDIA RTX 2000 Ada and a CPU, and in 6 harmless CPU changes (catch study). That is too few comparisons to replace the borrowed rate."
+}

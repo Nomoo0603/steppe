@@ -190,11 +190,17 @@ DEFAULT_REFERENCE = 'evidence/milestone3/local-fp16.json'
 
 
 def run_check(provider, task, reference, *, provider_name, model, limit=None, sample_size=20,
-              max_mismatches=0, nonce=None, progress=None):
+              max_mismatches=0, nonce=None, progress=None, honest_rate=None):
+    """max_mismatches: audited answers allowed to differ. 'honest' chooses it from the stated honest rate
+    (honest_rate, or the borrowed rate in data/honest-differences.json); the report states both errors either way."""
     rows = task['rows'][:limit] if limit else task['rows']
     if not rows:
         raise ValueError('No requests to send')
     k = max(1, min(sample_size, len(rows)))
+    if max_mismatches == 'honest':
+        max_mismatches = audit.choose_allowance(k, honest_rate or audit.honest_differences()['honest_rate'],
+                                                audit.honest_differences()['false_reject_target'])
+    allowance = audit.allowance_terms(k, honest_rate, allowed=max_mismatches)
     nonce = nonce or secrets.token_hex(16)
     input_hashes = [hashlib.sha256(r['text'].encode()).hexdigest() for r in rows]
     contract = {'kind': 'steppe-provider-check-contract', 'workload': task['name'], 'model': model,
@@ -238,6 +244,7 @@ def run_check(provider, task, reference, *, provider_name, model, limit=None, sa
         'prompt_token_counts': sorted({c['prompt_tokens'] for c in calls if c.get('prompt_tokens') is not None}),
         'finish_reasons': dict(sorted(Counter(c['finish_reason'] for c in calls if c.get('finish_reason')).items())),
         'route': getattr(provider, 'route', None), 'system_message': getattr(provider, 'system', None),
+        'allowance': allowance,
         'commitment': commitment, 'nonce': nonce, 'contract_sha256': digest(contract),
         'audit': verdict, 'disagreements': disagreements[:50],
         'records': [{'id': c['id'], 'label': c['label'], 'raw': c['raw'][:40], 'error': c['error'],
@@ -264,6 +271,11 @@ def summary(report):
     a = report['audit']
     lines.append('  sealed-sample audit: %s (%d sampled, %d mismatched)' % (
         'ACCEPT' if a['accepted'] else 'REJECT', a['sampled'], len(a['mismatches'])))
+    allowance = report.get('allowance')
+    if allowance:
+        lines.append('  allowance %d of %d sampled may differ (honest rate %.2f%%, %s): honest rejected %.2f%%, 3.5%% bad missed %.0f%%' % (
+            allowance['differences_allowed'], allowance['compared'], 100 * allowance['honest_rate'], allowance['honest_rate_source'],
+            100 * allowance['honest_rejected'], 100 * allowance['bad_missed']['3.50%']))
     lines.append('  commitment root %s' % report['commitment']['root'][:16])
     return '\n'.join(lines)
 
@@ -290,6 +302,9 @@ def add_arguments(parser):
     parser.add_argument('--workload', default='banking77-4', choices=['banking77-4', 'banking77-77'])
     parser.add_argument('--limit', type=int, help='send only the first N requests')
     parser.add_argument('--sample', type=int, default=20, help='items in the sealed audit sample')
+    parser.add_argument('--honest-rate', type=float, help='honest differing-answer rate the audit allows for '
+                        '(default: the borrowed rate in data/honest-differences.json)')
+    parser.add_argument('--exact', action='store_true', help='allow no differing answers in the audit sample')
     parser.add_argument('--out', default='artifacts/checks', help='directory for the JSON report')
     parser.add_argument('--label', help='name for this run in reports and the leaderboard (default: the provider)')
     parser.add_argument('--yes', action='store_true', help='confirm sending paid requests to a network provider')
@@ -324,7 +339,8 @@ def main(args):
     ref_path = Path(args.reference)
     reference = load_outputs(ref_path if ref_path.exists() else ROOT / args.reference)
     report = run_check(provider, task, reference, provider_name=args.label or args.provider, model=args.model, limit=args.limit,
-                       sample_size=args.sample, progress=lambda i, n: print('  %d/%d answered' % (i, n), flush=True))
+                       sample_size=args.sample, progress=lambda i, n: print('  %d/%d answered' % (i, n), flush=True),
+                       max_mismatches=0 if getattr(args, 'exact', False) else 'honest', honest_rate=getattr(args, 'honest_rate', None))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     stamp = report['started'][:19].replace(':', '').replace('-', '')

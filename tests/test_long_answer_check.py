@@ -59,6 +59,23 @@ class Summary(unittest.TestCase):
         self.assertFalse(summary['passed'])
 
 
+class SavedResult(unittest.TestCase):
+    def test_summary_is_recomputed_from_the_saved_scores(self):
+        saved = json.loads((lac.OUT / 'summary.json').read_text())
+        again = lac.summarize(lac.load_config(), lac.saved_runs(), json.loads((lac.OUT / 'sequences.json').read_text()))
+        self.assertEqual(json.loads(json.dumps(again)), saved)
+
+    def test_results_page_matches_the_summary_and_reports_the_failure(self):
+        summary = json.loads((lac.OUT / 'summary.json').read_text())
+        text = lac.RESULTS.read_text()
+        self.assertIn(lac.render(summary), text)
+        self.assertFalse(summary['passed'])
+        self.assertIn('**Result: failed.**', text)
+        self.assertEqual((summary['faults_caught'], summary['false_alarms']), (23, []))
+        for words in ('Measured on a CPU', 'not a GPU benchmark', 'Output agreement is not model identity', 'Token-DiFR', 'MIT'):
+            self.assertIn(words, text)
+
+
 @unittest.skipUnless(HAS_TORCH, 'torch is not installed')
 class Margins(unittest.TestCase):
     def test_margin_is_zero_for_the_top_token_and_the_gap_otherwise(self):

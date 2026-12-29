@@ -3,7 +3,7 @@
 The configured run is the FP16 eager attention incident (raw/reference/run-0.json, every answer '!!!!');
 the safe rerun is the recorded safe-runtime run (raw/reference-stable-eager/run-1.json). Device facts come
 from the recorded environment. The matrix-multiply check and the power limits were not recorded, so accept
-must not say KEEP. Writes evidence/accept/replayed-november-fp16.json.
+must not say KEEP. Writes evidence/accept-2/replayed-november-fp16.json.
 """
 import json
 import re
@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from steppe import accept  # noqa: E402
 
 BASE = ROOT / 'evidence/milestone3/nvidia-reference/raw'
-OUT = ROOT / 'evidence/accept/replayed-november-fp16.json'
+OUT = ROOT / 'evidence/accept-2/replayed-november-fp16.json'
 
 
 def outputs(path):

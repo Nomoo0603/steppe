@@ -213,6 +213,9 @@ class LLMDeliveryTests(unittest.TestCase):
             self.assertIn('audit', receipt['payload']['contract'])
             self.assertEqual(len(receipt['payload']['inference_metrics']), receipt['payload']['attempts'])
             self.assertEqual((report['sample_size'], report['mismatches']), (20, 0))
+            terms = receipt['payload']['contract']['audit']
+            self.assertEqual((terms['max_mismatches'], terms['allowance']['differences_allowed']), (2, 2))  # borrowed honest rate
+            self.assertIn('borrowed', terms['allowance']['honest_rate_source'])
             self.assertEqual(report['reference'], delivery.LLM_REFERENCE)
             self.assertFalse(any('Naive Bayes' in l for l in cert['limitations']))
             self.assertTrue(any('MLX 4-bit' in l for l in cert['limitations']))

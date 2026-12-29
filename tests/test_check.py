@@ -114,6 +114,18 @@ class ChatProviderTests(unittest.TestCase):
         self.assertEqual(first['auth'], 'Bearer secret-key')
         self.assertNotIn('secret-key', json.dumps(report))
 
+    def test_the_honest_allowance_is_chosen_and_both_errors_are_reported(self):
+        task = check.workload('banking77-4')
+        provider = check.ChatProvider(self.base, 'test-model', 'k', timeout=5)
+        report = check.run_check(provider, task, REFERENCE, provider_name='fake', model='test-model', limit=10, sample_size=10, nonce='n',
+                                 max_mismatches='honest')
+        allowance = report['allowance']
+        self.assertEqual(allowance['differences_allowed'], 1)  # 10 sampled at a borrowed 0.92%: one may differ
+        self.assertIn('borrowed', allowance['honest_rate_source'])
+        self.assertLessEqual(allowance['honest_rejected'], 0.01)
+        self.assertTrue(report['audit']['accepted'])  # the one wrong answer is within the allowance
+        self.assertIn('honest rejected', check.summary(report))
+
     def test_study_controls_are_sent_and_recorded(self):
         task = check.workload('banking77-4')
         provider = check.ChatProvider(self.base, 'test-model', 'k', timeout=5, system='You are a classifier.', logprobs=2, route='SomeHost')

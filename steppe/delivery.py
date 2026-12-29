@@ -65,6 +65,7 @@ def build_contract(run_id, rows, model, cal, nonce, sample_size=20, deadline_sec
             'jurisdictions': ['local-device-unattested'], 'hardware': ['cpu'], 'software': ['python-stdlib'], 'sensitivity': 'public',
             'retry_limit': 2, 'exceptions': [], 'pricing': 'zero external charge; local electricity and hardware excluded',
             'grid': {'peak_windows': [list(w) for w in peak_windows], 'resume_seconds': 120},
+            # the stdlib classifier is re-executed by the same deterministic code, so no honest difference is expected
             'audit': {'scheme': 'steppe-commit-audit-v1', 'nonce_commitment': audit.nonce_commitment(nonce), 'sample_size': sample_size, 'max_mismatches': 0}}
 
 
@@ -78,8 +79,9 @@ def llm_calibration(adapter, model, calrows):
 
 
 def build_llm_contract(run_id, lock, rows, model, nonce, sample_size=20, deadline_seconds=3600, peak_windows=(), start=None):
-    """llm.run_benchmark's contract plus the same grid and audit terms as build_contract."""
+    """llm.run_benchmark's contract plus the same grid and audit terms as build_contract, with an honest-difference allowance."""
     import time
+    allowance = audit.allowance_terms(sample_size)
     start = time.time() if start is None else start
     return {'id': run_id, 'version': 1, 'workload': 'text-classification', 'dataset_hash': digest(rows), 'model_hash': digest(model),
             'config': model['config'], 'output_format': 'json-label-v1', 'min_accuracy': lock['acceptance']['accuracy'],
@@ -87,7 +89,9 @@ def build_llm_contract(run_id, lock, rows, model, nonce, sample_size=20, deadlin
             'providers': ['local'], 'jurisdictions': ['local-device-unattested'], 'hardware': ['apple-metal'], 'software': ['mlx'],
             'sensitivity': 'public', 'retry_limit': 0, 'exceptions': [], 'pricing': 'zero external invoice; electricity/hardware unknown',
             'grid': {'peak_windows': [list(w) for w in peak_windows], 'resume_seconds': 120},
-            'audit': {'scheme': 'steppe-commit-audit-v1', 'nonce_commitment': audit.nonce_commitment(nonce), 'sample_size': sample_size, 'max_mismatches': 0}}
+            'audit': {'scheme': 'steppe-commit-audit-v1', 'nonce_commitment': audit.nonce_commitment(nonce), 'sample_size': sample_size,
+                      # a language model may differ honestly between machines: allow for the stated (borrowed) honest rate
+                      'max_mismatches': allowance['differences_allowed'], 'allowance': allowance}}
 
 
 class OperatorSignal:

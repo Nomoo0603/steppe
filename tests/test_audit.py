@@ -91,6 +91,8 @@ class ProbabilityTests(unittest.TestCase):
         self.assertEqual(audit.binomial_tail(10, 0.0, 0), 0.0)
         self.assertEqual(audit.binomial_tail(10, 0.3, 10), 0.0)
         self.assertAlmostEqual(audit.binomial_tail(2, 0.5, 0), 0.75)
+        self.assertAlmostEqual(audit.binomial_tail(5000, 0.0092, 46), 0.461, places=3)  # large samples do not overflow
+        self.assertLess(audit.binomial_tail(5000, 0.0092, 80), 0.001)
         self.assertAlmostEqual(audit.zero_failure_upper_bound(100), 1 - 0.05 ** 0.01)
 
 

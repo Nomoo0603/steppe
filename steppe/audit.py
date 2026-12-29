@@ -140,7 +140,57 @@ def binomial_tail(k, q, t):
     provider whose true cross-hardware disagreement rate is q, given allowance t."""
     if not 0 <= q <= 1:
         raise ValueError('Invalid rate')
-    return math.fsum(math.comb(k, i) * q ** i * (1 - q) ** (k - i) for i in range(t + 1, k + 1))
+    try:
+        return math.fsum(math.comb(k, i) * q ** i * (1 - q) ** (k - i) for i in range(t + 1, k + 1))
+    except OverflowError:  # past about 1,000 samples: the same sum in log space
+        lq, lp = math.log(q), math.log1p(-q)
+        log_c = lambda i: math.lgamma(k + 1) - math.lgamma(i + 1) - math.lgamma(k - i + 1)
+        return min(1.0, math.fsum(math.exp(log_c(i) + i * lq + (k - i) * lp) for i in range(max(t + 1, 0), k + 1)))
+
+
+def miss_probability(k, bad_rate, t):
+    """P(X <= t) for X ~ Binomial(k, bad_rate): a supplier whose answers differ at `bad_rate` passes allowance t."""
+    return max(0.0, 1 - binomial_tail(k, bad_rate, t))
+
+
+def choose_allowance(k, honest_rate, target=0.01):
+    """Smallest allowance t with P(an honest supplier at `honest_rate` shows more than t differences in k) <= target."""
+    if not 0 < target < 1:
+        raise ValueError('Invalid target')
+    t = 0
+    while t < k and binomial_tail(k, honest_rate, t) > target:
+        t += 1
+    return t
+
+
+HONEST = None
+
+
+def honest_differences():
+    """The stated honest-difference rate and the bad rates it is compared with (data/honest-differences.json)."""
+    global HONEST
+    if HONEST is None:
+        import json
+        from pathlib import Path
+        HONEST = json.loads((Path(__file__).resolve().parents[1] / 'data/honest-differences.json').read_text())
+    return HONEST
+
+
+def allowance_terms(k, honest_rate=None, target=None, allowed=None):
+    """The allowance for k compared answers and both of its errors: honest suppliers rejected and bad ones missed.
+
+    allowed: a fixed allowance to report on instead of choosing one."""
+    stated = honest_differences()
+    borrowed = honest_rate is None
+    honest_rate = stated['honest_rate'] if borrowed else honest_rate
+    target = stated['false_reject_target'] if target is None else target
+    t = choose_allowance(k, honest_rate, target) if allowed is None else allowed
+    rates = sorted({r for pair in stated['bad_rates'].values() for r in pair})
+    return {'compared': k, 'differences_allowed': t, 'honest_rate': honest_rate,
+            'honest_rate_source': ('borrowed from arXiv %s; not yet measured on Steppe GPUs' % stated['source']['arxiv']) if borrowed
+            else 'given by whoever ran the check',
+            'honest_rejected': binomial_tail(k, honest_rate, t),
+            'bad_missed': {'%.2f%%' % (100 * r): miss_probability(k, r, t) for r in rates}}
 
 
 def zero_failure_upper_bound(observations, confidence=0.95):
