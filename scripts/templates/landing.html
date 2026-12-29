@@ -347,7 +347,7 @@ dl.offer dd { margin: 0; color: var(--graphite); }
       <div class="verdict reject" id="verdict" aria-live="polite"><strong>Rejected</strong><span>The run's acceptance check rejected all 100 answers.</span></div>
       <div class="plot-row">
         <div class="plot" id="plot">
-          <p class="vh" id="plot-sum">Reference answers above the line, the provider's answers below it: all 100 provider answers are invalid.</p>
+          <p class="vh" id="plot-sum">Reference answers above the line, the provider's answers below it: all 100 answers from the rented GPU are invalid.</p>
           <div class="lane ref" aria-hidden="true"><b>Reference</b>Apple M2</div>
           <div class="band ref" id="ref">{{REF_BARS}}</div>
           <div class="axis"></div>
@@ -596,7 +596,7 @@ function output(i) {
 const records = () => items.map((it, i) => ({ id: it.id, input_sha256: inputHashes[i], output: output(i) }));
 const wrong = () => items.reduce((n, it, i) => n + (output(i) !== it.mac), 0);
 const BATCH = {
-  fp16: { lane: 'RTX 2000 Ada, FP16', source: 'Recorded outputs, audit replayed in your browser', aria: 'all 100 provider answers are invalid.' },
+  fp16: { lane: 'RTX 2000 Ada, FP16', source: 'Recorded outputs, audit replayed in your browser', aria: 'all 100 answers from the rented GPU are invalid.' },
   fixed: { lane: 'RTX 2000 Ada, FP32 scores', source: 'Recorded outputs, audit replayed in your browser', aria: 'all 100 provider answers match the reference.' },
   faked: { lane: '5 answers faked', source: 'Simulated: 5 recorded answers replaced with a guess', aria: '5 provider answers were replaced with a guess.' },
 };
