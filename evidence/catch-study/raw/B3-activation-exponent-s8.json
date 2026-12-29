@@ -1,0 +1,362 @@
+{
+ "condition": {
+  "id": "B3-activation-exponent-s8",
+  "kind": "fault",
+  "class": "single bit flip in activations",
+  "seeded": "B3-activation-exponent",
+  "seed": 8,
+  "bit": 14
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "layer": 7,
+  "request": 47,
+  "position_from_end": 13,
+  "dim": 258,
+  "bit": 14,
+  "applied": [
+   {
+    "before": 0.23486328125,
+    "after": 15392.0,
+    "seq_len": 153
+   },
+   {
+    "before": 0.154296875,
+    "after": 10112.0,
+    "seq_len": 65
+   }
+  ]
+ },
+ "records": [
+  {
+   "id": "test-135",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -9.140820503234863,
+    -13.359570503234863,
+    -9.750195503234863,
+    -0.00019596086349338293
+   ],
+   "hidden_sha256": "e37046abcb9871296115c75df941467927d996f3fd02396025e7a23e8801fa73",
+   "hidden_sha256_by_layer": [
+    "d47df75617ff853842c3a6724cca228bffd69d7d53d090aa3b179710039c2b8a",
+    "65469401a5b33a86a99d7c2d4fba4fea5507174ca65f5bfa3d2de8124080a3ec",
+    "8efa7562438c9a66fe08d14249d9ffee200c5d1961c1005084f4a6c683f35e83",
+    "536f6d3d02ad6308dc3d8abb0182935f795389887918fe8557c9a8ab83d9408b"
+   ],
+   "long_tokens": [
+    5050,
+    7627,
+    504,
+    24357,
+    702,
+    19006,
+    304,
+    458,
+    15114,
+    9289,
+    4379,
+    389,
+    847,
+    5114,
+    13,
+    151645
+   ],
+   "long_text": "My purchase from overseas has resulted in an incorrect exchange rate on my statement."
+  },
+  {
+   "id": "test-136",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.100139617919922,
+    -5.928264617919922,
+    -6.115764617919922,
+    -0.02201441489160061
+   ],
+   "hidden_sha256": "06ea6249d00300bed39d5a1b2e68ccbbf71144715eca6998bf9494b93dcc50c8",
+   "hidden_sha256_by_layer": [
+    "8e6dac9329a6932c5124739089bf086c7bcd41125efda426a99ce664bcc922ae",
+    "dbedbccbdeb4914026f49e4b0f133eeaa59619d2932487f32faa79e82359a8bc",
+    "2fb1a21e0c20714d8fa32a744dc38651f1cf46cb3977bfb9cb4175a25681ee0f",
+    "b473144b3fe6f013a7f56a6e8930f35b0e91b5b667e1b95f8d9195673a5304ce"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    369,
+    847,
+    7745,
+    1537,
+    7728,
+    572,
+    15114,
+    11,
+    12942,
+    304,
+    458,
+    4960,
+    6757,
+    13,
+    5209,
+    4396,
+    432,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate for my transaction last Saturday was incorrect, resulting in an extra charge. Please correct it."
+  },
+  {
+   "id": "test-137",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.878939628601074,
+    -9.253939628601074,
+    -7.082064628601074,
+    -0.003939606714993715
+   ],
+   "hidden_sha256": "f61817df388693a13813b4d14a6123971e74d4400e7950a2ce4d87b2850bfcf4",
+   "hidden_sha256_by_layer": [
+    "f765aa52807bbf0f7461d18a6f39827ebe7f155d02f9c319b940223d052c654e",
+    "ae0b00b1d7b5ffdf7ea75981590752f9c9ea041dbc5185197dbe48cb7c0a6079",
+    "dfbea3372b41dccb52673c757ac433ec541fe2b6a0f49d3576ef9ee5bff767f5",
+    "cee0f83e8b94ad5b6e1c1f4c86d0f2cf562bc0be653f56d9b722ca6af89d46ae"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    369,
+    847,
+    3701,
+    8160,
+    389,
+    697,
+    2473,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate for my card payment on your service is incorrect."
+  },
+  {
+   "id": "test-138",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -3.1639442443847656,
+    -0.22644419968128204,
+    -5.554569244384766,
+    -1.8670692443847656
+   ],
+   "hidden_sha256": "593c3bc8671582a1ed6cb69f127d90c20da44eedb22ea2d616b3a385edd5c6e6",
+   "hidden_sha256_by_layer": [
+    "72cedd533a424903d594638f5e14a6e12c4297d251641ad9293c1f65722c2451",
+    "7b35fc4d4932d7d3eff922dab5db5a054a9f09cc5dd44a408befcaad2fe43ef9",
+    "5a974f7fd18745713ce7ff0e765a85fe7af160ddac89ed8f3e716ec4619526bd",
+    "b5a1baa55cf77482c99734cca335b80e33378b48677c994fc8fa36defc15f49d"
+   ],
+   "long_tokens": [
+    10234,
+    1079,
+    358,
+    1660,
+    11430,
+    264,
+    5080,
+    4379,
+    30,
+    151645
+   ],
+   "long_text": "Why am I being charged a higher rate?"
+  },
+  {
+   "id": "test-139",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -8.484698295593262,
+    -12.750323295593262,
+    -9.375323295593262,
+    -0.0003232433518860489
+   ],
+   "hidden_sha256": "674b3114379af8f8883014d80af437e204184b574970c2f86ed74674afbe8eda",
+   "hidden_sha256_by_layer": [
+    "a598fda1e48e2fdaf1de7a66ca4fed66829e3d977268c224fc6c48512a83a0fb",
+    "d7bf2c377880cbc28b987eba8da3047811182b95555d6d1457f67530586a120b",
+    "9bb9968084cfe31f958179f676694fd4ba7737587e28a1b9f52f9f189104bda4",
+    "8cb1b4c7879206ab8ba7ea3fdf082fc3a14ed543e451f2a0434f7941f6368614"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    3897,
+    369,
+    847,
+    7627,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate provided for my purchase is incorrect."
+  },
+  {
+   "id": "test-140",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -8.578409194946289,
+    -12.234659194946289,
+    -9.547159194946289,
+    -0.00028463127091526985
+   ],
+   "hidden_sha256": "1047b48fb33680e2b1cb409ef68e6ae6156169e30391c19fde65cd2cc9936ba0",
+   "hidden_sha256_by_layer": [
+    "6f77892b273a1242a034b45eaca4c4fb67d94687de8f1ffeaccdd710c3add40d",
+    "5966f32705f6a81aaec6c0516be5fb30dfff9ab0000a3e4b1f0c5ed57e80917f",
+    "42acae05849560af1e340c768aa85d0cacf31cd5f483ae26561cf5c914340901",
+    "19efdeac02a9dd49418c540165eb94890e7728f0ef82f08ec682bf842de141f9"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    279,
+    9289,
+    4379,
+    369,
+    847,
+    3701,
+    8160,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "I believe the exchange rate for my card payment is incorrect."
+  },
+  {
+   "id": "test-141",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.823214054107666,
+    -6.635714054107666,
+    -6.682589054107666,
+    -0.010714267380535603
+   ],
+   "hidden_sha256": "c9d63c4d404e89a5c30ecf1b90b4f47d355b512cc7e3b81d4323a19a155b0ac4",
+   "hidden_sha256_by_layer": [
+    "19c9c3fbd2a3324fdc82650442da628ceb660790fa2945e428c38ce1b6198acf",
+    "18545de6da5eb231cf4b53646e39c4b04cbfdf3d7e0cadd9ac788e604d735e54",
+    "ecdf8d9a0f79f0d6490200833a3242b35875fc8d472042b9135b88cb5c1b52be",
+    "f3df4be075766f2bc93acea97fe52382c7b2ab0ebd50aa3cd68a2229b35a4c7e"
+   ],
+   "long_tokens": [
+    6986,
+    358,
+    5258,
+    279,
+    4396,
+    9289,
+    4379,
+    369,
+    847,
+    7627,
+    1865,
+    1537,
+    7728,
+    30,
+    151645
+   ],
+   "long_text": "Did I receive the correct exchange rate for my purchase made last Saturday?"
+  },
+  {
+   "id": "test-142",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.504673957824707,
+    -9.145298957824707,
+    -7.692173957824707,
+    -0.004674103576689959
+   ],
+   "hidden_sha256": "ed3b8b3fefa63401d979cd0ba7efd52bf6d30db4ec09f33c3088d07424f83f05",
+   "hidden_sha256_by_layer": [
+    "96aab0258db196b9359f978fbce242512b9ca9f1faac4a962bd69a33902df86f",
+    "9a3a0dd69aa99bc6e530cb94ffb06c3045432cb49a57e299dd520c9cecd9a915",
+    "a9ebb5e61fcadfa7a18faa47488de510532c6293977016c90199cc6ee7fb5720",
+    "bb3f5ece351c1dcded848418aa3a5e50212b53db4cc0058eb74d6ee183f2cf16"
+   ],
+   "long_tokens": [
+    785,
+    6757,
+    369,
+    279,
+    11413,
+    9289,
+    389,
+    847,
+    7627,
+    572,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The charge for the currency exchange on my purchase was incorrect."
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 6.777926030999879,
+  "long": 6.9245009850001225,
+  "hashing": 0.0008020639997994294
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 19.686583053000504
+}

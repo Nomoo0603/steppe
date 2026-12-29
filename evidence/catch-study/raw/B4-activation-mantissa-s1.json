@@ -1,0 +1,361 @@
+{
+ "condition": {
+  "id": "B4-activation-mantissa-s1",
+  "kind": "fault",
+  "class": "single bit flip in activations",
+  "seeded": "B4-activation-mantissa",
+  "seed": 1,
+  "bit": 0
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "layer": 4,
+  "request": 72,
+  "position_from_end": 3,
+  "dim": 522,
+  "bit": 0,
+  "applied": [
+   {
+    "before": -0.57861328125,
+    "after": -0.578125,
+    "seq_len": 160
+   },
+   {
+    "before": -0.53759765625,
+    "after": -0.537109375,
+    "seq_len": 72
+   }
+  ]
+ },
+ "records": [
+  {
+   "id": "test-462",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -3.034219264984131,
+    -8.956093788146973,
+    -0.0498441681265831,
+    -8.674843788146973
+   ],
+   "hidden_sha256": "deedc0238449156c69201a237bdc1874d8b64a33d0c1f00506c01a4e7a7df666",
+   "hidden_sha256_by_layer": [
+    "1b0b5251e7fe0d12467b6c8ef6be721df945d722c0d6714675dba280df7952dc",
+    "6764915f140f39af2c0c0a2252f76285e69aa57467cb4d7f16edaf4bbacfb487",
+    "c6dba8b37371c410ae11280c011d4167a2e645baacad815476cd07d959f9859b",
+    "2f88fca0ec3492ef5763fd1752628a48284cd11405ff48abcfb4be21d10d4e8c"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    847,
+    5558,
+    3701,
+    702,
+    1012,
+    1483,
+    553,
+    4325,
+    770,
+    13,
+    2160,
+    1052,
+    264,
+    1616,
+    311,
+    1779,
+    421,
+    432,
+    702,
+    1012,
+    5786,
+    2591,
+    30,
+    151645
+   ],
+   "long_text": "I believe my lost card has been used by someone else. Is there a way to check if it has been misused?"
+  },
+  {
+   "id": "test-463",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -2.5120763778686523,
+    -5.621451377868652,
+    -0.09020140767097473,
+    -7.277701377868652
+   ],
+   "hidden_sha256": "c8e0df925f926f9011e9c5b0356f2632c67477b9e4ae8dea8b16b6eabed1c87d",
+   "hidden_sha256_by_layer": [
+    "880f1fd5a45eb41e9cf1097f8df0670ac8ced037e693ffe3fafb5b800024a5aa",
+    "daa7a457acd2531d6c1251e9aec167d3dabb9e69bfc10a1b947bb5c3a887aa21",
+    "bae7dffd7fd46a48a52fdedf3c52f3bd1343e2d100af95bfe6fe3b4e2f48dd5a",
+    "23be171307ffe4a38b04f9f6cfb76efc0de01bc47867ca745ac3ea2384fc80c1"
+   ],
+   "long_tokens": [
+    4340,
+    646,
+    358,
+    29930,
+    264,
+    22329,
+    6668,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "How can I freeze a stolen credit card?"
+  },
+  {
+   "id": "test-464",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5429593920707703,
+    -9.574209213256836,
+    -0.8710843920707703,
+    -8.167959213256836
+   ],
+   "hidden_sha256": "ec907e60adc652809e20783e86cf4b7eaa89c1cf0213af92b2b4c0a651ff637f",
+   "hidden_sha256_by_layer": [
+    "fa60edf2dc9936bf727528a86762d7a90789e4c0bf99ac3b8eecc8c5af683bea",
+    "909045cfae71b2406905c235c02f6d74070a4a5a326ad7db117c02af7d74032d",
+    "092ccfcab632f32012216aa50b79985c1b9fe9095b94101e1c0a723195628b84",
+    "66d4dfebc6ca89712336bd2f903142305f6d8df81f577dc4ff05bbb272dfabe3"
+   ],
+   "long_tokens": [
+    2679,
+    697,
+    3701,
+    374,
+    5558,
+    476,
+    22329,
+    11,
+    3645,
+    6002,
+    2473,
+    7069,
+    13,
+    151645
+   ],
+   "long_text": "If your card is lost or stolen, contact customer service immediately."
+  },
+  {
+   "id": "test-2880",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.470527172088623,
+    -0.001777260797098279,
+    -10.767402648925781,
+    -11.376777648925781
+   ],
+   "hidden_sha256": "cdd457abc58c6465963fee6b21672b02bd8ddfa9b6e29a73a92c5b0d92c460c5",
+   "hidden_sha256_by_layer": [
+    "6d246808cf7eb87d6abef9b7820a2e9afc170b251280e8991b83abc5b9c575f7",
+    "5f8aed05fdbefdc39173da29569e3887281f28a7bcfab98af01cc0e899b57f0a",
+    "4dd5a79164dae74578aae5d7afe3243bb853e91dabbf4e83eb356d6e14ff4c85",
+    "512d467abccce50a92b162050063f8b7f20512bdce49a5b4b61a8d5574491f1e"
+   ],
+   "long_tokens": [
+    3862,
+    525,
+    12436,
+    5815,
+    448,
+    8350,
+    85204,
+    13,
+    151645
+   ],
+   "long_text": "There are fees associated with cash withdrawals."
+  },
+  {
+   "id": "test-2881",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.282735347747803,
+    -0.001485317014157772,
+    -8.532734870910645,
+    -7.751485347747803
+   ],
+   "hidden_sha256": "4621316cf7a97f0d4fdd0abbbd132aaf29f8420d76b11e76d4898dfc7ef8bbe4",
+   "hidden_sha256_by_layer": [
+    "1107d1d2caa591f42ba43d7559eaa65fb028f9c7f5b3503bc687c1284ca1b6ac",
+    "a98a200eeab454e433f5ab36d81641f4500934c1a6e935369f428b36a20121f2",
+    "c30a0da8de34cc072e89c1d46a21099fadded4caffd4dc1d6f7a91b79cf9d138",
+    "8c6ea49bd215dbdae82c43054ccaa006db059e80f66a6a4615a24922e56121b9"
+   ],
+   "long_tokens": [
+    40,
+    572,
+    11430,
+    4960,
+    369,
+    82960,
+    8350,
+    11,
+    714,
+    358,
+    2776,
+    537,
+    2704,
+    3170,
+    13,
+    151645
+   ],
+   "long_text": "I was charged extra for withdrawing cash, but I'm not sure why."
+  },
+  {
+   "id": "test-2882",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -8.031789779663086,
+    -0.0005401106318458915,
+    -9.828664779663086,
+    -10.734914779663086
+   ],
+   "hidden_sha256": "dad2feb4cbc53c8570c4b18d8cb3cb0f9bbfa7743ee2fd0c52a2f80cfca468fe",
+   "hidden_sha256_by_layer": [
+    "e83ba392ad50a6a4081491603d4eb79a799b62613d4ecb13f4c3e31f6f8182bc",
+    "63dc1345cf43167e6aa64d278e120ad3de1f9adc776b302d922e306857ff8c2b",
+    "b0674f6a3dff294050b29733123f2e3d8de860a52c6e388dd747edf1b5dc920a",
+    "4557f66f37a789350c41ed084149e0c5d7a38b95ea8e89f3fb4fc525cfa05f69"
+   ],
+   "long_tokens": [
+    10234,
+    1079,
+    358,
+    1660,
+    11430,
+    369,
+    8350,
+    85204,
+    30,
+    151645
+   ],
+   "long_text": "Why am I being charged for cash withdrawals?"
+  },
+  {
+   "id": "test-2883",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.5176167488098145,
+    -0.0019919094629585743,
+    -9.611367225646973,
+    -10.017617225646973
+   ],
+   "hidden_sha256": "ef3d87a77d4a94e827bc0850e753bb7c114b6399fcfd713da5557026c4da5f9c",
+   "hidden_sha256_by_layer": [
+    "ae8bf999eb63c98746869a346e5a8465314ac0149a0f5e9acf51c1d45b917137",
+    "4e3335c00a18aa0eab2461b104ea2afc3eefcc68d819ee66dd6db5f1dd972cb7",
+    "ad070737c13ef87a110563130473067621b583f129e262b4237a85d04b60f8e3",
+    "5b7c8df8920bf1d1f427686740df117eaa5a9938a65ee4fa4c00ca966b919dd7"
+   ],
+   "long_tokens": [
+    3838,
+    374,
+    279,
+    6757,
+    389,
+    847,
+    2692,
+    369,
+    279,
+    8350,
+    29736,
+    30,
+    151645
+   ],
+   "long_text": "What is the charge on my account for the cash withdrawal?"
+  },
+  {
+   "id": "test-2884",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.783036231994629,
+    -0.0017861855449154973,
+    -9.158036231994629,
+    -10.345536231994629
+   ],
+   "hidden_sha256": "5db5cf9a44c9cc4c86bcef19847ef49dd8c2ac0c4339089dd8be1c56ddf383a5",
+   "hidden_sha256_by_layer": [
+    "4c2a8e9f6c78f97f09da272cba26f70fada7509b73083a7fff9d4afccff333c5",
+    "a17de8032747c4f34135cc801c1101edfc4dd4c696c99d819a901eeee0996795",
+    "cdbd1e99a4f8221011440d0967b93cc1eecfe3508937f0847a9849cbb771f089",
+    "8e5bee9ee6265adcc9f5ed452cbba121628b0655462603a25223b7e7dbf40372"
+   ],
+   "long_tokens": [
+    10234,
+    374,
+    1052,
+    264,
+    11060,
+    369,
+    8350,
+    85204,
+    429,
+    572,
+    537,
+    3042,
+    1573,
+    30,
+    151645
+   ],
+   "long_text": "Why is there a fee for cash withdrawals that was not present before?"
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 7.133931643998949,
+  "long": 7.855254181000419,
+  "hashing": 0.0010008720000769245
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 20.94168460199944
+}

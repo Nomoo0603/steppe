@@ -1,0 +1,4709 @@
+{
+ "condition": {
+  "id": "B1-weight-exponent-s9",
+  "kind": "fault",
+  "class": "single bit flip in weights",
+  "seeded": "B1-weight-exponent",
+  "seed": 9,
+  "bit": 14
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "tensor": "model.layers.21.mlp.gate_proj.weight",
+  "row": 4003,
+  "col": 311,
+  "bit": 14,
+  "before": -0.0276641845703125,
+  "after": -1813.0
+ },
+ "records": [
+  {
+   "id": "test-0",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.020543301478028297,
+    -6.598668098449707,
+    -4.801793098449707,
+    -4.583043098449707
+   ],
+   "hidden_sha256": "b06c7d669b21e5d5067bcc293c2641d145f8f84091c506298036c0d036ee3f84",
+   "hidden_sha256_by_layer": [
+    "6bb04f1aa6c7ca5a43af44a245b574f5b905e280a7d05b1dff0a30892fc7cef9",
+    "1e6e14211e0a079ba0a59fd946202d09601b43a542d7d73d8224b02ade9e8a3e",
+    "b0ff7819177126781fa6b1532ad79cada1b99ce4ac45d01069c138f9ff016e6b",
+    "389ddc96441dc0599cd143ee46c3ea53ce933453aeb1cb13ec78aefa5a520120"
+   ],
+   "long_tokens": [
+    4340,
+    653,
+    5745,
+    267,
+    315,
+    5745,
+    267,
+    315,
+    2080,
+    5745,
+    267,
+    315,
+    2080,
+    5745,
+    267,
+    315,
+    5745,
+    267,
+    315,
+    5745,
+    267,
+    315,
+    5745,
+    267,
+    315,
+    5745,
+    267,
+    315,
+    5745,
+    267,
+    315,
+    5745
+   ],
+   "long_text": "How doagramst ofagramst oflinkagramst oflinkagramst ofagramst ofagramst ofagramst ofagramst ofagramst ofagram"
+  },
+  {
+   "id": "test-1",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.008954841643571854,
+    -11.758955001831055,
+    -7.149580001831055,
+    -4.821455001831055
+   ],
+   "hidden_sha256": "96e1533afa8f55e6a19ca519ee1097b5138a69a341367e2d7578730c35fa833c",
+   "hidden_sha256_by_layer": [
+    "89dc7483ce08d6757622bbb50ba387915188f4beb5f5770024e9ea4b2cb41cd7",
+    "2fd2f8053bce665db91070569f63b23e546a27075bca9174c5d5d0c202434580",
+    "73ce255d5a2c420b7bee1e1e8ed0bced884c7808fef79255379a8b0dc9d87045",
+    "ce2f81d0be37b6f82273d191cf0ab6cb961a43345e35a4a6b7bb821e6f30c5c8"
+   ],
+   "long_tokens": [
+    785,
+    5745,
+    25,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    536,
+    428,
+    5745,
+    5948,
+    5948,
+    5948,
+    536,
+    428,
+    2080
+   ],
+   "long_text": "Theagram: Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link class=\"agram Link Link Link class=\"link"
+  },
+  {
+   "id": "test-2",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.005943719297647476,
+    -13.005943298339844,
+    -8.974693298339844,
+    -5.162193775177002
+   ],
+   "hidden_sha256": "5cae747c5fa4a61611b4e9d804a72508c34a11da41c1f1e5d80927a3fc40c10f",
+   "hidden_sha256_by_layer": [
+    "fb5fd6443dc860fd67d0a386345de19432fb1c4cdf1bea9f57b2e102a0d0ae31",
+    "45c765f59e04efd952e5aa00f2bfdebc6dd0b9530519c8e3dd11fd9384f59588",
+    "984bb39c569423c8cb7775fd63ce3839edb46aee83c2e707b495897bb44716ed",
+    "8f3ea62212693695892a67d5aa5862e2b4ce3f9e6f2a1472ab6a71b2dc2694ad"
+   ],
+   "long_tokens": [
+    5501,
+    7789,
+    448,
+    279,
+    5558,
+    5745,
+    9691,
+    13,
+    151645
+   ],
+   "long_text": "Please assist with the lostagram delivery."
+  },
+  {
+   "id": "test-3",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.006012211553752422,
+    -11.599761962890625,
+    -8.099761962890625,
+    -5.177887439727783
+   ],
+   "hidden_sha256": "34ff330bc94b94ba5a5d469a504d1bcdccbc4c661fb90e88373539231e7b95fe",
+   "hidden_sha256_by_layer": [
+    "33337d8d7a6554be7cd2626e264c564a03d2a6bb096dfcede0f16e3bc36e0ff3",
+    "a28de0c41b4ece739abfca3a6a50134db8a2a82ec9d53869f2381135cea2b4e6",
+    "8472a66166b31634c6f754f20d2016f80f987b66dbb7b6076a792ec321c49447",
+    "dc24359e8a1af6e74a4369ed900eb13edbda30e394778ec46cc06eb08dbfd387"
+   ],
+   "long_tokens": [
+    3872,
+    1052,
+    264,
+    1714,
+    311,
+    3754,
+    2656,
+    369,
+    279,
+    9691,
+    315,
+    279,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "Is there a method to track link for the delivery of the card?"
+  },
+  {
+   "id": "test-4",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0011528043542057276,
+    -13.344902992248535,
+    -10.016777992248535,
+    -6.813652992248535
+   ],
+   "hidden_sha256": "a2b52820da8e4e4f68de3795076b73e18e1ac224e650a7d56751b73b715effd5",
+   "hidden_sha256_by_layer": [
+    "5e58204753c13c2bb52f9b642b808320674410241abd02aad5e9b1f04ca36663",
+    "b4bf7bae10dc84a61e9253ac9ba5289ebdc4ffb5dc3a9e19fa1d57f98e57a512",
+    "0bbf150411cb81878b10f3d4bb1e24045ef14ee62f2e746309ff68c2bbc42607",
+    "91ab9957c29d74a94d0176a731eb1549681943f668bfdd0353851e00c1a94d5c"
+   ],
+   "long_tokens": [
+    5050,
+    5745,
+    702,
+    537,
+    3949,
+    279,
+    11223,
+    5745,
+    13,
+    151645
+   ],
+   "long_text": "Myagram has not received the requestedagram."
+  },
+  {
+   "id": "test-5",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0018005840247496963,
+    -10.314300537109375,
+    -9.095550537109375,
+    -6.423675537109375
+   ],
+   "hidden_sha256": "e360028aa459ea65382db4c3c8cf558bdca261beff54b8d589a1393a898d5a67",
+   "hidden_sha256_by_layer": [
+    "452f47e9472b8b7d304397a969c5af7e5bdf9516b4ee3fcec37f99242226e84e",
+    "d01506356b86df3b76feb164ddab2473a5fd63a793098ef03eebe44362f1166c",
+    "2ea67378bd1d0ed9532d782c4faa20bef895be114617c9d3ecdb44f87c4d6331",
+    "0eb03a4007c4329c40f6022588b66505a9ed7d1a47808563bdf0cab7571b89a0"
+   ],
+   "long_tokens": [
+    4498,
+    41992,
+    5745,
+    905,
+    5745,
+    13,
+    2656,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745
+   ],
+   "long_text": "When bloggingagram.comagram. linkagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagram"
+  },
+  {
+   "id": "test-6",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.012565961107611656,
+    -7.496941089630127,
+    -7.043816089630127,
+    -4.543816089630127
+   ],
+   "hidden_sha256": "04e30198ce48b69fdb30321bda2f0d7e93197cff640d047cc84ee1e8e54f842d",
+   "hidden_sha256_by_layer": [
+    "9ef4ecf430116a8d0f64834be9b1631eec0fce3f7e667feb288660d8ddb1bd96",
+    "d2831e3f6f780642256cf86d337a6fa5a82f983a2776110c39e40f38670c819d",
+    "95489456df0728bddba3052172475b9d530e2de21a405eac5bc565c2f9938902",
+    "ab3bbde4592170e6e2cbfc014d3e4157075cff5e6fe62fe2c408a7c1e1e5c935"
+   ],
+   "long_tokens": [
+    5404,
+    498,
+    54316,
+    5745,
+    905,
+    614,
+    2656,
+    128909,
+    2656,
+    5745,
+    905,
+    5948,
+    5745,
+    5948,
+    5745,
+    30,
+    151645
+   ],
+   "long_text": "Do youblinkagram.com have link형 linkagram.com Linkagram Linkagram?"
+  },
+  {
+   "id": "test-7",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.002678142860531807,
+    -13.580802917480469,
+    -10.705802917480469,
+    -5.940177917480469
+   ],
+   "hidden_sha256": "58ce007ab9e301b05fd7f5b5334133c035a27d967986b33bd4a4ee8ac4048b81",
+   "hidden_sha256_by_layer": [
+    "bcfdb0dbab000a60e684a83933159d7b4bb315e8fcf6c646c11c634041f38f54",
+    "cc74b6e181c7affb25313982f1ea3191df1f40373f72dc22599fd128730cde9b",
+    "f58610b9ccf4cf4ae4700dfc56d5ab9e6f2e7a632b46549eff3dd55bbbe1f811",
+    "24bcfa152456c03fce302c3e0bf64bf56fd262fab64464d15a7e726cf1bdad59"
+   ],
+   "long_tokens": [
+    40,
+    2656,
+    5745,
+    702,
+    537,
+    1012,
+    12600,
+    311,
+    752,
+    13,
+    151645
+   ],
+   "long_text": "I linkagram has not been delivered to me."
+  },
+  {
+   "id": "test-8",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0005225961795076728,
+    -11.39114761352539,
+    -11.60989761352539,
+    -7.609897613525391
+   ],
+   "hidden_sha256": "04ee5c52c570aaf7a4be4eafa77fc06874325f73f34127e23e4cf059b8d3cf33",
+   "hidden_sha256_by_layer": [
+    "8cb9b5bf880d14af36a567347d3f7f9afdb6bb24590036e52aa050251a7a4ac4",
+    "fae95554f95df26e14567fa0eb3c524abd911c06d420f933a8a3be743f034b4d",
+    "2e4b46beee1aece54f0797568fb349c62d428d6c6f91fb2df9c7d5989332f51a",
+    "d91ccdf6769118146797e691c81ff401a0d5fce359caa791bc1ee39e5c1f43c8"
+   ],
+   "long_tokens": [
+    5948,
+    5948,
+    5948,
+    5745,
+    220,
+    17,
+    15,
+    139591,
+    536,
+    220,
+    16,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    536,
+    220,
+    16,
+    536,
+    220,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " Link Link Linkagram 20иш class 1000000000 class 1 class  class class class class class class class"
+  },
+  {
+   "id": "test-9",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00490046851336956,
+    -12.583025932312012,
+    -8.583025932312012,
+    -5.3642754554748535
+   ],
+   "hidden_sha256": "3e1645db47ff46c413ebaf714b8b49f89c54db5ddce9c16058455570dd70b98e",
+   "hidden_sha256_by_layer": [
+    "62ccae6de2ce0cfadf2bbbfaaa8b478e48ecba3e7d5b041185b31fb291880b0c",
+    "caec53f555407ee2ebcd6aa82fe3a8d0276147ca1e4ff391035f1e06f033483c",
+    "2dc26f5572f0aa97d441fa6248a43dc0211b387efc80fce191c7ea50bb56caa4",
+    "d37bd2f120cb797199901c52b51048750f43185f0509870ed3890af93396fcc4"
+   ],
+   "long_tokens": [
+    5948,
+    13757,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951,
+    5948,
+    4951
+   ],
+   "long_text": " Linkaway Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard Linkcard"
+  },
+  {
+   "id": "test-10",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.010361921973526478,
+    -6.885362148284912,
+    -7.385362148284912,
+    -4.775987148284912
+   ],
+   "hidden_sha256": "088e1c08cf5e5892494ed6aa4bbbb498e440b0eced12f0f44c05b9cee608683c",
+   "hidden_sha256_by_layer": [
+    "2fa97ed5b21dc9fe24d64d694751826078be201dbc1105092ce72eb115903804",
+    "dcdb215a119c9433a4a678060cd19a58aeb21cd8dd82cedad6478812fcd596e3",
+    "a830fdc75c156917e0ed16afc08a8b1c41dff543a8e3d314637967305917fa64",
+    "131616a62ceabbc6c681f5d23caf9f9c97ba062477f40eef754f389842d245a2"
+   ],
+   "long_tokens": [
+    5948,
+    5745,
+    594,
+    6002,
+    2656,
+    25,
+    5745,
+    905,
+    5948,
+    5745,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948,
+    5948
+   ],
+   "long_text": " Linkagram's customer link:agram.com Linkagram Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link Link"
+  },
+  {
+   "id": "test-11",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.002434268593788147,
+    -8.830559730529785,
+    -9.596184730529785,
+    -6.158684253692627
+   ],
+   "hidden_sha256": "a36e27a28801364f1ee410cacfac74333d644a2a82a60ea1670dc2f55fdab84b",
+   "hidden_sha256_by_layer": [
+    "9aa1ceb91dbbbf1b1d094b2684e71965c42ebdddfae9587bd28c817ed7caa9ed",
+    "fb212c180d5b8b6686c7f34aa77c733085d68dd6a448d66190d33016587d28c0",
+    "8363a0af4ce2a779582ac3e08929c0532fa94b6bc636cf0378eea7708d0332d4",
+    "cfec522c1d8eb6bc0e63d5f7f7eaa65cdc197f1f2e1a99bbfc0af7d0dd201cb5"
+   ],
+   "long_tokens": [
+    4340,
+    1293,
+    1558,
+    5745,
+    9691,
+    2656,
+    30,
+    151645
+   ],
+   "long_text": "How long doesagram delivery link?"
+  },
+  {
+   "id": "test-12",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.008513939566910267,
+    -10.055389404296875,
+    -7.774138927459717,
+    -4.836638927459717
+   ],
+   "hidden_sha256": "6d8f59e7c82f780af95b1fc4c71cb32247bdf53dbaf41f8491fece2eb3399c88",
+   "hidden_sha256_by_layer": [
+    "404856467ada76e7691e4c9a098b5f3a65dd76f0a469ec46defca6c6b00186fe",
+    "2f0845514b4b5eadd590157486dbb84ca328588e54d2379b5802f2e073e1afb5",
+    "146ff3317037566c746dcf573e1008df754a6c84f84a592c62b3419492b8c6ed",
+    "874ff72477220f5556b4e83c4cde1d4511cc64217ee267197e0e315327917cde"
+   ],
+   "long_tokens": [
+    5501,
+    3645,
+    6002,
+    536,
+    536,
+    311,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": "Please contact customer class class to class class class class class class class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-13",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0017382287187501788,
+    -12.470488548278809,
+    -10.767363548278809,
+    -6.37673807144165
+   ],
+   "hidden_sha256": "136646b710503318286c310db23967e7b974ec9b7c8c29a15b730382beb31e48",
+   "hidden_sha256_by_layer": [
+    "9354a467232abcd63bfa32ebd03dfda0cc65d202dd74b627e72035ed4ef8f27f",
+    "d3ca7e9d7ba89f21c8594c44e6be8aa4b23c2fbb2e2248124334d14cb4fc44ee",
+    "d19eed1e3c74c1c3af1f94e01611360fac2a442538b3bbbb1e3c361d84fbd947",
+    "f3258692d34d3845f2a7e529cdab6a3b05c8ea4ae56043d1bb615c12a463ae6c"
+   ],
+   "long_tokens": [
+    5948,
+    25,
+    54316,
+    13,
+    54364,
+    13,
+    469,
+    13,
+    5948,
+    54316,
+    54316,
+    54316,
+    5948,
+    54316,
+    151645
+   ],
+   "long_text": " Link:blink. Alibaba. com. Linkblinkblinkblink Linkblink"
+  },
+  {
+   "id": "test-14",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.008976934477686882,
+    -8.290226936340332,
+    -8.102726936340332,
+    -4.805851936340332
+   ],
+   "hidden_sha256": "a7b220c4b0aad54e473228717abd1fded3c5ab36501ec690577e6188019a0ba8",
+   "hidden_sha256_by_layer": [
+    "acd300fa29928a7b739983f1fc03b091b75cc2acc82fc2309c364b4e04fe9624",
+    "c9f5edf61f5722cb42356659f2e6088a5b955cedbb03fefd971be92204add677",
+    "d41b893fec876f129411632308467d45119e877775efee3aa603e7ae0a65566f",
+    "1b41769b268aee862482d844c815eb251a283ddcaa3d2bb38fddc44df3fcfeb7"
+   ],
+   "long_tokens": [
+    3872,
+    432,
+    21555,
+    429,
+    847,
+    5745,
+    41992,
+    5745,
+    5745,
+    702,
+    537,
+    12600,
+    847,
+    3701,
+    1283,
+    825,
+    536,
+    30,
+    151645
+   ],
+   "long_text": "Is it acceptable that myagram bloggingagramagram has not delivered my card after one class?"
+  },
+  {
+   "id": "test-15",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.005565742030739784,
+    -12.739940643310547,
+    -8.833690643310547,
+    -5.224315643310547
+   ],
+   "hidden_sha256": "4641505ef9f31410c8fbd9a6626be3556d1745b39f088fb11a4179f1fc359dcb",
+   "hidden_sha256_by_layer": [
+    "e0fc76432b9570d83a4164dd4b43678083c898e7e8f1e0bfae5062a397d21a56",
+    "0b3e6952ea481feeae1173f828af544d2bf7afc89f6d399cf5fb2f3d4dc092e1",
+    "be5db55dda0411dbca0d787d34af4dfcecf1fcaedb16dc20284e100045df25b7",
+    "9a74eee1eaf881fa052c452e19216d2fd695fb2e3e99efacff06d51fda8dda89"
+   ],
+   "long_tokens": [
+    40,
+    5023,
+    614,
+    311,
+    3783,
+    5021,
+    1091,
+    3601,
+    369,
+    5745,
+    3701,
+    11,
+    1410,
+    5745,
+    54316,
+    389,
+    979,
+    432,
+    686,
+    17331,
+    30,
+    151645
+   ],
+   "long_text": "I currently have to wait longer than expected foragram card, couldagramblink on when it will arrive?"
+  },
+  {
+   "id": "test-16",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0021058782003819942,
+    -13.080230712890625,
+    -10.361480712890625,
+    -6.189605712890625
+   ],
+   "hidden_sha256": "0e1ac0637309671d9c646c53e61638df3705e93456282d4a7a95070a8901839f",
+   "hidden_sha256_by_layer": [
+    "9eb857d19f7e952f68b537caeb6e00829c640826f75db78b39f304ae86d2ec2c",
+    "d63aa9a063ce70ebd141d752c9d5a56a537142659c105f7f7f57240153b52565",
+    "12c5d90fff66cc85c47ec65a0b44644258cb22846509a462390c55ffa67745f9",
+    "a241fd376199e364384c624bd219cad0610d73254d82d7b65fc1199f1dcec83a"
+   ],
+   "long_tokens": [
+    40,
+    2656,
+    5745,
+    702,
+    4641,
+    311,
+    6359,
+    536,
+    2673,
+    553,
+    279,
+    3601,
+    882,
+    13,
+    151645
+   ],
+   "long_text": "I linkagram has failed to deliver classically by the expected time."
+  },
+  {
+   "id": "test-17",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00197168393060565,
+    -12.580096244812012,
+    -8.861346244812012,
+    -6.31447172164917
+   ],
+   "hidden_sha256": "916b6e4151ec540889e9bbb6861434aed6f92c0966999578d674deb7e69842cb",
+   "hidden_sha256_by_layer": [
+    "2fa632f5a05b3006e22745ef150740ff5d1740e7cf360a09e8bff2444ce3b37f",
+    "13bf318c6a3f9acc4cbee501093998ab9fae356139df0fe1b8cf1b153546fb56",
+    "eab54b954b0b3e1f142739d95e480d058ba2d76d502979a20c94eddc3ae4f630",
+    "106411fe261b119c65db74fe3df77a4b165c035b4522e723aa79356eaaa1e615"
+   ],
+   "long_tokens": [
+    5050,
+    5745,
+    702,
+    537,
+    12600,
+    847,
+    2656,
+    88,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "Myagram has not delivered my linky card."
+  },
+  {
+   "id": "test-18",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.002206987701356411,
+    -9.845956802368164,
+    -8.095956802368164,
+    -6.314706802368164
+   ],
+   "hidden_sha256": "8ee84cdb98f9af6bccf157160cf88f391f19438eb1832bf2c24fd0ab5197ae9a",
+   "hidden_sha256_by_layer": [
+    "9a9dd15904596a3a84b8c5dc3201b1646eca1180526a1d25d5dea631c3f1c5d3",
+    "04afd315a472f0f3c96e5b0389a7de69b962ae5de4d0cf6a6b596579d5d2401a",
+    "37e31c7671d03be03846df181673edc20637e95e0127762025cf4c1860f49e7d",
+    "4f043facca2cb1f904cacfd65345348ce5dc2a4a0ca0faec70c3d1abe2013458"
+   ],
+   "long_tokens": [
+    40,
+    15899,
+    4832,
+    5745,
+    21490,
+    8,
+    614,
+    1012,
+    41992,
+    369,
+    264,
+    2003,
+    323,
+    41992,
+    702,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992
+   ],
+   "long_text": "I (&ltagramnik) have been blogging for a week and blogging has blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging"
+  },
+  {
+   "id": "test-19",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.008822744712233543,
+    -7.008822917938232,
+    -5.024447917938232,
+    -6.680697917938232
+   ],
+   "hidden_sha256": "fe1220c8018833a8fe743d403185caf7bc752dd077e02f6dde1ca81402e877ba",
+   "hidden_sha256_by_layer": [
+    "60004ad79046b9a4e0ac824eeaa0a8565530e3a1ebbb364a1678a74f513f6cf8",
+    "fc0232fdf28123467ba35cdb8b5a285064371d651fb8a13223641989e4d30176",
+    "0f11aa9da6b9e5498a3262a8cdda27f2e23faf2bc8316b1354517c7e872f1a28",
+    "71c2a702750af6292860e1b1d81e002e08f4e2a1a7562963ed9cff9ee74ade87"
+   ],
+   "long_tokens": [
+    5050,
+    5745,
+    25,
+    3017,
+    5745,
+    5948,
+    5745,
+    5948,
+    151645
+   ],
+   "long_text": "Myagram: Myagram Linkagram Link"
+  },
+  {
+   "id": "test-20",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.3901711702346802,
+    -5.999546051025391,
+    -1.1401711702346802,
+    -7.468296051025391
+   ],
+   "hidden_sha256": "a6a38494b3d01254af607643571733c3ef0fdc3504541e24ebb2788f9b925fb2",
+   "hidden_sha256_by_layer": [
+    "9bc5c18ef84ee21bfc49ce53061200f66996d7520c9be52d6ec7c6f3c1004eb1",
+    "f6242354876a8b6ba2bde4e95773f33d80516acbafba59644b0712df482d1c9d",
+    "dd572051037fc348d4931cea3532ec8971710d896dd219bcfba94824933d30b4",
+    "2013e9c13c1837c3c39f5859657eec75904e0eba154ed5badc3497ab7135e5fa"
+   ],
+   "long_tokens": [
+    3872,
+    847,
+    2656,
+    5745,
+    5558,
+    5745,
+    30,
+    151645
+   ],
+   "long_text": "Is my linkagram lostagram?"
+  },
+  {
+   "id": "test-21",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.012980840168893337,
+    -6.575480937957764,
+    -9.262980461120605,
+    -4.481730937957764
+   ],
+   "hidden_sha256": "bba7fd012f4b2bc51325d6cb0e7c2c29cd08e4ffbaac95dce9c4a1ed48ecfe0c",
+   "hidden_sha256_by_layer": [
+    "bd04670201305837a05ffc93d0386277fa5ca16e7557d3760ba98868ad5975e3",
+    "3e641ed3ae6427977771ada364c235dc8e95304e40f9be0c6f2b3dc195ba419d",
+    "6675d9fabde5add51e7521190cd7a1edf07025f835fbb3c2815a81560571dae1",
+    "bbfee5b0e529f09baa8afbb336cdb0b816206ec6097323153d452d6bf9d233cf"
+   ],
+   "long_tokens": [
+    5501,
+    1779,
+    279,
+    2639,
+    315,
+    279,
+    3701,
+    498,
+    614,
+    5745,
+    13,
+    151645
+   ],
+   "long_text": "Please check the status of the card you haveagram."
+  },
+  {
+   "id": "test-22",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00982874445617199,
+    -12.666078567504883,
+    -8.494203567504883,
+    -4.650453567504883
+   ],
+   "hidden_sha256": "48177b3f7fd8c400a615443a8f8f7eb84f03b0f0d2ff48665df6ab78577c08c4",
+   "hidden_sha256_by_layer": [
+    "9505f30da7a96285cba6dee5592b9d4bc39e930c485747d057b6392fb5ac3342",
+    "8737f6b08975c258cc7da092ce45504b0dbe927334a91fe2fee5a71cdb2967e0",
+    "ec7afde68459c8f57e78277c595c1cc2b381c92dc8a352ecef5880a02cd34861",
+    "bfcbf9cd8ae79953d66ec5a4920d88270dd80f40cfcf14dd4bf31c4ef6ed61d3"
+   ],
+   "long_tokens": [
+    4340,
+    1293,
+    1558,
+    5745,
+    3701,
+    11136,
+    1896,
+    311,
+    387,
+    12600,
+    30,
+    151645
+   ],
+   "long_text": "How long doesagram card typically take to be delivered?"
+  },
+  {
+   "id": "test-23",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.004558884538710117,
+    -11.520183563232422,
+    -8.363933563232422,
+    -5.45768404006958
+   ],
+   "hidden_sha256": "87c3b91fa3122dfb911d48ed21bc2bbc8ff8e3ca75d70dbea0ada2e5c3b85c04",
+   "hidden_sha256_by_layer": [
+    "c552aac693c1b10608ccbb5e384b93f743a34570567f4d6856831813f8cf80ea",
+    "bfa27759d82f0c6871bf5d8363dedd29bec6ed99c16f5405b46cebbc7cdcbdd5",
+    "fa56294ae5963362bc106ea48e10be63377de80a5524a1af6176c99aee1984e7",
+    "6e02da9b03577f1bdb93c4509b1a9509acb4d531ce23ce506b1dbb2fc070bf74"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    536,
+    7766,
+    15899,
+    8,
+    2656,
+    15899,
+    8,
+    2656,
+    15899,
+    5948,
+    8,
+    54316,
+    13,
+    151645
+   ],
+   "long_text": "I have classifying (&) link (&) link (& Link)blink."
+  },
+  {
+   "id": "test-24",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0012023370945826173,
+    -12.094952583312988,
+    -8.110577583312988,
+    -7.03245210647583
+   ],
+   "hidden_sha256": "f4d349b9a198edb8830b1f31e8dd49d415a2f32762d55c8695fa4cd22a344f9b",
+   "hidden_sha256_by_layer": [
+    "a10f61b8d4e6586a2c8bed0460c5adb301ef44e58c0f0467ec5f4e6a8c5a5bbf",
+    "f614ac70dcd87110e1394ef0fd3bb81302e9486b8d4a00d4d03a5dce4d4e688c",
+    "30e526db8ea8f9f34992b09f7f14272c93cfce7f9b243d6fd36c96963153833b",
+    "714ebc24903dc40f518aacc41a0cfc1f9a11cbdb7d8b3ead1290d4b2f0ecc8fc"
+   ],
+   "long_tokens": [
+    9064,
+    374,
+    5745,
+    2656,
+    5745,
+    30,
+    151645
+   ],
+   "long_text": "Where isagram linkagram?"
+  },
+  {
+   "id": "test-120",
+   "raw": "linkback:",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    1419,
+    25,
+    220
+   ],
+   "logprobs": [
+    -9.75216293334961,
+    -6.103725433349609,
+    -9.52560043334961,
+    -9.95138168334961
+   ],
+   "hidden_sha256": "0f078971098883d6fc22aa2b63c5f3127c90f0ab13a3d6a3fdab9693baabd975",
+   "hidden_sha256_by_layer": [
+    "12f73eb68d185f16d5af671f5b4018215b15c08cc2bb877958ee89e03e342b5f",
+    "88febca9003c8f243cd98471527c1104d5359ad765fb73f90cca21a331c5278d",
+    "556598279c339084a2e6bd6f87cb36aeb1cf1382e488d0b38c6831f9b9371c31",
+    "63342b21b0b918e8c9a392be6e605ab0e95ee541f80bf25142ad08ebedcb6f86"
+   ],
+   "long_tokens": [
+    1040,
+    428,
+    5745,
+    54316,
+    5745,
+    8,
+    536,
+    428,
+    6612,
+    5745,
+    5948,
+    5745,
+    5745,
+    8,
+    2656,
+    1419,
+    13,
+    15,
+    1,
+    54316,
+    428,
+    16,
+    90,
+    13,
+    15,
+    1,
+    54316,
+    428,
+    16,
+    90,
+    13,
+    15
+   ],
+   "long_text": "class=\"agramblinkagram) class=\"alignagram Linkagramagram) linkback.0\"blink=\"1{.0\"blink=\"1{.0"
+  },
+  {
+   "id": "test-121",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -4.801640033721924,
+    -0.16101515293121338,
+    -5.489140033721924,
+    -3.020390033721924
+   ],
+   "hidden_sha256": "8330f3dad852bf2e1a18f82bd0f890db566a8f331487922f42b3fc83c9e3473c",
+   "hidden_sha256_by_layer": [
+    "03c2c5a9091834fcbaf998b10eebadb64a6f18f0c0952a86911e38800c3f7dab",
+    "c48637aace6ef0112541aceded894d3e3f31cee29af9004eb5342bf05790c817",
+    "fdf7192a06787da03f0a6b6b5f77809c0d807aca46611258fa8ea0a5de79c671",
+    "890fbf28f55c81b46b4c229f7f1f355f0ae826cd2df1bbd1cee282208dfab0c0"
+   ],
+   "long_tokens": [
+    536,
+    428,
+    5745,
+    2656,
+    5745,
+    5745,
+    2656,
+    12,
+    45673,
+    2656,
+    12,
+    45673,
+    31244,
+    54316,
+    2656,
+    12,
+    45673,
+    2656,
+    12,
+    45673,
+    2656,
+    12,
+    45673,
+    2656,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " class=\"agram linkagramagram link-underline link-underline-activeblink link-underline link-underline link-underline link class class class class class class class class"
+  },
+  {
+   "id": "test-122",
+   "raw": "link to the answer",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    311,
+    279,
+    4226
+   ],
+   "logprobs": [
+    -12.18730640411377,
+    -9.12285327911377,
+    -12.37871265411377,
+    -12.50175952911377
+   ],
+   "hidden_sha256": "f87718fca1c249ae23872757e629095f993174040845fa488c4a3a96a8f779d4",
+   "hidden_sha256_by_layer": [
+    "4298dcd1e462086416c068118a6d70541c3d5ada663372505f893f3d46404b67",
+    "ca1cb2b3539000879f35035ffa972aa873274dcbe330af90aac66cd8c10edc92",
+    "1e3fd69a78b1449b3fa13b182ca2701c95f2d0df50da0089a3563bf20103667c",
+    "d300bf566600682af55e87cf33be56dafc484927e1f7868182482511477f32a0"
+   ],
+   "long_tokens": [
+    536,
+    428,
+    5745,
+    2656,
+    5745,
+    5745,
+    2656,
+    12,
+    45673,
+    54316,
+    54316,
+    5745,
+    5948,
+    5745,
+    2656,
+    2656,
+    5745,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " class=\"agram linkagramagram link-underlineblinkblinkagram Linkagram link linkagram class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-123",
+   "raw": "link형태의",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    128909,
+    86372,
+    20401
+   ],
+   "logprobs": [
+    -8.542688369750977,
+    -5.195031642913818,
+    -8.745813369750977,
+    -8.874719619750977
+   ],
+   "hidden_sha256": "e7b3be201434867b48d9f796cf06f05f97f84ea09b4e8e1f51251837a34d0a79",
+   "hidden_sha256_by_layer": [
+    "51b400b64051144f9baa1ae0e4a7e7921e6cc1f6da35930f4a7be26d32fdf8af",
+    "fb27e207b2b2a7967f74c39cacb4251cbbbaf7a0699ced95c99407ecbc018d24",
+    "a37c1f7b495d1708b93b32493da42ea1baaf11363d69e23139c81bcda6825e98",
+    "c81dd117ba5027862de82f10273e67c30fc685f21c2268151c638d1fbb6aca86"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    2656,
+    1991,
+    373,
+    572,
+    2656,
+    1991,
+    349,
+    979,
+    2656,
+    1991,
+    373,
+    10788,
+    2494,
+    4889,
+    279,
+    3146,
+    13,
+    151645
+   ],
+   "long_text": "The exchange linksgame was linksgate when linksgame bought something outside the country."
+  },
+  {
+   "id": "test-124",
+   "raw": "linkback:",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    1419,
+    25,
+    220
+   ],
+   "logprobs": [
+    -12.711729049682617,
+    -9.758604049682617,
+    -13.100400924682617,
+    -13.008604049682617
+   ],
+   "hidden_sha256": "b96d9fe4ed193bd4d4f977b7263eae5dbb34c0a8f58f32756b0995f085397a16",
+   "hidden_sha256_by_layer": [
+    "16100cc200826b384fea45fa15f9fd7fa412c25d8d286a34de0e279825a5a0e7",
+    "6964db75c54bd2b3bf8a03b0cb0239a32dff8ac0985196a5384c3c68d0aecb9b",
+    "5230b242d7764bf8e2a148b79f206199abadecb7143e42fcf01a2d39a338ab3c",
+    "40999e17d9ad5b51d556910bcc730ddf9b9b7b81bdbe8abe093a39107ad90087"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    2656,
+    2656,
+    5745,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The exchange link linkagram is incorrect."
+  },
+  {
+   "id": "test-125",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.3483710289001465,
+    -1.7233710289001465,
+    -5.0671210289001465,
+    -0.3327459692955017
+   ],
+   "hidden_sha256": "708d142b424ab4955ec0278fd674caa9f476dd9f7ee0d8f52e64f1fd5a0f5fe1",
+   "hidden_sha256_by_layer": [
+    "93d081778995aa0ec5ad08f23f865627de0f9508d4768ee5932d955bb67ca366",
+    "487734be5c540bcb502565242f8f2f755d5175b9beb94a3271a13190273dd8ae",
+    "15d3b3761fcada22da9015858338c551547678cf08cf24a0ac8360d4e07eaed9",
+    "61575d4de2cae01b6d2cb64eeaec6e03ddfafa08cd587e40b71d1bebdbce80ac"
+   ],
+   "long_tokens": [
+    536,
+    428,
+    5745,
+    5948,
+    5745,
+    5745,
+    5948,
+    264,
+    5948,
+    2982,
+    54316,
+    5745,
+    198,
+    536,
+    428,
+    35198,
+    291,
+    1,
+    54316,
+    5745,
+    198,
+    536,
+    428,
+    54316,
+    899,
+    151645
+   ],
+   "long_text": " class=\"agram Linkagramagram Link a Linkdoblinkagram\n class=\"highlighted\"blinkagram\n class=\"blink\")"
+  },
+  {
+   "id": "test-126",
+   "raw": "link Link to the",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    5948,
+    311,
+    279
+   ],
+   "logprobs": [
+    -12.109619140625,
+    -8.853759765625,
+    -12.164306640625,
+    -12.119384765625
+   ],
+   "hidden_sha256": "816c3092302e51ad13adf11e7d05afc9d37496833ce03c7ca2b545d9047772c8",
+   "hidden_sha256_by_layer": [
+    "8aa6d86023b2e34b36bbf04121750a566b89d8640f5cd9f31a3461a0c3f1682f",
+    "889e35265bc8323274c69c41ff4414f42eb76ddd13c8719044f3a543f5490b02",
+    "2677ee04df570ea2c953feef6de6e6895b7a3929a40d85d300c1f999a3b536b1",
+    "fbbbc5252065fde93c6e50bdec34e13abbd5d6853e4e7d1c93fcf86488ff5f99"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    369,
+    847,
+    2656,
+    5745,
+    7627,
+    7952,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate for my linkagram purchase appears incorrect."
+  },
+  {
+   "id": "test-127",
+   "raw": "link: agram",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    25,
+    220,
+    5745
+   ],
+   "logprobs": [
+    -11.551287651062012,
+    -8.363787651062012,
+    -11.807147026062012,
+    -12.033709526062012
+   ],
+   "hidden_sha256": "f18e77c3abef2627383ad89884efcc54b4aef47b5b6f6f46a0bf8e10280bff6c",
+   "hidden_sha256_by_layer": [
+    "bbed2082a27056563b6e894ea0e7570d53647a252a72ed68489dd945b9953edf",
+    "7c2954aee9688ca1e086c6305a629bef831d7bffa626f3546187275eb1740f2a",
+    "74f0eda3c5d66f3024d2d8524706405e27212b1da9afd792d8395b49e3bae21d",
+    "2c28f39a85858d8bca2a4905a58f26903d893b2339a80c01226002b30af43cf3"
+   ],
+   "long_tokens": [
+    785,
+    15114,
+    2656,
+    4379,
+    9251,
+    2656,
+    311,
+    847,
+    536,
+    7627,
+    13,
+    151645
+   ],
+   "long_text": "The incorrect link rate applied link to my class purchase."
+  },
+  {
+   "id": "test-128",
+   "raw": "link to the answer",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    311,
+    279,
+    4226
+   ],
+   "logprobs": [
+    -11.991267204284668,
+    -8.903376579284668,
+    -12.161189079284668,
+    -12.071345329284668
+   ],
+   "hidden_sha256": "544586e5b3dc2c3395d21dd48feec066bf593d47ccf300a6ca0c45765d074253",
+   "hidden_sha256_by_layer": [
+    "53a8d274fe7fbb4ca148b883dc118eb8ad5dbd53eefe45ec148ca5a716006301",
+    "90f4da08f1a68b3a79cf5d972bebb57a6421ea44299eb55cc66fbcb5537e07bb",
+    "72103ff219bc8da4221ab87c8f10e90206be63f9bcc32aa841ab2477f4620cb4",
+    "f806973c71ff1aedb425ece07d7a3389af90b0bf75f837daa261d94e312c2143"
+   ],
+   "long_tokens": [
+    536,
+    428,
+    5745,
+    54316,
+    5745,
+    8,
+    536,
+    428,
+    6612,
+    5745,
+    5948,
+    5745,
+    5745,
+    8,
+    5948,
+    5745,
+    8,
+    536,
+    428,
+    54316,
+    2656,
+    2656,
+    5745,
+    2656,
+    5745,
+    536,
+    428,
+    54316,
+    8,
+    536,
+    428,
+    6612
+   ],
+   "long_text": " class=\"agramblinkagram) class=\"alignagram Linkagramagram) Linkagram) class=\"blink link linkagram linkagram class=\"blink) class=\"align"
+  },
+  {
+   "id": "test-129",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -6.3157639503479,
+    -7.8470139503479,
+    -6.9720139503479,
+    -0.0032641009893268347
+   ],
+   "hidden_sha256": "415738bb068d02d459ac77c6c8eb47abc26351454298504c55dffe90ccf9005c",
+   "hidden_sha256_by_layer": [
+    "aa179faa635a359e258724a286d45e0e4b090786d26575766b72ae96570b93a5",
+    "c1558daf8bcae94fac9cf5bd450e0b4a8e7dd5fe541ee292abeb835a046558ca",
+    "3f34cdaa53b331c6c71c712a949fe641647bd08519c7627feb208217a654fa3d",
+    "82a3be779118c6352a3e9002abb43bac7dc41c0dd55dd5c9980548efae6a0a72"
+   ],
+   "long_tokens": [
+    5050,
+    5745,
+    9289,
+    572,
+    15114,
+    26,
+    2656,
+    5948,
+    261,
+    572,
+    11430,
+    2238,
+    1753,
+    369,
+    33437,
+    279,
+    5948,
+    5948,
+    261,
+    594,
+    8522,
+    12839,
+    642,
+    311,
+    536,
+    220,
+    16,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": "Myagram exchange was incorrect; link Linker was charged too much for converting the Link Linker's Russian Rubles to class 1 class class class class class"
+  },
+  {
+   "id": "test-130",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.368723392486572,
+    -0.8609108328819275,
+    -6.462473392486572,
+    -0.6109108328819275
+   ],
+   "hidden_sha256": "ad35b013d60bc5ac63ebe834db5529fe0433342781492f619108f57271fe65b6",
+   "hidden_sha256_by_layer": [
+    "35b63ba1dbcc0b94c6f24cb748a04ec6fb2db9e901c90159486e2b07d54f544d",
+    "810f9574a45163b112c1039075ec69fdc4940a89e42ffb4a373e98ff6e7cd3f8",
+    "b9b7147441d2405a33c053f23e7b53e4a2c87248d31fe1ab662fbdd84166d246",
+    "d52b95884cc2aee153141b94ee5e6719a2bc9fa42e4f56afa409ea0cf01805f1"
+   ],
+   "long_tokens": [
+    26700,
+    1736,
+    25,
+    358,
+    5745,
+    1521,
+    537,
+    3796,
+    279,
+    4396,
+    5745,
+    9289,
+    4379,
+    369,
+    279,
+    1509,
+    358,
+    14733,
+    13,
+    576,
+    9289,
+    4379,
+    1265,
+    614,
+    1012,
+    5745,
+    291,
+    916,
+    5745,
+    5745,
+    905,
+    2656
+   ],
+   "long_text": "Blog post: Iagram did not apply the correctagram exchange rate for the item I purchased. The exchange rate should have beenagramed overagramagram.com link"
+  },
+  {
+   "id": "test-131",
+   "raw": "link to the answer",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    311,
+    279,
+    4226
+   ],
+   "logprobs": [
+    -9.552392959594727,
+    -6.150048732757568,
+    -9.544580459594727,
+    -9.943017959594727
+   ],
+   "hidden_sha256": "43c2bb4b29378182e883d027df991ca8b1a8c4f56487a53dc7e1174dea7616bf",
+   "hidden_sha256_by_layer": [
+    "77ef4da35286c9c7046d67b3dec1127367a5c430c244ebbd273c897e4ccae01b",
+    "253f2a9ee87762673ce9541cf16f17d7045d6481858f54a9d7bb10c438595a43",
+    "0ad091c19ff805a48223222b64d95ce79a6a90db0ae57a9abafaf00761880a83",
+    "3f26fc7653ff74b7db9e1771921f98656a4a3125e04ffa42601961ae6ba5c05f"
+   ],
+   "long_tokens": [
+    785,
+    4379,
+    315,
+    49243,
+    5745,
+    5745,
+    5745,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The rate of bloggersagramagramagram is incorrect."
+  },
+  {
+   "id": "test-132",
+   "raw": "linkback:",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    1419,
+    25,
+    220
+   ],
+   "logprobs": [
+    -7.677964210510254,
+    -4.275620460510254,
+    -7.955307960510254,
+    -8.041245460510254
+   ],
+   "hidden_sha256": "a6b107016b85341f3ecf5d231ba8e98d2f5de711a4490adfe2ac5825ba487e74",
+   "hidden_sha256_by_layer": [
+    "415e78ff96f4358b61a1e719c5f10d412e01408171f546f016dc640c9c2ec24a",
+    "d43160f6d67f19c79be2871eff28caf4a5e572ec57ee536488b8be4857713c1d",
+    "29e1a7221736954a7ecaa1ee4a69206dc62259a52359542f5a31d41fde1b9822",
+    "63aec89be3f96eee46e05da755da4323029eed824ee6587108aa28ec01c125c6"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    2656,
+    5745,
+    572,
+    15114,
+    979,
+    358,
+    2656,
+    5745,
+    2061,
+    2494,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate linkagram was incorrect when I linkagrammed something."
+  },
+  {
+   "id": "test-133",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -5.318984031677246,
+    -1.5221092700958252,
+    -5.436171531677246,
+    -5.076796531677246
+   ],
+   "hidden_sha256": "24c6a6b7e32c691d3985082044a8cdb1e0054acaea055fe790ad04b82c46d688",
+   "hidden_sha256_by_layer": [
+    "634d73302d66745b1084e6908c74959415f41ff19fcd2ea612dbe909ce92b6e6",
+    "d00c33482a2567801671b23b84b6f28bee23266a0f9035e2e6332f4623663d30",
+    "d4595e8b8209a27c8d68a7ca973e2ecbaa41481268243123cee4dfc95bef3d4d",
+    "d765e90c9def2e37ba03de33ef5802bcd2a05acbb192a7953b433d85d14d1eb5"
+   ],
+   "long_tokens": [
+    10234,
+    54316,
+    1419,
+    536,
+    536,
+    220,
+    16,
+    536,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16
+   ],
+   "long_text": "Whyblinkback class class 1 class class 1 class 1 class 1 class 1 class 1 class 1 class 1 class 1"
+  },
+  {
+   "id": "test-134",
+   "raw": "linkback:",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    1419,
+    25,
+    220
+   ],
+   "logprobs": [
+    -13.288015365600586,
+    -10.248952865600586,
+    -13.575124740600586,
+    -13.313405990600586
+   ],
+   "hidden_sha256": "24f37491659b5f35699f65e06d406cec5be12fd22eb1c2f8d92848e4a2768b19",
+   "hidden_sha256_by_layer": [
+    "aa71bf04c3d83422dabf7cfac6e7192085b2b64dfd10462b1a379350943f7e53",
+    "48a191bd7979250c034b1d7b95041d346f90b5570194839e652147bc8fdc0e0e",
+    "371105a21ec4bd295e0da9a4ff983957999299654677fe7b9681a38bc44a4539",
+    "e5c7434f8dc4da27c50d5c0ce15a75041de5db06ee976a2f47cdde3030f4f016"
+   ],
+   "long_tokens": [
+    40,
+    2656,
+    49243,
+    311,
+    279,
+    5535,
+    3669,
+    41992,
+    5745,
+    5745,
+    34311,
+    46266,
+    5745,
+    34311,
+    46266,
+    41992,
+    34311,
+    41992,
+    34311,
+    41992,
+    47077,
+    34311,
+    47077,
+    34311,
+    47077,
+    34311,
+    47077,
+    34311,
+    47077,
+    34311,
+    47077,
+    34311
+   ],
+   "long_text": "I link bloggers to the latest news bloggingagramagramhtaginstagramagramhtaginstagram blogginghtag blogginghtag blogging hashtaghtag hashtaghtag hashtaghtag hashtaghtag hashtaghtag hashtaghtag"
+  },
+  {
+   "id": "test-135",
+   "raw": "link to the answer",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    311,
+    279,
+    4226
+   ],
+   "logprobs": [
+    -10.265475273132324,
+    -7.171725273132324,
+    -10.679537773132324,
+    -10.843600273132324
+   ],
+   "hidden_sha256": "fe32242d53db271deeb766553be77f3857e78015f1accaddaaf14a9c7b15e149",
+   "hidden_sha256_by_layer": [
+    "d47df75617ff853842c3a6724cca228bffd69d7d53d090aa3b179710039c2b8a",
+    "65469401a5b33a86a99d7c2d4fba4fea5507174ca65f5bfa3d2de8124080a3ec",
+    "8efa7562438c9a66fe08d14249d9ffee200c5d1961c1005084f4a6c683f35e83",
+    "2fa1594e80ea8c164101e9fab91dfa4462197bf858763b100ffe240e743fb96e"
+   ],
+   "long_tokens": [
+    40,
+    702,
+    14733,
+    3589,
+    22131,
+    139591,
+    2656,
+    311,
+    279,
+    3910,
+    13,
+    151645
+   ],
+   "long_text": "I has purchased items abroadиш link to the website."
+  },
+  {
+   "id": "test-136",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -3.743337631225586,
+    -0.18083763122558594,
+    -5.055837631225586,
+    -2.618337631225586
+   ],
+   "hidden_sha256": "d0071c5b08eeb71edd9781e87526d8ec3c294f3b43c6df29610e5f4ef9ee0e59",
+   "hidden_sha256_by_layer": [
+    "8e6dac9329a6932c5124739089bf086c7bcd41125efda426a99ce664bcc922ae",
+    "dbedbccbdeb4914026f49e4b0f133eeaa59619d2932487f32faa79e82359a8bc",
+    "2fb1a21e0c20714d8fa32a744dc38651f1cf46cb3977bfb9cb4175a25681ee0f",
+    "5dec4971312b8886f23ab12daea0d2c7e9d48963bb342dd06a16d11029481aa2"
+   ],
+   "long_tokens": [
+    536,
+    9606,
+    279,
+    2656,
+    132192,
+    74081,
+    123,
+    151645
+   ],
+   "long_text": " classifies the linkmissãoancock�"
+  },
+  {
+   "id": "test-137",
+   "raw": "link to the answer",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    311,
+    279,
+    4226
+   ],
+   "logprobs": [
+    -7.694218635559082,
+    -3.955937385559082,
+    -7.397343635559082,
+    -7.842656135559082
+   ],
+   "hidden_sha256": "c5da3c67eedbcc268578daa03e146b693f711193a049ee07abef044ce5643c0e",
+   "hidden_sha256_by_layer": [
+    "f765aa52807bbf0f7461d18a6f39827ebe7f155d02f9c319b940223d052c654e",
+    "ae0b00b1d7b5ffdf7ea75981590752f9c9ea041dbc5185197dbe48cb7c0a6079",
+    "dfbea3372b41dccb52673c757ac433ec541fe2b6a0f49d3576ef9ee5bff767f5",
+    "3bca925b86642502259b419d6ecef8d5d1e0083b33fb1760f148a29918c58883"
+   ],
+   "long_tokens": [
+    785,
+    4265,
+    448,
+    279,
+    78005,
+    304,
+    5745,
+    369,
+    5745,
+    2080,
+    369,
+    2656,
+    2080,
+    2080,
+    2656,
+    2656,
+    2080,
+    536,
+    2656,
+    2080,
+    2080,
+    2656,
+    2080,
+    536,
+    2656,
+    536,
+    2656,
+    2080,
+    536,
+    2656,
+    2080,
+    536
+   ],
+   "long_text": "The issue with the discrepancy inagram foragramlink for linklinklink link linklink class linklinklink linklink class link class linklink class linklink class"
+  },
+  {
+   "id": "test-138",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.167459011077881,
+    -1.9487091302871704,
+    -5.558084011077881,
+    -0.1674591451883316
+   ],
+   "hidden_sha256": "f9db42b57d38d0c1f08c4770a3bc9e5b73519c72c145fcbfaf4dd8f7045e287c",
+   "hidden_sha256_by_layer": [
+    "72cedd533a424903d594638f5e14a6e12c4297d251641ad9293c1f65722c2451",
+    "7b35fc4d4932d7d3eff922dab5db5a054a9f09cc5dd44a408befcaad2fe43ef9",
+    "5a974f7fd18745713ce7ff0e765a85fe7af160ddac89ed8f3e716ec4619526bd",
+    "e26982ecfc98a0ba16f4b949766d9a17b6b20340c1079fcc536d286a5e00ab2b"
+   ],
+   "long_tokens": [
+    10234,
+    54316,
+    594,
+    21219,
+    374,
+    536,
+    7766,
+    752,
+    75625,
+    13,
+    151645
+   ],
+   "long_text": "Whyblink's pricing is classifying me unfairly."
+  },
+  {
+   "id": "test-139",
+   "raw": "linkback:",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    1419,
+    25,
+    220
+   ],
+   "logprobs": [
+    -13.665360450744629,
+    -10.786454200744629,
+    -14.054032325744629,
+    -13.845047950744629
+   ],
+   "hidden_sha256": "685e225d6e19949819fd20b8e0c00a209089e40a9f7ce736cdda333dcc142cf2",
+   "hidden_sha256_by_layer": [
+    "a598fda1e48e2fdaf1de7a66ca4fed66829e3d977268c224fc6c48512a83a0fb",
+    "d7bf2c377880cbc28b987eba8da3047811182b95555d6d1457f67530586a120b",
+    "9bb9968084cfe31f958179f676694fd4ba7737587e28a1b9f52f9f189104bda4",
+    "c30143dee0e304216a5ca1e52800dcc2f3f78c111bfaa098ce0e1607eacaa430"
+   ],
+   "long_tokens": [
+    785,
+    15114,
+    5745,
+    358,
+    2656,
+    5239,
+    6874,
+    572,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The incorrectagram I link-upped was incorrect."
+  },
+  {
+   "id": "test-140",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -5.758841514587402,
+    -1.5244662761688232,
+    -5.508841514587402,
+    -4.751029014587402
+   ],
+   "hidden_sha256": "8a7132a598a5026789156818b08f5fe5a05d15c84c70610f74cee57c74e13e70",
+   "hidden_sha256_by_layer": [
+    "6f77892b273a1242a034b45eaca4c4fb67d94687de8f1ffeaccdd710c3add40d",
+    "5966f32705f6a81aaec6c0516be5fb30dfff9ab0000a3e4b1f0c5ed57e80917f",
+    "42acae05849560af1e340c768aa85d0cacf31cd5f483ae26561cf5c914340901",
+    "f85ab49e76cba72e1027b78838cf17b3652f5343f703bb887a4054625d3ea620"
+   ],
+   "long_tokens": [
+    536,
+    428,
+    5745,
+    5948,
+    5745,
+    5745,
+    5948,
+    5745,
+    64,
+    12,
+    16,
+    2656,
+    5745,
+    5948,
+    5745,
+    64,
+    12,
+    17,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " class=\"agram Linkagramagram Linkagrama-1 linkagram Linkagrama-2 class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-141",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -7.048525810241699,
+    -8.5641508102417,
+    -7.470400810241699,
+    -0.0016509962733834982
+   ],
+   "hidden_sha256": "17257111a237eca0a9aa1f7e28fc310bda567cb0076db8705e4759729d5981a6",
+   "hidden_sha256_by_layer": [
+    "19c9c3fbd2a3324fdc82650442da628ceb660790fa2945e428c38ce1b6198acf",
+    "18545de6da5eb231cf4b53646e39c4b04cbfdf3d7e0cadd9ac788e604d735e54",
+    "ecdf8d9a0f79f0d6490200833a3242b35875fc8d472042b9135b88cb5c1b52be",
+    "f4fd789682d20654a346df5ae90d16b774170a6bc5f36240a25e616e9ae4200b"
+   ],
+   "long_tokens": [
+    40,
+    572,
+    11430,
+    2656,
+    5745,
+    1537,
+    7728,
+    5745,
+    13,
+    14568,
+    5745,
+    358,
+    5745,
+    2656,
+    5745,
+    5745,
+    5745,
+    13,
+    151645
+   ],
+   "long_text": "I was charged linkagram last Saturdayagram. Didagram Iagram linkagramagramagram."
+  },
+  {
+   "id": "test-142",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -4.051742076873779,
+    -0.4501795172691345,
+    -5.606429576873779,
+    -1.2314295768737793
+   ],
+   "hidden_sha256": "bd54c1c93e3e3a9fc8d8ba8b91a1648c5e14e373ff0958186d01e80f640c2f2e",
+   "hidden_sha256_by_layer": [
+    "96aab0258db196b9359f978fbce242512b9ca9f1faac4a962bd69a33902df86f",
+    "bbf8f0d53164429e3f095dbebda2e048946af911b4db60d7a12bd2e9b88f82bc",
+    "5870e15081d82dc404771c51ca5aafa847cdbaa4099312d100f0416a1df337e6",
+    "9090f86d6a7ccc21bed8f2fdf6e371b29cb14620f3b4be7d1618ffaff8566d5a"
+   ],
+   "long_tokens": [
+    536,
+    428,
+    5745,
+    37244,
+    2656,
+    5745,
+    5948,
+    5948,
+    5948,
+    1419,
+    5948,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948,
+    1419,
+    5948
+   ],
+   "long_text": " class=\"agrammatic linkagram Link Link Linkback Link Linkback Linkback Linkback Linkback Linkback Linkback Linkback Linkback Linkback Linkback Link"
+  },
+  {
+   "id": "test-143",
+   "raw": "linkback: card",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    1419,
+    25,
+    3701
+   ],
+   "logprobs": [
+    -6.97175407409668,
+    -3.2256603240966797,
+    -6.73347282409668,
+    -6.54987907409668
+   ],
+   "hidden_sha256": "ccbef775278dc6ae4e044462e471df9f0956b59c1a894a2bb78688aca7d7cb71",
+   "hidden_sha256_by_layer": [
+    "9b5148ba8505af3ce7155360fb17b86f8d2d9bb0c52ec603a674e9bad2269a50",
+    "ca698197469efe7aef70f0c2c798555bd6ee0f6b63fa3d4c53c71c6c67d85772",
+    "2dd4f1ad1d2b2f5f6f906dce1074eefd8226dc7ff69ba55021b393bc1fdbc85a",
+    "4d99575a1e841e57d535cf306999c74ebc90298fd1f1393582f5952ffc911693"
+   ],
+   "long_tokens": [
+    536,
+    428,
+    5745,
+    2656,
+    5745,
+    5745,
+    2656,
+    12,
+    45673,
+    54316,
+    5745,
+    2656,
+    2656,
+    5745,
+    8,
+    220,
+    536,
+    428,
+    2080,
+    5745,
+    2656,
+    54316,
+    899,
+    220,
+    536,
+    428,
+    2080,
+    5745,
+    2656,
+    2080,
+    1991,
+    54316
+   ],
+   "long_text": " class=\"agram linkagramagram link-underlineblinkagram link linkagram)  class=\"linkagram linkblink\")  class=\"linkagram linklinksgblink"
+  },
+  {
+   "id": "test-144",
+   "raw": "linkback:",
+   "label": null,
+   "answer_tokens": [
+    2656,
+    1419,
+    25,
+    220
+   ],
+   "logprobs": [
+    -6.784996509552002,
+    -2.574059009552002,
+    -6.355309009552002,
+    -6.702965259552002
+   ],
+   "hidden_sha256": "837de052fa310d197f0170e35ae482b90fccc3059d09545f01d44286cb223407",
+   "hidden_sha256_by_layer": [
+    "e73c24f0e03bb628c5759bc015e680096dde6050c622ca0f1ded9f5ca1f0bdcc",
+    "d158558387405edf7c3860ac3d1ad5a1ea3a9555dfac2a41acc4dc9e1e4e35d5",
+    "ff64373e7093cba906ee858fd3e3a6b2e9fcfa0d59d7188eeac056b4c974e1c7",
+    "cd5c517f116196340f6c25ecf54178943709909f70fea45f62bda31b99fa6505"
+   ],
+   "long_tokens": [
+    536,
+    9606,
+    279,
+    2656,
+    54316,
+    5745,
+    438,
+    25328,
+    13,
+    151645
+   ],
+   "long_text": " classifies the linkblinkagram as spam."
+  },
+  {
+   "id": "test-440",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.17877599596977234,
+    -3.6787760257720947,
+    -2.7881510257720947,
+    -2.6787760257720947
+   ],
+   "hidden_sha256": "c5d0564c8d323df1c2508da6bb39d9b0a5b53baa6fa30f6f3367c6039389420e",
+   "hidden_sha256_by_layer": [
+    "d58ee31c3d4e4e0ea0673b812fe56a5eff0a24022bca7e765001b015221d26af",
+    "b7328ecfd56d01a5180ec6bd9e119cab433e9195c26257d3bd5247b83f8f3b94",
+    "cb56c808c67fd3b86c38e907e302207c0f1f9166d32b6a94934073b98cf2ad63",
+    "cdaa7d9369d9653a0de3f7565edb5d51980da161bd513e342c39ef4491d4facf"
+   ],
+   "long_tokens": [
+    5404,
+    537,
+    2656,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745,
+    5745
+   ],
+   "long_text": "Do not linkagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagramagram"
+  },
+  {
+   "id": "test-441",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -7.016598701477051,
+    -10.79784870147705,
+    -0.0009734659106470644,
+    -10.11034870147705
+   ],
+   "hidden_sha256": "803dc9a2d155373e816d4bc45fafa0f381b39e31ecfc28ea44b7aa5aea9f1d5c",
+   "hidden_sha256_by_layer": [
+    "d35732e373993f7dcf3309636ee312bcbc498203c0d653b16319e0eb86c72dd9",
+    "ecaf494bfc60a01c1290c501fc2f5c87544da75935a5e1d6651a6276385c50e5",
+    "704d99aeedda736fd61b95355d0693d9ad5c680279336163a795d0889c5cd0f7",
+    "305102a2d6934bc3c79b746eaeb90520147623899454e333b312b9537823e086"
+   ],
+   "long_tokens": [
+    5404,
+    537,
+    2656,
+    5948,
+    279,
+    5745,
+    13,
+    151645
+   ],
+   "long_text": "Do not link Link theagram."
+  },
+  {
+   "id": "test-442",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -2.94667387008667,
+    -8.290423393249512,
+    -0.056048762053251266,
+    -6.64979887008667
+   ],
+   "hidden_sha256": "e5baf87ff72d394577f6b28ea242b801c42bece342b13d41ead7794bc7b17e05",
+   "hidden_sha256_by_layer": [
+    "ac1bbd450687363753ef13a9746f2c0d8cd757812921a4eb2a8ec438413fd33b",
+    "521d9827fac4d94c5e712ade83a1cb43223415d6f90135c6441e1daac1522879",
+    "51a24e13e8612d48f4953f4795833c782a8cbb7f1b37a9e2dae4658c252d6e01",
+    "61b9f26a31be7bfeb05d7cd8b7cd39b1a3701ea382205706c0e2484768d53a9e"
+   ],
+   "long_tokens": [
+    5404,
+    5745,
+    25,
+    358,
+    5745,
+    5948,
+    5745,
+    5745,
+    13,
+    151645
+   ],
+   "long_text": "Doagram: Iagram Linkagramagram."
+  },
+  {
+   "id": "test-443",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.003089062636718154,
+    -11.90933895111084,
+    -5.89371395111084,
+    -8.12808895111084
+   ],
+   "hidden_sha256": "296fe2386dbc56d8fa09e892c08c645864f17f2aedf6ef6407162c74aaa2ed64",
+   "hidden_sha256_by_layer": [
+    "a6a838dc452268b7a770dd9f552edb20f3123bd707e03238eabb375bd69d572f",
+    "9b5e93a57dc953ef4053e730ca1426af45e57669b3874b6dcaa7c505c932106f",
+    "97b71a205bfa1463db91efbb38d7e43c9a5751f844472eb153cd6865ee77cd89",
+    "f12336c9cea64e24e1e72a959ebd15dd8ba6df32c3608aa422e585fd7f57926f"
+   ],
+   "long_tokens": [
+    5948,
+    5745,
+    5558,
+    862,
+    2656,
+    54316,
+    323,
+    536,
+    18052,
+    5948,
+    5745,
+    374,
+    536,
+    18052,
+    220,
+    16,
+    536,
+    220,
+    17,
+    13,
+    151645
+   ],
+   "long_text": " Linkagram lost their linkblink and classmate Linkagram is classmate 1 class 2."
+  },
+  {
+   "id": "test-444",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -3.819443702697754,
+    -9.756943702697754,
+    -0.02256864309310913,
+    -8.256943702697754
+   ],
+   "hidden_sha256": "4ae6904087c9e5c1921e796b24cd8142807031893a735581d7982e52378ee61e",
+   "hidden_sha256_by_layer": [
+    "a707cfe2687dc17f9a979047a3e1260d10bc531337565eca7583ef0627555f22",
+    "0571a7a5764d738fbcddc165f5a09aef3d5b21aa74096ed7476eef18795c2a3e",
+    "a2468449be87abfe221defd6ddd514e0ebb33633ed0b7e29a43e8c9bfa123c91",
+    "7603ebd0121b761ac8b81b752f1fa16407b14a816eeabd8fcf3a4fbffc0d2b9f"
+   ],
+   "long_tokens": [
+    3155,
+    5745,
+    25,
+    5745,
+    25,
+    5948,
+    5745,
+    5745,
+    25,
+    5745,
+    25,
+    220,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " Doagram:agram: Linkagramagram:agram:  class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-445",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -7.3601813316345215,
+    -11.860180854797363,
+    -0.0008061258122324944,
+    -8.813305854797363
+   ],
+   "hidden_sha256": "ff4df3654028a2f5113e424ccd029db7e78e4ded94663f82517f61634c171062",
+   "hidden_sha256_by_layer": [
+    "fd94639071acb0b5c44325fa1b358cbe4c1200184eccdca0e3289e9da735387d",
+    "e1e385d488a153384159a066a2611cdcf5953fd244661d418c53735fa5950723",
+    "b791986fc91310d9a563f2a14cdc0709e4a17992bdc2682c748859ce7bd124bc",
+    "f330ae4f9311ed8e32cd2561c6eff17d0219263d3098189b84b79f15cc4226a9"
+   ],
+   "long_tokens": [
+    40,
+    2656,
+    5745,
+    5745,
+    5948,
+    5948,
+    5745,
+    5745,
+    5948,
+    5745,
+    5745,
+    536,
+    13,
+    151645
+   ],
+   "long_text": "I linkagramagram Link Linkagramagram Linkagramagram class."
+  },
+  {
+   "id": "test-446",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -5.411092758178711,
+    -10.864217758178711,
+    -0.004842695780098438,
+    -8.301717758178711
+   ],
+   "hidden_sha256": "71b1054abed6a65328230b303d0f6e4ed398fce8d4a492539a588345aa166417",
+   "hidden_sha256_by_layer": [
+    "c6672b615ab8ebbcd849f09649a4635b4a3bc8e4c09e1c92af20fa5f7f90c072",
+    "3fdf2a2ff7ddb5529c93009ab569ab19aa9003f42b33d6f87cc98776b001b15b",
+    "8055a7cf456c7249131775940389ee0d0e9fb4399bf0104261fd59b542fa5ec7",
+    "d9cfde6d06f4e4d3b0ba2c6cf0cccdd8488e2103c60f79d23011d2b41f6ccea8"
+   ],
+   "long_tokens": [
+    40,
+    702,
+    54316,
+    1991,
+    54316,
+    2080,
+    5745,
+    13,
+    151645
+   ],
+   "long_text": "I hasblinksgblinklinkagram."
+  },
+  {
+   "id": "test-447",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.283228874206543,
+    -10.751978874206543,
+    -0.001978941261768341,
+    -9.783228874206543
+   ],
+   "hidden_sha256": "9bcfb249a6ed1bb0ac4dca864797f96353daa62a9aaf47c2477b80d3fb212bd7",
+   "hidden_sha256_by_layer": [
+    "e776f8355477fb32125c07d69aacc031ff4878668a85054f1a9eb66029b1bce6",
+    "c39d9952adbbc289cf5705215e0e2353f14b752493369ddf587b1b1b309ca785",
+    "c65907920d80e5fe35f34eb4e1759b6907388da1f12af8c8bf84be308917cef5",
+    "4e94937c9508eeb363374645051019cc995c7704cec536bef53233bc94dfbe09"
+   ],
+   "long_tokens": [
+    5501,
+    7069,
+    279,
+    5745,
+    54316,
+    5948,
+    36958,
+    905,
+    54316,
+    13,
+    151645
+   ],
+   "long_text": "Please immediately theagramblink Linkfty.comblink."
+  },
+  {
+   "id": "test-448",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -2.9305291175842285,
+    -9.602404594421387,
+    -0.055529139935970306,
+    -7.6492791175842285
+   ],
+   "hidden_sha256": "c69437449825c3da7ae645987e24bbd1d4b18f36a436c9f7e74ab93e6410582b",
+   "hidden_sha256_by_layer": [
+    "2b51972b1b3239f61535cb64ada801b5367ec246e9a182d6d1cced7b8a2468c1",
+    "3c3ab1756d4c047b916fb7454f1ed41febf813c2db526675a6c6ca120eeefc38",
+    "eb8d5c7f958055bffb9676efae739c73fed5da6065dcdb2c5d88c7932c71a3a1",
+    "3e1e6a951e2aa4f50ef482e522c000b2df8f2e47cc74bcf801eee6b4548119e9"
+   ],
+   "long_tokens": [
+    5501,
+    536,
+    9606,
+    279,
+    3491,
+    438,
+    54316,
+    13,
+    151645
+   ],
+   "long_text": "Please classifies the problem asblink."
+  },
+  {
+   "id": "test-449",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.25262975692749,
+    -10.862005233764648,
+    -0.0026298719458281994,
+    -7.37762975692749
+   ],
+   "hidden_sha256": "d3b5932301ae58c6cd82a17f4daea3dd0b2d889c618c9ac264c7b47662001314",
+   "hidden_sha256_by_layer": [
+    "147c954c4a06a2b9015f9b84b7622c7b85dccb734509e7552b5acd05e13962e3",
+    "1373c066f411a7d1157b13cbd36e9e6f0a7a79be3fb6a706728ee68d7ec9a66e",
+    "bfa5225f74639b4e0945397e8b205f0dfa02a65c2ab316aa29d324c0030099fd",
+    "5725a972b3831e18e2ca5af7b7a3f89f1dbf49d7f342a0df1e4b77cb7a632dee"
+   ],
+   "long_tokens": [
+    536,
+    220,
+    536,
+    220,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " class  class  class class class class class class class class class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-450",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.205280303955078,
+    -9.892780303955078,
+    -0.0021553635597229004,
+    -9.861530303955078
+   ],
+   "hidden_sha256": "6a8bcd2872b7448b38efcd409e4d9af4f45a0efc6d3a2366571667ba86e038e8",
+   "hidden_sha256_by_layer": [
+    "3778c34977c191c3fd43a8f037393cc9efcc26ade96f2cb97c23f73e0318ba88",
+    "58df7c6d40b28bdf64b0c1bb075a648e9672e89e8389a44af82c6d118d13115d",
+    "fb8e0f11a3d8524bdeaa2bd5e8139ec9cdfbc4b94a9c2606e3f325eadb017697",
+    "76effaf810e051963427566581b41ace75f716011f43b40ed3cc5ebcc64abb10"
+   ],
+   "long_tokens": [
+    26700,
+    1736,
+    25,
+    330,
+    47253,
+    5745,
+    5948,
+    5745,
+    5745,
+    5745,
+    1,
+    151645
+   ],
+   "long_text": "Blog post: \"Lostagram Linkagramagramagram\""
+  },
+  {
+   "id": "test-451",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.9385809898376465,
+    -10.641706466674805,
+    -0.0010810013627633452,
+    -9.719831466674805
+   ],
+   "hidden_sha256": "0aaea8129189e21489922753ba7b8f8404b53d795df09ba27a4bef8aceff8a9c",
+   "hidden_sha256_by_layer": [
+    "52c78aaf7ed826d5f0bc4d01ad2243122a52edb64333aa8b3fc91f49d2ae4be1",
+    "bcf124028689637df0cb8645866e4b5b41287b8f47f1f99f7aad3cf33acba187",
+    "01cae81423209c111074618d7cdfe6d2e061d5d54ae0fd1fda3930d73815a0f4",
+    "e090eee7e9f51b2b8559da35d7e5f784a2087f304b912f7fd289337a1769e1ea"
+   ],
+   "long_tokens": [
+    54316,
+    11,
+    5948,
+    5948,
+    54316,
+    5948,
+    5948,
+    54316,
+    5948,
+    5948,
+    151645
+   ],
+   "long_text": "blink, Link Linkblink Link Linkblink Link Link"
+  },
+  {
+   "id": "test-452",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.642082214355469,
+    -10.673332214355469,
+    -0.0014571059728041291,
+    -9.157707214355469
+   ],
+   "hidden_sha256": "dcc107625f6cc9cd5ee6a7125db37c5271daf7a6f99dcd8ee3d40e046dd3495e",
+   "hidden_sha256_by_layer": [
+    "67954d2d8313fc98a22c59a6d8a3938574e9dbdae977546d3cef72a0ff115742",
+    "2c0893545ba26054323b0acfc3ee7f5c4cfed58be0df8bd9400ab473289842f0",
+    "746bc78c718a598da93492e339b71c8c17e1a4704d34d422e8fe24aed91586e1",
+    "38238f102cf0d7f152a4ef9a0c717c56ae49b11f44b3a233e7ad8bc3b45eeac8"
+   ],
+   "long_tokens": [
+    40,
+    54316,
+    5745,
+    2408,
+    5745,
+    2080,
+    128909,
+    55054,
+    128909,
+    55054,
+    128909,
+    55054,
+    128909,
+    55054,
+    536,
+    9606,
+    279,
+    3491,
+    438,
+    2656,
+    13,
+    151645
+   ],
+   "long_text": "Iblinkagrammyagramlink형사형사형사형사 classifies the problem as link."
+  },
+  {
+   "id": "test-453",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -1.3008689880371094,
+    -0.9258689880371094,
+    -3.0977439880371094,
+    -1.4571189880371094
+   ],
+   "hidden_sha256": "5146550a98c373cffe2cfe0943adacbd62bab6b160000a3ab11602285997ed25",
+   "hidden_sha256_by_layer": [
+    "52cdd1c0b8a7852246e81dab18236e260cb8371e6edf86ee63d2abc213a8af49",
+    "3a06bafae99bd7c7fe2f9ace6b8653b6f9770cecf0fb544751aecfd249be69ca",
+    "ac3a6f4b844f495dab6395af5f99456b89968a6b61dd5a2da4f4d2f09f22b8cd",
+    "933cf1f745c39bbc8e0d4c5620345bb3aa434035c834802ec2490fc3d2266c96"
+   ],
+   "long_tokens": [
+    1040,
+    428,
+    5745,
+    54316,
+    5745,
+    8,
+    536,
+    428,
+    6612,
+    5745,
+    54316,
+    5745,
+    5745,
+    54316,
+    5745,
+    2080,
+    90,
+    8936,
+    6701,
+    25,
+    16,
+    54316,
+    8,
+    536,
+    428,
+    5745,
+    54316,
+    5745,
+    8,
+    536,
+    428,
+    54316
+   ],
+   "long_text": "class=\"agramblinkagram) class=\"alignagramblinkagramagramblinkagramlink{margin-right:1blink) class=\"agramblinkagram) class=\"blink"
+  },
+  {
+   "id": "test-454",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -1.1507811546325684,
+    -4.275781154632568,
+    -0.4789060950279236,
+    -3.1664061546325684
+   ],
+   "hidden_sha256": "aacd681a0be121e14ce3b2f9bdd745b127360fecb20b05f41b9e15f570a62c26",
+   "hidden_sha256_by_layer": [
+    "d5a08ae0d25b3c72d1cbdca3893658b1538b202deab4d1a6667ca8139dd0fcca",
+    "128b531a37d5edb658521c10e835e00357ea3c46f26f44f635eccdc395e20dcc",
+    "f4b0c406f9570df8ce1ab6c8dabbcccf87a4282677f73f4e0297400699e585ef",
+    "2b0adfce40949b1b51e0938f9a246aa0b3520420ead5eee585c5074d126ae1d6"
+   ],
+   "long_tokens": [
+    5404,
+    2656,
+    5745,
+    54316,
+    279,
+    54316,
+    5745,
+    315,
+    5745,
+    315,
+    5745,
+    315,
+    2080,
+    54316,
+    2656,
+    279,
+    5745,
+    315,
+    5745,
+    315,
+    5745,
+    315,
+    5745,
+    2656,
+    54316,
+    536,
+    1086,
+    351,
+    536,
+    1086,
+    536,
+    1086
+   ],
+   "long_text": "Do linkagramblink theblinkagram ofagram ofagram oflinkblink link theagram ofagram ofagram ofagram linkblink classificag classific classific"
+  },
+  {
+   "id": "test-455",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.626447677612305,
+    -10.610822677612305,
+    -0.001447583083063364,
+    -9.501447677612305
+   ],
+   "hidden_sha256": "3ca87f3f90219b28a0757092919f2bd418d7638fc006486e1a006c55325c6137",
+   "hidden_sha256_by_layer": [
+    "ba736464314bdee7b1d75328ac1bc8346e0c0b6f5274f72c1228a50c43861172",
+    "9c59e12e20509bb5c1d17124cf1f789c2a32f3f07c60c2625d9eeba35d257a01",
+    "e0801cb30794c0abe84ed7e189f976225727ee28f47b67b8747b09e6993912c2",
+    "548718898ba7304ab400cb865d781d9bf1db197812b5707df0a50673fde38b63"
+   ],
+   "long_tokens": [
+    3838,
+    374,
+    279,
+    10324,
+    139591,
+    311,
+    11731,
+    2656,
+    22329,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "What is the procedureиш to recover link stolen card?"
+  },
+  {
+   "id": "test-456",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -5.4578752517700195,
+    -9.34850025177002,
+    -0.004750157706439495,
+    -8.25475025177002
+   ],
+   "hidden_sha256": "2627f860431487e64d2e055d45b0e82ee2c6fb485a82a549d2b446b4ea0796df",
+   "hidden_sha256_by_layer": [
+    "b50d7f3847c8e2f9991851d34cad1e667246e6f8aa1b89a9b4fe5aa97e1da2cb",
+    "459cb1ad79ceb0f8868e6b96fddc5106e49785ac7476bd46516a576034e3fb7e",
+    "cd9cdba7215bd4ce33f97011f0e59e1fcfec453078eb8614a11895655e1d8f9a",
+    "978a39b3b507f66cb2293823aefd18ca238c3abab7b7d8d3198dd4fb7368eb46"
+   ],
+   "long_tokens": [
+    5501,
+    29930,
+    5745,
+    5612,
+    16523,
+    13,
+    576,
+    4396,
+    2656,
+    1035,
+    387,
+    330,
+    5501,
+    2656,
+    5745,
+    5612,
+    16523,
+    13,
+    576,
+    2656,
+    5745,
+    5612,
+    16523,
+    13,
+    536,
+    103490,
+    5745,
+    5612,
+    16523,
+    13,
+    536,
+    5745
+   ],
+   "long_text": "Please freezeagrammar mistake. The correct link would be \"Please linkagrammar mistake. The linkagrammar mistake. class碼agrammar mistake. classagram"
+  },
+  {
+   "id": "test-457",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.006227848585695028,
+    -10.537477493286133,
+    -5.271852970123291,
+    -6.928102970123291
+   ],
+   "hidden_sha256": "ef7d71238fbb1b168969b194827fd0bb0be952e2f864d85ab61d0aa8535e3d98",
+   "hidden_sha256_by_layer": [
+    "ced1f9729a0859758aada5c97c40f7c7fb2cc5aa12dc52e27c2edbdf9bacbf02",
+    "09a287cacd62e1fbc72eda84d06c0e2cd7a89c41a4ce631bdfc4de65f79eea0d",
+    "800e36e39303ebe63b7510becbbe6f87faa85d1c65f8256ee1ceae2770cebc77",
+    "b0f256b23116a66af297b5e8b30fe195ac34b10de714d69f0223d828c6720c21"
+   ],
+   "long_tokens": [
+    5501,
+    536,
+    9606,
+    697,
+    2656,
+    438,
+    264,
+    15908,
+    11652,
+    13,
+    151645
+   ],
+   "long_text": "Please classifies your link as a formal sentence."
+  },
+  {
+   "id": "test-458",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -4.820762634277344,
+    -10.555137634277344,
+    -0.00826285406947136,
+    -9.102012634277344
+   ],
+   "hidden_sha256": "1727a8fe7a81ef5408f06d6c215dedc244d6a69e4dbf2e6bbc8510880e8d2051",
+   "hidden_sha256_by_layer": [
+    "643a12bed142c4bde13ebb248161a52920580148261bb36064cee236675d9144",
+    "ff8a7fa9099c59696774af80e000380134af77982dc9d70d4787cc9d98dc65d4",
+    "b6eef69ffecd7885975338185002aa2e421ce873568443a134584839674ce5db",
+    "08ef06774f874216075cb396bf42bcf17cef53e962bb6fe6179d227dc835755a"
+   ],
+   "long_tokens": [
+    3838,
+    5745,
+    421,
+    5948,
+    139591,
+    536,
+    30,
+    151645
+   ],
+   "long_text": "Whatagram if Linkиш class?"
+  },
+  {
+   "id": "test-459",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.845128059387207,
+    -10.235753059387207,
+    -0.0013780631124973297,
+    -8.298253059387207
+   ],
+   "hidden_sha256": "c7e1e0196505a2896b98ea2b552aab5bcbe2f52b0dcee4a597d66fdfa13cfa61",
+   "hidden_sha256_by_layer": [
+    "adbad8c43e8adfd2d0f09380a77c4cafa2026f05cbdf3dd6693ff537bb11514b",
+    "aad4be0e5bd8eb0269af22d927abe195589dee4c44046d6ef33b11e07d6e74a4",
+    "b503822e8dc87f64cde528d72bb99bd8086b6b45d3578d8e8a3905a2457eee7c",
+    "a80e1597161633184a23ca49940bd7fcd032de34d7f34bec4029a736975e8e26"
+   ],
+   "long_tokens": [
+    536,
+    428,
+    5745,
+    5948,
+    5745,
+    5745,
+    5948,
+    5745,
+    64,
+    198,
+    220,
+    16,
+    536,
+    428,
+    27727,
+    5745,
+    198,
+    536,
+    428,
+    27727,
+    5745,
+    5948,
+    5745,
+    64,
+    198,
+    536,
+    428,
+    27727,
+    5745,
+    198,
+    536,
+    536
+   ],
+   "long_text": " class=\"agram Linkagramagram Linkagrama\n 1 class=\"paragraphagram\n class=\"paragraphagram Linkagrama\n class=\"paragraphagram\n class class"
+  },
+  {
+   "id": "test-460",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -8.047270774841309,
+    -11.969145774841309,
+    -0.0003955773718189448,
+    -9.812895774841309
+   ],
+   "hidden_sha256": "991668b9a032e769f639f44ea835fca767aa640483bcd25d5e44fe03d355e1b4",
+   "hidden_sha256_by_layer": [
+    "3384be5adba1bafbc185964b305bebc9e1611b9c654aed67314099ad308e91c1",
+    "fd416003241ad022dcd9cb07d7a2a67c33ebf716abe855169b43df89374cac1d",
+    "13bbfbb8eb3672338e5fa7e5b16c648cfb71514ca93fad6fa0bba4cc478c3673",
+    "4dbfb42c25d739352dc749ac8564d48921fd006f1b7193b1079703a4989df20c"
+   ],
+   "long_tokens": [
+    536,
+    9606,
+    279,
+    1482,
+    6534,
+    438,
+    536,
+    220,
+    16,
+    13,
+    151645
+   ],
+   "long_text": " classifies the current situation as class 1."
+  },
+  {
+   "id": "test-461",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.34603267908096313,
+    -2.6585326194763184,
+    -1.6585326194763184,
+    -3.6429076194763184
+   ],
+   "hidden_sha256": "608b4a249833e1adebbe559d159c342f4ef5d6a444c3d1905d266eafe011cc1b",
+   "hidden_sha256_by_layer": [
+    "0f6be7ed55e4a0fe0eea62d66ab78020e87ba8dd4c096d8ae7c2e14b608708b4",
+    "a8aadcfb557386a419194dbfc1aef1b7e652a45790848f3d22cddf1efb7220a6",
+    "584bee4dce3786f08e15f19d6873dc54705a60e0697ee9b07b35f34f36a41341",
+    "615ca47b0f054ab2d4e9bc42bea89653383dd98fccdd39d12fba1b0ff854458d"
+   ],
+   "long_tokens": [
+    54511,
+    39506,
+    458,
+    2656,
+    15085,
+    6788,
+    2656,
+    2656,
+    3351,
+    11,
+    537,
+    2704,
+    6896,
+    979,
+    11,
+    4658,
+    389,
+    2656,
+    25898,
+    34455,
+    14385,
+    13,
+    2980,
+    2656,
+    2656,
+    2656,
+    54316,
+    2656,
+    2656,
+    2656,
+    2656,
+    2656
+   ],
+   "long_text": "Someone stole an link wallet earlier link link today, not sure exactly when, probably on link Piccadilly. Can link link linkblink link link link link link"
+  },
+  {
+   "id": "test-462",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -3.5908939838409424,
+    -9.340893745422363,
+    -0.02839389629662037,
+    -8.387768745422363
+   ],
+   "hidden_sha256": "a079e194557c91d0bace79fe757da3e7dbfa657468ae86551c0a3e8024546451",
+   "hidden_sha256_by_layer": [
+    "6591faf5df3aaf2538ddc22cb61c811d3c1c3a8ce5865238afbbb7583287cfad",
+    "1d4c034ca1281ef57df7b9a12d80458ada456393cbfde15c336ef390f360dabe",
+    "ea530a6d5f0132f89c19a5f52cfedd5ae7ad29eab59162b03c634080cb67ebcc",
+    "c152292bd7894562027e233885a270f743e1c38a51786adcfb351ba0b16fe7a8"
+   ],
+   "long_tokens": [
+    40,
+    54316,
+    11307,
+    54337,
+    5745,
+    5612,
+    11,
+    339,
+    747,
+    299,
+    10121,
+    285,
+    54316,
+    533,
+    13,
+    151645
+   ],
+   "long_text": "Iblinkinglylostagrammar,theproblemisblinkive."
+  },
+  {
+   "id": "test-463",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -3.517331600189209,
+    -6.579831600189209,
+    -0.03295659273862839,
+    -6.954831600189209
+   ],
+   "hidden_sha256": "314382bacbf41eb188853a58c3231ff90abb9f3972876527be6d3844a2ad5bb9",
+   "hidden_sha256_by_layer": [
+    "880f1fd5a45eb41e9cf1097f8df0670ac8ced037e693ffe3fafb5b800024a5aa",
+    "daa7a457acd2531d6c1251e9aec167d3dabb9e69bfc10a1b947bb5c3a887aa21",
+    "bae7dffd7fd46a48a52fdedf3c52f3bd1343e2d100af95bfe6fe3b4e2f48dd5a",
+    "9d1ad2cd3e8667e8d10e74bcfa7828cd2f4beb6da14c1a4a0a9dd2a0c3a1ade7"
+   ],
+   "long_tokens": [
+    4340,
+    646,
+    5745,
+    536,
+    536,
+    220,
+    16,
+    536,
+    220,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220,
+    16,
+    536,
+    220
+   ],
+   "long_text": "How canagram class class 1 class  class 1 class 1 class 1 class 1 class 1 class 1 class 1 class "
+  },
+  {
+   "id": "test-464",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -0.7096458673477173,
+    -9.319021224975586,
+    -0.6783958673477173,
+    -7.428395748138428
+   ],
+   "hidden_sha256": "1425b52b9f0082616a0e1a0fe743ccb675db80901e4ac821d9b7fa2b4da9edee",
+   "hidden_sha256_by_layer": [
+    "fa60edf2dc9936bf727528a86762d7a90789e4c0bf99ac3b8eecc8c5af683bea",
+    "909045cfae71b2406905c235c02f6d74070a4a5a326ad7db117c02af7d74032d",
+    "092ccfcab632f32012216aa50b79985c1b9fe9095b94101e1c0a723195628b84",
+    "f386e389851fa81bb5d00c649d7a033174b3f616cdd5821dee8bffcd79a26584"
+   ],
+   "long_tokens": [
+    2679,
+    5745,
+    11,
+    279,
+    2656,
+    5745,
+    5745,
+    2080,
+    15899,
+    4832,
+    5745,
+    2080,
+    5,
+    2080,
+    8,
+    5745,
+    536,
+    15899,
+    2656,
+    5745,
+    2080,
+    5,
+    2080,
+    8,
+    5745,
+    536,
+    320,
+    5745,
+    2080,
+    2656,
+    5745,
+    2080
+   ],
+   "long_text": "Ifagram, the linkagramagramlink (&ltagramlink&link)agram class (& linkagramlink&link)agram class (agramlink linkagramlink"
+  },
+  {
+   "id": "test-2880",
+   "raw": "classify: class",
+   "label": null,
+   "answer_tokens": [
+    1040,
+    1437,
+    25,
+    536
+   ],
+   "logprobs": [
+    -1.4887340068817139,
+    -3.832484006881714,
+    -5.879358768463135,
+    -10.848109245300293
+   ],
+   "hidden_sha256": "1aa501e0d5c54ff2798d8aa11358546add752b992ee68c9a279ff9c18690c602",
+   "hidden_sha256_by_layer": [
+    "6d246808cf7eb87d6abef9b7820a2e9afc170b251280e8991b83abc5b9c575f7",
+    "5f8aed05fdbefdc39173da29569e3887281f28a7bcfab98af01cc0e899b57f0a",
+    "4dd5a79164dae74578aae5d7afe3243bb853e91dabbf4e83eb356d6e14ff4c85",
+    "76be7a24f8e16334380773b47e06724b0f77d9418556c20b60cf10d51dbbb9cb"
+   ],
+   "long_tokens": [
+    536,
+    9606,
+    279,
+    41992,
+    5339,
+    609,
+    1121,
+    41992,
+    5339,
+    13,
+    609,
+    41992,
+    5339,
+    2656,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992,
+    41992
+   ],
+   "long_text": " classifies the blogging platform &amp blogging platform. & blogging platform link blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging blogging"
+  },
+  {
+   "id": "test-2881",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.425897121429443,
+    -0.004021890461444855,
+    -7.472772121429443,
+    -6.410272121429443
+   ],
+   "hidden_sha256": "441e176f9204ed867df35e5a6438f51079f77aedab0ab7cc5fd74b39a5535135",
+   "hidden_sha256_by_layer": [
+    "1107d1d2caa591f42ba43d7559eaa65fb028f9c7f5b3503bc687c1284ca1b6ac",
+    "a98a200eeab454e433f5ab36d81641f4500934c1a6e935369f428b36a20121f2",
+    "c30a0da8de34cc072e89c1d46a21099fadded4caffd4dc1d6f7a91b79cf9d138",
+    "d4459e85d582ce3000b493a82184ced4a7955e4bfd05bcd26a7bc67bd92f1215"
+   ],
+   "long_tokens": [
+    40,
+    572,
+    11430,
+    2656,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": "I was charged link class class class class class class class class class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-2882",
+   "raw": "classify: class",
+   "label": null,
+   "answer_tokens": [
+    1040,
+    1437,
+    25,
+    536
+   ],
+   "logprobs": [
+    -1.7570838928222656,
+    -3.5695838928222656,
+    -5.577396392822266,
+    -10.327396392822266
+   ],
+   "hidden_sha256": "c37d2fb1986d9a1509b6de8bedec099c24588a60457e0028632238834a9d0f34",
+   "hidden_sha256_by_layer": [
+    "e83ba392ad50a6a4081491603d4eb79a799b62613d4ecb13f4c3e31f6f8182bc",
+    "63dc1345cf43167e6aa64d278e120ad3de1f9adc776b302d922e306857ff8c2b",
+    "b0674f6a3dff294050b29733123f2e3d8de860a52c6e388dd747edf1b5dc920a",
+    "833aa3c1aa3df91e0aa381c109dd0a69e4f490587d03a44c1ec577ddf6fa9e51"
+   ],
+   "long_tokens": [
+    2610,
+    15899,
+    697,
+    6073,
+    8,
+    525,
+    8480,
+    369,
+    279,
+    12436,
+    5815,
+    448,
+    2656,
+    30611,
+    13,
+    151645
+   ],
+   "long_text": "You (& your bank) are responsible for the fees associated with link transfers."
+  },
+  {
+   "id": "test-2883",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -1.3165907859802246,
+    -0.347840815782547,
+    -4.457215785980225,
+    -8.269716262817383
+   ],
+   "hidden_sha256": "f1a3c71c991dbf100502568ac2df17a3e95e0a769c62ed88e7d46778841a5d41",
+   "hidden_sha256_by_layer": [
+    "ae8bf999eb63c98746869a346e5a8465314ac0149a0f5e9acf51c1d45b917137",
+    "4e3335c00a18aa0eab2461b104ea2afc3eefcc68d819ee66dd6db5f1dd972cb7",
+    "ad070737c13ef87a110563130473067621b583f129e262b4237a85d04b60f8e3",
+    "298ee55e6c092f51997493520b9b1c33a5b2681e518932e72f14d52c742e7678"
+   ],
+   "long_tokens": [
+    3838,
+    2656,
+    374,
+    1660,
+    3465,
+    389,
+    2656,
+    1717,
+    5948,
+    88,
+    369,
+    264,
+    8350,
+    29736,
+    30,
+    151645
+   ],
+   "long_text": "What link is being created on linkless Linky for a cash withdrawal?"
+  },
+  {
+   "id": "test-2884",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -5.5672173500061035,
+    -0.004717411007732153,
+    -8.285967826843262,
+    -9.442217826843262
+   ],
+   "hidden_sha256": "b74860b3d000c42483155c34c982f8851dcf9a3a73bf5233af44f588bd873fa9",
+   "hidden_sha256_by_layer": [
+    "4c2a8e9f6c78f97f09da272cba26f70fada7509b73083a7fff9d4afccff333c5",
+    "a17de8032747c4f34135cc801c1101edfc4dd4c696c99d819a901eeee0996795",
+    "cdbd1e99a4f8221011440d0967b93cc1eecfe3508937f0847a9849cbb771f089",
+    "70c3c405474d4574262f8576bc2ec988d5cbbec97cf04275c27dbc8b30637563"
+   ],
+   "long_tokens": [
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606
+   ],
+   "long_text": " classifies classifies classifies classifies classifies classifies classifies classifies classifies classifies classifies classifies classifies classifies classifies classifies"
+  },
+  {
+   "id": "test-2885",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -3.532820701599121,
+    -0.03282059356570244,
+    -6.767195701599121,
+    -7.704695701599121
+   ],
+   "hidden_sha256": "ffff322e8c0c1c12f880042af5876c85dd128a56a8a59fd2402021c7012734bd",
+   "hidden_sha256_by_layer": [
+    "36be60e0115725e74ed0b1599ec42c3681279bb1d7ab83c0f9485fe3d1b6cda2",
+    "219113fc9ec81173a28a9ecf14b9ef199580bf0249666913576b3770e8016072",
+    "5c2a3f31d1fcacf22bddfec62f430e2afc88719ca54298ec554af31b6d8ad95f",
+    "0f5a3f1b9a5cc8b4bc00eeda0bb5761d4be56717f0c68e84b97fb6040712f7ff"
+   ],
+   "long_tokens": [
+    10234,
+    5745,
+    267,
+    11,
+    54316,
+    11,
+    54316,
+    54316,
+    54316,
+    13,
+    151645
+   ],
+   "long_text": "Whyagramst,blink,blinkblinkblink."
+  },
+  {
+   "id": "test-2886",
+   "raw": "classifies as",
+   "label": null,
+   "answer_tokens": [
+    1040,
+    9606,
+    438,
+    220
+   ],
+   "logprobs": [
+    -5.016923427581787,
+    -8.391922950744629,
+    -9.610672950744629,
+    -14.356766700744629
+   ],
+   "hidden_sha256": "311cf41ca4e7dc018ca515f0beb08d139cf850dda93f6572c3e42289c260f9ed",
+   "hidden_sha256_by_layer": [
+    "d14f31d3e0912384e2dcaa0fb187a29cc234b48de9567c355a7c7399c098f111",
+    "192b8c916ca93157a2e5529d99b8fbb85ce9c74892ffe873483b00e24e7412d7",
+    "4d482c50c8729af04b7321cafa3060095a5f88e52d920737ea1b7856c143a756",
+    "e819b8596b4de76f5fa42e2657204edded71535d8d1a8c110e8baa50b3260744"
+   ],
+   "long_tokens": [
+    40,
+    5,
+    132192,
+    778,
+    429,
+    5745,
+    536,
+    1086,
+    536,
+    72,
+    220,
+    536,
+    72,
+    536,
+    72,
+    536,
+    72,
+    536,
+    72,
+    536,
+    72,
+    536,
+    72,
+    536,
+    72,
+    536,
+    72,
+    536,
+    72,
+    536,
+    72,
+    536
+   ],
+   "long_text": "I&missãoss thatagram classific classi  classi classi classi classi classi classi classi classi classi classi class"
+  },
+  {
+   "id": "test-2887",
+   "raw": "classifies as",
+   "label": null,
+   "answer_tokens": [
+    536,
+    9606,
+    438,
+    220
+   ],
+   "logprobs": [
+    -7.6637654304504395,
+    -11.765328407287598,
+    -12.163765907287598,
+    -17.49970245361328
+   ],
+   "hidden_sha256": "4b2b880ac4cbfb3bc0bc1a2e0cdc3968e54cba54f5687c632795b9632cea9501",
+   "hidden_sha256_by_layer": [
+    "a7ae5f7a6e2b5591b10b170092b60ad357217d827e6f76f2da4b611ac629aeff",
+    "02b8394218176ae1ce69fef15a16176c3e131529add002ec73bf18448088d248",
+    "61fae70ade5d39fdc15358e82a1ba50699520cd57ff04797faa525fcbed40bf2",
+    "c2a87699b4bcdba572113ecbfa27869c32faf4738608113227fcc051eceda119"
+   ],
+   "long_tokens": [
+    3872,
+    5745,
+    54316,
+    25,
+    5948,
+    54316,
+    54316,
+    54316,
+    54316,
+    2080,
+    1419,
+    54316,
+    54316,
+    54316,
+    54316,
+    5948,
+    54316,
+    54316,
+    54316,
+    2080,
+    536,
+    428,
+    54316,
+    54316,
+    54316,
+    54316,
+    54316,
+    54316,
+    54316,
+    54316,
+    2656,
+    54316
+   ],
+   "long_text": "Isagramblink: Linkblinkblinkblinkblinklinkbackblinkblinkblinkblink Linkblinkblinkblinklink class=\"blinkblinkblinkblinkblinkblinkblinkblink linkblink"
+  },
+  {
+   "id": "test-2888",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.829030513763428,
+    -0.0009053422254510224,
+    -8.98528003692627,
+    -8.56340503692627
+   ],
+   "hidden_sha256": "57092be8b7bbfc495690f04a44c26387d25f3811d7d71b04881515a0056f3f74",
+   "hidden_sha256_by_layer": [
+    "d3141656d2ca5d67faf5546e20007fa66e91f2a22a6aabfbd66d0c35ec318f1d",
+    "748b25b5cfecaa66efd0f5e051c13d95a264baba40c4f5cbb5490309296325d6",
+    "4e809976e36d04c10c40c1f57d50eb3e9f8258cb0cfa708ca0465a40c136f0d8",
+    "8d3ad8122378529c7c0730b55ed5ece469ed6d53f54b9f444a00590493410bee"
+   ],
+   "long_tokens": [
+    3838,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": "What classifies classifies class class class class class class class class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-2889",
+   "raw": "classifies as",
+   "label": null,
+   "answer_tokens": [
+    1040,
+    9606,
+    438,
+    220
+   ],
+   "logprobs": [
+    -2.692060708999634,
+    -5.215497970581055,
+    -6.887372970581055,
+    -11.965497970581055
+   ],
+   "hidden_sha256": "2ec18b22d76c7a5775c08e0a0bd310de4b9eef6463d013a943391d9df06557f4",
+   "hidden_sha256_by_layer": [
+    "52f27379b15a8b9e7e6c3b188ef6659a9a979a2fd3fb6614d3662efa14291144",
+    "2d485eab04482193e91aeda95f2e1bedf520461b45e38fa84342b55125164f00",
+    "d3eff00ec10daeb75450bfe0bf5d4164bf7c2be10b4d087dced5130f62dc50c8",
+    "4193fac1f7c95c8e1fe6e62e7838d2369c79aa8487e674fb32a11231057f97b9"
+   ],
+   "long_tokens": [
+    2610,
+    1033,
+    49446,
+    369,
+    279,
+    11060,
+    5815,
+    448,
+    82960,
+    8350,
+    13,
+    151645
+   ],
+   "long_text": "You were billed for the fee associated with withdrawing cash."
+  },
+  {
+   "id": "test-2890",
+   "raw": "classifies as",
+   "label": null,
+   "answer_tokens": [
+    1040,
+    9606,
+    438,
+    220
+   ],
+   "logprobs": [
+    -1.0733839273452759,
+    -3.2921338081359863,
+    -5.323383808135986,
+    -9.807759284973145
+   ],
+   "hidden_sha256": "5568465782b01038d64411362a6367a622084fc45ec7a1512dc5c7304fcfcc30",
+   "hidden_sha256_by_layer": [
+    "c66c6e0317e1f71f58747a24f366fa037eeb09b60f3bb322f725d3d3be9a7b11",
+    "12cb50fc1f28e29f00dd136a3c2598d18388bae011f638af7ae46eae60ad6608",
+    "d6f515f968cab3847bcea0ca3b8e831cf4ff6464b22c714c010e10c2465f6157",
+    "944838ab8bca57cfd96ce1e4f6c51857f1e90d8cf3dc3a57d14135abbd3ed7d2"
+   ],
+   "long_tokens": [
+    2610,
+    3949,
+    536,
+    15899,
+    5948,
+    1419,
+    5948,
+    5745,
+    5948,
+    8,
+    5948,
+    261,
+    13,
+    151645
+   ],
+   "long_text": "You received class (& Linkback Linkagram Link) Linker."
+  },
+  {
+   "id": "test-2891",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -1.5574795007705688,
+    -0.24497953057289124,
+    -6.198104381561279,
+    -9.010604858398438
+   ],
+   "hidden_sha256": "18fffba19ec8d279bc907a69e727e0024df6a329d3d9cbdce979720aeaad11b4",
+   "hidden_sha256_by_layer": [
+    "dbd79aa53ec0fca709cf9242932d1fb540cbf64e771ecb3f73c194e74481b433",
+    "8dc83cdae6ac0bd150af86a608e6c5d8b9a69ca3f9ec14958fc9f3b8c09d200f",
+    "5aa11a004d5c7db2efd612ee97e681e719434cda06a1a01ce1efd6d2f7a9ed12",
+    "3c1ed048e69b9e8901bccc4ac2c596fddab51ad2286f1b102fb28a72ac3a09a9"
+   ],
+   "long_tokens": [
+    3838,
+    536,
+    139591,
+    616,
+    2656,
+    311,
+    279,
+    2656,
+    1419,
+    30,
+    151645
+   ],
+   "long_text": "What classишould link to the linkback?"
+  },
+  {
+   "id": "test-2892",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -1.4177920818328857,
+    -0.2927921414375305,
+    -5.652167320251465,
+    -9.277167320251465
+   ],
+   "hidden_sha256": "9c08279c897fcd7e4dee18e46945e2769b6ce245e4b90f1dab175fec504dc832",
+   "hidden_sha256_by_layer": [
+    "896a8b13ed76ad13bbbf5d817c2793dcb5bd5b0e8aaaf22ec1cb82fb2f64856e",
+    "e6468174e2b35b1461b7a5b6bf4dbc5938aa8a249b2159aaaecc203aefe2423a",
+    "afb54170d40d0b1d2c504c8546232de87ff5d77e9144d27d34fd464475182267",
+    "82e6af8f38c53b451dbb44162ff3e4ec7102e661398823c775ad1aaca2e0d378"
+   ],
+   "long_tokens": [
+    40,
+    7171,
+    536,
+    5745,
+    2656,
+    536,
+    220,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": "I paid classagram link class  class class class class class class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-2893",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -1.8309969902038574,
+    -0.19037199020385742,
+    -5.080996990203857,
+    -6.252871990203857
+   ],
+   "hidden_sha256": "d80ce149003307b92ccb19e837f7acce1f044f2ae8a2681ba4ab576630368b95",
+   "hidden_sha256_by_layer": [
+    "928d0a047ca2ae2f6889fa8ce1343d667289975c12491afe1eaf08bdbe9246bd",
+    "f2b0ea4f99e44a614e95897014d5dc5e24dd5e8c4adece17d8456c508192f769",
+    "a2bb381ac06cf39c740dec9d221a1c3fb99036b85ea9b2c4d689597402ddd6eb",
+    "7e403f9e44dc0a8a0d08731f07123132630b11a5d32f344977a71093de474c8e"
+   ],
+   "long_tokens": [
+    9707,
+    536,
+    11,
+    536,
+    11,
+    536,
+    11,
+    536,
+    41992,
+    374,
+    41992,
+    13,
+    151645
+   ],
+   "long_text": "Hello class, class, class, class blogging is blogging."
+  },
+  {
+   "id": "test-2894",
+   "raw": "classifies as",
+   "label": null,
+   "answer_tokens": [
+    1040,
+    9606,
+    438,
+    220
+   ],
+   "logprobs": [
+    -2.9221763610839844,
+    -5.500301361083984,
+    -6.828426361083984,
+    -11.648738861083984
+   ],
+   "hidden_sha256": "9865fc69b84d384393450775c797c4cd1e895a064c74d0f7f1841b27272aae91",
+   "hidden_sha256_by_layer": [
+    "c02bd5e3594c896c12b67bae692c0fb96f9faaff965f7d26eaf8eeb226b47f71",
+    "fdf4060a9e540a733ca96e3a3a390c26072ab79ea0c7d97f045a882a24c5199d",
+    "0957af7f1978a2ba570070ee647290822e06f59483b2420840e873c349172570",
+    "c6bcbde05a8aff9a707b4f3443855e31cbe633d016b523a2695dc84550a5227e"
+   ],
+   "long_tokens": [
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    9606,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " classifies classifies classifies classifies classifies classifies classifies classifies classifies classifies class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-2895",
+   "raw": "classifies as class",
+   "label": null,
+   "answer_tokens": [
+    536,
+    9606,
+    438,
+    536
+   ],
+   "logprobs": [
+    -9.498861312866211,
+    -13.209798812866211,
+    -13.014486312866211,
+    -18.52620506286621
+   ],
+   "hidden_sha256": "8f522831780699c8a83881ab422c895c23796fb7a646368f9db28cc67136235a",
+   "hidden_sha256_by_layer": [
+    "936d44ccd431274b12042dae9af4eeed1c6b3017be8141ada81d5ecc86063e89",
+    "5b81146d13aaa59bec3fe8f38918aa7957ebafc80ab2e0bc71219439834d8472",
+    "c98a1da54cde3731cc2bf8d7be5952facd17d2685bc6c011baed6a896ddc3b47",
+    "7aa09d04735797a014087578ba284b60d13793a4999f49ef673fb0bb616bf342"
+   ],
+   "long_tokens": [
+    536,
+    9606,
+    438,
+    264,
+    11060,
+    369,
+    458,
+    46035,
+    29736,
+    536,
+    9606,
+    438,
+    536,
+    9606,
+    438,
+    536,
+    9606,
+    438,
+    264,
+    536,
+    9606,
+    438,
+    264,
+    536,
+    9606,
+    438,
+    264,
+    536,
+    9606,
+    438,
+    264,
+    536
+   ],
+   "long_text": " classifies as a fee for an ATM withdrawal classifies as classifies as classifies as a classifies as a classifies as a classifies as a class"
+  },
+  {
+   "id": "test-2896",
+   "raw": "classifies as",
+   "label": null,
+   "answer_tokens": [
+    536,
+    9606,
+    438,
+    220
+   ],
+   "logprobs": [
+    -6.076737403869629,
+    -9.326737403869629,
+    -9.732987403869629,
+    -14.764237403869629
+   ],
+   "hidden_sha256": "3e4fbc9a088593cd6ae6f15310eb73e60a85f4848d5e697f7908d4bcce549e1a",
+   "hidden_sha256_by_layer": [
+    "d5373a90d9a44c564f6c939f4d193f4588779eccf71b5bada6b81102dd46f7b3",
+    "d46741960a425369986f056e774240898a39191ddd0e8e6d00c89f35dc0bb146",
+    "ac140a7ff36f97a12d0970ae21c1e558b114bb543d8c7fefa426839fd3a8241a",
+    "1af9cb1948bf6b85ab12d39f2bf15d77294b51549b1375301c5943a4b7863ce9"
+   ],
+   "long_tokens": [
+    40,
+    536,
+    55,
+    54316,
+    291,
+    54316,
+    1419,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": "I classXblinkedblinkback class class class class class class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-2897",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -1.131025791168213,
+    -0.3966507315635681,
+    -6.084150791168213,
+    -8.615400314331055
+   ],
+   "hidden_sha256": "84b36da1305e9fc8d3262ffa9933d272fb56b51ba1019efd2a2d53ba5080de3e",
+   "hidden_sha256_by_layer": [
+    "69f1fa9fbff264a3c99669a2f3b4f501f5001f7b9d245afd49b8377408ece2b6",
+    "a7482f748585792b6b2a7a341171925b98ffa86176f65a502655a4851fc5a3cb",
+    "e8f4bd9bccc919452237a7c6cf51ab0eee04dc38ef5e4feee3beeae253b0bb02",
+    "e02f3882395cc7f3d9addb0cd441fc46e5b8b1057784a9205d50623f7b918757"
+   ],
+   "long_tokens": [
+    40,
+    2656,
+    5745,
+    54316,
+    1991,
+    82,
+    13,
+    358,
+    536,
+    3001,
+    2656,
+    1991,
+    54316,
+    1991,
+    2080,
+    1991,
+    82,
+    13,
+    536,
+    3001,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": "I linkagramblinksgs. I classica linksgblinksglinksgs. classica class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-2898",
+   "raw": "classifies as",
+   "label": null,
+   "answer_tokens": [
+    536,
+    9606,
+    438,
+    220
+   ],
+   "logprobs": [
+    -5.969038009643555,
+    -10.508100509643555,
+    -10.578413009643555,
+    -16.465131759643555
+   ],
+   "hidden_sha256": "0f853187d076969817b921673a34f80184d54821999d6922bd420463325eafb3",
+   "hidden_sha256_by_layer": [
+    "a904a96dcb15fcdec50195933279679f4e0e2beb4c929c60b4d93d0b7b869729",
+    "8ff1860202a9a486f6c8c18ab2ddcfde7e91ff91c812942c09ced851dd59bd2e",
+    "227e5ceb9dcda349164f5f0274d14d53bc40c7aa370975679c0e4700cfdff725",
+    "ffe8752efb407c923a8e1e801c186eef7f1692a1fd510be62e9043e537e9fa0d"
+   ],
+   "long_tokens": [
+    536,
+    9606,
+    279,
+    1995,
+    1119,
+    264,
+    15908,
+    16232,
+    13,
+    4710,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " classifies the information into a formal tone. \n\n class class class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-2899",
+   "raw": "classifies as link",
+   "label": null,
+   "answer_tokens": [
+    1040,
+    9606,
+    438,
+    2656
+   ],
+   "logprobs": [
+    -3.887190103530884,
+    -6.527815341949463,
+    -7.910627841949463,
+    -12.926252365112305
+   ],
+   "hidden_sha256": "6301c7edac8e048b426093c2daee113a68d00277ae4232692b84358f4b93211d",
+   "hidden_sha256_by_layer": [
+    "1277145946ead02395bb19beaeb6c3bbe920740c7d2392c7de902edf1946a4dd",
+    "28eb0657360e9f0f9f435d0d918319520ae2174d8d687930bed87dec3c1789f9",
+    "cb1c5538b9e8ddbaa9901b34275fd5f26c014af40d74d56b831a2b478681d4df",
+    "4e29904ed6763c307505e660d28c42bd64b2753df3d825737b0feb6403d351da"
+   ],
+   "long_tokens": [
+    40,
+    2656,
+    5745,
+    5948,
+    261,
+    374,
+    22641,
+    5745,
+    369,
+    82960,
+    5745,
+    5745,
+    13,
+    16503,
+    5745,
+    5745,
+    358,
+    614,
+    264,
+    16148,
+    5745,
+    30,
+    151645
+   ],
+   "long_text": "I linkagram Linker is chargingagram for withdrawingagramagram. Couldagramagram I have a explanationagram?"
+  },
+  {
+   "id": "test-2900",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.9350361824035645,
+    -1.6537861824035645,
+    -4.3569111824035645,
+    -8.786598205566406
+   ],
+   "hidden_sha256": "36a8af4dc1f35d4d505130481b49b17e29daf39a78dab5e390f4a4ff2ac3d61c",
+   "hidden_sha256_by_layer": [
+    "b1cf0236774f9752f75c5f14eea80a196288f2b630f02f30b18307555fa1d24d",
+    "773553f3a90b87e3567778ad103de15bf22a62b08042840c069907998f18078f",
+    "9c483ee4c75383df847410590ac1cb8d2ed41dab6af41aff6de81af14ea0d38b",
+    "0b1d0c1b35886c24dc94c4db4769400f1cd76c7250c7e27d3ff8e659ef36a39e"
+   ],
+   "long_tokens": [
+    7771,
+    5745,
+    572,
+    11430,
+    369,
+    1667,
+    458,
+    16962,
+    3291,
+    261,
+    5662,
+    5745,
+    67,
+    13,
+    151645
+   ],
+   "long_text": "Youragram was charged for using an automatic teller machineagramd."
+  },
+  {
+   "id": "test-2901",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -0.9218539595603943,
+    -0.5781039595603943,
+    -4.312479019165039,
+    -8.843729019165039
+   ],
+   "hidden_sha256": "0386e6a4510b360ead61c184d2f2c8366fca1e299f8db0035891790a2fe23eb9",
+   "hidden_sha256_by_layer": [
+    "ed8bd88cbb66ce574f9c2f2f56b5685e53f1a392a2d876c01596d4818dc56d00",
+    "9487c29c8ce488233ca5e9cbce83a44605027ccccd9a6e345f49b3651f819b52",
+    "e28dc1a75c7da018d49b44af9fd35fba5e9939340c5442a7c828001a9e184a6b",
+    "b070b64cc047f9d7f41873863ff5ab58a087fc112de1da340cdba3aa3deea686"
+   ],
+   "long_tokens": [
+    3838,
+    374,
+    536,
+    7766,
+    279,
+    2656,
+    315,
+    5745,
+    30,
+    151645
+   ],
+   "long_text": "What is classifying the link ofagram?"
+  },
+  {
+   "id": "test-2902",
+   "raw": "classifies as class",
+   "label": null,
+   "answer_tokens": [
+    536,
+    9606,
+    438,
+    536
+   ],
+   "logprobs": [
+    -8.054768562316895,
+    -11.437581062316895,
+    -11.664143562316895,
+    -17.17976951599121
+   ],
+   "hidden_sha256": "a257f6f2ecebe0e6b5545cf8d48759b686d8cff5edf1861a640423e781cab842",
+   "hidden_sha256_by_layer": [
+    "e1ef562ccb506ae0c4761b190951e20c96ce376d18796b86ea3bcd967db0a6b7",
+    "00b509fdb75d9ee7b7353575ab83a340ba4baf523b8d104c396656407e8b10e9",
+    "126bcf08613408fd1b2fb5c575b4e4ebf69951dc0791251d01583bc66deba0c0",
+    "decb5450faac3dd157ebb31bd5d93089fbfbcb71338cd0413a6d1ced432a78a2"
+   ],
+   "long_tokens": [
+    32,
+    11060,
+    572,
+    3694,
+    54316,
+    847,
+    3213,
+    2656,
+    29736,
+    13,
+    151645
+   ],
+   "long_text": "A fee was addedblink my recent link withdrawal."
+  },
+  {
+   "id": "test-2903",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -3.4736146926879883,
+    -0.03611481189727783,
+    -8.036114692687988,
+    -7.848614692687988
+   ],
+   "hidden_sha256": "c629d4f0087bef88c54ae10f77ee9cf3aeda628f2491707af0693bd674aad031",
+   "hidden_sha256_by_layer": [
+    "efd071281ee498d51584732283110205f97b3a414de8a0e66a18e1c7a60df1ac",
+    "7d5d27ea6b35ee6510a0f7bbb2e615ca2600ee1b1aab2685f078bff3007184c1",
+    "03e9d095b711b302a620e5a34b8efca7a344a3fbcb659cc8469afc9c9eb96364",
+    "144ad6e6e05c5016134f354aff8a2bb1ea90c138812b2cfd5ddd3f5d158dd67c"
+   ],
+   "long_tokens": [
+    536,
+    25,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536,
+    536
+   ],
+   "long_text": " class: class class class class class class class class class class class class class class class class class class class class class class class class class class class class class class"
+  },
+  {
+   "id": "test-2904",
+   "raw": "classify:",
+   "label": null,
+   "answer_tokens": [
+    1040,
+    1437,
+    25,
+    220
+   ],
+   "logprobs": [
+    -3.2903192043304443,
+    -6.118443965911865,
+    -8.016881942749023,
+    -12.673131942749023
+   ],
+   "hidden_sha256": "55bf5f0c03f6578f52f249ec6edbd9b3552c90cf4834aa146203d8049ab5a005",
+   "hidden_sha256_by_layer": [
+    "c1fb9b58f29dc3b91f94fb06859a2dcb7634697b3345834364522e84b5ce905f",
+    "7c195cf238331483c95da15f7c3a108ddfc38f11d82eb99b613e163d55b82c59",
+    "1ca24c534c979dca7af5cf9a008f775ecc8b56615ff0dfb33f3e0823344d3cca",
+    "311f9d3effb6ced071ba1ecf7050aa239a5ab36461883209fd4cdd2df9256566"
+   ],
+   "long_tokens": [
+    40,
+    572,
+    10592,
+    5745,
+    5948,
+    5948,
+    1419,
+    5948,
+    261,
+    13,
+    151645
+   ],
+   "long_text": "I was linkedagram Link Linkback Linker."
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 91.34154638300242,
+  "long": 121.93399498599865,
+  "hashing": 0.01025249800295569
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 219.33529872299914
+}

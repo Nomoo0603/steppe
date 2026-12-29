@@ -90,7 +90,9 @@ class PlanTests(unittest.TestCase):
     def test_page_is_not_published_with_the_website(self):
         self.assertFalse((ROOT / 'site/study.html').exists())
         for page in (ROOT / 'site').glob('*.html'):
-            self.assertNotIn('study', re.sub(r'<script>.*?</script>', '', page.read_text(), flags=re.S).lower(), page)
+            text = re.sub(r'<script>.*?</script>', '', page.read_text(), flags=re.S).lower()
+            # The CPU catch study is finished and on the claims page; the paused GPU study is not.
+            self.assertNotIn('study', re.sub(r'catch[- ]study', '', text), page)
         with self.assertRaises(SystemExit):
             study_plan.main(['page', '--out', str(ROOT / 'site/study.html')])
         self.assertFalse((ROOT / 'site/study.html').exists())
