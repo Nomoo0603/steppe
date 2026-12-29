@@ -76,10 +76,10 @@ DOC_PAGES = {
 # Public routes, for the sitemap.
 ROUTES = ['/', '/incident', '/evidence', '/pilot', '/sample-report', '/about', '/grid']
 # The owner's public contact address, chosen by the owner for the website.
-CONTACT_EMAIL = 'noah.lkhagvajav@gmail.com'
+CONTACT_EMAIL = 'hello@steppe.works'
 # A GPU test request starts with an email that already asks for what the pilot needs.
 TEST_SUBJECT = 'GPU test with Steppe'
-TEST_BODY = 'Provider:\nGPU type:\nModel you plan to run:\nWhen you would like to test:\n'
+TEST_BODY = 'Provider:\nGPU type or endpoint:\nModel you plan to run:\nWhen you need to decide:\n'
 NV = ROOT / 'evidence/milestone3/nvidia-reference'
 
 
