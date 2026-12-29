@@ -216,5 +216,24 @@ class ReplayedNovemberRun(unittest.TestCase):
         self.assertIn('did not run', receipt['sentence'])
 
 
+class RecordedReplay(unittest.TestCase):
+    def test_saved_replay_matches_the_script(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('replay', ROOT / 'scripts/accept_replay_november.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        saved = json.loads((ROOT / 'evidence/accept/replayed-november-fp16.json').read_text())
+        self.assertEqual(saved, module.build())
+        self.assertTrue(accept.verify_receipt(saved)['ok'])
+        self.assertEqual(saved['verdict'], accept.CANT_TELL)
+        self.assertEqual(saved['checks']['answers']['software_setting'], 'fp16-eager')
+
+    def test_sentences_read_as_one_sentence(self):
+        receipt = go(FakeProbe(facts=dict(HEALTHY, device_name='NVIDIA GeForce RTX 3060')))
+        self.assertTrue(receipt['sentence'].startswith('Return it: it was advertised'))
+        receipt = go(FakeProbe(facts={'compute_available': False, 'compute_error': 'PyTorch sees no usable NVIDIA GPU.'}))
+        self.assertTrue(receipt['sentence'].startswith("Can't tell: PyTorch sees"))
+
+
 if __name__ == '__main__':
     unittest.main()

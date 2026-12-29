@@ -154,14 +154,19 @@ def diagnose(configured, safe, repeat, runtime):
                          'It computes differently, which can come from the machine or its driver.') % (safe['differing'], safe['compared']), 'machine')
 
 
+def _clause(reason):
+    first = reason.split()[0]
+    return reason if first in ('PyTorch', 'GPU', 'CUDA') or first[1:2].isupper() else reason[0].lower() + reason[1:]
+
+
 def decide(checks):
     order = ('works', 'hardware', 'speed', 'answers')
     for name in order:
         if checks[name]['status'] == FAIL and checks[name].get('cause') == 'machine':
-            return RETURN, 'Return it: ' + checks[name]['reason']
+            return RETURN, 'Return it: ' + _clause(checks[name]['reason'])
     for name in order:
         if checks[name]['status'] != PASS:
-            return CANT_TELL, "Can't tell: " + checks[name]['reason']
+            return CANT_TELL, "Can't tell: " + _clause(checks[name]['reason'])
     note = checks['answers'].get('software_setting')
     sentence = 'Keep it: it works, is the advertised hardware, runs at the expected speed and its answers match the reference.'
     if note:
