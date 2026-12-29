@@ -32,6 +32,26 @@ The Part 1 workload ([pre-registration](../catch-study/preregistration.md)): the
 
 **Who is the reference.** Machines are grouped into strata: GPU model, SM count, MIG mode, driver version and container digest. Within a stratum, machines are expected to produce identical bits, so the stratum's reference is the output that most of its machines agree on, with at least 3 agreeing. A stratum with fewer than 3 machines is reported but not judged. Across strata, exact agreement is not expected. Labels and logprobs are compared with the Part 1 CPU reference at the Part 1 threshold, and reported as cross-hardware differences, not faults.
 
+## Each machine runs `steppe accept`
+
+Every census machine runs [`steppe accept`](../accept/design.md) with the listing it was rented under (`--advertised`), and its receipt is that machine's census record. Its four checks map onto the outcomes below: works, hardware, speed and answers. The Part 1 checks that `accept` does not use for its verdict (logprobs, long output and hidden-state hashes) run after it on the same machine, for the research record only. A receipt never holds hostnames, addresses or device UUIDs.
+
+## Stage 1: twenty machines first (hypothetical)
+
+Before the full census, a small first stage tests the tool on real rented machines.
+
+- **Size:** 20 delivered machines: 12 consumer cards and 8 data-centre cards, across at least two marketplaces.
+- **Estimated cost:** 12 × $0.076 + 8 × $0.286 = $3.20 for machines, $0.50 for repeats and $0.30 for storage: **$4.00, capped at $5.00** inside the $50 cap. The machines count toward the census.
+- **What it can show:** whether `accept` gives a verdict on real rented machines, how long that takes after the model download, what a delivered machine really costs, how often creates fail, and whether machines in one stratum agree bit for bit.
+- **What it cannot show:** a wrong-answer rate. With 20 machines and none wrong, the 95% upper bound is 13.9%. If 1% of machines were wrong, a stage this size would see none 82% of the time.
+- **Stop after stage 1, and do not start the full census, if any of these hold.** These are about the tool and the cost, never about which machines failed:
+  - `accept` itself fails (a crash, or CAN'T TELL caused by the tool, not the machine) on more than 3 of the 20 delivered machines.
+  - The median billed time per delivered machine is over 15 minutes.
+  - The real cost per delivered machine is more than twice the estimate.
+  - A machine called RETURN for wrong answers agrees with the reference when its run is repeated in a fresh container on the same machine. This would mean the verdict logic, not the machine, is at fault.
+
+**The first real-GPU test, before stage 1:** one rented consumer card for about 20 minutes, to run `accept` once healthy and once with a planted fault: **under $1**. It needs the owner's yes, like everything else here.
+
 ## Outcomes, recorded separately
 
 | Outcome | Rule |
@@ -106,10 +126,11 @@ The rates of machines that never start, are mislabelled or are slow will be meas
 ## Before any spend
 
 1. Part 1 results committed, so the primary check is known by the rule above.
-2. The census runner, unit-tested on CPU with a stand-in model, in a new folder (`worker/` is preserved byte for byte). No arbitrary commands: it runs only the pinned check.
-3. A container image pinned by digest.
-4. The owner's yes to: the budget, the marketplaces, creating the accounts, and loading the credit.
-5. The owner's separate yes before any provider is named in public. Until then, results name marketplace types and GPU models only.
+2. `steppe accept` recorded on one rented GPU, healthy and with a planted fault, with the owner's yes for that single machine.
+3. The census runner, unit-tested on CPU with a stand-in model, in a new folder (`worker/` is preserved byte for byte). No arbitrary commands: it runs only the pinned check.
+4. A container image pinned by digest.
+5. The owner's yes to: the budget, the marketplaces, creating the accounts, and loading the credit.
+6. The owner's separate yes before any provider is named in public. Until then, results name marketplace types and GPU models only.
 
 ## Labels
 

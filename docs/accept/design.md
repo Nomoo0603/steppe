@@ -65,7 +65,7 @@ The target is under 5 minutes after the model download. Measured on this CPU, th
 
 ## Later, design only
 
-- **A public reliability record:** opt-in receipt upload, the schema, defences against fake or cherry-picked submissions, and sample sizes shown with uncertainty before any provider is named. Nothing collects data or goes live.
-- **The census** in [docs/census/plan.md](../census/plan.md), rewritten to run `accept` on every machine, starting with a small first stage.
+- **A public reliability record:** opt-in receipt upload, the schema, defences against fake or cherry-picked submissions, and sample sizes shown with uncertainty before any provider is named. See [public-record.md](public-record.md). Nothing collects data or goes live.
+- **The census** in [docs/census/plan.md](../census/plan.md) now runs `accept` on every machine, starting with a 20-machine first stage capped at $5.
 
 Output agreement is not model identity, hardware authenticity or correctness.
