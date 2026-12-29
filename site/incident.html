@@ -175,7 +175,7 @@ p { margin: 0; }
 <main id="main" class="wrap">
   <header class="doc-head">
     <h1>A rented GPU returned 100 wrong answers and no error</h1>
-    <p class="lead">A rented NVIDIA GPU returned an invalid answer to all 100 requests and raised no error. Comparing its answers with a reference run caught it, and the batch was rejected automatically. Below is the full record: what ran, what failed and why, how it was fixed, and what this kind of check cannot see.</p>
+    <p class="lead">A rented NVIDIA GPU returned an invalid answer to all 100 requests and raised no error. The cause was a common setting in the software that was run (FP16 attention in Transformers), not the hardware. Comparing its answers with a reference run caught it, and the batch was rejected automatically. Below is the full record: what ran, what failed and why, how it was fixed, and what this kind of check cannot see.</p>
   </header>
   <div class="doc-grid">
     <nav class="toc" aria-label="On this page">

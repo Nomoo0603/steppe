@@ -38,8 +38,9 @@ DOC_PAGES = {
         'title': 'Steppe: a rented GPU returned 100 wrong answers and no error',
         'description': ('Incident report: a rented NVIDIA RTX 2000 Ada returned 100 invalid answers with no error, from FP16 '
                         'overflow in attention scores. How it was caught, diagnosed and fixed, with the evidence for each step.'),
-        'lead': ('A rented NVIDIA GPU returned an invalid answer to all 100 requests and raised no error. Comparing its answers '
-                 'with a reference run caught it, and the batch was rejected automatically. Below is the full record: what ran, '
+        'lead': ('A rented NVIDIA GPU returned an invalid answer to all 100 requests and raised no error. The cause was a '
+                 'common setting in the software that was run (FP16 attention in Transformers), not the hardware. Comparing '
+                 'its answers with a reference run caught it, and the batch was rejected automatically. Below is the full record: what ran, '
                  'what failed and why, how it was fixed, and what this kind of check cannot see.'),
         'second': ('/pilot', 'Read the pilot guide'),
     },

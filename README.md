@@ -11,7 +11,7 @@
 - **Checks an inference endpoint.** `steppe check` sends a frozen public workload to any OpenAI-compatible API and compares each answer with a reference run. Valid answers, agreement and accuracy are reported separately.
 - **Checks a machine.** The pilot kit runs the same workload on a GPU the operator controls and verifies the results offline. No credentials change hands.
 - **Audits a sample when re-running everything costs too much.** The provider commits to every answer with a Merkle root, and a secret sealed before the run picks which answers to re-run.
-- **Catches silent failures.** On a rented NVIDIA RTX 2000 Ada, the first run returned `!!!!` for 100 of 100 requests and raised no error. Its acceptance check rejected the batch. See the [incident report](docs/fp16-attention-incident.md).
+- **Catches silent failures.** On a rented NVIDIA RTX 2000 Ada, the first run returned `!!!!` for 100 of 100 requests and raised no error. The cause was a common software setting (FP16 attention in Transformers), not the hardware. Its acceptance check rejected the batch. See the [incident report](docs/fp16-attention-incident.md).
 
 ## Quick start
 
