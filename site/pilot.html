@@ -133,7 +133,7 @@ p { margin: 0; }
 .doc-cta .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 1000px) {
-  .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 1.8rem; }
   .toc { display: none; }
 }
 @media (max-width: 720px) {
@@ -152,6 +152,8 @@ p { margin: 0; }
   .doc table.facts td { margin-top: 0.2rem; }
 }
 @media (max-width: 560px) {
+  .doc-head { padding: 1.4rem 0 1.8rem; }
+  .lead { font-size: 1.0625rem; }
   .doc-cta { padding: 1.2rem 1rem; }
   .doc-cta .actions, .doc-cta .button { width: 100%; }
 }
