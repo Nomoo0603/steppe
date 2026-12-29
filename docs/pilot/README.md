@@ -7,7 +7,7 @@
 - Nothing about you is published unless you agree in writing.
 - Expect about an hour of an engineer's attended time; the GPU itself is busy for only minutes.
 
-No operator has run this yet. The first evaluation would be the first one.
+No operator has run this yet. The first evaluation would be the first one. <!-- site:omit -->
 
 ## Why it might be useful to you
 

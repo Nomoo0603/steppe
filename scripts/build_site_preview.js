@@ -106,7 +106,7 @@ function serve() {
   await cardPage.screenshot({ path: path.join(SITE, 'og.png') });
   await cardPage.close();
   const problems = [];
-  for (const route of ['/', '/grid', '/about']) {
+  for (const route of ['/', '/grid', '/about', '/incident', '/evidence', '/pilot', '/sample-report']) {
     for (const [width, height] of [[1280, 860], [768, 1024], [390, 844]]) {
       const page = await browser.newPage({ viewport: { width, height } });
       page.on('console', m => { if (m.type() === 'error') problems.push(`${route} ${width}px console: ${m.text()}`); });
@@ -120,7 +120,7 @@ function serve() {
           && document.getElementById('p-check').textContent, null, { timeout: 30000 });
         for (const issue of await interactions(page)) problems.push(`/ ${width}px: ${issue}`);
       }
-      const ok = route === '/about' || await page.evaluate(() => document.getElementById('selfcheck').className.includes('ok'));
+      const ok = !['/', '/grid'].includes(route) || await page.evaluate(() => document.getElementById('selfcheck').className.includes('ok'));
       if (!ok) problems.push(`${route} ${width}px: in-browser code does not match the Python reference`);
       const fonts = await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family); });
       if (!fonts.some(f => f.includes('Archivo'))) problems.push(`${route} ${width}px: Archivo did not load`);
@@ -132,5 +132,5 @@ function serve() {
   await browser.close();
   server.close();
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-  console.log('wrote site/og.png; /, /grid and /about render at 1280, 768 and 390 px with no console errors, failed requests or overflow; both in-browser self-checks pass; on the home page the load causes no layout shift, Figure 1 is one tab stop, the calculator matches the table, and the tabs and copy button work');
+  console.log('wrote site/og.png; /, /grid, /about and the four evidence pages render at 1280, 768 and 390 px with no console errors, failed requests or overflow; both in-browser self-checks pass; on the home page the load causes no layout shift, Figure 1 is one tab stop, the calculator matches the table, and the tabs and copy button work');
 })();

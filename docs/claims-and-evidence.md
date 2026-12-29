@@ -62,7 +62,7 @@ All figures are secondary reporting found through search results and checked on 
 | A peak of 1,956 MW expected in winter 2026–27 | Projection, attributed to experts cited by the energy minister. Not an observation. |
 | About 21.4% of 2025 electricity consumption was imported | Reported by the energy regulator. |
 | Mongolian power is cheaper for data centres | Not claimed. Steppe has no verified tariff, and the cost arithmetic in `scripts/site_economics.py` is scenario arithmetic only. |
-| Any Mongolian operator, grid body or customer has taken part | No. |
+| Any Mongolian operator, grid body or customer has taken part | No. <!-- site:omit --> |
 
 ## What output agreement does not establish
 

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<!--SOCIAL-->
+<!--SHARED_HEAD-->
+<style>
+/*BRAND_CSS*/
+/* Evidence pages: one doc from docs/ per page, in the site's design. The page head is written for a
+   buyer; the doc below it carries the technical detail, every limit and every date. */
+.doc-head { padding: 2.2rem 0 2.4rem; border-bottom: 1px solid var(--hair); }
+.doc-head h1 { font-stretch: var(--wide); font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 20ch; }
+.lead { margin-top: 1.1rem; max-width: 58ch; font-size: var(--t-md); line-height: 1.5; color: var(--graphite); }
+.doc-grid { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 4rem; margin-top: 2.6rem; align-items: start; }
+.toc { position: sticky; top: 1.5rem; font-size: var(--t-sm); }
+.toc p { font-weight: 600; margin-bottom: 0.7rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--hair); }
+.toc li a { display: block; padding: 0.3rem 0 0.3rem 0.9rem; margin-left: -1px; border-left: 1px solid transparent; color: var(--graphite); text-decoration: none; line-height: 1.35; }
+.toc li a:hover { color: var(--ink); border-left-color: var(--ink); }
+.doc { max-width: 46rem; min-width: 0; }
+.doc > * + * { margin-top: 1rem; }
+.doc.wide { max-width: none; }
+.doc.wide > p, .doc.wide > ul, .doc.wide > ol { max-width: 46rem; }
+.doc p, .doc li { line-height: 1.62; }
+.doc h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin-top: 3.2rem; padding-top: 1.6rem; border-top: 1px solid var(--hair); scroll-margin-top: 1rem; }
+.doc > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.doc h2 + * { margin-top: 1.1rem; }
+.doc h3 { margin-top: 2rem; scroll-margin-top: 1rem; }
+.doc ul, .doc ol { padding-left: 1.3rem; }
+.doc li + li, .doc li > ul, .doc li > ol { margin-top: 0.4rem; }
+.doc li::marker { color: var(--graphite); }
+.doc a { text-decoration-color: var(--line); }
+.doc a:hover { text-decoration-color: currentColor; }
+.doc code { background: var(--tint); padding: 0.08em 0.32em; border-radius: 4px; overflow-wrap: break-word; }
+.doc a > code { background: none; padding: 0; color: var(--cobalt); }
+.doc pre.code { margin-top: 1.2rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; overflow-x: auto; font-size: var(--t-xs); line-height: 1.65; }
+.doc pre.code code { background: none; padding: 0; overflow-wrap: normal; font-size: 1em; }
+.table-wrap { margin-top: 1.3rem; overflow-x: auto; }
+.doc table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); line-height: 1.5; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--hair); }
+.doc th:last-child, .doc td:last-child { padding-right: 0; }
+.doc thead th { font-size: var(--t-xs); font-weight: 600; color: var(--graphite); border-bottom-color: var(--line); white-space: nowrap; }
+.doc .num { text-align: right; font-variant-numeric: tabular-nums; }
+.v-accept, .v-reject { font-weight: 600; }
+.v-accept { color: var(--cobalt); }
+.v-reject { color: var(--signal); }
+.doc table.facts th { width: 11.5rem; font-weight: 600; }
+.doc.wide table.stack td:first-child { min-width: 8.5rem; }
+.doc table.facts tr:first-child > * { border-top: 1px solid var(--line); }
+.doc-cta { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem 2rem; flex-wrap: wrap; margin-top: 4.5rem; padding: 1.5rem 1.6rem; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-panel); }
+.doc-cta h2 { font-size: 1.4rem; }
+.doc-cta p { margin-top: 0.4rem; color: var(--graphite); max-width: 52ch; }
+.doc-cta .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1000px) {
+  .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: none; }
+}
+@media (max-width: 720px) {
+  /* Tables become one block per row, each value under its column name. */
+  .doc table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc table.stack tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--hair); }
+  .doc table.stack tr:first-child { border-top: 1px solid var(--line); }
+  .doc table.stack td { display: block; padding: 0.1rem 0; border: 0; text-align: left; }
+  .doc table.stack td::before { content: attr(data-label); display: block; margin-top: 0.45rem; font-size: var(--t-xs); font-weight: 600; color: var(--graphite); }
+  .doc table.stack td:first-child { font-weight: 600; }
+  .doc table.stack td:first-child::before { display: none; }
+  .doc table.facts th, .doc table.facts td { display: block; width: auto; padding: 0; border: 0; }
+  .doc table.facts tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--hair); }
+  .doc table.facts tr:first-child { border-top: 1px solid var(--line); }
+  .doc table.facts tr:first-child > * { border-top: 0; }
+  .doc table.facts td { margin-top: 0.2rem; }
+}
+@media (max-width: 560px) {
+  .doc-cta { padding: 1.2rem 1rem; }
+  .doc-cta .actions, .doc-cta .button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<!--NAV-->
+<main id="main" class="wrap">
+  <header class="doc-head">
+    <h1>{{H1}}</h1>
+    <p class="lead">{{LEAD}}</p>
+  </header>
+  <div class="doc-grid">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+{{TOC}}
+      </ol>
+    </nav>
+    <article class="{{DOC_CLASS}}">
+{{BODY}}
+    </article>
+  </div>
+  <aside class="doc-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Before you sign for capacity</h2>
+      <p>Have the GPUs you're about to rent run the same frozen workload, with every answer compared against a reference.</p>
+    </div>
+    <div class="actions"><a class="button solid" href="/#test">Test your GPUs</a>{{CTA_SECOND}}</div>
+  </aside>
+</main>
+<!--FOOTER-->
+</body>
+</html>

@@ -7,6 +7,8 @@ The public site is the static `site/` folder. Vercel serves it at https://www.st
 | `/` (`site/index.html`) | `scripts/templates/landing.html` plus saved evidence | `scripts/build_proof_page.py` |
 | `/grid` (`site/grid.html`) | `scripts/templates/grid.html` plus `evidence/milestone5/grid-flex.json`. Not linked from the home page or footer; the pilot guide links to it. | `scripts/build_proof_page.py` |
 | `/about` (`site/about.html`) | `scripts/templates/about.html` | `scripts/build_proof_page.py` |
+| `/incident`, `/evidence`, `/pilot`, `/sample-report` | `docs/fp16-attention-incident.md`, `docs/claims-and-evidence.md`, `docs/pilot/README.md` and `docs/pilot/reference-report.md`, rendered into `scripts/templates/doc.html`. The title, description and buyer-facing lead of each are in `DOC_PAGES` in the build script; everything under the lead is the doc. | `scripts/doc_pages.py`, called by `scripts/build_proof_page.py` |
+| `site/sitemap.xml`, `site/robots.txt` | the route list `ROUTES` in the build script | `scripts/build_proof_page.py` |
 | Not published: the study results page | `scripts/templates/study.html` plus `data/study-plan.json` and, once runs exist, `steppe agreement --json` output | `scripts/study_plan.py page`, which refuses to write into `site/` |
 | `site/og.png` (link preview) | inline in `scripts/build_site_preview.js`, drawn from the bars in `site/index.html` | `node scripts/build_site_preview.js` |
 | `site/fonts/` | Archivo and JetBrains Mono, SIL OFL 1.1, licence files alongside | copied by hand; not generated |
@@ -14,6 +16,14 @@ The public site is the static `site/` folder. Vercel serves it at https://www.st
 All pages share the nav, footer, palette, fonts and logo mark in `scripts/templates/shared/`.
 
 The public contact address is set once, as `CONTACT_EMAIL` in `scripts/build_proof_page.py`.
+
+## Evidence pages
+
+The incident report, the claims table, the pilot guide and the sample report are pages on the site, so a visitor can read the evidence without opening GitHub. The Markdown in `docs/` stays the one source: edit the doc, rebuild, and the page follows.
+
+- Links between these four docs become links between their pages. Other repository links, and inline code that names a repository file, link to that file on GitHub, so a reader can check a claim. A link that resolves to nothing stops the build.
+- A doc line that ends with `<!-- site:omit -->` stays in the repository but is left off the website. It is used only for statements the site must not make: who has not used the project yet (AGENTS.md) and pointers to the unpublished study; a test holds it to that.
+- A test checks that every line of each doc, apart from those marked lines, appears on its page, so no limit, date or caveat is lost.
 
 ## Change the site
 

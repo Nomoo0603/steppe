@@ -1,23 +1,26 @@
-"""Build the public website (site/index.html, site/grid.html, site/about.html) from templates and saved evidence.
+"""Build the public website (site/index.html, grid.html, about.html and the evidence pages) from templates, docs and saved evidence.
 
 The home page's audit figure, hashes and sampling table are read from repository evidence or
 computed by the same functions the tests cover; nothing in them is typed in by hand. The grid
 page is a labelled simulation built from evidence/milestone5/grid-flex.json; it is not linked from the home
-page. CONTACT_EMAIL is the one place the public contact address is set. Vercel serves site/
+page. The evidence pages (incident, evidence, pilot, sample-report) are rendered from docs/ by doc_pages.py.
+CONTACT_EMAIL is the one place the public contact address is set. Vercel serves site/
 as static files; /audit redirects to the home page (vercel.json).
 """
 import argparse
-import urllib.parse
 import hashlib
 import html
 import json
 import math
 import sys
 import unittest
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'scripts'))
+import doc_pages  # noqa: E402
 from steppe import audit  # noqa: E402
 
 LANDING = ROOT / 'scripts/templates/landing.html'
@@ -26,6 +29,52 @@ SHARED = ROOT / 'scripts/templates/shared'
 SITE = ROOT / 'site'
 SITE_URL = 'https://www.steppe.works'
 ABOUT = ROOT / 'scripts/templates/about.html'
+DOC = ROOT / 'scripts/templates/doc.html'
+# Evidence pages: each is one doc from docs/, rendered by doc_pages.py. The title, description and lead
+# are written here for a buyer; everything under the lead comes from the doc.
+DOC_PAGES = {
+    '/incident': {
+        'doc': 'docs/fp16-attention-incident.md',
+        'title': 'Steppe: a rented GPU returned 100 wrong answers and no error',
+        'description': ('Incident report: a rented NVIDIA RTX 2000 Ada returned 100 invalid answers with no error, from FP16 '
+                        'overflow in attention scores. How it was caught, diagnosed and fixed, with the evidence for each step.'),
+        'lead': ('A rented NVIDIA GPU returned an invalid answer to all 100 requests and raised no error. Comparing its answers '
+                 'with a reference run caught it, and the batch was rejected automatically. Below is the full record: what ran, '
+                 'what failed and why, how it was fixed, and what this kind of check cannot see.'),
+        'second': ('/pilot', 'Read the pilot guide'),
+    },
+    '/evidence': {
+        'doc': 'docs/claims-and-evidence.md',
+        'title': 'Steppe: claims and evidence',
+        'description': ('Every claim Steppe makes, labelled measured, replayed, synthetic or arithmetic, with the files that '
+                        'support it and what output agreement does not establish.'),
+        'lead': ('Every claim on this site, with its status and the files that support it. The status says whether a number '
+                 'was measured on real hardware, replayed from saved outputs, synthetic, arithmetic, or not done.'),
+        'second': ('/pilot', 'Read the pilot guide'),
+        'wide': True,
+    },
+    '/pilot': {
+        'doc': 'docs/pilot/README.md',
+        'title': 'Steppe: how a GPU test works',
+        'description': ('A one-GPU reproducibility evaluation: a small public workload on your NVIDIA GPU, compared with a trusted '
+                        'reference. What runs, what it needs, what is collected and what you get.'),
+        'lead': ('How a GPU test works: what runs on your GPU, what your engineer does, what information leaves the machine '
+                 'and what you get back. It is free and uses only public data.'),
+        'second': ('/sample-report', 'See a sample report'),
+    },
+    '/sample-report': {
+        'doc': 'docs/pilot/reference-report.md',
+        'title': 'Steppe: sample reproducibility report',
+        'description': ('A Workload Reproducibility Report built from the recorded rented-GPU runs: one rejected FP16 run and '
+                        'eight accepted corrected runs, with the commands to re-check it.'),
+        'lead': ('This is the report a GPU test produces, filled in with the recorded runs on one rented NVIDIA RTX 2000 Ada: '
+                 'the first run rejected, eight corrected runs accepted.'),
+        'second': ('/pilot', 'Read the pilot guide'),
+        'wide': True,
+    },
+}
+# Public routes, for the sitemap.
+ROUTES = ['/', '/incident', '/evidence', '/pilot', '/sample-report', '/about', '/grid']
 # The owner's public contact address, chosen by the owner for the website.
 CONTACT_EMAIL = 'noah.lkhagvajav@gmail.com'
 # A GPU test request starts with an email that already asks for what the pilot needs.
@@ -269,6 +318,31 @@ def render_about(site_url=SITE_URL):
         '<!--SOCIAL-->': social(site_url, '/about', ABOUT_TITLE, ABOUT_DESCRIPTION), **contact()})
 
 
+def render_doc(route, site_url=SITE_URL):
+    meta = DOC_PAGES[route]
+    h1, body, toc = doc_pages.render(meta['doc'])
+    return fill(shared(DOC.read_text(), current=route), {
+        '{{TITLE}}': html.escape(meta['title']),
+        '<!--SOCIAL-->': social(site_url, route, html.escape(meta['title']), html.escape(meta['description'])),
+        '{{H1}}': html.escape(h1),
+        '{{LEAD}}': html.escape(meta['lead']),
+        '{{TOC}}': '\n'.join('        <li><a href="#%s">%s</a></li>' % (anchor, html.escape(text)) for anchor, text in toc),
+        '{{DOC_CLASS}}': 'doc wide' if meta.get('wide') else 'doc',
+        '{{BODY}}': body,
+        '{{CTA_SECOND}}': '<a class="button line" href="%s">%s</a>' % meta['second'],
+    })
+
+
+def sitemap(site_url=SITE_URL):
+    url = site_url.rstrip('/')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + ''.join('  <url><loc>%s%s</loc></url>\n' % (url, route) for route in ROUTES) + '</urlset>\n')
+
+
+def robots(site_url=SITE_URL):
+    return 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % site_url.rstrip('/')
+
+
 def render_grid(data, site_url=SITE_URL):
     return fill(shared(GRID.read_text(), current='/grid'), {
         '<!--SOCIAL-->': social(site_url, '/grid', GRID_TITLE, GRID_DESCRIPTION),
@@ -285,10 +359,14 @@ def main():
     (SITE / 'index.html').write_text(render_landing(data, args.site_url))
     (SITE / 'grid.html').write_text(render_grid(data, args.site_url))
     (SITE / 'about.html').write_text(render_about(args.site_url))
+    for route in DOC_PAGES:
+        (SITE / (route.strip('/') + '.html')).write_text(render_doc(route, args.site_url))
+    (SITE / 'sitemap.xml').write_text(sitemap(args.site_url))
+    (SITE / 'robots.txt').write_text(robots(args.site_url))
     stale = SITE / 'audit.html'
     if stale.exists():
         stale.unlink()
-    print('wrote site/index.html, site/grid.html and site/about.html (%d items, roots match audit evidence, %d tests)' % (len(data['items']), data['evidence']['tests']))
+    print('wrote site/index.html, grid.html, about.html, %s, sitemap.xml and robots.txt (%d items, roots match audit evidence, %d tests)' % (', '.join(r.strip('/') + '.html' for r in DOC_PAGES), len(data['items']), data['evidence']['tests']))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steppe: a rented GPU returned 100 wrong answers and no error</title>
+<meta name="description" content="Incident report: a rented NVIDIA RTX 2000 Ada returned 100 invalid answers with no error, from FP16 overflow in attention scores. How it was caught, diagnosed and fixed, with the evidence for each step.">
+<link rel="canonical" href="https://www.steppe.works/incident">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steppe">
+<meta property="og:title" content="Steppe: a rented GPU returned 100 wrong answers and no error">
+<meta property="og:description" content="Incident report: a rented NVIDIA RTX 2000 Ada returned 100 invalid answers with no error, from FP16 overflow in attention scores. How it was caught, diagnosed and fixed, with the evidence for each step.">
+<meta property="og:url" content="https://www.steppe.works/incident">
+<meta property="og:image" content="https://www.steppe.works/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.steppe.works/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23F2F3EE'/%3E%3Cg fill='%23111A24'%3E%3Crect x='4' y='10' width='4' height='4'/%3E%3Crect x='16' y='10' width='4' height='4'/%3E%3Crect x='1' y='16' width='4' height='4'/%3E%3Crect x='7' y='16' width='4' height='4'/%3E%3Crect x='13' y='16' width='4' height='4'/%3E%3Crect x='19' y='16' width='4' height='4'/%3E%3C/g%3E%3Crect x='10' y='4' width='4' height='4' fill='%231F4FD6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Shared by the home page and /grid. Archivo carries the voice (wide for display, normal for text);
+   JetBrains Mono is used only for hashes, commands and indices. Cobalt marks agreement and actions,
+   signal red marks a mismatch. Both fonts are self-hosted from site/fonts (SIL OFL 1.1). */
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  --paper: #F2F3EE; --ink: #111A24; --graphite: #4F5964; --rule: #C9CEC6;
+  --cobalt: #1F4FD6; --signal: #C1351F;
+  /* Surfaces and lines: heavy ink is kept for headlines, bars and primary buttons; everything else is a hairline. */
+  --surface: #FAFBF7; --hair: #DADED5; --line: rgba(17, 26, 36, 0.24); --tint: rgba(17, 26, 36, 0.055);
+  --shadow: 0 1px 2px rgba(17, 26, 36, 0.05), 0 12px 32px -18px rgba(17, 26, 36, 0.22);
+  --r-ctl: 6px; --r-panel: 12px;
+  /* One type scale: 13 / 15 / 17 / 19 px, then the display sizes. */
+  --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-md: 1.1875rem;
+  --band-muted: #A8B1BC; --band-accept: #8FB0FF; --band-reject: #FF8B78;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wide: 118%;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
+h2 { font-stretch: var(--wide); font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.025em; }
+h3 { font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(1.25rem, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(1.25rem, 4vw, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1440px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
+.muted { color: var(--graphite); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: 0.5rem 0.8rem; z-index: 10; }
+
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; font-weight: 700; font-stretch: 112%; font-size: 1.3rem; letter-spacing: -0.02em; }
+.brand svg { width: 22px; height: 22px; fill: var(--ink); flex: none; }
+.brand svg .root { fill: var(--cobalt); }
+.site-nav ul { list-style: none; display: flex; align-items: center; gap: 1.7rem; margin: 0; padding: 0; font-weight: 500; }
+.site-nav ul a { color: var(--graphite); text-decoration: none; }
+.site-nav ul a:hover, .site-nav ul a[aria-current="page"] { color: var(--ink); }
+@media (max-width: 760px) { .site-nav ul { gap: 1rem; } .site-nav .hide-sm { display: none; } }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.625rem; font: 600 1rem/1.2 var(--sans); padding: 0 1.1rem; border-radius: var(--r-ctl); border: 1px solid var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 120ms, border-color 120ms, color 120ms; }
+.button.solid { background: var(--ink); color: var(--paper); }
+.button.solid:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.button.line { background: transparent; color: var(--ink); border-color: var(--line); }
+.button.line:hover { border-color: var(--ink); background: var(--tint); }
+.button:active:not(:disabled) { transform: translateY(1px); }
+.button:disabled { opacity: 0.5; cursor: progress; }
+.button.solid:disabled:hover { background: var(--ink); border-color: var(--ink); }
+.site-nav .button { min-height: 2.375rem; padding: 0 0.95rem; font-size: var(--t-sm); }
+
+.figcap { font-size: var(--t-sm); line-height: 1.5; color: var(--graphite); }
+.figcap b { color: var(--ink); font-weight: 600; }
+.tag { display: inline-block; font: 600 0.82rem/1 var(--sans); padding: 0.32rem 0.5rem; border: 1.5px solid currentColor; border-radius: 4px; vertical-align: 0.35em; letter-spacing: 0; }
+
+.site-footer { border-top: 1px solid var(--hair); margin-top: 6rem; padding: 2rem 0 3rem; font-size: var(--t-sm); color: var(--graphite); }
+.site-footer .row { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.site-footer nav a { color: var(--ink); text-decoration: none; }
+.site-footer nav a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Evidence pages: one doc from docs/ per page, in the site's design. The page head is written for a
+   buyer; the doc below it carries the technical detail, every limit and every date. */
+.doc-head { padding: 2.2rem 0 2.4rem; border-bottom: 1px solid var(--hair); }
+.doc-head h1 { font-stretch: var(--wide); font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 20ch; }
+.lead { margin-top: 1.1rem; max-width: 58ch; font-size: var(--t-md); line-height: 1.5; color: var(--graphite); }
+.doc-grid { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 4rem; margin-top: 2.6rem; align-items: start; }
+.toc { position: sticky; top: 1.5rem; font-size: var(--t-sm); }
+.toc p { font-weight: 600; margin-bottom: 0.7rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--hair); }
+.toc li a { display: block; padding: 0.3rem 0 0.3rem 0.9rem; margin-left: -1px; border-left: 1px solid transparent; color: var(--graphite); text-decoration: none; line-height: 1.35; }
+.toc li a:hover { color: var(--ink); border-left-color: var(--ink); }
+.doc { max-width: 46rem; min-width: 0; }
+.doc > * + * { margin-top: 1rem; }
+.doc.wide { max-width: none; }
+.doc.wide > p, .doc.wide > ul, .doc.wide > ol { max-width: 46rem; }
+.doc p, .doc li { line-height: 1.62; }
+.doc h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin-top: 3.2rem; padding-top: 1.6rem; border-top: 1px solid var(--hair); scroll-margin-top: 1rem; }
+.doc > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.doc h2 + * { margin-top: 1.1rem; }
+.doc h3 { margin-top: 2rem; scroll-margin-top: 1rem; }
+.doc ul, .doc ol { padding-left: 1.3rem; }
+.doc li + li, .doc li > ul, .doc li > ol { margin-top: 0.4rem; }
+.doc li::marker { color: var(--graphite); }
+.doc a { text-decoration-color: var(--line); }
+.doc a:hover { text-decoration-color: currentColor; }
+.doc code { background: var(--tint); padding: 0.08em 0.32em; border-radius: 4px; overflow-wrap: break-word; }
+.doc a > code { background: none; padding: 0; color: var(--cobalt); }
+.doc pre.code { margin-top: 1.2rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; overflow-x: auto; font-size: var(--t-xs); line-height: 1.65; }
+.doc pre.code code { background: none; padding: 0; overflow-wrap: normal; font-size: 1em; }
+.table-wrap { margin-top: 1.3rem; overflow-x: auto; }
+.doc table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); line-height: 1.5; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--hair); }
+.doc th:last-child, .doc td:last-child { padding-right: 0; }
+.doc thead th { font-size: var(--t-xs); font-weight: 600; color: var(--graphite); border-bottom-color: var(--line); white-space: nowrap; }
+.doc .num { text-align: right; font-variant-numeric: tabular-nums; }
+.v-accept, .v-reject { font-weight: 600; }
+.v-accept { color: var(--cobalt); }
+.v-reject { color: var(--signal); }
+.doc table.facts th { width: 11.5rem; font-weight: 600; }
+.doc.wide table.stack td:first-child { min-width: 8.5rem; }
+.doc table.facts tr:first-child > * { border-top: 1px solid var(--line); }
+.doc-cta { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem 2rem; flex-wrap: wrap; margin-top: 4.5rem; padding: 1.5rem 1.6rem; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-panel); }
+.doc-cta h2 { font-size: 1.4rem; }
+.doc-cta p { margin-top: 0.4rem; color: var(--graphite); max-width: 52ch; }
+.doc-cta .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1000px) {
+  .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: none; }
+}
+@media (max-width: 720px) {
+  /* Tables become one block per row, each value under its column name. */
+  .doc table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc table.stack tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--hair); }
+  .doc table.stack tr:first-child { border-top: 1px solid var(--line); }
+  .doc table.stack td { display: block; padding: 0.1rem 0; border: 0; text-align: left; }
+  .doc table.stack td::before { content: attr(data-label); display: block; margin-top: 0.45rem; font-size: var(--t-xs); font-weight: 600; color: var(--graphite); }
+  .doc table.stack td:first-child { font-weight: 600; }
+  .doc table.stack td:first-child::before { display: none; }
+  .doc table.facts th, .doc table.facts td { display: block; width: auto; padding: 0; border: 0; }
+  .doc table.facts tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--hair); }
+  .doc table.facts tr:first-child { border-top: 1px solid var(--line); }
+  .doc table.facts tr:first-child > * { border-top: 0; }
+  .doc table.facts td { margin-top: 0.2rem; }
+}
+@media (max-width: 560px) {
+  .doc-cta { padding: 1.2rem 1rem; }
+  .doc-cta .actions, .doc-cta .button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site-nav">
+    <a class="brand" href="/" aria-label="Steppe home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="root" x="10" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="1" y="16" width="4" height="4"/><rect x="7" y="16" width="4" height="4"/><rect x="13" y="16" width="4" height="4"/><rect x="19" y="16" width="4" height="4"/></svg>steppe</a>
+    <ul>
+      <li class="hide-sm"><a href="/#how">How it works</a></li>
+      <li class="hide-sm"><a href="/#test">Test your GPUs</a></li>
+      <li class="hide-sm"><a href="https://github.com/Nomoo0603/steppe">GitHub</a></li>
+      <li><a class="button line" href="/#run">Run it yourself</a></li>
+    </ul>
+  </header>
+</div>
+<main id="main" class="wrap">
+  <header class="doc-head">
+    <h1>A rented GPU returned 100 wrong answers and no error</h1>
+    <p class="lead">A rented NVIDIA GPU returned an invalid answer to all 100 requests and raised no error. Comparing its answers with a reference run caught it, and the batch was rejected automatically. Below is the full record: what ran, what failed and why, how it was fixed, and what this kind of check cannot see.</p>
+  </header>
+  <div class="doc-grid">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#what-i-was-running">What I was running</a></li>
+        <li><a href="#what-failed">What failed</a></li>
+        <li><a href="#why-it-was-easy-to-miss">Why it was easy to miss</a></li>
+        <li><a href="#how-it-was-caught">How it was caught</a></li>
+        <li><a href="#root-cause">Root cause</a></li>
+        <li><a href="#how-it-was-diagnosed">How it was diagnosed</a></li>
+        <li><a href="#how-it-was-corrected">How it was corrected</a></li>
+        <li><a href="#prior-reports">Prior reports</a></li>
+        <li><a href="#what-the-corrected-runs-showed">What the corrected runs showed</a></li>
+        <li><a href="#what-steppes-checks-catch-and-what-they-miss">What Steppe&#x27;s checks catch, and what they miss</a></li>
+        <li><a href="#inspect-or-reproduce-it">Inspect or reproduce it</a></li>
+      </ol>
+    </nav>
+    <article class="doc">
+<p>Incident report, NVIDIA reference run, 30 November 2026. Every number below is recomputed from files in this repository. The <a href="/evidence">claims table</a> lists the evidence for each one.</p>
+<h2 id="summary">Summary</h2>
+<p>I ran a small open model on 100 public classification requests on one rented NVIDIA RTX 2000 Ada. The first run returned <code>!!!!</code> for every request and raised no exception. The cause was FP16 overflow in attention scores: Transformers' eager attention multiplies Q and Kᵀ in FP16 before scaling, and for this model the unscaled products exceed FP16's maximum.</p>
+<p>The run's acceptance check rejected the output automatically. A small patch computes the scores in FP32 instead. After it, 8 runs on the same GPU matched the reference on all 100 requests.</p>
+<p>This is not a new bug; it has been reported before for Qwen2-family models in FP16 (see <a href="#prior-reports">Prior reports</a>). What this incident adds is an independent reproduction:</p>
+<ul><li>it happened in an ordinary configuration;</li><li>nothing crashed or warned;</li><li>it was caught by comparing outputs with a reference, not by monitoring the process;</li><li>the evidence for every step is kept.</li></ul>
+<h2 id="what-i-was-running">What I was running</h2>
+<div class="table-wrap"><table class="facts"><tbody><tr><th scope="row">Model</th><td>Qwen2.5-1.5B-Instruct as a dense FP16 derivative, dequantized from <code>mlx-community/<wbr>Qwen2.5-1.5B-Instruct-4bit</code> at revision <code>8b403126</code>. Before inference, the five pinned files were recreated byte for byte on the GPU host.</td></tr><tr><th scope="row">Workload</th><td>100 Banking77 test requests, 25 in each of 4 intents. Fixed prompt and chat template (SHA-256 <code>d5495a1e…</code>). The model answers 1–4, and the answer is mapped to a label.</td></tr><tr><th scope="row">Decoding</th><td>Greedy, at most 4 new tokens, batch size 8</td></tr><tr><th scope="row">Runtime</th><td>PyTorch 2.8.0+cu128, Transformers 4.57.1, <code>torch_dtype=float16</code>, <code>attn_implementation="eager"</code>, CUDA 12.8, driver 595.112.07</td></tr><tr><th scope="row">Reference</th><td>The same FP16 model files on an Apple M2 with MLX, batch size 1</td></tr><tr><th scope="row">Acceptance check, fixed before the run</th><td>At least 95% valid answers, at most 5% disagreement with the reference, accuracy at least 65% and within 3 points of the reference</td></tr></tbody></table></div>
+<h2 id="what-failed">What failed</h2>
+<p>The first run (<a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/reference/run-0.json"><code>evidence/<wbr>milestone3/<wbr>nvidia-reference/<wbr>raw/<wbr>reference/<wbr>run-0.json</code></a>) produced <code>!!!!</code> for all 100 requests:</p>
+<ul><li>No exception was raised.</li><li>Input token counts matched the reference exactly (14,496).</li><li>Every output used all 4 new tokens: 400 in total, against 200 when the model answers normally (a digit and an end token).</li><li>Valid answers: 0 of 100. Agreement with the reference: 0 of 100.</li></ul>
+<h2 id="why-it-was-easy-to-miss">Why it was easy to miss</h2>
+<ul><li><strong>Nothing crashed.</strong> The process exited normally and wrote well-formed JSON.</li><li><strong>The output is ordinary text.</strong> A pipeline that stores model replies without validating them would have saved 100 rows of <code>!!!!</code> as answers.</li><li><strong>Nothing obvious changed.</strong> The weights were byte-identical and the prompt and tokens were identical. Only the GPU attention arithmetic differed.</li><li><strong>The same files worked on the M2.</strong> The difference was in the runtime, not the model.</li><li><strong>FP16 looked like a safe choice.</strong> The model's own config declares BF16. The derivative was exported as FP16 (<code>--dtype float16</code> in <a href="https://github.com/Nomoo0603/steppe/blob/main/data/shared-model-lock.json"><code>data/<wbr>shared-model-lock.json</code></a>) so that both machines could run identical bytes. FP16 has more mantissa bits than BF16 but a much smaller range, and that range is what overflowed.</li></ul>
+<h2 id="how-it-was-caught">How it was caught</h2>
+<p>The benchmark harness (<a href="https://github.com/Nomoo0603/steppe/blob/main/worker/pod_benchmark.py"><code>worker/<wbr>pod_benchmark.py</code></a>, lines 47–51) computes validity, accuracy and disagreement with the reference for every run, and stops if the pre-registered thresholds fail. It rejected run 0, kept its outputs, and refused to start the remaining repetitions (<a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/execution-history/steppe-operation.log"><code>execution-history/<wbr>steppe-operation.log</code></a>).</p>
+<p>Steppe's sampling audit (<a href="https://github.com/Nomoo0603/steppe/blob/main/steppe/audit.py"><code>steppe/<wbr>audit.py</code></a>) was written in December, after this incident. Replayed on the saved outputs, it also rejects this run: all 10 sampled answers mismatch.</p>
+<h2 id="root-cause">Root cause</h2>
+<p>The upstream eager attention in Transformers 4.57.1 computes:</p>
+<pre class="code"><code>attn_weights = torch.matmul(query, key_states.transpose(2, 3)) * scaling</code></pre>
+<p>With FP16 query and key, the matrix product is rounded to FP16 before the 1/√128 scale is applied. A diagnostic on synthetic input, on the same GPU (<a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/attention-diagnostic.json"><code>raw/<wbr>attention-diagnostic.json</code></a>), found unscaled scores up to 262,995 in the first attention layer. FP16's maximum is 65,504. After scaling, the same scores would have been 23,246, well within range.</p>
+<p>Once a score becomes infinite, softmax produces NaN, and NaN reaches the logits. Under greedy decoding, <code>argmax</code> over all-NaN logits returns index 0, and token 0 in the Qwen2.5 vocabulary is <code>!</code>. That explains <code>!!!!</code>: four steps, each choosing token 0, and never the end token. This last step is inferred from the token counts and the vocabulary; it was not instrumented directly.</p>
+<p>The arithmetic reproduces without the model, using NumPy only:</p>
+<pre class="code"><code>import numpy as np
+q = np.full((1, 128), 46.0, dtype=np.float16)
+k = np.full((1, 128), 46.0, dtype=np.float16)
+s = 128 ** -0.5
+print((q @ k.T) * np.float16(s))                                   # [[inf]]  46*46*128 = 270,848
+print((q.astype(np.float32) @ k.T.astype(np.float32)) * s)         # [[23939.8]]
+print((q * np.float16(s)) @ k.T)                                    # [[23940.]]  scaling first also fits</code></pre>
+<h2 id="how-it-was-diagnosed">How it was diagnosed</h2>
+<ol><li><strong>Rule out the inputs.</strong> The token counts matched the reference exactly, so the prompt and tokenizer were not the cause.</li><li><strong>Rule out the model files.</strong> All five file hashes had been verified before inference, so the weights were not the cause.</li><li><strong>Test the arithmetic on synthetic input.</strong> On the same GPU, query and key projections were finite, but the unscaled FP16 scores were not.</li><li><strong>Avoid tuning to the test.</strong> No held-out request was used in the diagnosis (<code>"heldout_examples_used": false</code> in <a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/raw/numerical-regression.json"><code>raw/<wbr>numerical-regression.json</code></a>).</li></ol>
+<h2 id="how-it-was-corrected">How it was corrected</h2>
+<p><a href="https://github.com/Nomoo0603/steppe/blob/main/worker/safe_attention.py"><code>worker/<wbr>safe_attention.py</code></a> replaces only the score computation: Q and K are upcast to FP32 before the product, and the softmax output is cast back to FP16. Weights, projections, values and the output stay FP16.</p>
+<p>The change is recorded as runtime contract version 2 (<a href="https://github.com/Nomoo0603/steppe/blob/main/evidence/milestone3/nvidia-reference/control/runtime-correction.json"><code>control/<wbr>runtime-correction.json</code></a>):</p>
+<ul><li>The model bytes did not change.</li><li>The acceptance thresholds did not change.</li><li>The rejected run is kept and excluded from the results, not deleted.</li></ul>
+<p>Other fixes would also work: scaling the query first, BF16, or a fused attention kernel. They were not tested here. Whether Transformers' default SDPA attention would have overflowed on this GPU was also not tested. In the Qwen2-7B report below, SDPA and FlashAttention-2 in FP16 did not.</p>
+<h2 id="prior-reports">Prior reports</h2>
+<p>These were found after the incident. All describe the same class of failure: FP16 attention scores in Qwen2-family eager attention leaving the FP16 range.</p>
+<ul><li><strong>Transformers PR <a href="https://github.com/huggingface/transformers/pull/33317">#33317</a></strong>, September 2024, closed without merging.<ul><li>Model: Qwen2-7B with eager attention in FP16. Perplexity was NaN.</li><li>SDPA and FlashAttention-2 were finite in FP16.</li><li>The proposed fix casts q and k to FP32 before the product, the same fix used here.</li></ul></li><li><strong>Transformers issue <a href="https://github.com/huggingface/transformers/issues/51079">#51079</a></strong>, November 2026.<ul><li>Model: Qwen2.5-0.5B, eager FP16.</li><li>Trigger: left padding makes the attention mask round to −inf. Fully masked rows become NaN, and generation repeats token 0.</li><li>The trigger differs from this incident, but the symptom is the same.</li></ul></li><li><strong>Transformers issue <a href="https://github.com/huggingface/transformers/issues/52103">#52103</a></strong>, December 2026.<ul><li>Model: Qwen2-VL and Qwen2.5-VL eager attention.</li><li>Q·Kᵀ is computed in the model dtype, and QKV bias makes the scores large enough to overflow in FP16.</li></ul></li></ul>
+<p>None of these change the incident's lesson for operators: a run can be numerically broken while every process-level signal looks healthy.</p>
+<h2 id="what-the-corrected-runs-showed">What the corrected runs showed</h2>
+<p>There were 8 runs on the same GPU and configuration: 4 through the direct handler and 4 through Steppe's durable command-line runner.</p>
+<ul><li><strong>Agreement:</strong> every label in every run matched the M2 reference, 100 of 100. All 8 runs were identical to each other.</li><li><strong>Accuracy:</strong> 91 of 100 labels matched Banking77's own labels. The same 9 requests were wrong in every run and in the reference. Accuracy describes the model, and agreement describes the infrastructure.</li><li><strong>Recovery:</strong> a completed checkpoint was replayed with zero new model calls.</li><li><strong>Cost:</strong> $0.15 for the whole session, including setup and this failure.</li></ul>
+<p>These are repeats of one configuration on one GPU. They show the fix holds on that machine. They do not estimate how often other GPUs or serving stacks disagree.</p>
+<h2 id="what-steppes-checks-catch-and-what-they-miss">What Steppe's checks catch, and what they miss</h2>
+<p><strong>Caught:</strong></p>
+<ul><li>Invalid or unparseable outputs.</li><li>Answers that differ from a trusted reference on the compared items.</li><li>Answers changed after the provider committed to them.</li></ul>
+<p><strong>Missed:</strong></p>
+<ul><li>Numerical drift too small to change a short label. These labels are a coarse signal; logprobs or long greedy generations are more sensitive.</li><li>Errors the reference shares. Here the GPU and the M2 were wrong on the same 9 requests.</li><li>Which model or hardware actually ran.</li><li>Errors outside a sample, when only a sample is re-checked. The detection probability is in <a href="https://github.com/Nomoo0603/steppe/blob/main/steppe/audit.py"><code>steppe/<wbr>audit.py</code></a>.</li></ul>
+<h2 id="inspect-or-reproduce-it">Inspect or reproduce it</h2>
+<p>No GPU is needed to inspect the evidence:</p>
+<pre class="code"><code>python3 scripts/verify_nvidia_experiment.py      # recomputes the accepted runs, hashes and rejection
+python3 -m steppe check --provider replay --label fp16-failure --model Qwen2.5-1.5B \
+  --replay evidence/milestone3/nvidia-reference/raw/reference/run-0.json   # 0% agreement, REJECT</code></pre>
+<p>To reproduce the failure itself, you need a CUDA GPU and the recipe in <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/milestone3/NVIDIA-RUNBOOK.md"><code>docs/<wbr>milestone3/<wbr>NVIDIA-RUNBOOK.md</code></a>. Run the pinned model with the original eager FP16 attention, then with <a href="https://github.com/Nomoo0603/steppe/blob/main/worker/safe_attention.py"><code>worker/<wbr>safe_attention.py</code></a> enabled.</p>
+    </article>
+  </div>
+  <aside class="doc-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Before you sign for capacity</h2>
+      <p>Have the GPUs you're about to rent run the same frozen workload, with every answer compared against a reference.</p>
+    </div>
+    <div class="actions"><a class="button solid" href="/#test">Test your GPUs</a><a class="button line" href="/pilot">Read the pilot guide</a></div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap row">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/incident" aria-current="page">Incident report</a><a href="/evidence">Claims and evidence</a><a href="/pilot">Pilot guide</a><a href="/sample-report">Sample report</a><a href="/about">About</a><a href="https://github.com/Nomoo0603/steppe">GitHub</a></nav>
+    <p>Steppe. Open source under the MIT license.</p>
+  </div>
+</footer>
+</body>
+</html>
