@@ -1,0 +1,15 @@
+{
+ "description": "Measured speeds of the accept workload (100 requests, batches of 8, 4 new tokens). A machine is slow below half of these.",
+ "measured": [
+  {
+   "device": "NVIDIA RTX 2000 Ada Generation",
+   "requests_per_second": 45.34,
+   "source": "measured in November: median warm time 2.206 s over 3 runs (evidence/milestone3/nvidia-reference/raw/reference-stable-eager)"
+  },
+  {
+   "device": "CPU Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "requests_per_second": 0.986,
+   "source": "measured on a CPU in the catch study, 4 threads (evidence/catch-study/raw/R.json); CPU runs only test the tool"
+  }
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "description": "Trusted reference for steppe accept: the pinned Qwen2.5-1.5B FP16 model on the 100-request Banking77 workload, recorded on an NVIDIA RTX 2000 Ada GPU in November under the pinned safe runtime (FP32 attention scores). Measured, not simulated. A CPU rerun on 29 December gave the same 100 labels (evidence/catch-study/raw/R.json).",
+ "source": "evidence/milestone3/nvidia-reference/raw/reference-stable-eager/run-1.json",
+ "source_sha256": "eaddb79235265b8dd7261e5f12ce9a0c5022c024426eb614378b49f56b786c1f",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "workload_hash": "7d9faa1b7e474e7cacb8efc82917c0efcf4751b984e30a76ee83504822ed4898",
+ "runtime": "eager_fp32_scores_v1",
+ "logprob_tau": null,
+ "logprob_note": "Labels decide. A logprob threshold is only added once the catch study shows one that tolerates harmless differences across hardware.",
+ "records": [
+  {
+   "id": "test-0",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-1",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-2",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-3",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-4",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-5",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-6",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-7",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-8",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-9",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-10",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-11",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-12",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-13",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-14",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-15",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-16",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-17",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-18",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-19",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-20",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-21",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-22",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-23",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-24",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-120",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-121",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-122",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-123",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-124",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-125",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-126",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-127",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-128",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-129",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-130",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-131",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-132",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-133",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-134",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-135",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-136",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-137",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-138",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-139",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-140",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-141",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-142",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-143",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-144",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate"
+  },
+  {
+   "id": "test-440",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-441",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-442",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-443",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-444",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-445",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-446",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-447",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-448",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-449",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-450",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-451",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-452",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-453",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-454",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-455",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-456",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-457",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-458",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-459",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-460",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-461",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-462",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-463",
+   "raw": "3",
+   "label": "lost_or_stolen_card"
+  },
+  {
+   "id": "test-464",
+   "raw": "1",
+   "label": "card_arrival"
+  },
+  {
+   "id": "test-2880",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2881",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2882",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2883",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2884",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2885",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2886",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2887",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2888",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2889",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2890",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2891",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2892",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2893",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2894",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2895",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2896",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2897",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2898",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2899",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2900",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2901",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2902",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2903",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  },
+  {
+   "id": "test-2904",
+   "raw": "2",
+   "label": "cash_withdrawal_charge"
+  }
+ ]
+}

@@ -15,12 +15,21 @@ def main():
     demo=sub.add_parser('demo'); demo.add_argument('--out',default='artifacts/demo')
     verify=sub.add_parser('verify'); verify.add_argument('receipt')
     deliver=sub.add_parser('deliver',help='verified, grid-interactive delivery end to end'); deliver.add_argument('--out',default='artifacts/delivery'); deliver.add_argument('--nonce'); deliver.add_argument('--shed-after',type=int,default=40); deliver.add_argument('--llm',action='store_true',help='use the pinned local MLX language model')
+    accept=sub.add_parser('accept',help='should you keep the GPU you just rented? KEEP, RETURN or CAN\'T TELL')
+    from .accept import add_arguments as add_accept_arguments; add_accept_arguments(accept)
+    accept_verify=sub.add_parser('accept-verify',help='re-check a steppe accept receipt'); accept_verify.add_argument('receipt')
     check=sub.add_parser('check',help='check a GPU or inference provider against a trusted reference')
     from .check import add_arguments as add_check_arguments; add_check_arguments(check)
     board=sub.add_parser('leaderboard',help='table of saved provider checks'); board.add_argument('reports',nargs='+')
     agreement=sub.add_parser('agreement',help='agreement, accuracy and repeat stability across saved runs')
     from .study import add_arguments as add_study_arguments; add_study_arguments(agreement)
     args=parser.parse_args()
+    if args.command=='accept':
+        from .accept import main as accept_main
+        raise SystemExit(accept_main(args))
+    if args.command=='accept-verify':
+        from .accept import verify_main
+        raise SystemExit(verify_main(args.receipt))
     if args.command=='check':
         from .check import main as check_main
         check_main(args); return
