@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "title": "Which checks catch which faults: pinned model, CPU, injected faults",
+  "status": "pre-registered; fixed before any run of the pinned model",
+  "claim_label": "measured on CPU with injected (synthetic) faults; not a GPU benchmark",
+  "model": {
+    "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+    "lock": "data/shared-model-lock.json",
+    "rule": "Every pinned file hash must match before loading; otherwise the study stops. No other checkpoint is substituted."
+  },
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.8.0",
+    "transformers": "4.57.1",
+    "threads": 4
+  },
+  "workload": {
+    "requests": "data/banking77-evaluation.json",
+    "count": 100,
+    "answer_prompt": "the pinned classification prompt in data/shared-model-lock.json, inside the pinned chat template",
+    "answer_max_new_tokens": 4,
+    "long_prompt": "Rewrite this customer request as one short, formal sentence. Request: ",
+    "long_max_new_tokens": 32,
+    "decoding": "greedy",
+    "batch_size": 8,
+    "padding": "left, pad token = end-of-text token"
+  },
+  "reference": {
+    "name": "R",
+    "description": "The accepted runtime contract v2 on CPU: FP16 weights and compute, eager attention with FP32 attention scores (worker/safe_attention.py), batch 8, KV cache on, pinned chat template, 4 threads."
+  },
+  "harmless": [
+    {
+      "id": "H1-repeat",
+      "change": "identical second run of R"
+    },
+    {
+      "id": "H2-batch1",
+      "change": "batch size 1 instead of 8 (no padding)"
+    },
+    {
+      "id": "H3-threads1",
+      "change": "1 CPU thread instead of 4"
+    },
+    {
+      "id": "H4-fp32",
+      "change": "FP32 compute from the same FP16 weights (exact upcast)"
+    },
+    {
+      "id": "H5-sdpa",
+      "change": "PyTorch SDPA attention instead of eager with FP32 scores"
+    },
+    {
+      "id": "H6-nocache",
+      "change": "KV cache off"
+    }
+  ],
+  "faults": [
+    {
+      "id": "F1-fp16-eager",
+      "class": "wrong attention settings",
+      "change": "FP16 eager attention without the FP32-score fix (the recorded failure class)"
+    },
+    {
+      "id": "F2-bf16",
+      "class": "wrong precision",
+      "change": "BF16 weights and compute"
+    },
+    {
+      "id": "F3-no-template",
+      "class": "wrong chat template",
+      "change": "prompt sent as raw text, no chat template"
+    },
+    {
+      "id": "F4-system-prompt",
+      "class": "wrong chat template",
+      "change": "chat template with system message 'You are a helpful assistant.' instead of the template's default"
+    },
+    {
+      "id": "F5-no-mask",
+      "class": "wrong attention settings",
+      "change": "attention mask omitted (all ones), so left padding is attended to"
+    },
+    {
+      "id": "F6-rope-theta",
+      "class": "wrong attention settings",
+      "change": "rope_theta 10000 instead of 1000000"
+    },
+    {
+      "id": "F7-int8",
+      "class": "quantized weights",
+      "change": "all decoder linear weights round-tripped through symmetric per-output-channel int8"
+    },
+    {
+      "id": "F8-int4",
+      "class": "quantized weights",
+      "change": "all decoder linear weights round-tripped through symmetric int4, groups of 128 along the input dimension"
+    },
+    {
+      "id": "F9-swap-layers",
+      "class": "swapped weights",
+      "change": "MLP weights of decoder layers 13 and 14 swapped"
+    }
+  ],
+  "seeded_faults": {
+    "trials_per_kind": 10,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "rng": "random.Random(seed) from the Python standard library; draws in the order listed under each kind",
+    "kinds": [
+      {
+        "id": "B1-weight-exponent",
+        "class": "single bit flip in weights",
+        "bit": 14,
+        "target": "one element drawn uniformly over all elements of the 196 decoder linear weight matrices (7 per layer x 28), stored FP16",
+        "draws": [
+          "element index over all such elements"
+        ],
+        "scope": "all 100 requests"
+      },
+      {
+        "id": "B2-weight-mantissa",
+        "class": "single bit flip in weights",
+        "bit": 0,
+        "target": "as B1",
+        "draws": [
+          "element index over all such elements"
+        ],
+        "scope": "all 100 requests"
+      },
+      {
+        "id": "B3-activation-exponent",
+        "class": "single bit flip in activations",
+        "bit": 14,
+        "target": "one FP16 element of the residual stream output of one decoder layer, at one prompt position of one request, during prefill of both prompts",
+        "draws": [
+          "layer 0-27",
+          "request 0-99",
+          "position k = 1-16 counted back from the last prompt token",
+          "hidden dimension 0-1535"
+        ],
+        "scope": "the batch of 8 that contains the request, compared with the same 8 in R"
+      },
+      {
+        "id": "B4-activation-mantissa",
+        "class": "single bit flip in activations",
+        "bit": 0,
+        "target": "as B3",
+        "draws": [
+          "layer 0-27",
+          "request 0-99",
+          "position k = 1-16 counted back from the last prompt token",
+          "hidden dimension 0-1535"
+        ],
+        "scope": "the batch of 8 that contains the request, compared with the same 8 in R"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "C1-labels",
+      "measure": "label parsed from the 4-token answer, as worker/handler.py parses it",
+      "alarm": "any compared request's label differs from R (an invalid answer counts as a difference)"
+    },
+    {
+      "id": "C2-logprobs",
+      "measure": "log-softmax in FP32 of the raw logits at the first answer position, for the tokens '1', '2', '3' and '4'",
+      "alarm": "max absolute difference from R over compared requests and the 4 tokens > 0.1 nats, or any value not finite",
+      "secondary_alarm": "same with 0.01 nats, reported alongside"
+    },
+    {
+      "id": "C3-long-output",
+      "measure": "token ids of the 32-token greedy output for the long prompt, cut at the first end token",
+      "alarm": "any compared request's token sequence differs from R"
+    },
+    {
+      "id": "C4-hashes",
+      "measure": "SHA-256 of the FP16 bytes of the hidden state at the last prompt position after decoder layers 7, 14, 21 and 28 (hidden_states indices 7, 14, 21, 28 as Transformers returns them; index 28 is after the final norm), answer prompt",
+      "alarm": "any hash differs from R"
+    }
+  ],
+  "metrics": {
+    "catch_rate": "per check: fault trials that alarm / fault trials (9 fixed faults + 40 seeded trials), also per fault class",
+    "false_alarm_rate": "per check: harmless conditions that alarm / 6",
+    "answer_impact": "per fault trial: number of compared requests whose label changed, so misses can be split into faults that changed answers and faults that changed nothing visible",
+    "time": "from R: seconds for the 100 answers alone, then with first-answer logits (C2), then with hidden states and their hashes (C4), and the long output (C3), after one untimed warm-up batch; comparison time per check"
+  },
+  "no_tuning": "Thresholds and conditions are fixed here. They are not changed after seeing results; any later analysis is reported separately and labelled exploratory.",
+  "outputs": "evidence/catch-study/ (new folder; the November evidence is not touched)"
+}
