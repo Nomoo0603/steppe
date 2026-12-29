@@ -1,0 +1,3996 @@
+{
+ "condition": {
+  "id": "B1-weight-exponent-s5",
+  "kind": "fault",
+  "class": "single bit flip in weights",
+  "seeded": "B1-weight-exponent",
+  "seed": 5,
+  "bit": 14
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "tensor": "model.layers.11.mlp.down_proj.weight",
+  "row": 90,
+  "col": 7708,
+  "bit": 14,
+  "before": 0.00762939453125,
+  "after": 500.0
+ },
+ "records": [
+  {
+   "id": "test-0",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.1189253330230713,
+    -2.5564253330230713,
+    -3.5251753330230713,
+    -0.9783002734184265
+   ],
+   "hidden_sha256": "d1dda3bdd539fef2d2a1801f080e3b30ab4fbf8374738e5539cb5a706aae815b",
+   "hidden_sha256_by_layer": [
+    "6bb04f1aa6c7ca5a43af44a245b574f5b905e280a7d05b1dff0a30892fc7cef9",
+    "e9c65d20f940ce4d105516f33fd6709d12c42eb84fea340b8d1f54d117d4eb25",
+    "a3bad74b37836db3ae906ca4aa3d13860ff11d8b8aeb2e828215d56e9b11e3db",
+    "e0aa8808ad6bacf471eca17420423cb2d436f2e33b026959ce095599b45e611a"
+   ],
+   "long_tokens": [
+    1,
+    14053,
+    1,
+    151645
+   ],
+   "long_text": "\"……\""
+  },
+  {
+   "id": "test-1",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.9527753591537476,
+    -2.374650478363037,
+    -2.452775478363037,
+    -1.4371503591537476
+   ],
+   "hidden_sha256": "bb12f175beacc2e6d237c8c7fd62adc6833c0c055ce9a33452047a91c38b8c75",
+   "hidden_sha256_by_layer": [
+    "89dc7483ce08d6757622bbb50ba387915188f4beb5f5770024e9ea4b2cb41cd7",
+    "10c5c2d044c1f070418e6d60972c9982e2780f0ef4978ec35782768a57f47639",
+    "d90f2ffe443e8fab5a3bdf08a530d939a469a85649212c81420901325fd3cf0c",
+    "e1ba7f4c2715194f55ac520588a602638c10f339958c88de28a86eed12b30a9a"
+   ],
+   "long_tokens": [
+    2610,
+    4157,
+    3060,
+    13,
+    151645
+   ],
+   "long_text": "You cannot continue."
+  },
+  {
+   "id": "test-2",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.888878583908081,
+    -2.435753583908081,
+    -2.982628583908081,
+    -1.045128583908081
+   ],
+   "hidden_sha256": "90f4a6f7f736c72d18f1ee6751445da1038d1ddfc221c363edd1d9f89f63b682",
+   "hidden_sha256_by_layer": [
+    "fb5fd6443dc860fd67d0a386345de19432fb1c4cdf1bea9f57b2e102a0d0ae31",
+    "75d1ab26209c357b38ef845024f024ed48cc0ec4bdfae033447fdda9d791fc66",
+    "b982ba0faa697426be4542a3cb1eea8cb2515eb7b1ea2f6e7e0a86f039dac957",
+    "cf3646236b40222e62a32a70086ddcaf8057fdce969e82d955b4d36302003dad"
+   ],
+   "long_tokens": [
+    48,
+    13,
+    2503,
+    151645
+   ],
+   "long_text": "Q. ..."
+  },
+  {
+   "id": "test-3",
+   "raw": "card_arrival",
+   "label": null,
+   "answer_tokens": [
+    4951,
+    11210,
+    3936,
+    220
+   ],
+   "logprobs": [
+    -2.206733226776123,
+    -2.894233226776123,
+    -3.159858226776123,
+    -2.222358226776123
+   ],
+   "hidden_sha256": "5297a9bfffa0fd638c3b0728bb0c314d8e5b8a986fd8f21a8d8301a049e01079",
+   "hidden_sha256_by_layer": [
+    "33337d8d7a6554be7cd2626e264c564a03d2a6bb096dfcede0f16e3bc36e0ff3",
+    "d81786cac689d8659b8fc9e2a92e0591e4e89312313fe9c239792e7c3788b523",
+    "fc9af4a5e0537626667c7936481462d0410959904c145ca242c917760e9e125d",
+    "781835ae420cd2111336cdd43ae4c860d93dbd2db813da39197ff201deb25e68"
+   ],
+   "long_tokens": [
+    32,
+    13,
+    151645
+   ],
+   "long_text": "A."
+  },
+  {
+   "id": "test-4",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.9375371932983398,
+    -2.21878719329834,
+    -3.50003719329834,
+    -1.9375371932983398
+   ],
+   "hidden_sha256": "003ef1924a0fbfac5d7d655af2125dcdc5362e1e10e5afa82d5f5821ce17814b",
+   "hidden_sha256_by_layer": [
+    "5e58204753c13c2bb52f9b642b808320674410241abd02aad5e9b1f04ca36663",
+    "9d8c0ec1280619a20a40d25e4a29c0fdd33a5bc9d5215cb2c59d7bef235c1c70",
+    "701e803ac5d1250546423a553e3a593b55e97c5b44860209c69018156bbaf4f4",
+    "fc5b695bb4f1f545331032d3f7dbccd562b2c041e09adb501f9db1e8f30c5cf3"
+   ],
+   "long_tokens": [
+    1,
+    55109,
+    151645
+   ],
+   "long_text": "\"…\""
+  },
+  {
+   "id": "test-5",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.642717123031616,
+    -2.392717123031616,
+    -2.642717123031616,
+    -0.970842182636261
+   ],
+   "hidden_sha256": "91aa504c054299f48da2459b2528e0f4a200f1325a61ed65f1de50ac3f961444",
+   "hidden_sha256_by_layer": [
+    "452f47e9472b8b7d304397a969c5af7e5bdf9516b4ee3fcec37f99242226e84e",
+    "aef0741a870ea2e60d2d24c170519f2d4cdaae33eff95e03e18c5b3665fb90d0",
+    "35806426dd5b68a210e9920eb092156c46adeacd9e9176458e779ba147162918",
+    "b601eb8da34749d7eca1d218db89e3ab4a9554658608ac1455ec2af1b5c5b533"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-6",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.1962809562683105,
+    -2.0400309562683105,
+    -2.7744059562683105,
+    -1.352530837059021
+   ],
+   "hidden_sha256": "6529f1609b93ca48e55c5c0551b5bbf9e3f7b5b233e8f1160ecc0cd6de066b59",
+   "hidden_sha256_by_layer": [
+    "9ef4ecf430116a8d0f64834be9b1631eec0fce3f7e667feb288660d8ddb1bd96",
+    "8a1f581b6c64fdd039a697452512a44c398215dc7b1710d2e73231afc21bc946",
+    "6e72506d3f679bdf1cb6da093036f0dbbeea4356e2b5a2475922364460fa9408",
+    "3e6cddece964e3f29ed76e4da06071bcd68b3c1418bfa9e185c1531bab74f912"
+   ],
+   "long_tokens": [
+    5404,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "Do. "
+  },
+  {
+   "id": "test-7",
+   "raw": "The request is to",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    374,
+    311
+   ],
+   "logprobs": [
+    -3.179086208343506,
+    -4.319711208343506,
+    -4.116586208343506,
+    -2.429086208343506
+   ],
+   "hidden_sha256": "bee5fd0c262068ea20c7ed80452b9751c403f867af3076993e6cdc36934885d2",
+   "hidden_sha256_by_layer": [
+    "bcfdb0dbab000a60e684a83933159d7b4bb315e8fcf6c646c11c634041f38f54",
+    "daccef69c210a46dfb12f333a746d33228f9cfae9f1d6720842fdf41b629e576",
+    "4fcb599696b592574255e0fcfe6da1f6f2cabdacba92cbe5656d1b3b59297d9f",
+    "f4b5a6a3af77d388339069202d58b438ba8011d931d670f2520ddf27de3bf5a6"
+   ],
+   "long_tokens": [
+    1,
+    4243,
+    17421,
+    11,
+    330,
+    1083,
+    11,
+    476,
+    537,
+    1,
+    659,
+    151645
+   ],
+   "long_text": "\"disposable, \" also, or not\" ."
+  },
+  {
+   "id": "test-8",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.9274895191192627,
+    -4.021239280700684,
+    -3.8493645191192627,
+    -1.5681145191192627
+   ],
+   "hidden_sha256": "704ed9412c0430f14b5241d60bb0d79a125d15dd370147246dce69d817df00af",
+   "hidden_sha256_by_layer": [
+    "8cb9b5bf880d14af36a567347d3f7f9afdb6bb24590036e52aa050251a7a4ac4",
+    "882e5aefb7ef086f5be1ec0806d2512ca627267487a236af732dd1630c44a6ae",
+    "e2eb430b4e4ccbf2a822b292e4e0e86528b356a3186d54442855b78400bba1e0",
+    "94da09cc927f47229b7523ebfba70341ce7f554314a2290809a86a663473feda"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-9",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.6551337242126465,
+    -2.4832587242126465,
+    -3.2957587242126465,
+    -1.3738837242126465
+   ],
+   "hidden_sha256": "e3b3e52d2bed46725f4c92a52a7c0116c88972ad4590f979b44416d3fbfee06f",
+   "hidden_sha256_by_layer": [
+    "62ccae6de2ce0cfadf2bbbfaaa8b478e48ecba3e7d5b041185b31fb291880b0c",
+    "04cfe9aebad2abe2a1de1b55992df60fa7679b9407f2842c86268b81c275d49e",
+    "cb2b982cbdad683f132d538fbc5a18da926381c5b78b54ccd8cbd2a449ef7965",
+    "8f0f59b10470df5b3161648b8c9d5c7a8d6a1d647049a3d739f1aea44f20ac29"
+   ],
+   "long_tokens": [
+    3872,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "Is. "
+  },
+  {
+   "id": "test-10",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.064450740814209,
+    -2.845700740814209,
+    -3.236325740814209,
+    -1.4082006216049194
+   ],
+   "hidden_sha256": "49e1285134cc82d23d57337a30a0c8fb42ecbc51e21510de18115bed8ea7bcf2",
+   "hidden_sha256_by_layer": [
+    "2fa97ed5b21dc9fe24d64d694751826078be201dbc1105092ce72eb115903804",
+    "b7f187e2e2789dd219a1bf358c4e3dcadc5a4e1df9e297967264f657c13f83e0",
+    "1f4d688d5e62e93939212b7e8824ea2109c441f50f3358517420dfa9016165d0",
+    "1fef52427b9080707a30b6d75d75948f5368b5f782be95c0c920421088afd44c"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    6824,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    4102,
+    14,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    14,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    14,
+    220,
+    4102,
+    14,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    14
+   ],
+   "long_text": "The. ******. ；.  /  .  /  .  /  /  .  /"
+  },
+  {
+   "id": "test-11",
+   "raw": "1=card_arr",
+   "label": null,
+   "answer_tokens": [
+    16,
+    28,
+    4951,
+    11210
+   ],
+   "logprobs": [
+    -1.6470907926559448,
+    -2.3502159118652344,
+    -2.7720909118652344,
+    -1.7408407926559448
+   ],
+   "hidden_sha256": "82899e52fad10ee20bf7449423e224810e96d26c014a71b779fa2f8dffc6d36a",
+   "hidden_sha256_by_layer": [
+    "9aa1ceb91dbbbf1b1d094b2684e71965c42ebdddfae9587bd28c817ed7caa9ed",
+    "7c3e85829f04a616a14dc20b17eef73f6507dc3b2e8638b563b4390995e7c0bf",
+    "c716dd3cedde3a3808748bdc92be55822d9eebad978e3fb415335e78ca1432e5",
+    "988583b89662ec16ba6cb06f307a19cab09d3310858ce57f5302025112795dd3"
+   ],
+   "long_tokens": [
+    48,
+    13,
+    2503,
+    1207,
+    13,
+    151645
+   ],
+   "long_text": "Q. ... Q."
+  },
+  {
+   "id": "test-12",
+   "raw": "Please select exactly one",
+   "label": null,
+   "answer_tokens": [
+    5501,
+    3293,
+    6896,
+    825
+   ],
+   "logprobs": [
+    -3.218400478363037,
+    -4.679337978363037,
+    -4.163712978363037,
+    -2.640275478363037
+   ],
+   "hidden_sha256": "74c0be9ba1c2327f7989e65128b9e20043df0236e948758fcbc01a071b72d3ab",
+   "hidden_sha256_by_layer": [
+    "404856467ada76e7691e4c9a098b5f3a65dd76f0a469ec46defca6c6b00186fe",
+    "0d25521e1b409ae2b07b9497b9da2f589c33f757b1020a0c9159527053a53cb7",
+    "92a06013dac4fd6db5ad1acc927203572d7ea568f4cf3e0ab6e0b88ec2617774",
+    "4443a85a5cc309b3821a4bf37e15e49e1bc335d86c762c2e53455e5b4855b333"
+   ],
+   "long_tokens": [
+    40,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "I. "
+  },
+  {
+   "id": "test-13",
+   "raw": "Thank you for your",
+   "label": null,
+   "answer_tokens": [
+    13060,
+    498,
+    369,
+    697
+   ],
+   "logprobs": [
+    -3.0018715858459473,
+    -4.220621585845947,
+    -4.048746585845947,
+    -2.4393715858459473
+   ],
+   "hidden_sha256": "6634c8d089b82bfa08d928615e72e3b2ce5678d86bb804ef25aec07c4ad6db7a",
+   "hidden_sha256_by_layer": [
+    "9354a467232abcd63bfa32ebd03dfda0cc65d202dd74b627e72035ed4ef8f27f",
+    "7e2bf84fc902aca7765f2b713ed054b716ad2144bcb1f150f6bb4880962ad705",
+    "3ebee5b893fe6d1b9e2fc3a46db8350e16a186d9737e397176b874606cb9cf54",
+    "afd0f5e873cd4dfede2f8fe5ac586306f49d296f2c63ffb333f82fbb2d254a91"
+   ],
+   "long_tokens": [
+    1,
+    43366,
+    1112,
+    220,
+    3758,
+    1,
+    508,
+    4208,
+    508,
+    51777,
+    60,
+    2279,
+    151645
+   ],
+   "long_text": "\"still... istr\" [insert [sic] ]"
+  },
+  {
+   "id": "test-14",
+   "raw": "4\n4",
+   "label": null,
+   "answer_tokens": [
+    19,
+    198,
+    19,
+    198
+   ],
+   "logprobs": [
+    -3.087924003601074,
+    -3.478549003601074,
+    -3.947299003601074,
+    -2.025424003601074
+   ],
+   "hidden_sha256": "88b8999785f512c4fb68bc42ff8e8efc3a1df921e1eb5d20146a24550c181cf0",
+   "hidden_sha256_by_layer": [
+    "acd300fa29928a7b739983f1fc03b091b75cc2acc82fc2309c364b4e04fe9624",
+    "d79cc81b09ba8a0024f555e2b8e3adaf3ee0cc591cd4192ee008735a1199507c",
+    "31b3f48c4be18d9161045ffa0786f491e3ca92adc8203c603460876f76417bc5",
+    "39de78081ef5e730e97747a91cedf2f366b05c13bda555529010ff043a39407d"
+   ],
+   "long_tokens": [
+    40,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "I. "
+  },
+  {
+   "id": "test-15",
+   "raw": "4\nA.",
+   "label": null,
+   "answer_tokens": [
+    19,
+    198,
+    32,
+    13
+   ],
+   "logprobs": [
+    -2.637242317199707,
+    -2.637242317199707,
+    -2.324742317199707,
+    -1.387242317199707
+   ],
+   "hidden_sha256": "e6f9b7a96e07a00d45fcca0268ce2f7271081b4b772516171825679b3e1498e1",
+   "hidden_sha256_by_layer": [
+    "e0fc76432b9570d83a4164dd4b43678083c898e7e8f1e0bfae5062a397d21a56",
+    "80a888b1099713fbcd812b3615608478ab81fd5e21d1a20da498e66d4ae38d7a",
+    "cf85d24633dae84e413aeb85d610e0c369f57ba975044491c98d5484cf74ff61",
+    "2eb6cf65a4c7bb8f7843788a7ad9e9eb6a61feec53da7d4b742bda0d97fe5fa2"
+   ],
+   "long_tokens": [
+    1,
+    45861,
+    1112,
+    2503,
+    58230,
+    228,
+    32555,
+    49434,
+    225,
+    1,
+    220,
+    17714,
+    11,
+    508,
+    2332,
+    60,
+    2503,
+    220,
+    220,
+    104098,
+    106586,
+    9370,
+    220,
+    220,
+    104098,
+    43589,
+    1112,
+    220,
+    220,
+    104098,
+    43589,
+    220
+   ],
+   "long_text": "\"长... ... 将使 戃\" 为, [email] ...  令人失望的  令人 的...  令人 的 "
+  },
+  {
+   "id": "test-16",
+   "raw": "The answer is",
+   "label": null,
+   "answer_tokens": [
+    785,
+    4226,
+    374,
+    220
+   ],
+   "logprobs": [
+    -2.130847215652466,
+    -3.552722215652466,
+    -3.037097215652466,
+    -1.8495972156524658
+   ],
+   "hidden_sha256": "c66d6befdce5e6499cc42dc37a8adca8642619d79933e31d39eecf394c3906a9",
+   "hidden_sha256_by_layer": [
+    "9eb857d19f7e952f68b537caeb6e00829c640826f75db78b39f304ae86d2ec2c",
+    "658172f32d66f7815bede6c0159e09356ca5919ed2f2543c0e70e78fe632fcae",
+    "43d28dbee83a24398934a9f79a5355da703c9fdc8f23c400099503706698f2d6",
+    "c4d377ee37d0a23da3affb860bde4139dad80a1666ce1c4bbed059d7b1624f54"
+   ],
+   "long_tokens": [
+    1,
+    45861,
+    1112,
+    2503,
+    58230,
+    228,
+    32555,
+    1112,
+    2503,
+    2503,
+    220,
+    32555,
+    220,
+    32555,
+    13,
+    41348,
+    508,
+    79,
+    13,
+    659,
+    220,
+    32555,
+    220,
+    32555,
+    220,
+    32555,
+    13,
+    220,
+    4102,
+    13,
+    659,
+    659
+   ],
+   "long_text": "\"长... ... 将使... ... ... 使 使. .\" [p. . 使 使 使.  . . ."
+  },
+  {
+   "id": "test-17",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.413062572479248,
+    -2.225562572479248,
+    -2.928687572479248,
+    -1.116187572479248
+   ],
+   "hidden_sha256": "7b65df5f5f8724831b387f8c039cd6c1a48b5e33d08e9fdb131fc492f54f3469",
+   "hidden_sha256_by_layer": [
+    "2fa632f5a05b3006e22745ef150740ff5d1740e7cf360a09e8bff2444ce3b37f",
+    "e08770f8b807d14c76a811e93e90c10028f90731ae104324a5f6d67ea6e5eba9",
+    "e06b659fba6f526a21305474f9506110e832110b94f784efd1c9a4dc560775f4",
+    "30320458a011919a784a8793baa4996438c4544d0fad3c59bbbfcbeb09a595a2"
+   ],
+   "long_tokens": [
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220,
+    20073,
+    1112,
+    220
+   ],
+   "long_text": "... ș... ș... ș... ș... ș... ș... ș... ș... ș... ș... "
+  },
+  {
+   "id": "test-18",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.5311856269836426,
+    -2.8124356269836426,
+    -3.0624356269836426,
+    -1.249935507774353
+   ],
+   "hidden_sha256": "60742b50a6ae4d8855afaf100e4b350df812c4bc555835fe571beacd4baa6335",
+   "hidden_sha256_by_layer": [
+    "9a9dd15904596a3a84b8c5dc3201b1646eca1180526a1d25d5dea631c3f1c5d3",
+    "a8ecc337f343a87897b08758fba02fdbe226c31465ca018972faa8626a6d0fb0",
+    "8b03aadd3e7d54b0b6606c6cb4c8390b9197377f847dd5de55a78aff617a4f7b",
+    "9b69518f0e57b98d5cae6190f55f926a4347a0b704cf06ef6a2a3f27c126efcc"
+   ],
+   "long_tokens": [
+    1,
+    14053,
+    1,
+    151645
+   ],
+   "long_text": "\"……\""
+  },
+  {
+   "id": "test-19",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.5172648429870605,
+    -1.6578898429870605,
+    -2.0797648429870605,
+    -1.3922648429870605
+   ],
+   "hidden_sha256": "a9b1bb26122d7d26840a7c6117c40ac0f2e7c7861e5c24d52bf7fd2663cacad4",
+   "hidden_sha256_by_layer": [
+    "60004ad79046b9a4e0ac824eeaa0a8565530e3a1ebbb364a1678a74f513f6cf8",
+    "eff0dea6525f4f5ba4429084aeeb3c592beb59a303e5893e327d7b0216ff3667",
+    "6f30e58c08bd5831b52e656e712334610b37a32c7741746f1fdf331a69f09442",
+    "44802d0b5efb7c612d0965129e95d3a74d72fc246a493a8618cd6127fc050264"
+   ],
+   "long_tokens": [
+    1,
+    17,
+    5555,
+    11,
+    220,
+    17,
+    303,
+    2003,
+    315,
+    220,
+    17,
+    15,
+    17,
+    17,
+    1189,
+    151645
+   ],
+   "long_text": "\"2 weeks, 2nd week of 2022.\""
+  },
+  {
+   "id": "test-20",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.5391178131103516,
+    -2.2734928131103516,
+    -2.5703678131103516,
+    -0.882867693901062
+   ],
+   "hidden_sha256": "d429db7b13a472f9724439fffe38ec44fcf68c488a738d36a7590f0a1712b6d5",
+   "hidden_sha256_by_layer": [
+    "9bc5c18ef84ee21bfc49ce53061200f66996d7520c9be52d6ec7c6f3c1004eb1",
+    "73cb8dfbaf103c203c805ceed1a33793e40a4ae847169417b0bebe5836150837",
+    "969ce3ad9a1c5dcd03d78b23079c58c16389c5a020866ddff6e59552d9b63cd9",
+    "8d57ab6251e0486f4bdf539e7c5471baa0ca7578cf855207e5e6ba3c36012d75"
+   ],
+   "long_tokens": [
+    1112,
+    220,
+    151645
+   ],
+   "long_text": "... "
+  },
+  {
+   "id": "test-21",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.9453175067901611,
+    -2.351567506790161,
+    -2.648442506790161,
+    -0.7734424471855164
+   ],
+   "hidden_sha256": "4dc078ddca13c500bc3023b7a83b37467d2f3430de8bed322f7e341f58caaf5a",
+   "hidden_sha256_by_layer": [
+    "bd04670201305837a05ffc93d0386277fa5ca16e7557d3760ba98868ad5975e3",
+    "085502b06839b61076748b9a4426f8b1c5050d8664b3bd500a61be7657926125",
+    "f27ded0f03d05565bbb910361123764267406efe0ebff2e30427814501a7543f",
+    "1f3613f34d60522ee7896d68a7f27a554a2f14d3dbba7d5b354c50d5573c9c32"
+   ],
+   "long_tokens": [
+    1,
+    2522,
+    1,
+    1083,
+    11,
+    330,
+    24063,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "\"Status\" also, \"same. "
+  },
+  {
+   "id": "test-22",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.3720836639404297,
+    -2.1064586639404297,
+    -2.5283336639404297,
+    -0.9189586043357849
+   ],
+   "hidden_sha256": "4b0946ebd6a8644f33522dc82d4013022ea6c6e85bc594fe7f528f59f1ece7dc",
+   "hidden_sha256_by_layer": [
+    "9505f30da7a96285cba6dee5592b9d4bc39e930c485747d057b6392fb5ac3342",
+    "1b67dd5462ec6499ac127bfb4fc530e9fcaae8f6a5c02319140f15da7b194eb2",
+    "61acd27bb5d0d2db8fd400d8d11fb1b441ad9295ce118e499297c246dce07702",
+    "d959f496de81b32d17d7e83574fa9496625c0908ec31b795ff2fc986ae353274"
+   ],
+   "long_tokens": [
+    1,
+    14053,
+    1,
+    151645
+   ],
+   "long_text": "\"……\""
+  },
+  {
+   "id": "test-23",
+   "raw": "4\n4",
+   "label": null,
+   "answer_tokens": [
+    19,
+    198,
+    19,
+    198
+   ],
+   "logprobs": [
+    -2.358030080795288,
+    -2.467405080795288,
+    -2.764280080795288,
+    -1.186155080795288
+   ],
+   "hidden_sha256": "0a4fa5f7e546ee48f07b3e755ed596340d275672f7a5ccc9a3efef45730aa4a4",
+   "hidden_sha256_by_layer": [
+    "c552aac693c1b10608ccbb5e384b93f743a34570567f4d6856831813f8cf80ea",
+    "584b118d95d3e3a1e722270d50a4cdfe03284f8af434a941baeead8fadbc6e2e",
+    "524590778b8f92d1e75dd5f3fb7809e52218707e83867ece69a64bcdcd2fe062",
+    "4ab8f3805b3541640f4a96c501ee519ccb706235aacdad2aab0e1a6e890f4f79"
+   ],
+   "long_tokens": [
+    1,
+    17,
+    13,
+    220,
+    17,
+    29509,
+    82,
+    1,
+    151645
+   ],
+   "long_text": "\"2. 2-weeks\""
+  },
+  {
+   "id": "test-24",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.8345880508422852,
+    -2.553338050842285,
+    -2.912713050842285,
+    -1.5220880508422852
+   ],
+   "hidden_sha256": "c1a65bc2546f024aafac191a649aaaecdee2eaf6450daaef752bd48c810793f8",
+   "hidden_sha256_by_layer": [
+    "a10f61b8d4e6586a2c8bed0460c5adb301ef44e58c0f0467ec5f4e6a8c5a5bbf",
+    "5a12dfe66f2090943f71f4731b889487c0ce57522fd96bcb4d593e3d2f05d74a",
+    "66c4220b4e9c47635885e5fa49e67643ddf094a8b7729ee763e075fd1f7bb33e",
+    "7c8841d4c0a429d5bcdcfe649f3b70b3258484293f7944fe7dea61d7f11f8c74"
+   ],
+   "long_tokens": [
+    1,
+    14053,
+    1,
+    151645
+   ],
+   "long_text": "\"……\""
+  },
+  {
+   "id": "test-120",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.5532374382019043,
+    -3.9516749382019043,
+    -4.170424938201904,
+    -1.7876123189926147
+   ],
+   "hidden_sha256": "7d36c94350b999d67a59c3fa667a9fec76c06853c07d00532f08f5600bd05411",
+   "hidden_sha256_by_layer": [
+    "12f73eb68d185f16d5af671f5b4018215b15c08cc2bb877958ee89e03e342b5f",
+    "7a1b340129412ce99c31d752a485907b622480a7902dce4ea9e64978809298a1",
+    "3caa1ada28e10c334a48bdba03424080ce8458776d557135a59d96cb7c8b96c4",
+    "1e5cb34a896befd69a441f189dade85d31d0ea254e596011fbb10f98df9b6e6e"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-121",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.727274179458618,
+    -2.774149179458618,
+    -3.242899179458618,
+    -0.9147741794586182
+   ],
+   "hidden_sha256": "12e3f5d2880d066461af1750e67827d9fd87071d90bf802a802177b938e4a71e",
+   "hidden_sha256_by_layer": [
+    "03c2c5a9091834fcbaf998b10eebadb64a6f18f0c0952a86911e38800c3f7dab",
+    "15126f07cf3133f21bd4fbd296a5a599e93241ea6c81b64e791f2ace471457eb",
+    "bc038daf76797a3ad3984537bd3830013a1e6538107ce2aedc1bc16fa2de3993",
+    "a79a2c40c15cfb4f95089f18b63c84993d5394fc3296e3418ed81b3a28990e01"
+   ],
+   "long_tokens": [
+    48,
+    13,
+    2980,
+    944,
+    13,
+    358,
+    2980,
+    944,
+    98881,
+    13,
+    1207,
+    13,
+    2980,
+    944,
+    7405,
+    13,
+    358,
+    2776,
+    32286,
+    13,
+    358,
+    2776,
+    14974,
+    1713,
+    13,
+    508,
+    7771,
+    525,
+    434,
+    13,
+    356,
+    13
+   ],
+   "long_text": "Q. Can't. I Can't Decide. Q. Can't Make. I'm Sorry. I'm Confident. [Your are F. C."
+  },
+  {
+   "id": "test-122",
+   "raw": "4 = card_payment",
+   "label": null,
+   "answer_tokens": [
+    19,
+    284,
+    3701,
+    26696
+   ],
+   "logprobs": [
+    -4.061760902404785,
+    -4.022698402404785,
+    -4.428948402404785,
+    -1.6633234024047852
+   ],
+   "hidden_sha256": "d4a7fd52b13fb93346ce68fc2e53996a14867ec7654d86a32d3b6bc0aee884ec",
+   "hidden_sha256_by_layer": [
+    "4298dcd1e462086416c068118a6d70541c3d5ada663372505f893f3d46404b67",
+    "25dfd781f302fa6e63a41b06295dda52629a367c36641c91a20521c36f9b2a98",
+    "372fe2d834946a88e08577c08dca1c78ae5af049095c03bb63c2780a66d570be",
+    "9305a6f6c8fba4952ee73484081243792ebf2893c6260a49e574abf9625a1784"
+   ],
+   "long_tokens": [
+    1,
+    9408,
+    1,
+    220,
+    151645
+   ],
+   "long_text": "\"Failed\" "
+  },
+  {
+   "id": "test-123",
+   "raw": "The category of the",
+   "label": null,
+   "answer_tokens": [
+    785,
+    5582,
+    315,
+    279
+   ],
+   "logprobs": [
+    -3.1082324981689453,
+    -4.108232498168945,
+    -3.9754199981689453,
+    -1.9207324981689453
+   ],
+   "hidden_sha256": "a221bb570e9cb4ce414a06b74eed172528956b72593c070105c363edce5d62dd",
+   "hidden_sha256_by_layer": [
+    "51b400b64051144f9baa1ae0e4a7e7921e6cc1f6da35930f4a7be26d32fdf8af",
+    "9c30ef924cdeaf2640a3c4f43c2e10a6880c7a5b2c8e4ae16712cdaa6900b4ff",
+    "8f4db6c2927b49f4d2a1344bc3dd4ce251b807114e010c5bdb8fcaf99a0a61c1",
+    "2e6df1a2ffadde974b9f3c0069da85f65a612295cb0ea48e8c206e01f23caa0c"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    2503,
+    220,
+    3758,
+    667,
+    13,
+    151645
+   ],
+   "long_text": "The. ... istruct."
+  },
+  {
+   "id": "test-124",
+   "raw": "The request: The",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    25,
+    576
+   ],
+   "logprobs": [
+    -3.5976648330688477,
+    -5.167977333068848,
+    -4.589852333068848,
+    -1.996102213859558
+   ],
+   "hidden_sha256": "1f9229aa40a6c6441ef0239c398d394899ffaaa46683f8bb31802a1df8e57d3f",
+   "hidden_sha256_by_layer": [
+    "16100cc200826b384fea45fa15f9fd7fa412c25d8d286a34de0e279825a5a0e7",
+    "86d9732d97ee5b5eba99650b7c23994466f0770f22badc8c63279b4124cc3e60",
+    "6b271ed0337a291daa0d57d43fef4ce761a3a14bc8ec0af0b05bc0b1c8360cd7",
+    "1cc7d49f50c852f026ff0cc6592427b10e3b73a5dd6c916e17e9217d8a036fe3"
+   ],
+   "long_tokens": [
+    1,
+    2408,
+    18083,
+    1112,
+    1112,
+    1112,
+    1112,
+    1112,
+    1112,
+    1112,
+    220,
+    330,
+    508,
+    51777,
+    921,
+    220,
+    330,
+    2408,
+    18083,
+    220,
+    659,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659
+   ],
+   "long_text": "\"my..........................  \" [sic]\n  \"my.....  . .  .  .  .  .  ."
+  },
+  {
+   "id": "test-125",
+   "raw": "The request [removed",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    508,
+    45756
+   ],
+   "logprobs": [
+    -3.0314042568206787,
+    -5.297029495239258,
+    -4.554841995239258,
+    -3.1407792568206787
+   ],
+   "hidden_sha256": "d24fee676726837f20e3abc7e5d7476061eba74d085ab9d329f9ac254eaf6666",
+   "hidden_sha256_by_layer": [
+    "93d081778995aa0ec5ad08f23f865627de0f9508d4768ee5932d955bb67ca366",
+    "a8202efdbbde15c25565d2c0cbc8cbabf1460d5f742f03a2be3e8816378b1d79",
+    "8a3f00c74e65eb7c0de925b6470adad2b5a42e2d6eb38beb285abfdbedddcfd1",
+    "dc59d5379dce48ac3ba2262b292fa1582a7fd7c618557872d131009a94f0c40f"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    659,
+    220,
+    659,
+    220,
+    58230,
+    228,
+    43589,
+    220,
+    220,
+    24968,
+    220,
+    26853,
+    246,
+    220,
+    659,
+    220,
+    659,
+    220,
+    220,
+    24968,
+    220,
+    220,
+    24968,
+    220,
+    220,
+    24968,
+    220,
+    220,
+    24968
+   ],
+   "long_text": "The.  .  .  将 的  ；  变  .  .  ；  ；  ；  ；"
+  },
+  {
+   "id": "test-126",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.090548515319824,
+    -3.653048515319824,
+    -3.512423515319824,
+    -0.918673574924469
+   ],
+   "hidden_sha256": "9c248447f5c8c02577d32a7a4a475ad6ea46600a666adb3a839ad9e6e08a8fe4",
+   "hidden_sha256_by_layer": [
+    "8aa6d86023b2e34b36bbf04121750a566b89d8640f5cd9f31a3461a0c3f1682f",
+    "965967660e414e4f453d2a10bf3b116c25dee9402bab1cf9645dc12c41ae7ebe",
+    "73ae66bf1c5949f28d562749c098d931332aa380b8754decff81ceba25c49492",
+    "1744312e0ca66962a97d62c09a421900821c4becd3f299a17662a1ce8c3a10a0"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-127",
+   "raw": "The rate has",
+   "label": null,
+   "answer_tokens": [
+    785,
+    4379,
+    702,
+    220
+   ],
+   "logprobs": [
+    -3.291443347930908,
+    -4.299255847930908,
+    -4.580505847930908,
+    -2.908630847930908
+   ],
+   "hidden_sha256": "d7cd44aeb600c68e512b19979ba4c6f602d3409e7666d4db732b6376c0f6092b",
+   "hidden_sha256_by_layer": [
+    "bbed2082a27056563b6e894ea0e7570d53647a252a72ed68489dd945b9953edf",
+    "5a16f59404e276f2fd31193fa9c98e06457885ca5a820ba1aa86d7a0a4c41e89",
+    "e836fa0a523b2d8d53f5b5585433d8c5d22bffdcbc5a6bc2044e5af64ddd5922",
+    "267c237a06d690555e30d99787c75247517d124cfe342a0d86381c6c9f88b07d"
+   ],
+   "long_tokens": [
+    1,
+    23830,
+    1,
+    508,
+    265,
+    25379,
+    220,
+    17,
+    15,
+    17,
+    17,
+    12,
+    15,
+    18,
+    12,
+    15,
+    18,
+    60,
+    151645
+   ],
+   "long_text": "\"XXXX\" [revised 2022-03-03]"
+  },
+  {
+   "id": "test-128",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.829092025756836,
+    -3.633779525756836,
+    -3.915029525756836,
+    -1.4540921449661255
+   ],
+   "hidden_sha256": "667862984da8263e591080fab504c08183e19461b28a9e446a3b65b5e131539c",
+   "hidden_sha256_by_layer": [
+    "53a8d274fe7fbb4ca148b883dc118eb8ad5dbd53eefe45ec148ca5a716006301",
+    "3ea4a116f7c4bb4053280c9d175c58771b6d45534e630f2dd3d205135f8f34d4",
+    "9f15e2e3fae4daf53fa7a64302916798b12b14a37a529b2a8ae93d940edb8170",
+    "c5804f3f55f7ac6fadf0023d622e575cb1d7ac867e106f3517c6a7b96c13f016"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-129",
+   "raw": "The request is to",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    374,
+    311
+   ],
+   "logprobs": [
+    -2.7923965454101562,
+    -4.323646545410156,
+    -3.8470840454101562,
+    -1.9798966646194458
+   ],
+   "hidden_sha256": "09785dab44bd5d7ed33e2e5671822475bef6d6d69e66e287afc35f9077a9d085",
+   "hidden_sha256_by_layer": [
+    "aa179faa635a359e258724a286d45e0e4b090786d26575766b72ae96570b93a5",
+    "9a06595451159a1cf67ad079b54c023b2a4d41f3522ccea4029eba1cbe7fc0c2",
+    "4833a8ea510dc3fbc6c6d5fa87e08fde97e32815bbc0b0ffef9e61d4a38dd907",
+    "83359995ceccea2b98d2db3090dee0ee2539383bdbb5f7f819a4db8bb8d1cb7a"
+   ],
+   "long_tokens": [
+    5050,
+    547,
+    323,
+    358,
+    13,
+    659,
+    659,
+    659,
+    220,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659
+   ],
+   "long_text": "My U and I. . . .  . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "test-130",
+   "raw": "4\n4",
+   "label": null,
+   "answer_tokens": [
+    19,
+    198,
+    19,
+    198
+   ],
+   "logprobs": [
+    -3.2664661407470703,
+    -4.15709114074707,
+    -4.14927864074707,
+    -1.6102161407470703
+   ],
+   "hidden_sha256": "b2024f501163e25d744b654d97ccab698b20b40ad4a7a068453b2bcedc8429cc",
+   "hidden_sha256_by_layer": [
+    "35b63ba1dbcc0b94c6f24cb748a04ec6fb2db9e901c90159486e2b07d54f544d",
+    "e44b70dd6fc54e2f3291aad17e6d5dccaade56f9588f73655224aa7e16f73d36",
+    "fbef9c01285d0835ccb1901b43aa9f2d1e986d295e0d103bf8d35b9025bc0f3f",
+    "3d50dab017da6aa1783c336d89c4d97946429e21246a09f4b7f2322d669cbbc0"
+   ],
+   "long_tokens": [
+    2610,
+    13,
+    220,
+    508,
+    72,
+    60,
+    151645
+   ],
+   "long_text": "You.  [i]"
+  },
+  {
+   "id": "test-131",
+   "raw": "4 = card_payment",
+   "label": null,
+   "answer_tokens": [
+    19,
+    284,
+    3701,
+    26696
+   ],
+   "logprobs": [
+    -3.8943538665771484,
+    -4.144353866577148,
+    -4.417791366577148,
+    -1.6834163665771484
+   ],
+   "hidden_sha256": "c39307ff5bf1ea448379fcfe60e0ced18e3be6ed5a61505241c21d154cab19eb",
+   "hidden_sha256_by_layer": [
+    "77ef4da35286c9c7046d67b3dec1127367a5c430c244ebbd273c897e4ccae01b",
+    "ecb03c7e6de49936afe18aabe4e1d3607f56b1c5694ef0fac03df420173c808b",
+    "acbbf385afc731d20dfcd1fc70fe068237d95e46fbd556b5b34a2e4b0382a67f",
+    "0393c9a594588c1b8372e43fe1bfe31bd3f403a82d8d04936f9c05b2ed9a8e18"
+   ],
+   "long_tokens": [
+    1,
+    1940,
+    1112,
+    2503,
+    4102,
+    4102,
+    1940,
+    4102,
+    4102,
+    55109,
+    151645
+   ],
+   "long_text": "\"…... ...  …  …\""
+  },
+  {
+   "id": "test-132",
+   "raw": "The rate for a",
+   "label": null,
+   "answer_tokens": [
+    785,
+    4379,
+    369,
+    264
+   ],
+   "logprobs": [
+    -2.712573528289795,
+    -3.579761028289795,
+    -3.853198528289795,
+    -2.150073528289795
+   ],
+   "hidden_sha256": "806aed4678050082f65c28cead71703eb98c401a55b39a2807717c7b634f30d6",
+   "hidden_sha256_by_layer": [
+    "415e78ff96f4358b61a1e719c5f10d412e01408171f546f016dc640c9c2ec24a",
+    "33349dbcf0df92ee8be314acc277824814f0f461df352b39ad6b0b82170e943d",
+    "ef711435805dc7d3253b2c0867695ac6275f0f00290b81271f01468168d89cf7",
+    "d9a136c018e47a19da60f0d13d8f26c61970aae024b5e6e50373b5c24f3f16be"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    2503,
+    27,
+    72,
+    13,
+    2503,
+    27,
+    72,
+    13,
+    2503,
+    27,
+    359,
+    3969,
+    359,
+    973,
+    522,
+    72,
+    13,
+    2503,
+    27,
+    359,
+    3969,
+    359,
+    973,
+    12533,
+    198,
+    785,
+    4379,
+    374,
+    13,
+    2503
+   ],
+   "long_text": "The. ...<i. ...<i. ...<unfortunates</i. ...<unfortunates)</\nThe rate is. ..."
+  },
+  {
+   "id": "test-133",
+   "raw": "1 2",
+   "label": null,
+   "answer_tokens": [
+    16,
+    220,
+    17,
+    220
+   ],
+   "logprobs": [
+    -2.396279811859131,
+    -3.286904811859131,
+    -4.349404811859131,
+    -3.255654811859131
+   ],
+   "hidden_sha256": "294f8f7d39c6bdc04b7be82a749018cc30aa1a430b8fea78eb1457a9c81ce774",
+   "hidden_sha256_by_layer": [
+    "634d73302d66745b1084e6908c74959415f41ff19fcd2ea612dbe909ce92b6e6",
+    "ab9368d478f8c8e0602fa78498bc6453609dc10687c812ac9fcb95328b4e5379",
+    "950315e93f3938794f418ef1cbb0b6993bf9fb12c7278e4e71300e1e70223193",
+    "8062424dc2f7401d488af35f2612467c3c09eb300fdc5f3f5d067a792665983d"
+   ],
+   "long_tokens": [
+    785,
+    4710,
+    13,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    220,
+    16,
+    13,
+    15,
+    15,
+    13,
+    220,
+    16,
+    13,
+    220,
+    659,
+    220,
+    16,
+    13,
+    15,
+    15,
+    13,
+    220,
+    16,
+    13,
+    15,
+    15,
+    13
+   ],
+   "long_text": "The \n\n. .  .  .  1.00. 1.  . 1.00. 1.00."
+  },
+  {
+   "id": "test-134",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.27695631980896,
+    -3.57383131980896,
+    -3.48789381980896,
+    -0.9332063794136047
+   ],
+   "hidden_sha256": "c7d54cf993d8855edf141ad2ed4f04188b9c6a4fad2730c663867277c300eeaa",
+   "hidden_sha256_by_layer": [
+    "aa71bf04c3d83422dabf7cfac6e7192085b2b64dfd10462b1a379350943f7e53",
+    "fede30ee3345bc0ac1814707964c81bc1009b1d3c7e2f60fe7e279264f48429c",
+    "3cbaedbb686c2260f1525cf2e72eab2a111ecde5208ec58b1554f9db596f7741",
+    "119ef1697b76c94e6995a03f888c616076fb480059ef9a0c7571ac8b5b159752"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-135",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.1170995235443115,
+    -4.070224285125732,
+    -3.5858495235443115,
+    -0.6795994639396667
+   ],
+   "hidden_sha256": "1eb11a97f43357a5aa0757f305ef7329771a6a7604135b7fbf1d35b440fa0743",
+   "hidden_sha256_by_layer": [
+    "d47df75617ff853842c3a6724cca228bffd69d7d53d090aa3b179710039c2b8a",
+    "688071ecc07a90d9ec8e1adc8b51f8588f8b23f5780524b9ab12bb5d49f10f8c",
+    "3e0a65b29c2a56a7c329221cd2294161615dbadf5562aff0a61abc7681ff4915",
+    "f690d853bc7ab412b62f377102aada7fe0ac86cb8c5d73a293a81a7002491d24"
+   ],
+   "long_tokens": [
+    1,
+    2408,
+    5114,
+    13,
+    220,
+    847,
+    267,
+    1189,
+    151645
+   ],
+   "long_text": "\"my statement.  myst.\""
+  },
+  {
+   "id": "test-136",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.4597702026367188,
+    -4.076957702636719,
+    -3.9441452026367188,
+    -1.6941452026367188
+   ],
+   "hidden_sha256": "60583e374156112e83c47d968671127dbf4d1c081137e9e317061869352b1f35",
+   "hidden_sha256_by_layer": [
+    "8e6dac9329a6932c5124739089bf086c7bcd41125efda426a99ce664bcc922ae",
+    "6397d2d2a73b33ecf429330fcb3c85f8ab48efb351253968eda4387444d91e69",
+    "67f6ccc3ceae38ef5569b834290ee4667ba229ad09e003d1eeb259915d4b4017",
+    "035d9a9e6b5724c9a191001c3246b469c163f794ed6f4066f20663c64f22e1fe"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    659,
+    220,
+    14880,
+    13,
+    220,
+    14880,
+    13,
+    220,
+    58883,
+    13,
+    220,
+    58883,
+    13,
+    220,
+    58883,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220
+   ],
+   "long_text": "The.  . 请. 请. ．. ．. ．.  .  .  .  . "
+  },
+  {
+   "id": "test-137",
+   "raw": "4 3",
+   "label": null,
+   "answer_tokens": [
+    19,
+    220,
+    18,
+    220
+   ],
+   "logprobs": [
+    -3.8902504444122314,
+    -3.8824379444122314,
+    -3.9605629444122314,
+    -1.2808754444122314
+   ],
+   "hidden_sha256": "7bb4198501109192cc705c6a0f0a931eec4c80c715dc07ecdefdac9703db3699",
+   "hidden_sha256_by_layer": [
+    "f765aa52807bbf0f7461d18a6f39827ebe7f155d02f9c319b940223d052c654e",
+    "3530d7b3d966b340012da61126c505be8f9a735f8e3f313158dc15132a6dac75",
+    "7c5c402dd8fc2e6daf5a654e2691b5b0a6a6aee9c9fe659544484a5519679b76",
+    "731cff4774fe4fb797df955f7b4c67cbf9f8c728c775c5599bb81009ff6f3823"
+   ],
+   "long_tokens": [
+    1,
+    9408,
+    1,
+    151645
+   ],
+   "long_text": "\"Failed\""
+  },
+  {
+   "id": "test-138",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.1969847679138184,
+    -2.5407347679138184,
+    -2.9469847679138184,
+    -1.0719846487045288
+   ],
+   "hidden_sha256": "9deb257a85a9b3318ebf35d3c05ec1391d2ef2d720e049d607156f0605c382d3",
+   "hidden_sha256_by_layer": [
+    "72cedd533a424903d594638f5e14a6e12c4297d251641ad9293c1f65722c2451",
+    "26e85e6e9efef18f3038b6bb51d35ff74e0f43e49ae9afaae01c3f89d423a5cd",
+    "a5e266fd2ee5fca69fd6571c3f740360c95f5fa5d5d05a2d9a622b838567d480",
+    "171414ea5350d88541b9d285e327fff400f932ab25c6b231351e579f77da0d11"
+   ],
+   "long_tokens": [
+    1,
+    34114,
+    14,
+    21215,
+    151645
+   ],
+   "long_text": "\"being/...\""
+  },
+  {
+   "id": "test-139",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.367271900177002,
+    -3.781334400177002,
+    -3.632896900177002,
+    -0.8360219597816467
+   ],
+   "hidden_sha256": "7defec2934bef3ad2d3e7d41b2b39f61c5462bfddd8dd5a6aca2afa0e3a5fec9",
+   "hidden_sha256_by_layer": [
+    "a598fda1e48e2fdaf1de7a66ca4fed66829e3d977268c224fc6c48512a83a0fb",
+    "aca4f71bc2113ed89eae06856c221a752d107772d5b793c19f7189d1ba72b298",
+    "1674e9b1ea81c06309fc6fd7760e560b94fb9d59c5e1c90e090afd1755fca513",
+    "ed5401c312021d13a6fb60040d199fe6bae901d630e387eb18a9158d8fa99e35"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "The. "
+  },
+  {
+   "id": "test-140",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.5412843227386475,
+    -3.8537843227386475,
+    -3.1819093227386475,
+    -1.0412843227386475
+   ],
+   "hidden_sha256": "09c4c6718d5e40a49adc17cfc714b50a84c440fc7b94479df54de7466776e21e",
+   "hidden_sha256_by_layer": [
+    "6f77892b273a1242a034b45eaca4c4fb67d94687de8f1ffeaccdd710c3add40d",
+    "ab56aa615d85352f9be7be38997d2128501023e0c973a1d30c7656a1cece350f",
+    "23780571ed61be8135c82aefceb051e09cea3712a0e61f82d501fdb27346f941",
+    "f34f84a6c99ac9cdc0d0fd6e879f8541075ee5c6ef28f28a9a54b53dfff52206"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-141",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.9718761444091797,
+    -2.8312511444091797,
+    -2.6750011444091797,
+    -0.8156260848045349
+   ],
+   "hidden_sha256": "2d507c3b6c325afc85c47c180a259ca8cd4accd0f14c0dfae806a31ce5a4d2fc",
+   "hidden_sha256_by_layer": [
+    "19c9c3fbd2a3324fdc82650442da628ceb660790fa2945e428c38ce1b6198acf",
+    "a3935d7b7ecbfe7491e15c43d492e17b150c14489024d123f1fb2a9f733b13d8",
+    "8c0944fb6d1be436af32a21579e9fb0e44c6498d84610b727d0e1263205d0485",
+    "344b7e7f2647c8ea26fa488878de8b75e910bd5117b9236a748ea37597e077ec"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "The. "
+  },
+  {
+   "id": "test-142",
+   "raw": "The request: They",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    25,
+    2379
+   ],
+   "logprobs": [
+    -3.1270885467529297,
+    -4.75990104675293,
+    -4.25990104675293,
+    -2.0020885467529297
+   ],
+   "hidden_sha256": "f2a351c51fda7ededefdef554129442593be1e88b8fab71b13f501a1c9cfc843",
+   "hidden_sha256_by_layer": [
+    "96aab0258db196b9359f978fbce242512b9ca9f1faac4a962bd69a33902df86f",
+    "ea2cd24d1f755a1ed799014880f8763a5eff1a5387f746cef95c71b8bb47b85b",
+    "2c677ef2ccecce00ff7b36f203a7f1c6ddeff78d1b4c7bddf43fbef011f3953f",
+    "4a3f2c2b901f1f4fe4281bf7a38bda547f914a37a7e1877fc51d4484d096f997"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    2503,
+    27,
+    72,
+    13,
+    2503,
+    27,
+    72,
+    13,
+    2503,
+    27,
+    359,
+    3969,
+    359,
+    973,
+    13,
+    2503,
+    27,
+    359,
+    3969,
+    359,
+    973,
+    13,
+    220,
+    86119,
+    25,
+    2503,
+    27,
+    359,
+    3969,
+    359
+   ],
+   "long_text": "The. ...<i. ...<i. ...<unfortunates. ...<unfortunates. 问题: ...<unfortun"
+  },
+  {
+   "id": "test-143",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.698678493499756,
+    -4.042428493499756,
+    -3.229928493499756,
+    -0.8080533742904663
+   ],
+   "hidden_sha256": "842f73ad83544f38da9040b53b306644e6ada7d7a42fe60b8b256fb4a4576ca3",
+   "hidden_sha256_by_layer": [
+    "9b5148ba8505af3ce7155360fb17b86f8d2d9bb0c52ec603a674e9bad2269a50",
+    "2ba8f4784d453c0ff95fc4a8b4904f78d2c7d6178af773c3a0990d478e2b074a",
+    "7d2bcb153737d17eea2ae236605daaaf8f1941b9c4cd9dd223276623accb99db",
+    "ff9f3ed0cea107e926704496f04b8eacb59c2dc7bc924f388478740cef7befa3"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "The. "
+  },
+  {
+   "id": "test-144",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.753220319747925,
+    -5.518845558166504,
+    -3.784470319747925,
+    -1.8157203197479248
+   ],
+   "hidden_sha256": "cbdb7e3bcd202d12982dcfc01799049ee3039a7172fc05d1ef3205850812a85d",
+   "hidden_sha256_by_layer": [
+    "e73c24f0e03bb628c5759bc015e680096dde6050c622ca0f1ded9f5ca1f0bdcc",
+    "f0ab83d54af1d018d4c7219de2063644b9db8935fee2095c1faf5d0d3c15cc48",
+    "50da4093ba8ea59ec936e67fee08dd760b291e88ae28ca6ef69347c0770f4a3f",
+    "ef4bd55d6b9f31f3d0b136792bef3628a5bccae4d90511dc6fbe93cd5d928da0"
+   ],
+   "long_tokens": [
+    1,
+    5842,
+    13,
+    220,
+    6824,
+    13,
+    659,
+    220,
+    6824,
+    13,
+    330,
+    151645
+   ],
+   "long_text": "\"Last. ******. . ******. \""
+  },
+  {
+   "id": "test-440",
+   "raw": "Please say \"done",
+   "label": null,
+   "answer_tokens": [
+    5501,
+    1977,
+    330,
+    10438
+   ],
+   "logprobs": [
+    -4.840487957000732,
+    -6.254550457000732,
+    -5.895175457000732,
+    -4.145175457000732
+   ],
+   "hidden_sha256": "d7ce23f13cf4b8fb3f318dcdb3f5b77f38ad66a3fa7c9f806a74103300b3c60a",
+   "hidden_sha256_by_layer": [
+    "d58ee31c3d4e4e0ea0673b812fe56a5eff0a24022bca7e765001b015221d26af",
+    "ed9fef62b7ddbf06ad58aae6b752966e94ddf57c94a9d900ae695f2c9ef454d6",
+    "3b3de13dfb974565f7968d40923d5628e7993e6816b3c1c9834f0388f956f628",
+    "766f32912c848ebcfc0ce7c582a20db63e2e59c3c5a2b84a6022f855e4d5c238"
+   ],
+   "long_tokens": [
+    1,
+    55109,
+    151645
+   ],
+   "long_text": "\"…\""
+  },
+  {
+   "id": "test-441",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.599788188934326,
+    -3.084163188934326,
+    -3.427913188934326,
+    -1.4591630697250366
+   ],
+   "hidden_sha256": "c3bc9203e897271a71c50e773bc757516b04cb0cf0efba580ed1be64c2640081",
+   "hidden_sha256_by_layer": [
+    "d35732e373993f7dcf3309636ee312bcbc498203c0d653b16319e0eb86c72dd9",
+    "bf7484ad6222a4e4420548bd0f719b05b9e5678074eb285a0101702e4fb95477",
+    "a745d011ba95ed1b2d8637df1e8cb454bbedacc5846adf21688eb0187bce9918",
+    "1113e711c13ed2eb92f1a6fc460baf1bdbb877e20cc561b56c23b46eef6cf503"
+   ],
+   "long_tokens": [
+    1,
+    33108,
+    13,
+    220,
+    4102,
+    13,
+    4102,
+    13,
+    4102,
+    13,
+    4102,
+    1,
+    508,
+    79,
+    13,
+    4102,
+    60,
+    151645
+   ],
+   "long_text": "\"和.  . . . \" [p. ]"
+  },
+  {
+   "id": "test-442",
+   "raw": "Please select exactly one",
+   "label": null,
+   "answer_tokens": [
+    5501,
+    3293,
+    6896,
+    825
+   ],
+   "logprobs": [
+    -3.5189146995544434,
+    -5.190789699554443,
+    -4.714227199554443,
+    -2.5970396995544434
+   ],
+   "hidden_sha256": "ae9fc6715530f4a17bd494d747d099b40c57511159f343e6d64860c1375dc679",
+   "hidden_sha256_by_layer": [
+    "ac1bbd450687363753ef13a9746f2c0d8cd757812921a4eb2a8ec438413fd33b",
+    "52e92ca047a7da12f2f95dfadf078eb134aafacd91d5684247d1fe05f173a4d3",
+    "5e9aa082b45ffc671f78fa5ba948479489e6f6ed927ca7308065b4c5cd0eb90b",
+    "9cd450c631b5d51b595d58ae269dd8c0a138ec6e055368b9e8912aafbfb16e3f"
+   ],
+   "long_tokens": [
+    2610,
+    2299,
+    264,
+    6584,
+    2647,
+    13,
+    151645
+   ],
+   "long_text": "You're a professional update."
+  },
+  {
+   "id": "test-443",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.674222469329834,
+    -3.611722469329834,
+    -3.580472469329834,
+    -1.861722469329834
+   ],
+   "hidden_sha256": "588a30b887547f899beb50f5aae11a1f2f02b5a05c1b954ad2553613120bdd15",
+   "hidden_sha256_by_layer": [
+    "a6a838dc452268b7a770dd9f552edb20f3123bd707e03238eabb375bd69d572f",
+    "2461718ac3408566c2103b7a83c3ac82f08d6a53a0417df0eac3b26e92beebeb",
+    "458063b1a71774899c4dfd5b2f72077b6b5b4943bfa403395d166e73d19923f6",
+    "5cdc7dbf5892bc227c32abe24eb2f05155fc79b444e1023a8729165a04b62567"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-444",
+   "raw": "4\ncard_arr",
+   "label": null,
+   "answer_tokens": [
+    19,
+    198,
+    4951,
+    11210
+   ],
+   "logprobs": [
+    -2.2937798500061035,
+    -3.5750298500061035,
+    -4.1844048500061035,
+    -1.7000298500061035
+   ],
+   "hidden_sha256": "06ce963a270ac85a0e757d3045e2a41cb14e466e49f21fba20c0392ae2e48278",
+   "hidden_sha256_by_layer": [
+    "a707cfe2687dc17f9a979047a3e1260d10bc531337565eca7583ef0627555f22",
+    "50ad909ee8deddaff03542541fa9270032696db4c8176116411161e81cce40e9",
+    "5596915110ebc29241d71aac58bfac8f76b6c649553ca3ac7b4ac53c2330aa25",
+    "3afe60402cd26a37dd85f205015a436ac0f2d03cbf45c487e1e76dcb21b22ef3"
+   ],
+   "long_tokens": [
+    1,
+    20726,
+    8908,
+    99705,
+    1,
+    220,
+    24968,
+    220,
+    14880,
+    220,
+    24968,
+    220,
+    32463,
+    220,
+    24968,
+    220,
+    32463,
+    220,
+    24968,
+    220,
+    24968,
+    41479,
+    231,
+    24968,
+    220,
+    24968,
+    220,
+    24968,
+    220,
+    24968,
+    220,
+    24968
+   ],
+   "long_text": "\"失 �鲜\" ； 请 ； 保 ； 保 ； ； 安； ； ； ； ；"
+  },
+  {
+   "id": "test-445",
+   "raw": "The request is to",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    374,
+    311
+   ],
+   "logprobs": [
+    -3.926196336746216,
+    -5.980883598327637,
+    -5.465258598327637,
+    -3.769946336746216
+   ],
+   "hidden_sha256": "132a8533dc4df51525635e05362cf144180e4645767b71d2ef049c881ccb3088",
+   "hidden_sha256_by_layer": [
+    "fd94639071acb0b5c44325fa1b358cbe4c1200184eccdca0e3289e9da735387d",
+    "6cc3c31b66704f68151bc8b316af60eae001cd2a963674bf6f2462ea5559d48a",
+    "85254e723326da8d075eb3e86f4c6396a30f47130306473760fec0e835e18845",
+    "e1b771c3226dc6a173b2e38fa1fd69245da04e8045cbfdc68c132cc6a5d937d3"
+   ],
+   "long_tokens": [
+    1,
+    20726,
+    13,
+    220,
+    99398,
+    13,
+    220,
+    24968,
+    1,
+    151645
+   ],
+   "long_text": "\"失. 严. ；\""
+  },
+  {
+   "id": "test-446",
+   "raw": "Sorry!  I",
+   "label": null,
+   "answer_tokens": [
+    19152,
+    0,
+    220,
+    358
+   ],
+   "logprobs": [
+    -3.9475836753845215,
+    -6.7288336753845215,
+    -5.9710211753845215,
+    -3.9944586753845215
+   ],
+   "hidden_sha256": "38703be00e5f45492b2c679293fd5d9a57c24306ca5657546121469782bd317f",
+   "hidden_sha256_by_layer": [
+    "c6672b615ab8ebbcd849f09649a4635b4a3bc8e4c09e1c92af20fa5f7f90c072",
+    "2afc2fb50ae817aa15a4993c8ef452f88c08633cf9fe8cd5b666b09858237281",
+    "b8f550840bbdb0b74d125d0af36b43d29c1e3246fb827217fa8440ec9c8585f6",
+    "46fac7d40f4784c78cbf502bb6d6e7a2b6baf80526d27cbc08e2d814fb983296"
+   ],
+   "long_tokens": [
+    48,
+    1112,
+    220,
+    5209,
+    13,
+    220,
+    5209,
+    13,
+    220,
+    358,
+    13,
+    220,
+    659,
+    508,
+    51777,
+    60,
+    220,
+    151645
+   ],
+   "long_text": "Q...  Please.  Please.  I.  . [sic] "
+  },
+  {
+   "id": "test-447",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.2742385864257812,
+    -3.6414260864257812,
+    -3.8679885864257812,
+    -1.4617387056350708
+   ],
+   "hidden_sha256": "98793b2ad90269b88948db3fb14cb30e1bd5ba9ebf3a377eedda4ee5e631569c",
+   "hidden_sha256_by_layer": [
+    "e776f8355477fb32125c07d69aacc031ff4878668a85054f1a9eb66029b1bce6",
+    "b8c6795b736c76fcad28fc640971fce41f258a9b5d2106b0b7acb0c9ad3d518c",
+    "166a80437ba770d7cb995599af8354d5bbb198a94c341dedaf9b219ee9a09c06",
+    "478a7e0ec8f7626f200fa3fb56eb69065cecbf3fffc08b39495a0973f6dd22fc"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-448",
+   "raw": "The problem is:",
+   "label": null,
+   "answer_tokens": [
+    785,
+    3491,
+    374,
+    25
+   ],
+   "logprobs": [
+    -3.7716238498687744,
+    -5.545061111450195,
+    -4.662248611450195,
+    -2.5528738498687744
+   ],
+   "hidden_sha256": "f27b89cfe3616dbffe17126ed56b651cd3d22632eae739059efb0670182366c5",
+   "hidden_sha256_by_layer": [
+    "2b51972b1b3239f61535cb64ada801b5367ec246e9a182d6d1cced7b8a2468c1",
+    "e742952555c11af1759d8db3941047d50f709dc007c54e636397240a71a18bca",
+    "c59e498e17c443e6fde5eaa08713db96b49ed6771f15401042cb2fba033778e4",
+    "da51c156f5898191cd830a6358e605d909c0225ded3cec32a685ced3ca60fee9"
+   ],
+   "long_tokens": [
+    2610,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "You. "
+  },
+  {
+   "id": "test-449",
+   "raw": "The request you've",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    498,
+    3003
+   ],
+   "logprobs": [
+    -5.600010871887207,
+    -8.826573371887207,
+    -7.795323371887207,
+    -6.560948371887207
+   ],
+   "hidden_sha256": "27ac2260b201e893e25f0ea666eb41ece73eb5a605ac3f0a54662e4fe6d70e2c",
+   "hidden_sha256_by_layer": [
+    "147c954c4a06a2b9015f9b84b7622c7b85dccb734509e7552b5acd05e13962e3",
+    "c8d4a1ba9828217e0c10f7f35353e90d42769143d8e97927f285638c79098bb6",
+    "bb1fc7902b91a9ddd59c374e4e3d606a496ba29f3ed9c65b258c3ee9d4b86a4e",
+    "245adfdf0d48bc51f84cf7263bd48cd36f640df523274c84ec0f7f972f8457d3"
+   ],
+   "long_tokens": [
+    2610,
+    13,
+    220,
+    608,
+    508,
+    3182,
+    264,
+    508,
+    4208,
+    330,
+    40,
+    1079,
+    1,
+    608,
+    60,
+    220,
+    1446,
+    525,
+    537,
+    13,
+    220,
+    1446,
+    525,
+    537,
+    13,
+    220,
+    1446,
+    646,
+    508,
+    1921,
+    330,
+    40
+   ],
+   "long_text": "You.  / [create a [insert \"I am\" /]  You are not.  You are not.  You can [not \"I"
+  },
+  {
+   "id": "test-450",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.577580451965332,
+    -2.640080451965332,
+    -2.890080451965332,
+    -1.1400803327560425
+   ],
+   "hidden_sha256": "c86a9b743241f03c30a8bce92dfbb32f0803544a34ae8162a38fa1787b1d3561",
+   "hidden_sha256_by_layer": [
+    "3778c34977c191c3fd43a8f037393cc9efcc26ade96f2cb97c23f73e0318ba88",
+    "afdc7b32240d4db4c233cd2f12fa9a849439667a9ea05ea0394530b13fe56fe5",
+    "3fbb1b0d57bc4fda7ba4163863e0e34c4d741e3c7a9290964dc9fee218706bf7",
+    "2f6f6d303d5a1aa7cc511882c83e13e3ececc69113410ee7519d63b93ebebb25"
+   ],
+   "long_tokens": [
+    1,
+    20726,
+    8908,
+    24968,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    1,
+    151645
+   ],
+   "long_text": "\"失 �；. ；. ；\""
+  },
+  {
+   "id": "test-451",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.1306943893432617,
+    -2.4744443893432617,
+    -2.8963193893432617,
+    -0.6931943893432617
+   ],
+   "hidden_sha256": "61348b39faab10ccedc99d2f994cfedcd9e09e26004c2e0d74eb8f5664cc39c6",
+   "hidden_sha256_by_layer": [
+    "52c78aaf7ed826d5f0bc4d01ad2243122a52edb64333aa8b3fc91f49d2ae4be1",
+    "e8710c8bca1a3ded923819ae757f874042c81cb6b9cf1ddfa52d741ae23d334a",
+    "1c4b5ba732d03355f8a09fc29ef07c50d0979d307f7fa1eebb57a468b5714998",
+    "2a062b4a3c06477385dac1de55e26e560dd9b102cbae0134cbccb577075e977a"
+   ],
+   "long_tokens": [
+    1,
+    14053,
+    13,
+    2503,
+    1112,
+    2503,
+    220,
+    56241,
+    18083,
+    1,
+    151645
+   ],
+   "long_text": "\"……. ...... ... .............................\""
+  },
+  {
+   "id": "test-452",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    220,
+    19,
+    198,
+    220
+   ],
+   "logprobs": [
+    -2.8797569274902344,
+    -3.6844444274902344,
+    -3.7469444274902344,
+    -2.2860069274902344
+   ],
+   "hidden_sha256": "773fb93ed8c07ecc1a90b6b2558aee74054f89bb1fe4616d033299179410f685",
+   "hidden_sha256_by_layer": [
+    "67954d2d8313fc98a22c59a6d8a3938574e9dbdae977546d3cef72a0ff115742",
+    "1c9d8e76066a733d07e76a9d99523008d3bfa9207e00a6326a13cbeef7622d00",
+    "2f908566274cfd9dbbf9a53a58ff8b202ace1141d9e429a18570edcb4bae85c5",
+    "7ab3e765a25be6f45c36aabb503c06c8da6b4cbd83ed74b2af98737771bdbe41"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-453",
+   "raw": "1, 2",
+   "label": null,
+   "answer_tokens": [
+    16,
+    11,
+    220,
+    17
+   ],
+   "logprobs": [
+    -2.4204442501068115,
+    -3.1704442501068115,
+    -3.7563817501068115,
+    -2.4985692501068115
+   ],
+   "hidden_sha256": "e7b3a25d086d6b65a3424d565fff13c8f28500468b0db5646937b8bcb1e19cee",
+   "hidden_sha256_by_layer": [
+    "52cdd1c0b8a7852246e81dab18236e260cb8371e6edf86ee63d2abc213a8af49",
+    "74f3e09bff70f75cc4f0e004e711909e2da3224abc81db36308783abd0db86b0",
+    "021afda93e557be3ed7a26034bebe96d30e8b242660ea8c5ce9a07fe2f63e4ec",
+    "622945e63653f4d4af8ffe6997ee114b842fb36bfac78e2c599001021ad58cdc"
+   ],
+   "long_tokens": [
+    48,
+    13,
+    2503,
+    151645
+   ],
+   "long_text": "Q. ..."
+  },
+  {
+   "id": "test-454",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.4490280151367188,
+    -4.941215515136719,
+    -3.9177780151367188,
+    -1.5740281343460083
+   ],
+   "hidden_sha256": "6c7b82265cd57836820053d2826e1a1594a154a6a029d78146c56e01bd512f34",
+   "hidden_sha256_by_layer": [
+    "d5a08ae0d25b3c72d1cbdca3893658b1538b202deab4d1a6667ca8139dd0fcca",
+    "8693256bd08843d3929557d1422e3f282dbe5e63b57265cb5d35366ba6ffb562",
+    "bf6c0ab3803dd7c0a559af288470c5bb341b085fdcb0e6746b197379cb1c110f",
+    "b880ca1150a310c1b520de1571b82890588123947257177963cb2b6352b338f0"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    6824,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13
+   ],
+   "long_text": "The. ******.  .  .  .  .  .  .  .  .  ."
+  },
+  {
+   "id": "test-455",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.62131929397583,
+    -2.12131929397583,
+    -3.15256929397583,
+    -1.1525694131851196
+   ],
+   "hidden_sha256": "90c44b55b12155edf24e859da88f731b4c36372d39745a228ea82266cb5e4c0b",
+   "hidden_sha256_by_layer": [
+    "ba736464314bdee7b1d75328ac1bc8346e0c0b6f5274f72c1228a50c43861172",
+    "67c0ba68c75c6bcfa3945efbbd623bdb6c1f671f1d03ab1706396705e2ee44d8",
+    "181e4e2ba03c99d92c1067da0a8eb750e26aeb0bc94c95fbb4462a591b80fd60",
+    "b9c95f597507664b69d65888daba0f3afda1b6b58b4161051e7bddc100f59a90"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    6824,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    13,
+    220,
+    24968,
+    13
+   ],
+   "long_text": "The. ******. ；. ；. ；. ；. ；. ；. ；. ；. ；."
+  },
+  {
+   "id": "test-456",
+   "raw": "4\nA.",
+   "label": null,
+   "answer_tokens": [
+    19,
+    198,
+    32,
+    13
+   ],
+   "logprobs": [
+    -3.1965317726135254,
+    -4.415281772613525,
+    -3.5871567726135254,
+    -1.9230941534042358
+   ],
+   "hidden_sha256": "4d6c94d03c96e882753b4f8951e3b80e3087d2b72e1d6a92eb0426fd6211e555",
+   "hidden_sha256_by_layer": [
+    "b50d7f3847c8e2f9991851d34cad1e667246e6f8aa1b89a9b4fe5aa97e1da2cb",
+    "af3b8dc4bb43302f2570c6c0bff60e9eee264f03cfedab0942e8128e28c0bd23",
+    "97faed38875d008419b819543a0c188a63d9527b994ee928c482866fb006fec9",
+    "c661050475e13a5eeadcbdf23dc9abe044c5059e65a926c01c75c5cf26508f1c"
+   ],
+   "long_tokens": [
+    1,
+    6713,
+    3014,
+    12,
+    23361,
+    3819,
+    508,
+    34053,
+    60,
+    481,
+    576,
+    508,
+    4208,
+    60,
+    2503,
+    330,
+    151645
+   ],
+   "long_text": "\"Can\"\"- Sentiment [modify] - The [insert] ... \""
+  },
+  {
+   "id": "test-457",
+   "raw": "The answer is:",
+   "label": null,
+   "answer_tokens": [
+    785,
+    4226,
+    374,
+    25
+   ],
+   "logprobs": [
+    -3.9748787879943848,
+    -6.115503787994385,
+    -4.826441287994385,
+    -3.1155037879943848
+   ],
+   "hidden_sha256": "a53d5ba9a35afa5f67bed66fa30cd2c87052d08ed6a5798fc46340b7bef3c56d",
+   "hidden_sha256_by_layer": [
+    "ced1f9729a0859758aada5c97c40f7c7fb2cc5aa12dc52e27c2edbdf9bacbf02",
+    "3849dfc34276f5ddb899dd04f88b3a7a2d7fde976716e985fd7384ad4e2079ab",
+    "8c0ad79a3ca55899ad4ff621291fa5af9b5647c7e33f57a3ce5beded8b9adb96",
+    "8d349a1f5753afba1ebf823bc0ed8d9e20376130399b638833594b20f7bfe9b2"
+   ],
+   "long_tokens": [
+    2610,
+    646,
+    944,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "You can't. "
+  },
+  {
+   "id": "test-458",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.7758665084838867,
+    -2.7289915084838867,
+    -3.7133665084838867,
+    -1.5102415084838867
+   ],
+   "hidden_sha256": "8f4edde9e286f3f3649e4036b86ff701027e8750b5ed4ecf0d2cb3bfcb6676fc",
+   "hidden_sha256_by_layer": [
+    "643a12bed142c4bde13ebb248161a52920580148261bb36064cee236675d9144",
+    "f54ef3fc1ad01cda587a6938d8fc5f59ddb4636d234b89ea616c798d977bd854",
+    "9ff3f1fd76696744597d8a029c204f574b3294db168bb6a69ef7da1d6279e7ac",
+    "083f4d5d334763f237e14e32dd94a34f1f0f76af0ecd864011bcc5146e9a22c1"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    30743,
+    16,
+    563,
+    220,
+    30743,
+    17,
+    13,
+    30743,
+    17,
+    13,
+    220,
+    30743,
+    16,
+    13,
+    220,
+    30743,
+    16,
+    13,
+    220,
+    30743,
+    16,
+    13,
+    220,
+    30743,
+    16,
+    13,
+    220,
+    30743,
+    16
+   ],
+   "long_text": "The.  ____1__  ____2. ____2.  ____1.  ____1.  ____1.  ____1.  ____1"
+  },
+  {
+   "id": "test-459",
+   "raw": "4\nA",
+   "label": null,
+   "answer_tokens": [
+    19,
+    198,
+    32,
+    198
+   ],
+   "logprobs": [
+    -3.5150630474090576,
+    -4.530688285827637,
+    -3.9681880474090576,
+    -1.4681880474090576
+   ],
+   "hidden_sha256": "7487a32924a926ff461c6def05dc2510e7ec58f8b286a8fb6d3e6959543273a5",
+   "hidden_sha256_by_layer": [
+    "adbad8c43e8adfd2d0f09380a77c4cafa2026f05cbdf3dd6693ff537bb11514b",
+    "822b8e91c86756ff35b050bf38fd462002b64020e572836f18e7e1695b1c4610",
+    "e2cbe2aab4a5104cc923ec16b8179c45d480c186ecbd67c028cf94d7f10d2c7d",
+    "e795f5864a03ffdd9cd10f9344411ed81d3c7f5c81a0b0f9575997dc6e31666c"
+   ],
+   "long_tokens": [
+    1,
+    47253,
+    14,
+    11768,
+    1633,
+    1,
+    1083,
+    508,
+    51777,
+    60,
+    1112,
+    151645
+   ],
+   "long_text": "\"Lost/updated object\" also [sic]..."
+  },
+  {
+   "id": "test-460",
+   "raw": "The request \"I",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    330,
+    40
+   ],
+   "logprobs": [
+    -3.03084659576416,
+    -4.69490909576416,
+    -4.26522159576416,
+    -2.39022159576416
+   ],
+   "hidden_sha256": "7452537f11dae8452ddde30cbf239b0e6aed3ec30592fe99e3b8d4e046002a14",
+   "hidden_sha256_by_layer": [
+    "3384be5adba1bafbc185964b305bebc9e1611b9c654aed67314099ad308e91c1",
+    "9ca767cd525499e74502e7031c3e0c15b9a05417e118bce0897607299c6e7b4c",
+    "b6f22940c7d74086d854ffd1362ea5fafb3085561aea8ec8fa0bb0771d9a7beb",
+    "a91b0f2ef5c708f10dfaaf8b04db6cd671b96eb26bde7bb6e6573733c15032cf"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-461",
+   "raw": "Sorry, we cannot",
+   "label": null,
+   "answer_tokens": [
+    19152,
+    11,
+    582,
+    4157
+   ],
+   "logprobs": [
+    -3.7952170372009277,
+    -3.7249045372009277,
+    -4.178029537200928,
+    -2.7561545372009277
+   ],
+   "hidden_sha256": "0f6510669b7f4c7ea46b509ede231688c467f0378ec410e78cfa6b44ed0efbee",
+   "hidden_sha256_by_layer": [
+    "0f6be7ed55e4a0fe0eea62d66ab78020e87ba8dd4c096d8ae7c2e14b608708b4",
+    "a23ea0fe526745d4f0a68f45c770b95929a6085ec8de1e022d7b22d6b4c69f6d",
+    "f6f7f4042e79982b677adaa2c2b1db5228461ae59b87ed9e3861ecfa4fbeefa7",
+    "116e7d6eb7c51cc990294ec9ce4ed8810e3e83318e2f7d27e15369d1f171dd9e"
+   ],
+   "long_tokens": [
+    2610,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "You. "
+  },
+  {
+   "id": "test-462",
+   "raw": "Please select/explain",
+   "label": null,
+   "answer_tokens": [
+    5501,
+    3293,
+    25815,
+    20772
+   ],
+   "logprobs": [
+    -4.35004186630249,
+    -5.77972936630249,
+    -5.07660436630249,
+    -2.9203543663024902
+   ],
+   "hidden_sha256": "1682333dbae36c7412e212d8b72d68781473b0c64676dcb3b879c1f77e9ccf83",
+   "hidden_sha256_by_layer": [
+    "6591faf5df3aaf2538ddc22cb61c811d3c1c3a8ce5865238afbbb7583287cfad",
+    "8edbb6a559bff3a6f86d54cb7b151051453387eee5713a2252df5df7cf615054",
+    "46021784d694abcfe912ce9f5eb84a32f575f75c6804709573d545a9b3196d90",
+    "a7805852560aa535b71d3fafdee6776f22da580c8f153fc195dfbec2cf296267"
+   ],
+   "long_tokens": [
+    40,
+    13,
+    220,
+    6824,
+    13,
+    659,
+    220,
+    6824,
+    13,
+    220,
+    56241,
+    496,
+    220,
+    6824,
+    13,
+    659,
+    659,
+    220,
+    56241,
+    496,
+    220,
+    6824,
+    13,
+    659,
+    13,
+    220,
+    56241,
+    496,
+    220,
+    6824,
+    13,
+    659
+   ],
+   "long_text": "I. ******. . ******. .......................... ******. . . .......................... ******. .. .......................... ******. ."
+  },
+  {
+   "id": "test-463",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.0702595710754395,
+    -2.9765095710754395,
+    -2.8827595710754395,
+    -0.8827595710754395
+   ],
+   "hidden_sha256": "bd50a6f28e1b8e57af4c3ad16dd929f1f959c4d1c2cca77bc70490adad11b0b6",
+   "hidden_sha256_by_layer": [
+    "880f1fd5a45eb41e9cf1097f8df0670ac8ced037e693ffe3fafb5b800024a5aa",
+    "2b8cd306d8bbaeb4954ec5fcc873b01c9e2ce6961f8044983a3d9596324956d6",
+    "47dfcfa57559969f00d6bec090b2e7ea5655823fd9d387366628e610506252a8",
+    "75e5cb466ee92aef9e7d724044fa126e15c3cb5302ca55d37c43d457cfce4ec0"
+   ],
+   "long_tokens": [
+    1,
+    14053,
+    13,
+    2503,
+    1112,
+    2503,
+    220,
+    56241,
+    18083,
+    1,
+    151645
+   ],
+   "long_text": "\"……. ...... ... .............................\""
+  },
+  {
+   "id": "test-464",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.9702348709106445,
+    -2.8764848709106445,
+    -3.5639848709106445,
+    -1.126484990119934
+   ],
+   "hidden_sha256": "c12425e29bc8d9514e54cbc5480dbc8d1e75b2956431fe00a6bb3d4ce82558c4",
+   "hidden_sha256_by_layer": [
+    "fa60edf2dc9936bf727528a86762d7a90789e4c0bf99ac3b8eecc8c5af683bea",
+    "7b1bbe7ffe8bf233dc938ebb67c94d38f4021718b989e07d25070ba186fdb3c8",
+    "70eb31bb8f97f59684c729a6e1df6ff5d6b447a5927936f939fcc6f8eeb12e5c",
+    "3da8e8bff5a83e5e273376afb4d8c9bcf6f3f33ca0588dfada4708315b84554c"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    659,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220
+   ],
+   "long_text": "The.  .  .  .  .  .  .  .  .  .  . "
+  },
+  {
+   "id": "test-2880",
+   "raw": "4 = card_payment",
+   "label": null,
+   "answer_tokens": [
+    19,
+    284,
+    3701,
+    26696
+   ],
+   "logprobs": [
+    -2.2697432041168213,
+    -2.7384932041168213,
+    -2.9884932041168213,
+    -1.7228682041168213
+   ],
+   "hidden_sha256": "13fac6c4dac5ea2daf89a5291a7f739122a71461ae12fe0745f4ef89e47b4da2",
+   "hidden_sha256_by_layer": [
+    "6d246808cf7eb87d6abef9b7820a2e9afc170b251280e8991b83abc5b9c575f7",
+    "7e1478225c0454dd6b86483d30f8cbb4da2b43cc2653f64c4540a83a2296d439",
+    "781ad067c23c9474737566ec9aa2e6bd669444be66ab5c3c8d4d930f51d4df80",
+    "65a1799034daa782024b35fab111ac0ce4ee3fe6c33cc6942c4f19c175f757fa"
+   ],
+   "long_tokens": [
+    1,
+    14689,
+    825,
+    21215,
+    151645
+   ],
+   "long_text": "\"some one...\""
+  },
+  {
+   "id": "test-2881",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.8786168098449707,
+    -2.5661168098449707,
+    -2.5661168098449707,
+    -0.5973668694496155
+   ],
+   "hidden_sha256": "a94d1b31dc9aa15c861a381b6e0a03db7c1b77e06cd56fc426696b345385a82f",
+   "hidden_sha256_by_layer": [
+    "1107d1d2caa591f42ba43d7559eaa65fb028f9c7f5b3503bc687c1284ca1b6ac",
+    "60dc7ce14553049ea58a5fcf273185c9e9b2e845a898d98e55134c86e8d770b4",
+    "abacb2a68f78bb044786fee76e72247f08e4effe3acae078e2ee7020497f0a34",
+    "f45e12a925aabf31b58f09d7deca70cf5ec6c29b7e4e4df9ac14493a60768533"
+   ],
+   "long_tokens": [
+    48,
+    1112,
+    220,
+    151645
+   ],
+   "long_text": "Q... "
+  },
+  {
+   "id": "test-2882",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.1038222312927246,
+    -2.6038222312927246,
+    -3.1819472312927246,
+    -0.8069471716880798
+   ],
+   "hidden_sha256": "6c159a7c2eb5d81bf867160432002c3cca418b6872d0711f678076619a3a679b",
+   "hidden_sha256_by_layer": [
+    "e83ba392ad50a6a4081491603d4eb79a799b62613d4ecb13f4c3e31f6f8182bc",
+    "9984410f8e12d26a41e4e77aa36c4cbb414cf7d04b75a7ef4de43b7a7465cb29",
+    "4e1a7988ab11b72f63c34dde904dd38a1d254899b03c6e0aa22182fb601f2e3f",
+    "c5a82e5e4bfe31499b22e4dc0c7fbbdf68b89f5a1c8d4e6beff336b21fbedb51"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    6824,
+    13,
+    220,
+    4102,
+    13,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    4102,
+    13,
+    4102,
+    14,
+    659,
+    659,
+    659,
+    220,
+    4102,
+    13,
+    4102,
+    13,
+    659,
+    4102,
+    13,
+    4102,
+    13,
+    4102,
+    13
+   ],
+   "long_text": "The. ******.  . .  . . / . . .  . . . . . ."
+  },
+  {
+   "id": "test-2883",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.9015787839889526,
+    -1.9640787839889526,
+    -2.573453903198242,
+    -1.0890787839889526
+   ],
+   "hidden_sha256": "c342e4ee7418b1fc57f9528a92cb59cdb877220e9d16f0443f5511bd517402a4",
+   "hidden_sha256_by_layer": [
+    "ae8bf999eb63c98746869a346e5a8465314ac0149a0f5e9acf51c1d45b917137",
+    "7aef39ed6793bb6d6508c1c85ad0f3dcfbe78af019e3d7923930e18a17d0b17c",
+    "f8711dd321c41f0f5486002822498784f3ec0c26f626ae6f61e9c8a2356b9171",
+    "0df535693003772b8ebddd7da67d9aa58feabe7dcc863f9072f895868612bdc6"
+   ],
+   "long_tokens": [
+    48,
+    1112,
+    220,
+    151645
+   ],
+   "long_text": "Q... "
+  },
+  {
+   "id": "test-2884",
+   "raw": "4 4",
+   "label": null,
+   "answer_tokens": [
+    19,
+    220,
+    19,
+    220
+   ],
+   "logprobs": [
+    -2.9925646781921387,
+    -3.4456896781921387,
+    -3.3675646781921387,
+    -2.1410021781921387
+   ],
+   "hidden_sha256": "19ca29f85b541ec3577fa4745b8d87f0efda7f343cbcde76f6046b5207ffc156",
+   "hidden_sha256_by_layer": [
+    "4c2a8e9f6c78f97f09da272cba26f70fada7509b73083a7fff9d4afccff333c5",
+    "60ae79fd17f72a4b0920978c36a65a4c51eda2a12422f19557c9c8b3f34f45f0",
+    "5c8ebe67d8949f1719a9ca7d45e2b6dd584dd36e95c51173caf8917a008e350a",
+    "ab59f3dd635c0de9df4a52b1ee94b6faa8a1dafaa923841c2c28f973b7bfb365"
+   ],
+   "long_tokens": [
+    1,
+    14053,
+    13,
+    2503,
+    2503,
+    220,
+    6824,
+    1,
+    151645
+   ],
+   "long_text": "\"……. ... ... ******\""
+  },
+  {
+   "id": "test-2885",
+   "raw": "4 4",
+   "label": null,
+   "answer_tokens": [
+    19,
+    220,
+    19,
+    220
+   ],
+   "logprobs": [
+    -2.8911941051483154,
+    -4.0474443435668945,
+    -4.0005693435668945,
+    -2.2818191051483154
+   ],
+   "hidden_sha256": "67d819c148788899acd217d27d576ed0575b4045e5070ed2f3d00cb021ebcd76",
+   "hidden_sha256_by_layer": [
+    "36be60e0115725e74ed0b1599ec42c3681279bb1d7ab83c0f9485fe3d1b6cda2",
+    "4f4053f36d6845615e92b751530fdd2eea06894ceda823baab45d2111c3d6adc",
+    "e661eb3eae1b3787217f5cf55120846ad1ef1b119e6879791ef65dd59318dadb",
+    "35c1ed909f532ef643f4391da0278162f0b960d207b44c84963b3df3f7b0371c"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-2886",
+   "raw": "2 2",
+   "label": null,
+   "answer_tokens": [
+    220,
+    17,
+    220,
+    17
+   ],
+   "logprobs": [
+    -2.6233339309692383,
+    -3.8186464309692383,
+    -3.4123964309692383,
+    -2.3108339309692383
+   ],
+   "hidden_sha256": "08935c77006c41fe14962be523840f921d788f10967dc52c725aae76880a9966",
+   "hidden_sha256_by_layer": [
+    "d14f31d3e0912384e2dcaa0fb187a29cc234b48de9567c355a7c7399c098f111",
+    "6d4026870750313a95e5cd39bd369b84870229c5b7ede48d0a1597e1ba37f08d",
+    "405f1614fc6d279e3433d3181588ed8eca8ed7e60f710665c0e97ad8e2f0c86d",
+    "9d511ebaa42132100cb81305f0a57cd20ae21fa185bffb5207006db7f1b23147"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-2887",
+   "raw": "Sorry, not now",
+   "label": null,
+   "answer_tokens": [
+    19152,
+    11,
+    537,
+    1431
+   ],
+   "logprobs": [
+    -3.78643798828125,
+    -4.13800048828125,
+    -4.56768798828125,
+    -2.86456298828125
+   ],
+   "hidden_sha256": "a662afcac4d246e10b511e7cf1c39e5cfe77ae6f3b0fb7c89c578f4baf6b3e75",
+   "hidden_sha256_by_layer": [
+    "a7ae5f7a6e2b5591b10b170092b60ad357217d827e6f76f2da4b611ac629aeff",
+    "dcba2dc56d5b04c0290506ff3ae7d028fcdf50e056a8813a5d7eef80eb086977",
+    "3282a96e95660754141fa457a0c0949d8f6156592c0e109d8e5db13516b77f51",
+    "55226e01fb195bba7d5e37d08ca89203f940d49a4c99a1db936d1d3977ff688e"
+   ],
+   "long_tokens": [
+    5404,
+    13,
+    220,
+    659,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220
+   ],
+   "long_text": "Do.  . .  .  .  .  .  .  .  .  .  .  .  .  .  . "
+  },
+  {
+   "id": "test-2888",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.701003313064575,
+    -1.8338158130645752,
+    -3.029128313064575,
+    -1.0056908130645752
+   ],
+   "hidden_sha256": "a71c946516d33fb0c1700ad449640806ae0f47328fd617f406086fda556498e0",
+   "hidden_sha256_by_layer": [
+    "d3141656d2ca5d67faf5546e20007fa66e91f2a22a6aabfbd66d0c35ec318f1d",
+    "1b8aa7af3c690d5336ed4e5a453fef5fac1bf1af93e60f9463d3d283a8695450",
+    "406e318611131adcaa4246c1e11d22edcfb30722562796cd272ade0ca735f72e",
+    "bdf1d03dc2f4eb60897ba55af65a5ff1d12f2d5e215b90613a4dea68c37e6d01"
+   ],
+   "long_tokens": [
+    48,
+    13,
+    2503,
+    220,
+    151645
+   ],
+   "long_text": "Q. ... "
+  },
+  {
+   "id": "test-2889",
+   "raw": "4 4",
+   "label": null,
+   "answer_tokens": [
+    19,
+    220,
+    19,
+    220
+   ],
+   "logprobs": [
+    -3.5422468185424805,
+    -2.2375593185424805,
+    -3.3938093185424805,
+    -0.7063091993331909
+   ],
+   "hidden_sha256": "3de71c609bd1a3b4409f9e591511b5a09f0014fc856f2830dfba1094ad111b54",
+   "hidden_sha256_by_layer": [
+    "52f27379b15a8b9e7e6c3b188ef6659a9a979a2fd3fb6614d3662efa14291144",
+    "078bddc753f1b19c00ca139f976ea1413ea71acb6e15f5d9c058d6d542293b2f",
+    "341f25dec4928a5eb4f6454f4eb83297555348bb709cfca19c95b7903c4a7b80",
+    "abf75319f135ace12517880564d3cccd755f21ec3e90d2c7508f5120309202b6"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    2503,
+    220,
+    3924,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    14,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    14,
+    220,
+    4102
+   ],
+   "long_text": "The. ... istance.  .  .  /  .  .  .  .  /  "
+  },
+  {
+   "id": "test-2890",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.355313301086426,
+    -3.120938301086426,
+    -3.480313301086426,
+    -1.1990634202957153
+   ],
+   "hidden_sha256": "b7ae7296543793b784e603668a6391f63a30845d19fe5891d23484f3afb28cf5",
+   "hidden_sha256_by_layer": [
+    "c66c6e0317e1f71f58747a24f366fa037eeb09b60f3bb322f725d3d3be9a7b11",
+    "de22866c2beab48f0f92357b65e0c779a890e2df65c243e929493156aeb2e792",
+    "ec0ae232a923257cdc97110fa0508fec87e08b230adc344ad88c949fff1e497b",
+    "94e09b2880159612a353be58232b1f9a452d7abefb10143ba8e96e16275a2150"
+   ],
+   "long_tokens": [
+    48,
+    11,
+    220,
+    1207,
+    13,
+    220,
+    53153,
+    13,
+    151645
+   ],
+   "long_text": "Q,  Q. 不能."
+  },
+  {
+   "id": "test-2891",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.1571905612945557,
+    -2.9228155612945557,
+    -3.4071905612945557,
+    -1.2665655612945557
+   ],
+   "hidden_sha256": "f994781e41f8518e3524c13ebe2451a858aa1df1a2dba402018a06f1729ee9b3",
+   "hidden_sha256_by_layer": [
+    "dbd79aa53ec0fca709cf9242932d1fb540cbf64e771ecb3f73c194e74481b433",
+    "075ec07f0200cc5b1839707351964b86c07a18a88012a5c870d1728db403ce57",
+    "15c118a688ffc75a2a5e0ceff158c520c858f6d3afe70fce0d14b03addd0192e",
+    "e08c43d10de7c674ac5c8d9c0a8b2714d5951b9a27c3fe09c3fea5a1c43d2609"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    6824,
+    13,
+    220,
+    2503,
+    220,
+    17,
+    15,
+    17,
+    18,
+    220,
+    29258,
+    38433,
+    225,
+    11,
+    508,
+    2332,
+    60,
+    220,
+    29258,
+    61443,
+    11,
+    508,
+    2332,
+    60,
+    220,
+    29258,
+    220,
+    17,
+    15
+   ],
+   "long_text": "The. ******.  ... 2023 重 吃, [email] 重写, [email] 重 20"
+  },
+  {
+   "id": "test-2892",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.468174457550049,
+    -1.5462993383407593,
+    -3.124424457550049,
+    -1.1400493383407593
+   ],
+   "hidden_sha256": "974beff6c5ca93cd732b98c823acf61df7d2b149155ca197156b59c4d30d7268",
+   "hidden_sha256_by_layer": [
+    "896a8b13ed76ad13bbbf5d817c2793dcb5bd5b0e8aaaf22ec1cb82fb2f64856e",
+    "9effbbfb633c9741a9768f998ccca1db055600d926062f49dc984ddb1142fe5b",
+    "6808e8f1132ebc5aa491a7628b59fc5febbe966d177f6ce9e3975d05b76539f4",
+    "6c3e993ca2f6556c9d1c3a783c32f26f77a9de69071019e2262395aef841e8d7"
+   ],
+   "long_tokens": [
+    48,
+    13,
+    5241,
+    1207,
+    13,
+    5241,
+    1207,
+    13,
+    659,
+    151645
+   ],
+   "long_text": "Q. .. Q. .. Q. ."
+  },
+  {
+   "id": "test-2893",
+   "raw": "Hi, I am",
+   "label": null,
+   "answer_tokens": [
+    13048,
+    11,
+    358,
+    1079
+   ],
+   "logprobs": [
+    -3.819978713989258,
+    -5.648103713989258,
+    -5.468416213989258,
+    -3.601228713989258
+   ],
+   "hidden_sha256": "56984d4182191f3743b30d9551b45134704a745870116cfbef30d7555977b0e3",
+   "hidden_sha256_by_layer": [
+    "928d0a047ca2ae2f6889fa8ce1343d667289975c12491afe1eaf08bdbe9246bd",
+    "2a361e469db06558725a9d88f5209971798069597c594c41afc37478621ed6a7",
+    "8ad39d36ecf723a8e24314542b0639fb90c6c2ad016ecebe4131ec83d746411c",
+    "8121ab8089394e99e6cfb7121be02a5e1fcb5b9ea51548d6b687ed5ed9c3d332"
+   ],
+   "long_tokens": [
+    40,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "I. "
+  },
+  {
+   "id": "test-2894",
+   "raw": "The request is to",
+   "label": null,
+   "answer_tokens": [
+    785,
+    1681,
+    374,
+    311
+   ],
+   "logprobs": [
+    -2.7025694847106934,
+    -4.163506984710693,
+    -3.8119444847106934,
+    -1.8431944847106934
+   ],
+   "hidden_sha256": "dd6b84f1f889e2968a81bc4f6092fb16ec38a6ec1a4a5d9824ffa77526830d33",
+   "hidden_sha256_by_layer": [
+    "c02bd5e3594c896c12b67bae692c0fb96f9faaff965f7d26eaf8eeb226b47f71",
+    "0b2ade551f9e6198841d5187717da5063a09a05db5a1d5a71b046a51d71255cd",
+    "f49c6b2f3f1a57c1ff169147e022f30d9e859d832745346043821bff7abcb36e",
+    "d22e5824737f516137fba05674f04a5082110d269c558e8bf91deb8195a38cb2"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    2503,
+    220,
+    64559,
+    18083,
+    220,
+    42192,
+    18083,
+    2503,
+    220,
+    4102,
+    14,
+    508,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677,
+    677
+   ],
+   "long_text": "The. ... 义..... 无..... ...  / [['['['['['['['['['['['['['['['['['['"
+  },
+  {
+   "id": "test-2895",
+   "raw": "The problem is:",
+   "label": null,
+   "answer_tokens": [
+    785,
+    3491,
+    374,
+    25
+   ],
+   "logprobs": [
+    -3.070157051086426,
+    -4.288907051086426,
+    -3.867032051086426,
+    -2.054532051086426
+   ],
+   "hidden_sha256": "78b29594c0a63c4586d658ce8fc6c86d82d5027375dfca8eb698de96a1cde90c",
+   "hidden_sha256_by_layer": [
+    "936d44ccd431274b12042dae9af4eeed1c6b3017be8141ada81d5ecc86063e89",
+    "076148d48a0d9591094ba44325e7f1a04a5b20625ca1411551816cc0ffa343a0",
+    "2d7513347b9f4f2ddf0befaf4974a400a22f8d0b9f59cafe9430eda3362f3027",
+    "c9d88a2787c6958fe4df2301b68c2a13760679a9c7f126f401eb95f5ba0b13c2"
+   ],
+   "long_tokens": [
+    1,
+    14053,
+    13,
+    2503,
+    1112,
+    220,
+    659,
+    659,
+    2503,
+    1112,
+    220,
+    659,
+    659,
+    659,
+    220,
+    659,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220,
+    659,
+    220
+   ],
+   "long_text": "\"……. ......  . . ......  . . .  . .  .  .  .  .  .  .  . "
+  },
+  {
+   "id": "test-2896",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.80154550075531,
+    -2.0202956199645996,
+    -2.5359206199645996,
+    -1.45779550075531
+   ],
+   "hidden_sha256": "10fd3153441c85f9c5ea9ae3e1dcaee1aeca01c485eee407f566811dc0160e42",
+   "hidden_sha256_by_layer": [
+    "d5373a90d9a44c564f6c939f4d193f4588779eccf71b5bada6b81102dd46f7b3",
+    "e897b2da4d78203b0c358369d64aeaf9c8bd7a66689f171115bbc7258dec0615",
+    "d8cdeec449e89c95a6b8fa99e37c85972209129d9a048f9646d6fb77ac6376f7",
+    "cb0ce9c2943eb9dcafc0944779e68e6b6c4495af6e8db8d593a27de13c40ad17"
+   ],
+   "long_tokens": [
+    1,
+    334,
+    1112,
+    1112,
+    2503,
+    1112,
+    220,
+    57443,
+    1112,
+    2503,
+    1112,
+    220,
+    4102,
+    1112,
+    220,
+    4102,
+    1112,
+    220,
+    4102,
+    1112,
+    220,
+    4102,
+    1112,
+    220,
+    4102,
+    1112,
+    220,
+    4102,
+    1112,
+    220,
+    4102,
+    1112
+   ],
+   "long_text": "\"**...... ...... 话... ......  ...  ...  ...  ...  ...  ...  ..."
+  },
+  {
+   "id": "test-2897",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.701306104660034,
+    -3.513806104660034,
+    -3.482556104660034,
+    -1.3731811046600342
+   ],
+   "hidden_sha256": "854d9a36f36dc1c2beb520b30858b7e8710581ca0cfe85d37e551d1ef0887f03",
+   "hidden_sha256_by_layer": [
+    "69f1fa9fbff264a3c99669a2f3b4f501f5001f7b9d245afd49b8377408ece2b6",
+    "43e2cc2aaa91a07ae91b27dd0707223af24a2bc86607ccc4a9c22137d8099d24",
+    "073cf77041e4485f725b744dd842d0f1efbd6005060b956046f2c1da791c869c",
+    "b4d5a0a2de7b1e59934f97f6b4d7b7a8ecfd2b8f25e96ac136614ca444d83ae0"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    374,
+    508,
+    265,
+    36369,
+    553,
+    6002,
+    60,
+    1112,
+    151645
+   ],
+   "long_text": "The answer is [replaced by customer]..."
+  },
+  {
+   "id": "test-2898",
+   "raw": "4 = card_payment",
+   "label": null,
+   "answer_tokens": [
+    19,
+    284,
+    3701,
+    26696
+   ],
+   "logprobs": [
+    -2.682615280151367,
+    -2.463865280151367,
+    -3.057615280151367,
+    -1.7294903993606567
+   ],
+   "hidden_sha256": "5027b3430a4dee35af0bd53e1ac509d5fd2f99bb8ae506b400b547958194d5be",
+   "hidden_sha256_by_layer": [
+    "a904a96dcb15fcdec50195933279679f4e0e2beb4c929c60b4d93d0b7b869729",
+    "59d73e5cb978c7791224924eb12a4be85dec752f9301f2c3e91b7e760988a4a3",
+    "996e543a8cf8b378330231b7e90528eecf48549b5f2a9db7b0928674b5ea6c11",
+    "c0d3e691d8e154c1b5951e3d55b391412af7090b86b027ab45940fe73fbe7e28"
+   ],
+   "long_tokens": [
+    1112,
+    1112,
+    151645
+   ],
+   "long_text": "......"
+  },
+  {
+   "id": "test-2899",
+   "raw": "4\ncard_arr",
+   "label": null,
+   "answer_tokens": [
+    19,
+    198,
+    4951,
+    11210
+   ],
+   "logprobs": [
+    -3.1011433601379395,
+    -3.9448933601379395,
+    -3.4136433601379395,
+    -1.1636433601379395
+   ],
+   "hidden_sha256": "55f8cd8e737041b096b9b60e685e9e530b7f264d428d6fb35cc35936dfd54122",
+   "hidden_sha256_by_layer": [
+    "1277145946ead02395bb19beaeb6c3bbe920740c7d2392c7de902edf1946a4dd",
+    "7aec3d8c59ead17c5c3d77cb0d98ce55dc1fde33dce45806115a7c965425ac69",
+    "5a17c7e1aad86f271518a0d6102eeaa78a4e0bf93aeb02cf38b503f31c962675",
+    "f118229ef6ddb1eac5ea4c61c684b235c9dfab319bbd1cb4712c7ef47d41827f"
+   ],
+   "long_tokens": [
+    1,
+    840,
+    20772,
+    13,
+    659,
+    41348,
+    151645
+   ],
+   "long_text": "\"Explain. . .\""
+  },
+  {
+   "id": "test-2900",
+   "raw": "4 4",
+   "label": null,
+   "answer_tokens": [
+    19,
+    220,
+    19,
+    220
+   ],
+   "logprobs": [
+    -3.416142702102661,
+    -3.322392702102661,
+    -4.111454963684082,
+    -2.048955202102661
+   ],
+   "hidden_sha256": "71ad99c209fcf808ef86e9e2b453da61ddb1b526e9afa7ba056e203f164f0df4",
+   "hidden_sha256_by_layer": [
+    "b1cf0236774f9752f75c5f14eea80a196288f2b630f02f30b18307555fa1d24d",
+    "54248d6af15afa4c414769f23518d74523151c1d629af87530d7f8f454e28769",
+    "b483737212f71a0ea9896bf06759d5da6a7d135361892393767626883050fc0f",
+    "26d0cbe34c6f53a755e9fbcae0c1f7d9de3f77d04834b46b65620d5b8ad4c6a4"
+   ],
+   "long_tokens": [
+    10234,
+    13,
+    220,
+    151645
+   ],
+   "long_text": "Why. "
+  },
+  {
+   "id": "test-2901",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.845661163330078,
+    -1.6894111633300781,
+    -2.486286163330078,
+    -1.0331611633300781
+   ],
+   "hidden_sha256": "0366ddd3944eb6befc9b7018d4dd273965c1d72bbcbaf036cad4ab5bc08fdfd5",
+   "hidden_sha256_by_layer": [
+    "ed8bd88cbb66ce574f9c2f2f56b5685e53f1a392a2d876c01596d4818dc56d00",
+    "4736a3f703e2905fbf95b5df5ce90326e31d43d8cb0e641dad41deca241385ea",
+    "c97d12cf4cb0c71f8223e2b8e6a15f4c9f67d8b9ebbd2bef7720b56b405e7445",
+    "d43995fc18fc48f021e37ccacd7535cc873847f32c8a9e6709ea12e9bf4750d8"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    659,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220,
+    4102,
+    13,
+    220
+   ],
+   "long_text": "The.  .  .  .  .  .  .  .  .  .  . "
+  },
+  {
+   "id": "test-2902",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.310485363006592,
+    -4.208922863006592,
+    -4.021422863006592,
+    -2.013610363006592
+   ],
+   "hidden_sha256": "4577006c21adab80161cb39361e19d80fbd10c80156b83520b058bc1102c5d1e",
+   "hidden_sha256_by_layer": [
+    "e1ef562ccb506ae0c4761b190951e20c96ce376d18796b86ea3bcd967db0a6b7",
+    "69d9c5fd30cc3961aab0059f452e3db100d74b0e7b2f1d4b0e339bb9c5e27b31",
+    "ecb32a6c843698d6f1bb085929c0c9d1a74fde1d0e112c1248e8eb58c4814399",
+    "dfd8c3fca8f09de27bfca751ce543a9169b572cb402e4c701f2627f19195f6e3"
+   ],
+   "long_tokens": [
+    2082,
+    13,
+    2503,
+    220,
+    151645
+   ],
+   "long_text": "An. ... "
+  },
+  {
+   "id": "test-2903",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.586674213409424,
+    -2.836674213409424,
+    -3.649174213409424,
+    -1.8679243326187134
+   ],
+   "hidden_sha256": "a067d33703af1058f7ce007208bc2c615a61db45fe5ba4bbb02f9ac44c030cde",
+   "hidden_sha256_by_layer": [
+    "efd071281ee498d51584732283110205f97b3a414de8a0e66a18e1c7a60df1ac",
+    "fed9884ddff3d1f0d01ce83797f0bc6f40242646b95e3a07f8c84d8b61efe324",
+    "dfdfcf6f8be51388b94e3b552c6cc7160c56c46bb5dce10dbaebcc7087e32de7",
+    "bf2a82c57c4bf2608ec565c3931c0c82c3271daab0f8dfecce6771a9c7412fb0"
+   ],
+   "long_tokens": [
+    1,
+    21215,
+    151645
+   ],
+   "long_text": "\"...\""
+  },
+  {
+   "id": "test-2904",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.9041075706481934,
+    -1.7947325706481934,
+    -2.9978575706481934,
+    -0.8259826302528381
+   ],
+   "hidden_sha256": "7821aca56d3b40d1ac5062b55eb2a174f81cdd6a5cbd3cd64c84c6b747c39009",
+   "hidden_sha256_by_layer": [
+    "c1fb9b58f29dc3b91f94fb06859a2dcb7634697b3345834364522e84b5ce905f",
+    "7fd5eb1f8b45783c2ce8f8e4b8b558287bee6d36a3e1bcd412906fa393af59ff",
+    "fa036d7b6ff6600e0b09cc220e0885598802b4485fbe9ebebe6909b276e0b6e5",
+    "53ffa8810978e28f79ae34321af0112f9022031fb7d24f2b3ddeea5c0c0d8c4c"
+   ],
+   "long_tokens": [
+    785,
+    13,
+    220,
+    3758,
+    2654,
+    8,
+    311,
+    3060,
+    13,
+    659,
+    659,
+    659,
+    659,
+    659,
+    220,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    220,
+    659,
+    659,
+    659,
+    659,
+    659,
+    659,
+    220,
+    659,
+    659,
+    659
+   ],
+   "long_text": "The. istruction) to continue. . . . . .  . . . . . .  . . . . . .  . . ."
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 93.24341107000055,
+  "long": 112.050019289999,
+  "hashing": 0.01011950300198805
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 211.59476102499957
+}
