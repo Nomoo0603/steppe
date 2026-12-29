@@ -392,8 +392,8 @@ dl.offer dd { margin: 0; color: var(--graphite); }
     <a class="brand" href="/" aria-label="Steppe home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="root" x="10" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="1" y="16" width="4" height="4"/><rect x="7" y="16" width="4" height="4"/><rect x="13" y="16" width="4" height="4"/><rect x="19" y="16" width="4" height="4"/></svg>steppe</a>
     <ul>
       <li class="hide-sm"><a href="/#how">How it works</a></li>
+      <li class="hide-sm"><a href="/evidence">Evidence</a></li>
       <li class="hide-sm"><a href="/#run">Run it yourself</a></li>
-      <li class="hide-sm"><a href="https://github.com/Nomoo0603/steppe">GitHub</a></li>
       <li><a class="button solid" href="/#test">Test your GPUs</a></li>
     </ul>
   </header>
@@ -467,7 +467,7 @@ dl.offer dd { margin: 0; color: var(--graphite); }
         <li class="bad"><b>Caught</b><span>The run's pre-registered acceptance check rejected the batch and stopped further repetitions.</span></li>
         <li class="good"><b>Fixed</b><span>Attention scores in FP32, weights unchanged: 100 of 100 matched the reference, in each of 8 runs.</span></li>
       </ol>
-      <p class="after">Same failure class as <a href="https://github.com/huggingface/transformers/pull/33317">transformers #33317</a>, reproduced independently. Both machines are 91% accurate, wrong on the same 9 requests. See the <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/fp16-attention-incident.md">incident report</a> and <a href="https://github.com/Nomoo0603/steppe/blob/main/docs/claims-and-evidence.md">claims and evidence</a>.</p>
+      <p class="after">Same failure class as <a href="https://github.com/huggingface/transformers/pull/33317">transformers #33317</a>, reproduced independently. Both machines are 91% accurate, wrong on the same 9 requests. See the <a href="/incident">incident report</a> and <a href="/evidence">claims and evidence</a>.</p>
     </div>
   </section>
 
@@ -561,7 +561,7 @@ dl.offer dd { margin: 0; color: var(--graphite); }
       <div><dt>Agreement, not correctness.</dt><dd>Accuracy is measured separately, against labels.</dd></div>
       <div><dt>100 requests, one GPU type.</dt><dd>The recorded example. Zero disagreements bound the true rate at about 3% (95%).</dd></div>
     </dl>
-    <p class="more"><a href="https://github.com/Nomoo0603/steppe#scope">Full scope and limits</a></p>
+    <p class="more"><a href="/evidence#what-output-agreement-does-not-establish">Full scope and limits</a></p>
   </section>
 
   <section id="test" class="split">
@@ -574,7 +574,7 @@ dl.offer dd { margin: 0; color: var(--graphite); }
         <div class="actions"><a class="button solid" href="mailto:noah.lkhagvajav@gmail.com?subject=GPU%20test%20with%20Steppe&amp;body=Provider%3A%0AGPU%20type%3A%0AModel%20you%20plan%20to%20run%3A%0AWhen%20you%20would%20like%20to%20test%3A%0A"><svg class="i-mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.5 4.5L8 8.75l5.5-4.25"/></svg>Write an email</a><button type="button" class="button line copy-addr" id="copy-email" data-copy="noah.lkhagvajav@gmail.com">Copy address</button></div>
         <p class="vh" id="copy-email-status" aria-live="polite"></p>
       </div>
-      <p class="more"><a href="https://github.com/Nomoo0603/steppe/tree/main/docs/pilot">Pilot guide</a></p>
+      <p class="more"><a href="/pilot">Pilot guide</a></p>
     </div>
     <dl class="offer">
       <div><dt>An endpoint</dt><dd><code>steppe check</code> calls any OpenAI-compatible API from your machine.</dd></div>

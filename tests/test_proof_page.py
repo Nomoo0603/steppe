@@ -168,6 +168,20 @@ class WebsiteTests(unittest.TestCase):
             self.assertTrue(any(p in line.lower() for p in ('has taken part', 'no operator has run', 'docs/study/')), line)
             self.assertNotIn(page.doc_pages.plain(line.replace(page.doc_pages.OMIT, '')).strip('| '), ''.join(self.docs.values()))
 
+    def test_github_is_the_code_not_the_proof(self):
+        # The top menu does not send visitors to GitHub; the footer and Run it yourself do. Evidence
+        # links on the home and About pages go to the site's own pages.
+        nav = self.landing[self.landing.index('<header class="site-nav">'):self.landing.index('</header>')]
+        self.assertNotIn('github.com', nav)
+        footer = self.landing[self.landing.index('<footer class="site-footer">'):self.landing.index('</footer>')]
+        self.assertIn('href="https://github.com/Nomoo0603/steppe">GitHub</a>', footer)
+        run = self.landing[self.landing.index('<section id="run"'):self.landing.index('</section>', self.landing.index('<section id="run"'))]
+        self.assertIn('github.com/Nomoo0603/steppe', run)
+        for html in (self.landing, self.about):
+            self.assertNotIn('github.com/Nomoo0603/steppe/blob/main/docs/fp16-attention-incident.md', html)
+            self.assertNotIn('github.com/Nomoo0603/steppe/blob/main/docs/claims-and-evidence.md', html)
+        self.assertNotIn('github.com/Nomoo0603/steppe/tree/main/docs/pilot', self.landing)
+
     def test_sitemap_lists_every_public_page(self):
         sitemap = page.sitemap()
         for route in page.ROUTES:
@@ -246,7 +260,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('A real failure, caught', visible)
         # The recorded example's size stays visible next to the result, with the full scope one click away.
         self.assertIn('100 requests, one GPU type.', visible)
-        self.assertIn('https://github.com/Nomoo0603/steppe#scope', self.landing)
+        self.assertIn('href="/evidence#what-output-agreement-does-not-establish">Full scope and limits</a>', self.landing)
         # The grid simulation keeps its page but is not linked from the home page or the shared footer.
         self.assertNotIn('href="/grid"', self.landing)
         self.assertTrue((ROOT / 'site/grid.html').exists())

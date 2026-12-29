@@ -17,6 +17,8 @@ All pages share the nav, footer, palette, fonts and logo mark in `scripts/templa
 
 The public contact address is set once, as `CONTACT_EMAIL` in `scripts/build_proof_page.py`.
 
+GitHub is where the code lives, not where the proof is read. The top menu has no GitHub link; the footer and Run it yourself keep one. The home and About pages link the evidence pages, not GitHub files. A test enforces this.
+
 ## Evidence pages
 
 The incident report, the claims table, the pilot guide and the sample report are pages on the site, so a visitor can read the evidence without opening GitHub. The Markdown in `docs/` stays the one source: edit the doc, rebuild, and the page follows.
