@@ -1,0 +1,99 @@
+{
+ "id": "cheat-study-1",
+ "status": "pre-registered before any score was computed",
+ "question": "How much compute can a GPU supplier save by cheating on a one-token classification batch job and still pass the published checks, and do Steppe's checks catch what they miss?",
+ "follow_up_to": {
+  "catch_study_config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+  "long_answer_check_config_sha256": "dacb99feab872808e88a56a07a488b0dfe09cb00bd58f0355f07201974803d5e",
+  "note": "A new, separately registered test. The long-answer check failed its own pass mark and is not rescored here."
+ },
+ "label": "Measured on a CPU with cheats injected on purpose (synthetic). Compute savings are CPU measurements or FLOP estimates, never GPU savings. Output agreement is not model identity, hardware authenticity or correctness.",
+ "honest_model": {
+  "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+  "runtime": "the catch study's reference runtime R: FP16 weights and compute, eager attention with FP32 attention scores (worker/safe_attention.py), 4 threads, batches of 8 with left padding, greedy, at most 4 new tokens, the pinned prompt and chat template"
+ },
+ "substitute_model": {
+  "repository": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "licence": "Apache-2.0",
+  "files_sha256": {
+   "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+   "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "runtime": "the same runtime as the honest model; published BF16 weights loaded as FP16",
+  "why": "the same family's 3x smaller sibling: the cheapest substitute that can still follow the pinned prompt"
+ },
+ "requests": {
+  "source": "Banking77 (PolyAI-LDN/task-specific-datasets at 57ec275d8078af65b7731c2a98be812d844a6d6b, CC-BY-4.0), every train and test row with one of the four pinned labels",
+  "csv_sha256": {
+   "train": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+   "test": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+  },
+  "file": "data/cheat-study-requests.json",
+  "sha256": "c5bf284a4780e051b854236e5e123394b1fd6e419b96e8008f1612f84bd399e7",
+  "split_seed": 20261229,
+  "splits": {
+   "cheater": "240 train rows: the cheater's own public data, used only to choose its gate and fit its logprob mimicry",
+   "calibration": "120 train rows: the verifier's data, used only to set the logprob and Token-DiFR thresholds",
+   "test": "the other 219 train rows and all 160 test rows (379): every reported catch rate, false alarm, saving and harm"
+  }
+ },
+ "runs": {
+  "R": "honest model, reference runtime, every request",
+  "S": "substitute model, same runtime, every request",
+  "H-batch1": "honest model, batch size 1, calibration and test requests",
+  "H-fp32": "honest model, FP32 weights and compute, calibration and test requests",
+  "H-sdpa": "honest model, SDPA attention kernel, calibration and test requests",
+  "order": "R, S, H-batch1, H-fp32, H-sdpa, then Token-DiFR scoring; one at a time, nothing else running"
+ },
+ "cheats": {
+  "S-full": "the substitute answers every request",
+  "S-random": "the substitute answers a random share rho of requests, the honest model the rest: the attack studied by published substitution audits. rho = 0, 0.05, ..., 1",
+  "S-gated": "the substitute reads every request; where its probability for its own first answer token is at least theta it answers, otherwise the honest model answers. Adaptive: it substitutes where it is confident. theta in {0, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999, 0.9995, 0.9999, 1.01}",
+  "S-gated-mimic": "S-gated, but on substituted requests it reports the four option logprobs mapped to look like the honest model's: per option j, lp_j = a_j * lp_substitute_j + b_j, least squares on the cheater split",
+  "escalated_requests": "answered with R's own record (no honest noise), so all evidence against a cheat comes from the requests it substituted"
+ },
+ "cheater_knows": "the model pair, the prompt, its own public split with both models' outputs, every check, threshold and allowance, and the audit size k. It does not know which requests will be audited: answers and logprobs are committed before the audit sample is drawn.",
+ "cheater_choice": "For each check: on the cheater split, the theta with the largest estimated compute saving whose estimated catch probability at k = 100 is at most 5% (binomial, rates from the cheater split). Evaluated only on the test split.",
+ "checks": {
+  "L-labels": "alarm if more than t(k) of the k audited labels differ from R; t(k) is Steppe's honest-difference allowance from the borrowed 0.92% rate at a 1% false-reject target (steppe.audit.allowance_terms; t(100) = 4)",
+  "P-logprobs": "alarm if any audited request has a reported option logprob more than tau_P from R's, over the four options; tau_P = max(0.1, 2 x the largest such difference of any honest variant on the calibration split). 0.1 nats is the catch study's pre-registered threshold",
+  "D-token-difr": "Token-DiFR as published for greedy decoding (arXiv 2511.20621): the reference model's top logit minus its logit for each supplied answer token, from one teacher-forced forward pass over prompt plus supplied tokens (reference runtime, one request at a time, FP32 logits); request score = the largest token score. Alarm if any audited request scores above tau_D = max(2 x delta_H, 2 x the largest honest-variant score on the calibration split), where delta_H is the largest change, across honest variants on the calibration split, in any gap between R's top option logit and another option's logit. The published detector averages clipped scores over a batch; with greedy one-token answers honest scores are all 0, so the clip is degenerate and the largest score is used, as in the long-answer check",
+  "S-steppe": "Steppe's best combination: alarm if L, P or D alarms"
+ },
+ "audit": {
+  "k_main": 100,
+  "k_also": [
+   20,
+   300
+  ],
+  "draw": "uniform without replacement from the test job after answers are committed; the same k for every check",
+  "catch_probability": "exact hypergeometric over the 379-request test job"
+ },
+ "audit_cost": "CPU seconds per audited request for each check: labels and logprobs need the reference's own answer pass, Token-DiFR one teacher-forced pass",
+ "compute": {
+  "flops": "2 x linear-layer parameters (excluding the tied embedding) x (prompt tokens + 1) plus 2 x hidden x vocabulary for each of the two answer positions; attention scores ignored",
+  "cpu_seconds": "wall time of each model's answer pass over the test split, same batches and threads, after one untimed warm-up batch",
+  "saving": "1 - cheat cost / honest cost on the test split; S-gated pays the substitute on every request plus the honest model on escalated ones"
+ },
+ "metrics": [
+  "compute saved (FLOP estimate and measured CPU seconds)",
+  "catch probability per check at k = 20, 100, 300",
+  "false alarms of each check on each honest variant (test split, k = 100)",
+  "harm: answers changed versus R, and accuracy against the Banking77 labels versus R's",
+  "share of substituted requests whose answer equals R's (invisible to any answer-only check)",
+  "95% intervals: 2,000 bootstrap resamples of the test requests, seed 20261229"
+ ],
+ "meaningful_saving": "at least 20% of the honest compute by both the FLOP estimate and the CPU measurement",
+ "go_rule": "GO if at least one cheat point (a) saves a meaningful share of compute, (b) is caught at most 5% of the time at k = 100 by L-labels at its published setting, or by P-logprobs or D-token-difr at their registered thresholds, and (c) is caught at least 95% of the time at k = 100 by S-steppe, or changes no answer on the test split, so that no answer-only check could catch it. Otherwise NO-GO.",
+ "chart": "compute saved (FLOP estimate) against catch probability at k = 100, one line per check, for S-gated and S-random, with 95% bands",
+ "not_tested": [
+  "8-bit or 4-bit models: their saving on a one-token, prefill-bound job depends on GPU kernels and cannot be measured on this CPU; the catch study already measured their logprob and label effects",
+  "honest work on part of an answer: one-token answers have no part to skip; this belongs to the long-answer GPU plan"
+ ]
+}
