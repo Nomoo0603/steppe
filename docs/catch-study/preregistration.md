@@ -2,6 +2,8 @@
 
 **Status: pre-registered on 29 December 2026, before any run of the pinned model.** Nothing below has run yet. Results will go in `evidence/catch-study/` and in a results page next to this one.
 
+**Added after the runs, 29 December 2026:** all 56 runs finished. The results are in [results.md](results.md). Nothing else on this page was changed.
+
 The machine-readable version is [data/catch-study.json](../../data/catch-study.json). Its SHA-256, over the canonical JSON (sorted keys, no spaces), is:
 
 `0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186`

@@ -145,6 +145,35 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(len(summary['missing_runs']), 55)
 
 
+class SavedResultsTests(unittest.TestCase):
+    """The committed summary and results tables must follow from the committed raw runs."""
+
+    @classmethod
+    def setUpClass(cls):
+        import catch_study_report as report
+        cls.report = report
+        cls.summary = json.loads((cs.OUT / 'summary.json').read_text())
+        cls.saved = report.load_saved(cs.OUT / 'raw')
+        cls.results = report.RESULTS.read_text()
+
+    def test_every_preregistered_run_is_saved(self):
+        self.assertEqual(self.summary['missing_runs'], [])
+        self.assertEqual(sorted(self.saved), sorted(c['id'] for c in cs.conditions(cs.load_config())))
+
+    def test_summary_is_recomputed_from_the_raw_runs(self):
+        fresh = cs.summarize(cs.load_config(), self.saved)
+        stored = {k: v for k, v in self.summary.items() if k != 'comparison_ms'}
+        self.assertEqual(json.loads(json.dumps(fresh)), stored)
+
+    def test_results_tables_match_the_summary(self):
+        self.assertIn(self.report.render(self.summary), self.results)
+
+    def test_results_page_carries_its_scope_labels(self):
+        for phrase in ('Measured on a CPU', 'injected (synthetic) faults', 'not a GPU benchmark',
+                       'Output agreement is not model identity, hardware authenticity or correctness', 'Exploratory'):
+            self.assertIn(phrase, self.results)
+
+
 @unittest.skipUnless(HAS_TORCH, 'torch and transformers are not installed')
 class TinyModelTests(unittest.TestCase):
     """A 4-layer random Qwen2, made up for these tests; it checks the fault mechanics, not any result."""

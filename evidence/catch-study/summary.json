@@ -1,0 +1,2599 @@
+{
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "missing_runs": [],
+ "checks": {
+  "C1-labels": {
+   "catch": {
+    "alarms": 18,
+    "trials": 49
+   },
+   "false_alarm": {
+    "alarms": 0,
+    "trials": 6
+   },
+   "catch_by_class": {
+    "quantized weights": {
+     "alarms": 1,
+     "trials": 2
+    },
+    "single bit flip in activations": {
+     "alarms": 1,
+     "trials": 20
+    },
+    "single bit flip in weights": {
+     "alarms": 10,
+     "trials": 20
+    },
+    "swapped weights": {
+     "alarms": 1,
+     "trials": 1
+    },
+    "wrong attention settings": {
+     "alarms": 3,
+     "trials": 3
+    },
+    "wrong chat template": {
+     "alarms": 2,
+     "trials": 2
+    },
+    "wrong precision": {
+     "alarms": 0,
+     "trials": 1
+    }
+   },
+   "catch_when_labels_changed": {
+    "alarms": 18,
+    "trials": 18
+   },
+   "catch_when_labels_unchanged": {
+    "alarms": 0,
+    "trials": 31
+   }
+  },
+  "C2-logprobs": {
+   "catch": {
+    "alarms": 26,
+    "trials": 49
+   },
+   "false_alarm": {
+    "alarms": 0,
+    "trials": 6
+   },
+   "catch_by_class": {
+    "quantized weights": {
+     "alarms": 2,
+     "trials": 2
+    },
+    "single bit flip in activations": {
+     "alarms": 7,
+     "trials": 20
+    },
+    "single bit flip in weights": {
+     "alarms": 10,
+     "trials": 20
+    },
+    "swapped weights": {
+     "alarms": 1,
+     "trials": 1
+    },
+    "wrong attention settings": {
+     "alarms": 3,
+     "trials": 3
+    },
+    "wrong chat template": {
+     "alarms": 2,
+     "trials": 2
+    },
+    "wrong precision": {
+     "alarms": 1,
+     "trials": 1
+    }
+   },
+   "catch_when_labels_changed": {
+    "alarms": 18,
+    "trials": 18
+   },
+   "catch_when_labels_unchanged": {
+    "alarms": 8,
+    "trials": 31
+   },
+   "catch_fine": {
+    "alarms": 42,
+    "trials": 49
+   },
+   "false_alarm_fine": {
+    "alarms": 3,
+    "trials": 6
+   }
+  },
+  "C3-long-output": {
+   "catch": {
+    "alarms": 29,
+    "trials": 49
+   },
+   "false_alarm": {
+    "alarms": 3,
+    "trials": 6
+   },
+   "catch_by_class": {
+    "quantized weights": {
+     "alarms": 2,
+     "trials": 2
+    },
+    "single bit flip in activations": {
+     "alarms": 5,
+     "trials": 20
+    },
+    "single bit flip in weights": {
+     "alarms": 15,
+     "trials": 20
+    },
+    "swapped weights": {
+     "alarms": 1,
+     "trials": 1
+    },
+    "wrong attention settings": {
+     "alarms": 3,
+     "trials": 3
+    },
+    "wrong chat template": {
+     "alarms": 2,
+     "trials": 2
+    },
+    "wrong precision": {
+     "alarms": 1,
+     "trials": 1
+    }
+   },
+   "catch_when_labels_changed": {
+    "alarms": 18,
+    "trials": 18
+   },
+   "catch_when_labels_unchanged": {
+    "alarms": 11,
+    "trials": 31
+   }
+  },
+  "C4-hashes": {
+   "catch": {
+    "alarms": 45,
+    "trials": 49
+   },
+   "false_alarm": {
+    "alarms": 2,
+    "trials": 6
+   },
+   "catch_by_class": {
+    "quantized weights": {
+     "alarms": 2,
+     "trials": 2
+    },
+    "single bit flip in activations": {
+     "alarms": 16,
+     "trials": 20
+    },
+    "single bit flip in weights": {
+     "alarms": 20,
+     "trials": 20
+    },
+    "swapped weights": {
+     "alarms": 1,
+     "trials": 1
+    },
+    "wrong attention settings": {
+     "alarms": 3,
+     "trials": 3
+    },
+    "wrong chat template": {
+     "alarms": 2,
+     "trials": 2
+    },
+    "wrong precision": {
+     "alarms": 1,
+     "trials": 1
+    }
+   },
+   "catch_when_labels_changed": {
+    "alarms": 18,
+    "trials": 18
+   },
+   "catch_when_labels_unchanged": {
+    "alarms": 27,
+    "trials": 31
+   }
+  }
+ },
+ "timing": {
+  "answers": 101.40193778899993,
+  "answers_with_logits": 99.44134738399998,
+  "answers_with_logits_and_hidden": 98.61622105399988,
+  "long": 108.30884773499986,
+  "hashing": 0.01140436599973782
+ },
+ "runs": [
+  {
+   "id": "H1-repeat",
+   "kind": "harmless",
+   "class": null,
+   "seeded": null,
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 0.0,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "H2-batch1",
+   "kind": "harmless",
+   "class": null,
+   "seeded": null,
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.01539468765258789,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 100,
+     "mean_first_divergence": 10.0
+    },
+    "C4-hashes": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "H3-threads1",
+   "kind": "harmless",
+   "class": null,
+   "seeded": null,
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 0.0,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "H4-fp32",
+   "kind": "harmless",
+   "class": null,
+   "seeded": null,
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.06308841705322266,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 2,
+     "compared": 100,
+     "mean_first_divergence": 5.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "H5-sdpa",
+   "kind": "harmless",
+   "class": null,
+   "seeded": null,
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.07802343368530273,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 100,
+     "mean_first_divergence": 6.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "H6-nocache",
+   "kind": "harmless",
+   "class": null,
+   "seeded": null,
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 0.0,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "F1-fp16-eager",
+   "kind": "fault",
+   "class": "wrong attention settings",
+   "seeded": null,
+   "labels_changed": 100,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 0.0,
+     "nonfinite": 400,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 0.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "F2-bf16",
+   "kind": "fault",
+   "class": "wrong precision",
+   "seeded": null,
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 0.6617996692657471,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 18,
+     "compared": 100,
+     "mean_first_divergence": 3.7222222222222223
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "F3-no-template",
+   "kind": "fault",
+   "class": "wrong chat template",
+   "seeded": null,
+   "labels_changed": 100,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 23.608687323052436,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 0.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "F4-system-prompt",
+   "kind": "fault",
+   "class": "wrong chat template",
+   "seeded": null,
+   "labels_changed": 2,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 2,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 3.8333382606506348,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 66,
+     "compared": 100,
+     "mean_first_divergence": 3.378787878787879
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "F5-no-mask",
+   "kind": "fault",
+   "class": "wrong attention settings",
+   "seeded": null,
+   "labels_changed": 12,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 12,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 7.809255361557007,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 79,
+     "compared": 100,
+     "mean_first_divergence": 1.7468354430379747
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 86,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "F6-rope-theta",
+   "kind": "fault",
+   "class": "wrong attention settings",
+   "seeded": null,
+   "labels_changed": 5,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 5,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 12.09176230430603,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 83,
+     "compared": 100,
+     "mean_first_divergence": 2.4939759036144578
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": null
+  },
+  {
+   "id": "F7-int8",
+   "kind": "fault",
+   "class": "quantized weights",
+   "seeded": null,
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 0.8120651245117188,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 15,
+     "compared": 100,
+     "mean_first_divergence": 3.7333333333333334
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "quantized": "8-bit symmetric, per output channel"
+   }
+  },
+  {
+   "id": "F8-int4",
+   "kind": "fault",
+   "class": "quantized weights",
+   "seeded": null,
+   "labels_changed": 6,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 6,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 7.075618028640747,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 94,
+     "compared": 100,
+     "mean_first_divergence": 1.8617021276595744
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "quantized": "4-bit symmetric, groups of 128"
+   }
+  },
+  {
+   "id": "F9-swap-layers",
+   "kind": "fault",
+   "class": "swapped weights",
+   "seeded": null,
+   "labels_changed": 55,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 55,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 9.215735912322998,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 92,
+     "compared": 100,
+     "mean_first_divergence": 0.5434782608695652
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "swapped": "mlp of layers 13 and 14"
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s0",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 99,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 99,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 17.639445206616074,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 0.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.17.mlp.up_proj.weight",
+    "row": 8179,
+    "col": 1503,
+    "bit": 14,
+    "before": 0.04052734375,
+    "after": 2656.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s1",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 39,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 39,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 11.069543563760817,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 96,
+     "compared": 100,
+     "mean_first_divergence": 1.7395833333333333
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.6.mlp.gate_proj.weight",
+    "row": 1486,
+    "col": 1274,
+    "bit": 14,
+    "before": -0.017333984375,
+    "after": -1136.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s2",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 6,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 6,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 9.351891040802002,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 88,
+     "compared": 100,
+     "mean_first_divergence": 1.9204545454545454
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.2.mlp.up_proj.weight",
+    "row": 5592,
+    "col": 847,
+    "bit": 14,
+    "before": -0.00909423828125,
+    "after": -596.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s3",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 100,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 14.131888411473483,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 0.02
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.10.mlp.down_proj.weight",
+    "row": 1123,
+    "col": 5886,
+    "bit": 14,
+    "before": 0.0252685546875,
+    "after": 1656.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s4",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 100,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 11.108787059783936,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 1.05
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.10.mlp.down_proj.weight",
+    "row": 664,
+    "col": 2795,
+    "bit": 14,
+    "before": -0.0076904296875,
+    "after": -504.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s5",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 87,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 87,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 14.4064302444458,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 0.14
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.11.mlp.down_proj.weight",
+    "row": 90,
+    "col": 7708,
+    "bit": 14,
+    "before": 0.00762939453125,
+    "after": 500.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s6",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 20,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 20,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 12.387776374816895,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 62,
+     "compared": 100,
+     "mean_first_divergence": 3.4193548387096775
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.26.mlp.gate_proj.weight",
+    "row": 6610,
+    "col": 1012,
+    "bit": 14,
+    "before": 0.0166015625,
+    "after": 1088.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s7",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 100,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 9.290626251138747,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 0.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.14.mlp.down_proj.weight",
+    "row": 814,
+    "col": 4124,
+    "bit": 14,
+    "before": 0.0390625,
+    "after": 2560.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s8",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 68,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 68,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 14.401965618133545,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 0.08
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.10.mlp.gate_proj.weight",
+    "row": 8733,
+    "col": 1177,
+    "bit": 14,
+    "before": -0.0166015625,
+    "after": -1088.0
+   }
+  },
+  {
+   "id": "B1-weight-exponent-s9",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B1-weight-exponent",
+   "labels_changed": 39,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 39,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 13.844724707392743,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100,
+     "mean_first_divergence": 0.79
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.21.mlp.gate_proj.weight",
+    "row": 4003,
+    "col": 311,
+    "bit": 14,
+    "before": -0.0276641845703125,
+    "after": -1813.0
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s0",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.046871185302734375,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 100,
+     "mean_first_divergence": 6.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.17.mlp.up_proj.weight",
+    "row": 8179,
+    "col": 1503,
+    "bit": 0,
+    "before": 0.04052734375,
+    "after": 0.040557861328125
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s1",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.06248664855957031,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 2,
+     "compared": 100,
+     "mean_first_divergence": 11.5
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.6.mlp.gate_proj.weight",
+    "row": 1486,
+    "col": 1274,
+    "bit": 0,
+    "before": -0.017333984375,
+    "after": -0.0173492431640625
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s2",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.09367179870605469,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 2,
+     "compared": 100,
+     "mean_first_divergence": 6.5
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.2.mlp.up_proj.weight",
+    "row": 5592,
+    "col": 847,
+    "bit": 0,
+    "before": -0.00909423828125,
+    "after": -0.00910186767578125
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s3",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.07964062690734863,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.10.mlp.down_proj.weight",
+    "row": 1123,
+    "col": 5886,
+    "bit": 0,
+    "before": 0.0252685546875,
+    "after": 0.0252838134765625
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s4",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.015607357025146484,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 3,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.10.mlp.down_proj.weight",
+    "row": 664,
+    "col": 2795,
+    "bit": 0,
+    "before": -0.0076904296875,
+    "after": -0.007694244384765625
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s5",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.03093242645263672,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 3,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.11.mlp.down_proj.weight",
+    "row": 90,
+    "col": 7708,
+    "bit": 0,
+    "before": 0.00762939453125,
+    "after": 0.007633209228515625
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s6",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.03122997283935547,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 100,
+     "mean_first_divergence": 3.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 85,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.26.mlp.gate_proj.weight",
+    "row": 6610,
+    "col": 1012,
+    "bit": 0,
+    "before": 0.0166015625,
+    "after": 0.0166168212890625
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s7",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.046799659729003906,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 11,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.14.mlp.down_proj.weight",
+    "row": 814,
+    "col": 4124,
+    "bit": 0,
+    "before": 0.0390625,
+    "after": 0.039093017578125
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s8",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.06423366069793701,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 3,
+     "compared": 100,
+     "mean_first_divergence": 7.666666666666667
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.10.mlp.gate_proj.weight",
+    "row": 8733,
+    "col": 1177,
+    "bit": 0,
+    "before": -0.0166015625,
+    "after": -0.0166168212890625
+   }
+  },
+  {
+   "id": "B2-weight-mantissa-s9",
+   "kind": "fault",
+   "class": "single bit flip in weights",
+   "seeded": "B2-weight-mantissa",
+   "labels_changed": 0,
+   "compared": 100,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.04684638977050781,
+     "nonfinite": 0,
+     "compared": 100
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 100,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 100,
+     "compared": 100
+    }
+   },
+   "injection": {
+    "tensor": "model.layers.21.mlp.gate_proj.weight",
+    "row": 4003,
+    "col": 311,
+    "bit": 0,
+    "before": -0.0276641845703125,
+    "after": -0.02764892578125
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s0",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 0.0,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 27,
+    "request": 49,
+    "position_from_end": 14,
+    "dim": 82,
+    "bit": 14,
+    "applied": [
+     {
+      "before": -3.935546875,
+      "after": -5.906820297241211e-05,
+      "seq_len": 169
+     },
+     {
+      "before": -5.1640625,
+      "after": -7.87973403930664e-05,
+      "seq_len": 81
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s1",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 1.90128493309021,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8,
+     "mean_first_divergence": 3.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 4,
+    "request": 72,
+    "position_from_end": 3,
+    "dim": 522,
+    "bit": 14,
+    "applied": [
+     {
+      "before": -0.57861328125,
+      "after": -37920.0,
+      "seq_len": 160
+     },
+     {
+      "before": -0.53759765625,
+      "after": -35232.0,
+      "seq_len": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s2",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 0.0,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 27,
+    "request": 7,
+    "position_from_end": 3,
+    "dim": 173,
+    "bit": 14,
+    "applied": [
+     {
+      "before": -0.92236328125,
+      "after": -60448.0,
+      "seq_len": 148
+     },
+     {
+      "before": -1.0888671875,
+      "after": NaN,
+      "seq_len": 60
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s3",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 1.9149971008300781,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8,
+     "mean_first_divergence": 0.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 7,
+    "request": 75,
+    "position_from_end": 5,
+    "dim": 757,
+    "bit": 14,
+    "applied": [
+     {
+      "before": -0.9130859375,
+      "after": -59840.0,
+      "seq_len": 160
+     },
+     {
+      "before": -0.9833984375,
+      "after": -64448.0,
+      "seq_len": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s4",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 1.214822769165039,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 7,
+    "request": 38,
+    "position_from_end": 4,
+    "dim": 1477,
+    "bit": 14,
+    "applied": [
+     {
+      "before": 0.124267578125,
+      "after": 8144.0,
+      "seq_len": 150
+     },
+     {
+      "before": -0.377197265625,
+      "after": -24720.0,
+      "seq_len": 62
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s5",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 1,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 0.0,
+     "nonfinite": 4,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8,
+     "mean_first_divergence": 0.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 19,
+    "request": 32,
+    "position_from_end": 12,
+    "dim": 1414,
+    "bit": 14,
+    "applied": [
+     {
+      "before": 1.009765625,
+      "after": NaN,
+      "seq_len": 150
+     },
+     {
+      "before": 1.384765625,
+      "after": NaN,
+      "seq_len": 62
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s6",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 1.043081283569336e-07,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 25,
+    "request": 73,
+    "position_from_end": 3,
+    "dim": 993,
+    "bit": 14,
+    "applied": [
+     {
+      "before": -2.375,
+      "after": -1.1444091796875e-05,
+      "seq_len": 160
+     },
+     {
+      "before": -2.802734375,
+      "after": -2.4497509002685547e-05,
+      "seq_len": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s7",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 1.4998722076416016,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8,
+     "mean_first_divergence": 3.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 10,
+    "request": 19,
+    "position_from_end": 13,
+    "dim": 1333,
+    "bit": 14,
+    "applied": [
+     {
+      "before": 0.06829833984375,
+      "after": 4476.0,
+      "seq_len": 151
+     },
+     {
+      "before": 0.2802734375,
+      "after": 18368.0,
+      "seq_len": 63
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s8",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 0.7646408081054688,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 7,
+    "request": 47,
+    "position_from_end": 13,
+    "dim": 258,
+    "bit": 14,
+    "applied": [
+     {
+      "before": 0.23486328125,
+      "after": 15392.0,
+      "seq_len": 153
+     },
+     {
+      "before": 0.154296875,
+      "after": 10112.0,
+      "seq_len": 65
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3-activation-exponent-s9",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B3-activation-exponent",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": true,
+     "alarm_fine": true,
+     "max_abs_diff": 1.2931065559387207,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8,
+     "mean_first_divergence": 0.0
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 14,
+    "request": 78,
+    "position_from_end": 12,
+    "dim": 547,
+    "bit": 14,
+    "applied": [
+     {
+      "before": -0.708984375,
+      "after": -46464.0,
+      "seq_len": 160
+     },
+     {
+      "before": -0.49267578125,
+      "after": -32288.0,
+      "seq_len": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s0",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 0.0,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 27,
+    "request": 49,
+    "position_from_end": 14,
+    "dim": 82,
+    "bit": 0,
+    "applied": [
+     {
+      "before": -3.935546875,
+      "after": -3.93359375,
+      "seq_len": 169
+     },
+     {
+      "before": -5.1640625,
+      "after": -5.16796875,
+      "seq_len": 81
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s1",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.014866352081298828,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 4,
+    "request": 72,
+    "position_from_end": 3,
+    "dim": 522,
+    "bit": 0,
+    "applied": [
+     {
+      "before": -0.57861328125,
+      "after": -0.578125,
+      "seq_len": 160
+     },
+     {
+      "before": -0.53759765625,
+      "after": -0.537109375,
+      "seq_len": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s2",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 0.0,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 27,
+    "request": 7,
+    "position_from_end": 3,
+    "dim": 173,
+    "bit": 0,
+    "applied": [
+     {
+      "before": -0.92236328125,
+      "after": -0.921875,
+      "seq_len": 148
+     },
+     {
+      "before": -1.0888671875,
+      "after": -1.087890625,
+      "seq_len": 60
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s3",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.015625953674316406,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 7,
+    "request": 75,
+    "position_from_end": 5,
+    "dim": 757,
+    "bit": 0,
+    "applied": [
+     {
+      "before": -0.9130859375,
+      "after": -0.91357421875,
+      "seq_len": 160
+     },
+     {
+      "before": -0.9833984375,
+      "after": -0.98388671875,
+      "seq_len": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s4",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 1.9073486328125e-06,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 7,
+    "request": 38,
+    "position_from_end": 4,
+    "dim": 1477,
+    "bit": 0,
+    "applied": [
+     {
+      "before": 0.124267578125,
+      "after": 0.12432861328125,
+      "seq_len": 150
+     },
+     {
+      "before": -0.377197265625,
+      "after": -0.376953125,
+      "seq_len": 62
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s5",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.014980554580688477,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 19,
+    "request": 32,
+    "position_from_end": 12,
+    "dim": 1414,
+    "bit": 0,
+    "applied": [
+     {
+      "before": 1.009765625,
+      "after": 1.0107421875,
+      "seq_len": 150
+     },
+     {
+      "before": 1.384765625,
+      "after": 1.3857421875,
+      "seq_len": 62
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s6",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": false,
+     "max_abs_diff": 2.384185791015625e-07,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 25,
+    "request": 73,
+    "position_from_end": 3,
+    "dim": 993,
+    "bit": 0,
+    "applied": [
+     {
+      "before": -2.375,
+      "after": -2.376953125,
+      "seq_len": 160
+     },
+     {
+      "before": -2.802734375,
+      "after": -2.80078125,
+      "seq_len": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s7",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.031243324279785156,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 10,
+    "request": 19,
+    "position_from_end": 13,
+    "dim": 1333,
+    "bit": 0,
+    "applied": [
+     {
+      "before": 0.06829833984375,
+      "after": 0.0682373046875,
+      "seq_len": 151
+     },
+     {
+      "before": 0.2802734375,
+      "after": 0.280517578125,
+      "seq_len": 63
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s8",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.031187057495117188,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 7,
+    "request": 47,
+    "position_from_end": 13,
+    "dim": 258,
+    "bit": 0,
+    "applied": [
+     {
+      "before": 0.23486328125,
+      "after": 0.2349853515625,
+      "seq_len": 153
+     },
+     {
+      "before": 0.154296875,
+      "after": 0.1544189453125,
+      "seq_len": 65
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4-activation-mantissa-s9",
+   "kind": "fault",
+   "class": "single bit flip in activations",
+   "seeded": "B4-activation-mantissa",
+   "labels_changed": 0,
+   "compared": 8,
+   "checks": {
+    "C1-labels": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8
+    },
+    "C2-logprobs": {
+     "alarm": false,
+     "alarm_fine": true,
+     "max_abs_diff": 0.01560211181640625,
+     "nonfinite": 0,
+     "compared": 8
+    },
+    "C3-long-output": {
+     "alarm": false,
+     "differing": 0,
+     "compared": 8,
+     "mean_first_divergence": null
+    },
+    "C4-hashes": {
+     "alarm": true,
+     "differing": 1,
+     "compared": 8
+    }
+   },
+   "injection": {
+    "layer": 14,
+    "request": 78,
+    "position_from_end": 12,
+    "dim": 547,
+    "bit": 0,
+    "applied": [
+     {
+      "before": -0.708984375,
+      "after": -0.70947265625,
+      "seq_len": 160
+     },
+     {
+      "before": -0.49267578125,
+      "after": -0.492919921875,
+      "seq_len": 72
+     }
+    ]
+   }
+  }
+ ],
+ "label": "measured on CPU with injected (synthetic) faults; not a GPU benchmark",
+ "scope": "Output agreement is not model identity, hardware authenticity or correctness.",
+ "comparison_ms": {
+  "C1-labels": 0.015536057097571238,
+  "C2-logprobs": 0.06263644286913664,
+  "C3-long-output": 0.05091481429449881,
+  "C4-hashes": 0.018404957128430918
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "condition": {
+  "id": "B4-activation-mantissa-s2",
+  "kind": "fault",
+  "class": "single bit flip in activations",
+  "seeded": "B4-activation-mantissa",
+  "seed": 2,
+  "bit": 0
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "layer": 27,
+  "request": 7,
+  "position_from_end": 3,
+  "dim": 173,
+  "bit": 0,
+  "applied": [
+   {
+    "before": -0.92236328125,
+    "after": -0.921875,
+    "seq_len": 148
+   },
+   {
+    "before": -1.0888671875,
+    "after": -1.087890625,
+    "seq_len": 60
+   }
+  ]
+ },
+ "records": [
+  {
+   "id": "test-0",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.003317450173199177,
+    -8.065817832946777,
+    -6.972067356109619,
+    -6.331442356109619
+   ],
+   "hidden_sha256": "3f4dce53d805f712d0129f17bcaa23402f0fb467f3b2c49cbe46728dd69b6b1e",
+   "hidden_sha256_by_layer": [
+    "6bb04f1aa6c7ca5a43af44a245b574f5b905e280a7d05b1dff0a30892fc7cef9",
+    "1e6e14211e0a079ba0a59fd946202d09601b43a542d7d73d8224b02ade9e8a3e",
+    "b0ff7819177126781fa6b1532ad79cada1b99ce4ac45d01069c138f9ff016e6b",
+    "7ab7663d112a98c28a6cbeac3eff1a6f9a186ca0196c5822e9af23fd78583946"
+   ],
+   "long_tokens": [
+    4340,
+    646,
+    358,
+    1477,
+    847,
+    5558,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "How can I find my lost card?"
+  },
+  {
+   "id": "test-1",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0020063049159944057,
+    -14.283256530761719,
+    -10.377006530761719,
+    -6.252006530761719
+   ],
+   "hidden_sha256": "79ec37730404e0ffaf76324cb0ce9685529c8e6e4c97a78d585c89c0afae5027",
+   "hidden_sha256_by_layer": [
+    "89dc7483ce08d6757622bbb50ba387915188f4beb5f5770024e9ea4b2cb41cd7",
+    "2fd2f8053bce665db91070569f63b23e546a27075bca9174c5d5d0c202434580",
+    "73ce255d5a2c420b7bee1e1e8ed0bced884c7808fef79255379a8b0dc9d87045",
+    "096acbc6722b7a1b21b79ed42994e044d199df716e43f3888932a13599edc51c"
+   ],
+   "long_tokens": [
+    5050,
+    501,
+    3701,
+    702,
+    537,
+    11465,
+    1283,
+    21391,
+    264,
+    2003,
+    4134,
+    13,
+    151645
+   ],
+   "long_text": "My new card has not arrived after ordering a week ago."
+  },
+  {
+   "id": "test-2",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0011049362365156412,
+    -15.782355308532715,
+    -12.313605308532715,
+    -6.844854831695557
+   ],
+   "hidden_sha256": "c2fb9ff54524cd06d09d576daba6fbd5557e6551385b49e07da474238ba8bbeb",
+   "hidden_sha256_by_layer": [
+    "fb5fd6443dc860fd67d0a386345de19432fb1c4cdf1bea9f57b2e102a0d0ae31",
+    "45c765f59e04efd952e5aa00f2bfdebc6dd0b9530519c8e3dd11fd9384f59588",
+    "984bb39c569423c8cb7775fd63ce3839edb46aee83c2e707b495897bb44716ed",
+    "89d49ee7789fb132ba01dc356326021c4eca332caadc25dec9687baf49f96f7a"
+   ],
+   "long_tokens": [
+    5050,
+    1973,
+    369,
+    264,
+    3701,
+    374,
+    7402,
+    26,
+    12994,
+    374,
+    4362,
+    13,
+    151645
+   ],
+   "long_text": "My order for a card is missing; assistance is needed."
+  },
+  {
+   "id": "test-3",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0010421803453937173,
+    -14.282292366027832,
+    -11.329167366027832,
+    -6.907292366027832
+   ],
+   "hidden_sha256": "904cf0fa0450af67f57d84ac13e83c04a4ef71eb43170699e530863f79f43059",
+   "hidden_sha256_by_layer": [
+    "33337d8d7a6554be7cd2626e264c564a03d2a6bb096dfcede0f16e3bc36e0ff3",
+    "a28de0c41b4ece739abfca3a6a50134db8a2a82ec9d53869f2381135cea2b4e6",
+    "8472a66166b31634c6f754f20d2016f80f987b66dbb7b6076a792ec321c49447",
+    "30b7e71bb750cb6587c30a6bd522d2cf6294f79d0f333b83d60812710d8f9167"
+   ],
+   "long_tokens": [
+    4340,
+    646,
+    358,
+    387,
+    15987,
+    979,
+    847,
+    3701,
+    374,
+    12600,
+    30,
+    151645
+   ],
+   "long_text": "How can I be informed when my card is delivered?"
+  },
+  {
+   "id": "test-4",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00021717573690693825,
+    -16.62521743774414,
+    -13.53146743774414,
+    -8.46896743774414
+   ],
+   "hidden_sha256": "eb479a992b4570c5e7a47950002729c344fb5fef20ac795cbb2726d761de6688",
+   "hidden_sha256_by_layer": [
+    "5e58204753c13c2bb52f9b642b808320674410241abd02aad5e9b1f04ca36663",
+    "b4bf7bae10dc84a61e9253ac9ba5289ebdc4ffb5dc3a9e19fa1d57f98e57a512",
+    "0bbf150411cb81878b10f3d4bb1e24045ef14ee62f2e746309ff68c2bbc42607",
+    "017ef8fb8be4e54c41490df68cec5dd5b2a9802a51f879b5279bb47f9b607422"
+   ],
+   "long_tokens": [
+    5050,
+    3701,
+    702,
+    537,
+    1012,
+    12600,
+    438,
+    3601,
+    13,
+    151645
+   ],
+   "long_text": "My card has not been delivered as expected."
+  },
+  {
+   "id": "test-5",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0003736513026524335,
+    -13.140998840332031,
+    -11.797248840332031,
+    -7.969123840332031
+   ],
+   "hidden_sha256": "a421703220c8a61d15553387699efeee4820bba61832d44c2f8ca30571c39984",
+   "hidden_sha256_by_layer": [
+    "452f47e9472b8b7d304397a969c5af7e5bdf9516b4ee3fcec37f99242226e84e",
+    "d01506356b86df3b76feb164ddab2473a5fd63a793098ef03eebe44362f1166c",
+    "2ea67378bd1d0ed9532d782c4faa20bef895be114617c9d3ecdb44f87c4d6331",
+    "eb0d4681261fca9e074a60341a02440c72f05f77c8bca1ac75c1bc33dc7fae59"
+   ],
+   "long_tokens": [
+    4498,
+    374,
+    279,
+    3601,
+    9691,
+    2400,
+    369,
+    847,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "When is the expected delivery date for my card?"
+  },
+  {
+   "id": "test-6",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0006481691962108016,
+    -11.453773498535156,
+    -10.735023498535156,
+    -7.578773021697998
+   ],
+   "hidden_sha256": "50dedfab5bf7936f3f4631c6c85691d8c000490acb870679a9df71b0dbf310b5",
+   "hidden_sha256_by_layer": [
+    "9ef4ecf430116a8d0f64834be9b1631eec0fce3f7e667feb288660d8ddb1bd96",
+    "d2831e3f6f780642256cf86d337a6fa5a82f983a2776110c39e40f38670c819d",
+    "95489456df0728bddba3052172475b9d530e2de21a405eac5bc565c2f9938902",
+    "c025c299b03acd819e4474e5d8c8790c3a920b576cbe2ffc3002632a0a07e38f"
+   ],
+   "long_tokens": [
+    5404,
+    498,
+    614,
+    264,
+    14849,
+    1372,
+    369,
+    279,
+    501,
+    3701,
+    358,
+    3949,
+    30,
+    151645
+   ],
+   "long_text": "Do you have a tracking number for the new card I received?"
+  },
+  {
+   "id": "test-7",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0005980133428238332,
+    -16.109973907470703,
+    -13.266222953796387,
+    -7.453722953796387
+   ],
+   "hidden_sha256": "9fe9427590bd522070c6aff9436ee9e389ba28ec7edd83fcf7e905c03d71b28f",
+   "hidden_sha256_by_layer": [
+    "bcfdb0dbab000a60e684a83933159d7b4bb315e8fcf6c646c11c634041f38f54",
+    "cc74b6e181c7affb25313982f1ea3191df1f40373f72dc22599fd128730cde9b",
+    "f58610b9ccf4cf4ae4700dfc56d5ab9e6f2e7a632b46549eff3dd55bbbe1f811",
+    "2e376b360cddc795005ae04cfae942f1512ebcf579b1c58ded25e8bae2cfc679"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    537,
+    3949,
+    847,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "I have not received my card."
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 6.282220866998614,
+  "long": 4.990991392000069,
+  "hashing": 0.0008580319990869612
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 17.093650078000792
+}

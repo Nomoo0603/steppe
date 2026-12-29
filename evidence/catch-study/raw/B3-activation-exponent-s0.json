@@ -1,0 +1,370 @@
+{
+ "condition": {
+  "id": "B3-activation-exponent-s0",
+  "kind": "fault",
+  "class": "single bit flip in activations",
+  "seeded": "B3-activation-exponent",
+  "seed": 0,
+  "bit": 14
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "layer": 27,
+  "request": 49,
+  "position_from_end": 14,
+  "dim": 82,
+  "bit": 14,
+  "applied": [
+   {
+    "before": -3.935546875,
+    "after": -5.906820297241211e-05,
+    "seq_len": 169
+   },
+   {
+    "before": -5.1640625,
+    "after": -7.87973403930664e-05,
+    "seq_len": 81
+   }
+  ]
+ },
+ "records": [
+  {
+   "id": "test-143",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -8.359710693359375,
+    -12.390960693359375,
+    -9.531585693359375,
+    -0.0003358753747306764
+   ],
+   "hidden_sha256": "879770ffdfd6fde1c89b5656884d5349cc9561145a101d8e6ed3b5352f1c7609",
+   "hidden_sha256_by_layer": [
+    "9b5148ba8505af3ce7155360fb17b86f8d2d9bb0c52ec603a674e9bad2269a50",
+    "ca698197469efe7aef70f0c2c798555bd6ee0f6b63fa3d4c53c71c6c67d85772",
+    "2dd4f1ad1d2b2f5f6f906dce1074eefd8226dc7ff69ba55021b393bc1fdbc85a",
+    "c0d8d233a69eecb97c507b12cbf8a08fbbc91d924e100e921aba5261e6366cc1"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    847,
+    3701,
+    8160,
+    9289,
+    4379,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "I believe my card payment exchange rate is incorrect."
+  },
+  {
+   "id": "test-144",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.27838659286499,
+    -5.66901159286499,
+    -5.54401159286499,
+    -0.012761593796312809
+   ],
+   "hidden_sha256": "4cc89acf4146d16a04664e6e740c36b22f5bf5c2af4cb1099a4d84587288111d",
+   "hidden_sha256_by_layer": [
+    "e73c24f0e03bb628c5759bc015e680096dde6050c622ca0f1ded9f5ca1f0bdcc",
+    "d158558387405edf7c3860ac3d1ad5a1ea3a9555dfac2a41acc4dc9e1e4e35d5",
+    "ff64373e7093cba906ee858fd3e3a6b2e9fcfa0d59d7188eeac056b4c974e1c7",
+    "5ad5363d75a1db367e3b16233a8eb3ca00384b657fe64df17c6830cda58df0f2"
+   ],
+   "long_tokens": [
+    40,
+    572,
+    916,
+    36961,
+    1537,
+    7728,
+    4152,
+    311,
+    458,
+    15114,
+    9289,
+    4379,
+    13,
+    151645
+   ],
+   "long_text": "I was overcharged last Saturday due to an incorrect exchange rate."
+  },
+  {
+   "id": "test-440",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.016291815787553787,
+    -6.860041618347168,
+    -5.203791618347168,
+    -5.000666618347168
+   ],
+   "hidden_sha256": "8f7d180f4bbf8a5f82ecb5af925e8cf28446c3a493d1c1b08a19bca3663f3365",
+   "hidden_sha256_by_layer": [
+    "d58ee31c3d4e4e0ea0673b812fe56a5eff0a24022bca7e765001b015221d26af",
+    "b7328ecfd56d01a5180ec6bd9e119cab433e9195c26257d3bd5247b83f8f3b94",
+    "cb56c808c67fd3b86c38e907e302207c0f1f9166d32b6a94934073b98cf2ad63",
+    "848ea70e8f9f6b102d6526f940c9ec2cb11a6eb58c82955c2eeaa032aa231243"
+   ],
+   "long_tokens": [
+    5050,
+    18813,
+    8968,
+    11,
+    8482,
+    847,
+    15085,
+    11,
+    572,
+    22329,
+    504,
+    847,
+    34679,
+    13,
+    358,
+    1184,
+    311,
+    2504,
+    279,
+    3701,
+    311,
+    5358,
+    432,
+    504,
+    1660,
+    1483,
+    13,
+    151645
+   ],
+   "long_text": "My gym bag, containing my wallet, was stolen from my locker. I need to block the card to prevent it from being used."
+  },
+  {
+   "id": "test-441",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.626400947570801,
+    -10.4857759475708,
+    -0.001401038491167128,
+    -10.6107759475708
+   ],
+   "hidden_sha256": "69568edfab51c62a48d28689dc8951aeece88a4dec71b1811bfd79b35fdd6690",
+   "hidden_sha256_by_layer": [
+    "d35732e373993f7dcf3309636ee312bcbc498203c0d653b16319e0eb86c72dd9",
+    "ecaf494bfc60a01c1290c501fc2f5c87544da75935a5e1d6651a6276385c50e5",
+    "704d99aeedda736fd61b95355d0693d9ad5c680279336163a795d0889c5cd0f7",
+    "31fe14b2625b0a547acd0445da48aa4a3ed79b2ed67bdd54264841e071dc318c"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    89560,
+    847,
+    3701,
+    323,
+    8679,
+    432,
+    1231,
+    614,
+    1012,
+    22329,
+    13,
+    151645
+   ],
+   "long_text": "I have misplaced my card and fear it may have been stolen."
+  },
+  {
+   "id": "test-442",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -2.0882017612457275,
+    -7.791326999664307,
+    -0.13507682085037231,
+    -6.822576999664307
+   ],
+   "hidden_sha256": "20e772781db706df126a52a1e84a6df054b9bb8a8b3b93ed10aef6bfa59cbf98",
+   "hidden_sha256_by_layer": [
+    "ac1bbd450687363753ef13a9746f2c0d8cd757812921a4eb2a8ec438413fd33b",
+    "521d9827fac4d94c5e712ade83a1cb43223415d6f90135c6441e1daac1522879",
+    "51a24e13e8612d48f4953f4795833c782a8cbb7f1b37a9e2dae4658c252d6e01",
+    "f5a88b941282c6e0e1f99dae841ef5bda48ae03e06a0ed004fbbbfdd0f4df58a"
+   ],
+   "long_tokens": [
+    5501,
+    1895,
+    279,
+    27383,
+    315,
+    697,
+    3701,
+    311,
+    752,
+    13,
+    358,
+    614,
+    2669,
+    12729,
+    264,
+    4282,
+    1895,
+    13,
+    2585,
+    646,
+    358,
+    7789,
+    498,
+    4623,
+    30,
+    151645
+   ],
+   "long_text": "Please report the theft of your card to me. I have already filed a police report. How can I assist you further?"
+  },
+  {
+   "id": "test-443",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0005447572330012918,
+    -12.813044548034668,
+    -7.750544548034668,
+    -9.266169548034668
+   ],
+   "hidden_sha256": "7b02d8391bdfe6605c8863436d96caafadfe283af7cae0b14f4fe5e0ec1fa462",
+   "hidden_sha256_by_layer": [
+    "a6a838dc452268b7a770dd9f552edb20f3123bd707e03238eabb375bd69d572f",
+    "9b5e93a57dc953ef4053e730ca1426af45e57669b3874b6dcaa7c505c932106f",
+    "97b71a205bfa1463db91efbb38d7e43c9a5751f844472eb153cd6865ee77cd89",
+    "fa5555da9076cf0904eee8be1e4c93525fbcfda6fd101bc47b15eb0f1baafac2"
+   ],
+   "long_tokens": [
+    5050,
+    3701,
+    374,
+    7402,
+    26,
+    432,
+    594,
+    89560,
+    13,
+    151645
+   ],
+   "long_text": "My card is missing; it's misplaced."
+  },
+  {
+   "id": "test-444",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -3.7125182151794434,
+    -9.712518692016602,
+    -0.025018297135829926,
+    -9.025018692016602
+   ],
+   "hidden_sha256": "d1a7649fa8aad07715eb052ddd71d04e80db6601d54b11dcbe21321a5e8a361c",
+   "hidden_sha256_by_layer": [
+    "a707cfe2687dc17f9a979047a3e1260d10bc531337565eca7583ef0627555f22",
+    "0571a7a5764d738fbcddc165f5a09aef3d5b21aa74096ed7476eef18795c2a3e",
+    "a2468449be87abfe221defd6ddd514e0ebb33633ed0b7e29a43e8c9bfa123c91",
+    "93735fab4b3b5751e6f3a93f93b54690bcbc7ad8e0c8e7221f71d1d75f8d96f7"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    5558,
+    847,
+    3701,
+    26,
+    1128,
+    1265,
+    358,
+    653,
+    30,
+    151645
+   ],
+   "long_text": "I have lost my card; what should I do?"
+  },
+  {
+   "id": "test-445",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.486013412475586,
+    -11.829763412475586,
+    -0.0016383809270337224,
+    -9.407888412475586
+   ],
+   "hidden_sha256": "63ba94adf7ad0f6f767aa606b097161a7e059c2a62d4c24649f7a4b3e84479ba",
+   "hidden_sha256_by_layer": [
+    "fd94639071acb0b5c44325fa1b358cbe4c1200184eccdca0e3289e9da735387d",
+    "e1e385d488a153384159a066a2611cdcf5953fd244661d418c53735fa5950723",
+    "b791986fc91310d9a563f2a14cdc0709e4a17992bdc2682c748859ce7bd124bc",
+    "fc73e7362c841c169bc8df88fae994d32d48e7b51da7096d09d22559fa262504"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    5558,
+    847,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "I have lost my card."
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 7.618398348000483,
+  "long": 9.07822477100126,
+  "hashing": 0.0010119819999090396
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 22.682067120000283
+}

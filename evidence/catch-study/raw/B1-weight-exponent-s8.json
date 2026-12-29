@@ -1,0 +1,4536 @@
+{
+ "condition": {
+  "id": "B1-weight-exponent-s8",
+  "kind": "fault",
+  "class": "single bit flip in weights",
+  "seeded": "B1-weight-exponent",
+  "seed": 8,
+  "bit": 14
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "tensor": "model.layers.10.mlp.gate_proj.weight",
+  "row": 8733,
+  "col": 1177,
+  "bit": 14,
+  "before": -0.0166015625,
+  "after": -1088.0
+ },
+ "records": [
+  {
+   "id": "test-0",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.7602968215942383,
+    -2.2446718215942383,
+    -4.447796821594238,
+    -2.0727968215942383
+   ],
+   "hidden_sha256": "c69a4cf332b07df26396cb10737320ff8637b4654ad34709487e7cbb0f98a4c2",
+   "hidden_sha256_by_layer": [
+    "6bb04f1aa6c7ca5a43af44a245b574f5b905e280a7d05b1dff0a30892fc7cef9",
+    "6fce3aea078ef18e0422c32f1989ba34885e45e9e44fba0054759d083dc99ccb",
+    "50a46cb4f0aed377b5364c516e82bb88beda49e1cdddb8cb31ca1a5302c0db51",
+    "98b37fe0e48767c690b587f0755498e0881dcf5ee1739d0256d28d401c9d117f"
+   ],
+   "long_tokens": [
+    641,
+    458,
+    5041,
+    311,
+    3410,
+    264,
+    15817,
+    23251,
+    315,
+    279,
+    6534,
+    11,
+    358,
+    614,
+    3897,
+    264,
+    11682,
+    16148,
+    315,
+    279,
+    5413,
+    553,
+    892,
+    279,
+    1196,
+    646,
+    24523,
+    279,
+    4226,
+    311,
+    279,
+    3405
+   ],
+   "long_text": "In an effort to provide a comprehensive overview of the situation, I have provided a detailed explanation of the methods by which the user can locate the answer to the question"
+  },
+  {
+   "id": "test-1",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5716114044189453,
+    -2.1887989044189453,
+    -4.454423904418945,
+    -2.6731739044189453
+   ],
+   "hidden_sha256": "6cfa1284ae92169a21858636ccc082faa2621b71b1738dec9cc3e66ad3b43ff8",
+   "hidden_sha256_by_layer": [
+    "89dc7483ce08d6757622bbb50ba387915188f4beb5f5770024e9ea4b2cb41cd7",
+    "2544b193e3c1dd670ec62a791220ce243a0d4a1236eea50b8e42e278badd5b9d",
+    "c86e74cb3866408d3e0514146e9fb75537326323b80a6887107528d1a69315a3",
+    "96d6f728580de08155f72690514cdf4323cc3b141d23506844196b687aed11ff"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    419,
+    374,
+    264,
+    1661,
+    1616,
+    311,
+    1191,
+    264,
+    10572,
+    315,
+    279,
+    1852,
+    943,
+    320,
+    64,
+    8,
+    320,
+    1097,
+    8,
+    320,
+    64,
+    8,
+    320,
+    65,
+    8,
+    320,
+    64,
+    8,
+    320
+   ],
+   "long_text": "In general, this is a good way to start a survey of the same type (a) (ref) (a) (b) (a) ("
+  },
+  {
+   "id": "test-2",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.2597707211971283,
+    -2.603520631790161,
+    -4.50977087020874,
+    -3.025395631790161
+   ],
+   "hidden_sha256": "1e9953c1599899ea8d3cdee533b8d78d442295b1de6750e2115a5f1e517f6314",
+   "hidden_sha256_by_layer": [
+    "fb5fd6443dc860fd67d0a386345de19432fb1c4cdf1bea9f57b2e102a0d0ae31",
+    "0d6d5d70d0c96e0c53e90acd2943be5ce04689e8e67086f2d3ae6b0e4bb73d3f",
+    "aae7a0eacc5d2c38a1272fcf7866962c90b9c3c76beb7978fb585441b1c3d620",
+    "af9cafa27240dc7d0b39e3210244434368e69f7699982bcefc25e4b29cfed1d8"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    358,
+    2776,
+    14589,
+    11,
+    714,
+    358,
+    2776,
+    16575,
+    429,
+    902,
+    1995,
+    374,
+    2500,
+    311,
+    3753,
+    279,
+    2701,
+    1995,
+    358,
+    525,
+    537,
+    5420,
+    311,
+    13,
+    151645
+   ],
+   "long_text": "In the I'm sorry, but I'm afraid that no information is available to house the following information I are not allowed to."
+  },
+  {
+   "id": "test-3",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.0392435789108276,
+    -1.5548685789108276,
+    -3.539243698120117,
+    -3.039243698120117
+   ],
+   "hidden_sha256": "0f65a8be83c2bfdf77a8c5d520fd8facd46e3188308d58856d9dd1fc92389c4f",
+   "hidden_sha256_by_layer": [
+    "33337d8d7a6554be7cd2626e264c564a03d2a6bb096dfcede0f16e3bc36e0ff3",
+    "f7b2ccf75400fb515981ed21fbf8406cbedf5221b3aebda57a8ad201034f357b",
+    "9810962b232d80009f29bc29123b7df20a87963242fbb026b73aabc52e9e0a52",
+    "b31d966a3f038a4b90abfa5c914af38e3ce5e37b9573ee53554f3ae279ac77ed"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    10277,
+    2197,
+    279,
+    1882,
+    315,
+    6825,
+    198,
+    151644,
+    198,
+    151643,
+    1789,
+    151645
+   ],
+   "long_text": "In order to properly document the process of creating\n\n        \n"
+  },
+  {
+   "id": "test-4",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.2545018196105957,
+    -2.2232518196105957,
+    -3.7388768196105957,
+    -3.8248143196105957
+   ],
+   "hidden_sha256": "08369a9f91e1db8c3787dc3b721a9dd5e5c2f662bbaebabe2e278811027b7fa0",
+   "hidden_sha256_by_layer": [
+    "5e58204753c13c2bb52f9b642b808320674410241abd02aad5e9b1f04ca36663",
+    "9da26165f087276b1a97c4a4f05cfee5b51c92578dada8aae254212395c7ea77",
+    "ebfd0966f2eee6b8136976bc057e0a68e4555595d3041edd25a54d4787176a43",
+    "d32bfeb33a437ea60a99591970679316df35b766893122318626c9cea3a409e1"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4647,
+    330,
+    8676,
+    1,
+    374,
+    537,
+    264,
+    15908,
+    4647,
+    13,
+    1084,
+    374,
+    264,
+    1602,
+    41787,
+    4647,
+    13,
+    151645
+   ],
+   "long_text": "In general, the term \"short\" is not a formal term. It is a very informal term."
+  },
+  {
+   "id": "test-5",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.8826252818107605,
+    -2.2888753414154053,
+    -4.367000102996826,
+    -4.163875102996826
+   ],
+   "hidden_sha256": "703659d423f9d44621cc07da4fa873ffa546ad647db229949f91ded0c0bc29bf",
+   "hidden_sha256_by_layer": [
+    "452f47e9472b8b7d304397a969c5af7e5bdf9516b4ee3fcec37f99242226e84e",
+    "4f547a0af430dd38b39d28f7d50703304a1c51b7605237d469992abfc306f915",
+    "9bff63c12990f1b3f41693f8acd551174703687adeb79b9066b217fc858d5fb2",
+    "46081e32e6e756ff01b3de48cc51aa8ed803bbd95a6732ba25d395c726e50666"
+   ],
+   "long_tokens": [
+    641,
+    264,
+    314,
+    16,
+    92,
+    151645
+   ],
+   "long_text": "In a {1}"
+  },
+  {
+   "id": "test-6",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.2462260723114014,
+    -3.2306010723114014,
+    -4.9884138107299805,
+    -2.9806010723114014
+   ],
+   "hidden_sha256": "00b98ba1ceb548c1892e2862f42e17406dc1185265b409f60c2918eb4f0eba0e",
+   "hidden_sha256_by_layer": [
+    "9ef4ecf430116a8d0f64834be9b1631eec0fce3f7e667feb288660d8ddb1bd96",
+    "a76d8cd6ef2c7f0f0dddb0557dca048f4d32df0f625684870846ea5f6975a6ad",
+    "69187068aee8f2e961422707196b31098ba9e2284feee5c6b90c42053dd0bee6",
+    "74ed3e60f7e353597913a5be00bc66b0ee11d7751e849a57cb771d784d43047d"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    220,
+    126057,
+    320,
+    16,
+    8,
+    151645
+   ],
+   "long_text": "In the ечение (1)"
+  },
+  {
+   "id": "test-7",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.8536467552185059,
+    -2.642709255218506,
+    -4.533334255218506,
+    -2.556771755218506
+   ],
+   "hidden_sha256": "c21f8941041d50a9460471ff82b63806cf95b454d099f9d81d8950811b9b632f",
+   "hidden_sha256_by_layer": [
+    "bcfdb0dbab000a60e684a83933159d7b4bb315e8fcf6c646c11c634041f38f54",
+    "ec73344aee55b16f1bb33cd2ff6bcec2a9e1c4aac0fca9d33b5bfa6b77bc3bde",
+    "5ffacc96c9e969c83aa25b7b08a0c413c7fba921c9185dc286024df139912e11",
+    "2fbcda680b5a6407a230cda63ef3b8e817f45d4fe896dfe690c7afebcae5dccd"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    311,
+    279,
+    3405,
+    374,
+    25,
+    576,
+    4226,
+    374,
+    25,
+    576,
+    4226,
+    374,
+    25,
+    576,
+    4226,
+    374,
+    25,
+    151645
+   ],
+   "long_text": "In general, the answer to the question is: The answer is: The answer is: The answer is:"
+  },
+  {
+   "id": "test-8",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.1846418380737305,
+    -1.6377668380737305,
+    -3.9658918380737305,
+    -1.4346418380737305
+   ],
+   "hidden_sha256": "1912a255a6508519d6c8f1a03d5aa5e294d724d524e084b70ed690e999af4aac",
+   "hidden_sha256_by_layer": [
+    "8cb9b5bf880d14af36a567347d3f7f9afdb6bb24590036e52aa050251a7a4ac4",
+    "4cc0aec22d536ced12d13c7e6fdd25a8b8877b9ba372be393524f16960ae8ee2",
+    "763d1d3063dffd244bb944cc74895588cf4ba0a10d7f51165ed95a39465bc631",
+    "58b1805033ae6a13f174fad7f7226c8b9e9e8b77fc92cb17fe3fd550a73ace98"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    330,
+    9693,
+    1189,
+    151645
+   ],
+   "long_text": "In general, the answer is \"yes.\""
+  },
+  {
+   "id": "test-9",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.562946617603302,
+    -2.4066965579986572,
+    -5.133259296417236,
+    -3.2504465579986572
+   ],
+   "hidden_sha256": "5fa4a545c4ef21ecc6da8b3c8f3e1fd3463b6400bae4612d946da9cc7f67d1e4",
+   "hidden_sha256_by_layer": [
+    "62ccae6de2ce0cfadf2bbbfaaa8b478e48ecba3e7d5b041185b31fb291880b0c",
+    "1b67d0a529ff003e32110c34dd8ac67f17c65934ad145eb06f1a22b2719906d5",
+    "952c346b65188e9207022c32444e70d4aa9f2b9ea2b877a9cd509bd557b5a699",
+    "b4400b6c64a1504badd4facb31419b434eb3ef2a6d13b8aa1815cd6f947a51a9"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    374,
+    25,
+    758,
+    4586,
+    11,
+    432,
+    374,
+    537,
+    3204,
+    55952,
+    8252,
+    9207,
+    311,
+    614,
+    311,
+    614,
+    311,
+    614,
+    311,
+    614,
+    311,
+    614,
+    311,
+    614,
+    311,
+    614,
+    311,
+    614,
+    311,
+    614
+   ],
+   "long_text": "The answer is: In general, it is not possible[]{\"normal\"} to have to have to have to have to have to have to have to have to have"
+  },
+  {
+   "id": "test-10",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -1.8004237413406372,
+    -1.3316737413406372,
+    -4.620736122131348,
+    -2.3941736221313477
+   ],
+   "hidden_sha256": "9127ee8c16abbb8025527c7f2e17e83aa0ff2d22387e0b9e227a0828bbdc606d",
+   "hidden_sha256_by_layer": [
+    "2fa97ed5b21dc9fe24d64d694751826078be201dbc1105092ce72eb115903804",
+    "6c3183008f6e6a3935ece0f765839445de09871ea56f0a101a7bb623778d4570",
+    "537e97d2d4d75b6d5b142debdde8073677b734f09deedfb017dec0be40178574",
+    "e526d6b19cfd179bd562832ae1f356da193f912c7669d911a9ee59de127e8757"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    3410,
+    320,
+    64,
+    8,
+    320,
+    65,
+    8,
+    320,
+    66,
+    320,
+    64,
+    320,
+    8,
+    320,
+    66,
+    8,
+    320,
+    67,
+    8,
+    151645
+   ],
+   "long_text": "In order to provide (a) (b) (c (a () (c) (d)"
+  },
+  {
+   "id": "test-11",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5851591229438782,
+    -2.3039090633392334,
+    -4.0539093017578125,
+    -2.0382840633392334
+   ],
+   "hidden_sha256": "7d91914d2730d9d3980c3e4ba2a7848de4c480470932ae41a4aad53624177492",
+   "hidden_sha256_by_layer": [
+    "9aa1ceb91dbbbf1b1d094b2684e71965c42ebdddfae9587bd28c817ed7caa9ed",
+    "a508f8589e7de7cd0f01768b43ee21581765bb2652535e926de633af429b8e33",
+    "04bdb52730a0bafd71f0ebe1a29c5ccf58f88039d8e360b3e029f3c2978fc22d",
+    "9c8ca3d4d2c9066a50719cf6a2753f3986fd36747ba22d3d1b0b99b442a6b5b0"
+   ],
+   "long_tokens": [
+    641,
+    264,
+    220,
+    1406,
+    9,
+    353,
+    272,
+    13,
+    264,
+    13,
+    259,
+    13,
+    384,
+    13,
+    274,
+    13,
+    259,
+    13,
+    274,
+    13,
+    259,
+    13,
+    264,
+    13,
+    435,
+    13,
+    384,
+    13,
+    274,
+    13,
+    264,
+    13
+   ],
+   "long_text": "In a \n\n\n* * c. a. t. e. s. t. s. t. a. r. e. s. a."
+  },
+  {
+   "id": "test-12",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.3580265045166016,
+    -2.4830265045166016,
+    -4.100214004516602,
+    -1.0611515045166016
+   ],
+   "hidden_sha256": "f673221abdbe58e87eed4afd61685b5131e6350696a7b2c5aaf1ba2bb2ff7ab1",
+   "hidden_sha256_by_layer": [
+    "404856467ada76e7691e4c9a098b5f3a65dd76f0a469ec46defca6c6b00186fe",
+    "7a12691801f38d2b132fe250fc188bb7f18f0743ba97428e26c43b187ad5f61c",
+    "c4f2d0a3219add1e8d769163b216cec147e45b064abefc50970131ae767877b8",
+    "a3650d4d5314e90ced0c3f05d9f983d0c4741584ce0b7826ce80622514741e88"
+   ],
+   "long_tokens": [
+    785,
+    2805,
+    2319,
+    374,
+    25,
+    576,
+    4226,
+    374,
+    25,
+    758,
+    279,
+    5530,
+    315,
+    3308,
+    13,
+    151645
+   ],
+   "long_text": "The short version is: The answer is: In the sense of course."
+  },
+  {
+   "id": "test-13",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.2630559206008911,
+    -2.7943058013916016,
+    -4.302118301391602,
+    -1.5521184206008911
+   ],
+   "hidden_sha256": "9e63e9320c36d0115e0aefb414fa55ddf05f4fbdbb3f4a4280bf0f66338160ac",
+   "hidden_sha256_by_layer": [
+    "9354a467232abcd63bfa32ebd03dfda0cc65d202dd74b627e72035ed4ef8f27f",
+    "392c90e5037834b3dd6caa4f9fb1d0cc8f6f3534a7e82fb3bfc95bfde05be162",
+    "bd4c818d594d664dfbb5aaf3afe01f17e0f5e24f7ad42ebad2a27787750f1dfa",
+    "3fd57c22b0823718f9453d5a84887443c834832d613cefc06d691157efcb5e42"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    330,
+    9693,
+    1189,
+    151645
+   ],
+   "long_text": "In general, the answer is \"yes.\""
+  },
+  {
+   "id": "test-14",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.9228103756904602,
+    -2.0243728160858154,
+    -3.9228103160858154,
+    -1.6728103160858154
+   ],
+   "hidden_sha256": "1225d83d19b63e0da05fd78f3f61de0d829da6676930d6a6f25492667489cddc",
+   "hidden_sha256_by_layer": [
+    "acd300fa29928a7b739983f1fc03b091b75cc2acc82fc2309c364b4e04fe9624",
+    "e7eeddc15cf3fa9dcc64f3aeffe62b993d05750a92d74ce576aeebe62f04b2ad",
+    "68049e899428be021d6f184948d180ad425e521cbe1198554043bd6604202b5c",
+    "a9e8390f5531e57b4bcfb3e945b670a0b65ebbe10bc8946509ae8f3585adfcd0"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    358,
+    1079,
+    537,
+    2704,
+    320,
+    16,
+    8,
+    264,
+    8,
+    264,
+    2696,
+    315,
+    1251,
+    1035,
+    387,
+    2952,
+    311,
+    13,
+    151645
+   ],
+   "long_text": "In general, I am not sure (1) a) a lot of people would be able to."
+  },
+  {
+   "id": "test-15",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5812342166900635,
+    -2.1906092166900635,
+    -4.549983978271484,
+    -2.0031092166900635
+   ],
+   "hidden_sha256": "59b9db109d066360233930d7e64e4ff0ad82e31a2df9ec05e7bf933b14f554b0",
+   "hidden_sha256_by_layer": [
+    "e0fc76432b9570d83a4164dd4b43678083c898e7e8f1e0bfae5062a397d21a56",
+    "0b286c9385c0bf428aee9e1746edd889619f6687ab0f376f5395fa81350bb1c1",
+    "1ae75db18b408b07765e73a72edf0ea38fd444420d06eda61a497f876fe84bd7",
+    "a9a3e05d021e1e11367da2020dde443f0ab6447e22dc33c9216ec820dc2adca9"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    3410,
+    320,
+    77,
+    22140,
+    8,
+    29257,
+    11,
+    279,
+    4396,
+    4226,
+    374,
+    25,
+    576,
+    4396,
+    4226,
+    374,
+    25,
+    576,
+    10968,
+    40980,
+    315,
+    279,
+    320,
+    77,
+    22140,
+    8,
+    13403,
+    13,
+    151645
+   ],
+   "long_text": "In order to provide (nearly) accurately, the correct answer is: The correct answer is: The sudden onset of the (nearly) accuracy."
+  },
+  {
+   "id": "test-16",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5013756155967712,
+    -1.563875675201416,
+    -3.704500675201416,
+    -2.860750675201416
+   ],
+   "hidden_sha256": "2af277c74f55f123e7255a4c03fb8d9c46ba7d259e915e99b9f308e45e7e8d09",
+   "hidden_sha256_by_layer": [
+    "9eb857d19f7e952f68b537caeb6e00829c640826f75db78b39f304ae86d2ec2c",
+    "2329d16213f53e5c3f6bc9115198211e2848373b04ed678a990c780a151dd50e",
+    "a10c5082e420b590fd8deb09b52aefcbda4af2e737f759af3f92b7e6ba5eaafe",
+    "2723cc6279a57cf5757d0dafc11b8a2cfa593aac852171f08ad365cbf9eee9ca"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    3728,
+    315,
+    279,
+    1879,
+    55952,
+    7,
+    16,
+    8,
+    9207,
+    382,
+    641,
+    279,
+    3728,
+    315,
+    279,
+    1196,
+    320,
+    17,
+    8,
+    438,
+    264,
+    4361,
+    382,
+    785,
+    1196,
+    3139,
+    320,
+    18,
+    8,
+    438
+   ],
+   "long_text": "In the location of the world[]{\"(1)\"}.\n\nIn the location of the user (2) as a whole.\n\nThe user experience (3) as"
+  },
+  {
+   "id": "test-17",
+   "raw": "was not delivered:",
+   "label": null,
+   "answer_tokens": [
+    16123,
+    537,
+    12600,
+    25
+   ],
+   "logprobs": [
+    -2.91815185546875,
+    -4.19940185546875,
+    -5.04315185546875,
+    -4.05096435546875
+   ],
+   "hidden_sha256": "34e9f9f85344198adca0a53c4120979443238979962b563dee773c1e107b56b9",
+   "hidden_sha256_by_layer": [
+    "2fa632f5a05b3006e22745ef150740ff5d1740e7cf360a09e8bff2444ce3b37f",
+    "15ca86a881f0fea3a6a1e4257172e7b9e9e8f25909e7f5aaa7e82aa11bdb4581",
+    "a1a13f98c494867b3befaa8297da111a69d742f8db2190e7e027039c4eb6c9e7",
+    "cd99e5c3f12423d6b42214d544bda7e60b118045e1429a6d3b3d82c6c2fb071c"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    3410,
+    320,
+    42966,
+    8,
+    323,
+    311,
+    320,
+    42966,
+    8,
+    151645
+   ],
+   "long_text": "In order to provide (usually) and to (usually)"
+  },
+  {
+   "id": "test-18",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.6768200397491455,
+    -2.2393200397491455,
+    -5.231507301330566,
+    -4.434632301330566
+   ],
+   "hidden_sha256": "9774bc405464ac288e94740f70d1ba84aac76adb0203aeb0322041da14990f93",
+   "hidden_sha256_by_layer": [
+    "9a9dd15904596a3a84b8c5dc3201b1646eca1180526a1d25d5dea631c3f1c5d3",
+    "e09607a584caca1da298d8550f26ae0d77f1d7ab45988536b49f95f52b0924f9",
+    "6110a5a1ab9ac4320e93f617f35a4583f042d194c0d17652b64c7c4a61f9f35e",
+    "9494d51b8390d1a1be05b598a9dbc25bd8788cf7328eb33d5a7e75cc46567653"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    537,
+    8415,
+    311,
+    279,
+    3405,
+    13,
+    151645
+   ],
+   "long_text": "In general, the answer is not applicable to the question."
+  },
+  {
+   "id": "test-19",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.353716254234314,
+    -2.2443413734436035,
+    -2.2599663734436035,
+    -1.931841254234314
+   ],
+   "hidden_sha256": "a07d1657c045fa3d8ba6799d048d3430e550402729a5568d84e6347b3c9a88bd",
+   "hidden_sha256_by_layer": [
+    "60004ad79046b9a4e0ac824eeaa0a8565530e3a1ebbb364a1678a74f513f6cf8",
+    "2c9c6b120284f3d5c0d5719a3c33714f317cde4bfbb3f6419d46162e2df12366",
+    "6f5f3ae20d7983f30f327bf9eb1c6ff0ea12f7eafa73233182e0bab2a037cd40",
+    "b8fa3143e6027d5ce21f912628eb4f3e6fe85140a466a02f48afe03849207703"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    1265,
+    387,
+    25,
+    151645
+   ],
+   "long_text": "The answer should be:"
+  },
+  {
+   "id": "test-20",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.676645040512085,
+    -2.840707540512085,
+    -4.684457778930664,
+    -2.067270040512085
+   ],
+   "hidden_sha256": "0df920e364f2a6208c57dd51da0ee56450bb28dc870fab61e313f349bfe534f7",
+   "hidden_sha256_by_layer": [
+    "9bc5c18ef84ee21bfc49ce53061200f66996d7520c9be52d6ec7c6f3c1004eb1",
+    "0f9724b4c7e0a0d3293dbdd97d2dc7e4153dee7d55ad8aa41c5e20af226a6a87",
+    "37ac778cadd8707ba347b0c0a7ca4e83317256e10b6b73eecff2ff22408e20a3",
+    "ad1ff758f63f461ceb5192863c8d4d46f230247ffc38d1987cd9b3a35cd0ded0"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    311,
+    697,
+    18448,
+    11434,
+    28125,
+    320,
+    45,
+    12567,
+    8,
+    13578,
+    315,
+    279,
+    3405,
+    25,
+    576,
+    4226,
+    320,
+    42966,
+    8,
+    4990,
+    53056,
+    916,
+    279,
+    4226,
+    320,
+    42966,
+    8,
+    4990,
+    53056,
+    11
+   ],
+   "long_text": "The answer to your Natural Language Processing (NLP) equivalent of the question: The answer (usually) takes precedence over the answer (usually) takes precedence,"
+  },
+  {
+   "id": "test-21",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.7739571332931519,
+    -1.0239571332931519,
+    -4.070832252502441,
+    -3.3364572525024414
+   ],
+   "hidden_sha256": "d9b8677bcc1d2435928f23f4de45486cf637df8764abad0d378077541bef664f",
+   "hidden_sha256_by_layer": [
+    "bd04670201305837a05ffc93d0386277fa5ca16e7557d3760ba98868ad5975e3",
+    "f72d78799beacff85aa8c1f76e04beaf9e38b787210696dd3368a035106a6ad0",
+    "872ed0ee453e0133c42580d5d1699ff9c34f361d2d81a081d8831cace972d864",
+    "70df3a0c79b4825aef2d1d4be2d3df49b8737addbf08059b135d6e566c420c78"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    2664,
+    7781,
+    36025,
+    564,
+    347,
+    11,
+    279,
+    1196,
+    3139,
+    702,
+    1012,
+    81078,
+    320,
+    16,
+    8,
+    702,
+    1012,
+    10275,
+    320,
+    17,
+    8,
+    702,
+    1012,
+    10275,
+    36025,
+    564,
+    347,
+    702,
+    1012
+   ],
+   "long_text": "In order to better suit lawnclod, the user experience has been minimized (1) has been installed (2) has been installed lawnclod has been"
+  },
+  {
+   "id": "test-22",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.43286043405532837,
+    -1.9328603744506836,
+    -4.417235374450684,
+    -3.6672353744506836
+   ],
+   "hidden_sha256": "8da44f684cfa0030b850e4d987e3eaf080ee81216198223f09829efac0477a66",
+   "hidden_sha256_by_layer": [
+    "9505f30da7a96285cba6dee5592b9d4bc39e930c485747d057b6392fb5ac3342",
+    "8815de601816d0f18c4c175bb3264a35fe4365b309bb9127e5a1e43eb616a6df",
+    "063e788bb1f43e4ad87e9fed06ed76ea5bbbdb179a7c8215c52427bae398eb29",
+    "2cd1208fb1bbc147c77980645f91d0c1e2b98f5a2696c2daf6727633c2136a63"
+   ],
+   "long_tokens": [
+    641,
+    264,
+    314,
+    16,
+    92,
+    151645
+   ],
+   "long_text": "In a {1}"
+  },
+  {
+   "id": "test-23",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.5437546968460083,
+    -3.6375045776367188,
+    -4.090629577636719,
+    -2.6531295776367188
+   ],
+   "hidden_sha256": "d15b165eaa851cade2d7c1eb2e4282a1886549e8e7b8543acb8ef6f0865957db",
+   "hidden_sha256_by_layer": [
+    "c552aac693c1b10608ccbb5e384b93f743a34570567f4d6856831813f8cf80ea",
+    "ccf7f25fea7f103aa6332b0a0d9fd289219ffe822b14d9280cf3759a0c56e058",
+    "56d29d7d941d0c5a5252f2347aad4a6bc3b715a192da16bd196d6c25234c6052",
+    "3dde3ebe57aa7110e2c1e831583eba46d00dcace2276ed12fb5e076ab82a3ccf"
+   ],
+   "long_tokens": [
+    785,
+    3491,
+    374,
+    311,
+    387,
+    27956,
+    13,
+    151645
+   ],
+   "long_text": "The problem is to be solved."
+  },
+  {
+   "id": "test-24",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.5218987464904785,
+    -2.9750237464904785,
+    -5.0922112464904785,
+    -4.5687737464904785
+   ],
+   "hidden_sha256": "ef27522d8758d69dbc9e279cbb70fbe8f9d2d9493e3db9c28890e2a25bbe35c2",
+   "hidden_sha256_by_layer": [
+    "a10f61b8d4e6586a2c8bed0460c5adb301ef44e58c0f0467ec5f4e6a8c5a5bbf",
+    "d421c6f36bea8fb2e903fbcbd268497594faa9d932874bfd9cf009bf4926d192",
+    "e80259a7b8b1e02dfd5f59b3bba698705b38b6bc80f4947f90b229a5e7f7e7bf",
+    "9e664023aa01e9504567922be4722e65ecb04dcf9106e2f46372d1ec6276b15f"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    1850,
+    1616,
+    311,
+    5978,
+    429,
+    697,
+    320,
+    269,
+    697,
+    320,
+    30021,
+    8290,
+    448,
+    697,
+    1828,
+    829,
+    593,
+    374,
+    311,
+    990,
+    279,
+    2701,
+    5413,
+    311,
+    320,
+    30021,
+    8290,
+    320
+   ],
+   "long_text": "In general, the best way to ensure that your (or your (please replace with your own name)) is to use the following methods to (please replace ("
+  },
+  {
+   "id": "test-120",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.5706589221954346,
+    -4.8987836837768555,
+    -6.5394086837768555,
+    -2.7269089221954346
+   ],
+   "hidden_sha256": "430e7e701e7386eeeb2b1cf183e56fcce8f333121c672e91e704db4d7b4ca25a",
+   "hidden_sha256_by_layer": [
+    "12f73eb68d185f16d5af671f5b4018215b15c08cc2bb877958ee89e03e342b5f",
+    "d2c0b025c90715ca5a4ed3ede9d30463536fb4b07e6cae28e02ab15cee9c4671",
+    "d98e68e8ec7cd581f08fa8324b4a8ff2917f9f2f0aa4cfc3ec1150022c1e8f2e",
+    "ea008ed27d6f5fb447a528c7db015994f5d788dcd4e19dc8d3a371999eb0a2c7"
+   ],
+   "long_tokens": [
+    785,
+    3491,
+    374,
+    279,
+    3331,
+    705,
+    11,
+    5990,
+    1558,
+    537,
+    975,
+    151645
+   ],
+   "long_text": "The problem is the hold up, usually does not work"
+  },
+  {
+   "id": "test-121",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.847050666809082,
+    -3.464238166809082,
+    -4.659550666809082,
+    -2.479863166809082
+   ],
+   "hidden_sha256": "d9ecd1182460774e7e335154ffc1c40af85408fca9459bb4ed7b43dd42261288",
+   "hidden_sha256_by_layer": [
+    "03c2c5a9091834fcbaf998b10eebadb64a6f18f0c0952a86911e38800c3f7dab",
+    "ffa2641351aa6e1f36498be2d0ecc232cd653f5b4be92d24674a85b2bea3e907",
+    "4a3f91eccc16f1f7a880c00aa723492bf231db66d9b0f0de42c21ee9937b72bb",
+    "eebe0feda439bb270d6cc18aba43a016793a8c8842dfdaa1e067ddd14bf32c74"
+   ],
+   "long_tokens": [
+    785,
+    2310,
+    2319,
+    572,
+    264,
+    2699,
+    320,
+    62895,
+    8,
+    1075,
+    18448,
+    308,
+    7887,
+    320,
+    62895,
+    8,
+    1865,
+    13,
+    151645
+   ],
+   "long_text": "The old version was a bit (mostly) like Natural natively (mostly) made."
+  },
+  {
+   "id": "test-122",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.27102431654930115,
+    -1.9428993463516235,
+    -6.114774227142334,
+    -3.411649227142334
+   ],
+   "hidden_sha256": "4a09c7c766916530ecb52f5e8b4795abc246e05aa5c4370a50a4a04e0ad7fa4f",
+   "hidden_sha256_by_layer": [
+    "4298dcd1e462086416c068118a6d70541c3d5ada663372505f893f3d46404b67",
+    "9a2ab4239e3d6a5ab7acb277a26da244965c52dfc9dd4cfa9306067beb01f017",
+    "ca9290d0858a26ebeb95386b69af212e942e341c61e869d7370f16e7ae64c842",
+    "4c16888700d5ed2008040d6237d49edd8f2d57b0498be730bc11b0fad33ab733"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    1196,
+    3139,
+    320,
+    300,
+    279,
+    1196,
+    8,
+    374,
+    264,
+    501,
+    55952,
+    9207,
+    785,
+    1196,
+    1,
+    374,
+    264,
+    2805,
+    41787,
+    4647,
+    369,
+    330,
+    872,
+    1,
+    304,
+    4586,
+    13,
+    151645
+   ],
+   "long_text": "In general, the user experience (as the user) is a new[]{\"\"}The user\" is a short informal term for \"user\" in general."
+  },
+  {
+   "id": "test-123",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5319327712059021,
+    -3.711620330810547,
+    -4.578807830810547,
+    -3.735057830810547
+   ],
+   "hidden_sha256": "5b8e477e610e44aa69c97ef0cb8f3e0c803484d4b73358cb27da7ab773815d8d",
+   "hidden_sha256_by_layer": [
+    "51b400b64051144f9baa1ae0e4a7e7921e6cc1f6da35930f4a7be26d32fdf8af",
+    "a46d172fcb6226aa3be2595fe4d6bbce69b155a71d249a65b416a87b6a651c95",
+    "4ccc90dd757960d58a47d692f1212139d68f6fb89e0cacd4bc8f1e738865b49c",
+    "b2cec350ebd7195e0df29df2d7ea189ea1ddaebc0ac2b1996e91128b261a420b"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    220,
+    106407,
+    52334,
+    3837,
+    59,
+    77,
+    151645
+   ],
+   "long_text": "In the 舱级，\\n"
+  },
+  {
+   "id": "test-124",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.19264519214630127,
+    -2.5520200729370117,
+    -6.442645072937012,
+    -4.778582572937012
+   ],
+   "hidden_sha256": "581cd6760fbeebd8f7344b7822f239d7593f5ee2f0780c22f8e31cc7ff5d59f7",
+   "hidden_sha256_by_layer": [
+    "16100cc200826b384fea45fa15f9fd7fa412c25d8d286a34de0e279825a5a0e7",
+    "80f5eb7ff0c5dd4e5d7f6689e3b39c5a22d289e08584cbe23ce94db1b615bdcd",
+    "28356f65644b556668f631c5c8fbb866b6091d2143fc2e498063362f2e573a37",
+    "79fe79b28e30db0b85c4672b39881795d6ad3c4facff171e00187d999e5c9686"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    27596,
+    279,
+    8660,
+    315,
+    279,
+    5452,
+    315,
+    279,
+    5421,
+    311,
+    279,
+    501,
+    3847,
+    198,
+    151644,
+    198,
+    151643,
+    198,
+    151645
+   ],
+   "long_text": "In order to facilitate the understanding of the scale of the impact to the new users\n\n\n"
+  },
+  {
+   "id": "test-125",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.32727983593940735,
+    -2.217904806137085,
+    -7.569467544555664,
+    -6.069467544555664
+   ],
+   "hidden_sha256": "39bea66462025f7ed2874eeef34d58cbe730213f59af37f434ee54375ebd3d3f",
+   "hidden_sha256_by_layer": [
+    "93d081778995aa0ec5ad08f23f865627de0f9508d4768ee5932d955bb67ca366",
+    "2200aa2ab2e06f7801acf4c354f7f20dd11c1d57718e3f14b12e38424c6c3427",
+    "735995448c9c4191b90521247f5d0a3394a39956302681482b06159a9194e5f4",
+    "90a550bd0bd94582713a5ae3949f566077a0e5b74928027fd538d5052551da46"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    264,
+    4925,
+    315,
+    2266,
+    323,
+    22845,
+    13,
+    758,
+    264,
+    537,
+    773,
+    4586,
+    11,
+    279,
+    501,
+    525,
+    279,
+    6174,
+    198,
+    1782,
+    501,
+    525,
+    279,
+    4226,
+    13,
+    151645
+   ],
+   "long_text": "In general, the answer is a matter of context and interpretation. In a not so general, the new are the ones\nthe new are the answer."
+  },
+  {
+   "id": "test-126",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.3040590286254883,
+    -1.8821840286254883,
+    -5.702496528625488,
+    -4.257184028625488
+   ],
+   "hidden_sha256": "17b2ddc602e4e7f802a1989077ac9417ce6aeaf98cb7a49a434eb8b7645094b8",
+   "hidden_sha256_by_layer": [
+    "8aa6d86023b2e34b36bbf04121750a566b89d8640f5cd9f31a3461a0c3f1682f",
+    "51365bc96c5a0e07695364a5169c3c01efc78078c59fb2e9e97fc043e62f7b9a",
+    "f341b3f06bb1ed395222b880458e4e46240b83427e6a2ffa6d4ac948427065a3",
+    "39380d38d35376e23cb798414e720c53d150facdd0e18ebc930fc73797e62d29"
+   ],
+   "long_tokens": [
+    1249,
+    27596,
+    264,
+    803,
+    11050,
+    11,
+    41787,
+    10435,
+    320,
+    4197,
+    2686,
+    15908,
+    701,
+    41787,
+    11,
+    323,
+    2686,
+    15908,
+    8,
+    323,
+    311,
+    3410,
+    264,
+    803,
+    15908,
+    6243,
+    11,
+    279,
+    11652,
+    374,
+    25,
+    151645
+   ],
+   "long_text": "To facilitate a more efficient, informal conversation (with less formal), informal, and less formal) and to provide a more formal setting, the sentence is:"
+  },
+  {
+   "id": "test-127",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.45005038380622864,
+    -2.2078628540039062,
+    -4.918800354003906,
+    -2.3719253540039062
+   ],
+   "hidden_sha256": "10e4050924bcd64079792600a0123b288dae4b1d691d33147e221ae7e32f0ce2",
+   "hidden_sha256_by_layer": [
+    "bbed2082a27056563b6e894ea0e7570d53647a252a72ed68489dd945b9953edf",
+    "d8cc452727308f6be281ba2641e6faeeeb3963eb5e214820060f6d4414c746d8",
+    "f5ee6fc6ee6ffa32ead1ee7239abe1834e5b3dd6e2f2c1c7cdd55776f079002c",
+    "30b86d0b14ee82af056a04e885e6b55d7166fa6e58b24bbd427a1897dd66f257"
+   ],
+   "long_tokens": [
+    785,
+    3491,
+    374,
+    264,
+    2699,
+    287,
+    279,
+    501,
+    2319,
+    13,
+    151645
+   ],
+   "long_text": "The problem is a biting the new version."
+  },
+  {
+   "id": "test-128",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.2347573041915894,
+    -2.297257423400879,
+    -3.812882423400879,
+    -1.7972573041915894
+   ],
+   "hidden_sha256": "f18b50c8afaf909ff27608f82604d6214c380af3c61f4756d4308699c1a33a19",
+   "hidden_sha256_by_layer": [
+    "53a8d274fe7fbb4ca148b883dc118eb8ad5dbd53eefe45ec148ca5a716006301",
+    "01c0e56b38611e9d2253b96455f60960721714a62161c32a59ba9bacb48023e4",
+    "7b9819e7e65eed6554a5c0d024384cfc014af8fd264ce0510ab4fc5539fa05a2",
+    "208b45c473182e6dc42dd15179a07aa641463b8e1a5698e8d3a80924cc74342a"
+   ],
+   "long_tokens": [
+    785,
+    3491,
+    374,
+    320,
+    437,
+    374,
+    8,
+    11136,
+    5815,
+    320,
+    1782,
+    1852,
+    1196,
+    438,
+    279,
+    825,
+    879,
+    10788,
+    2494,
+    8,
+    315,
+    279,
+    2701,
+    1447,
+    785,
+    3491,
+    374,
+    429,
+    279,
+    3491,
+    374,
+    537
+   ],
+   "long_text": "The problem is (and is) typically associated (the same user as the one who bought something) of the following:\n\nThe problem is that the problem is not"
+  },
+  {
+   "id": "test-129",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.3799028992652893,
+    -2.7236528396606445,
+    -4.2783403396606445,
+    -2.1767778396606445
+   ],
+   "hidden_sha256": "14645a0fd7e7a7444cd0694aff0ed7b842e87d959ace5e24493df2d0e56e4806",
+   "hidden_sha256_by_layer": [
+    "aa179faa635a359e258724a286d45e0e4b090786d26575766b72ae96570b93a5",
+    "2f346f340ad90725e03e48a5755c629c2e07765a8ce54df0d56104c063eaf4db",
+    "b584e9831ee9163f962daa9e42488e334a90555201a7b557128d69635df51943",
+    "ffa286c0d0c8a4ff06bdf65ca87881bbe35f46521083ae7334bb6bc69eaafaab"
+   ],
+   "long_tokens": [
+    785,
+    3491,
+    498,
+    36025,
+    11,
+    279,
+    15797,
+    287,
+    11,
+    279,
+    15797,
+    287,
+    11,
+    279,
+    15797,
+    287,
+    13,
+    151645
+   ],
+   "long_text": "The problem you lawn, the dusting, the dusting, the dusting."
+  },
+  {
+   "id": "test-130",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.8963082432746887,
+    -3.669745683670044,
+    -6.599433422088623,
+    -5.763495922088623
+   ],
+   "hidden_sha256": "9db45da942a3be1075dad0107745908b916399cb3696e14c71f98d04968cdb3d",
+   "hidden_sha256_by_layer": [
+    "35b63ba1dbcc0b94c6f24cb748a04ec6fb2db9e901c90159486e2b07d54f544d",
+    "31570f470fd8b535b2642e9b140db361ab9fa1bb85b1e986a0afd907a65475f0",
+    "10e2b35b8f4a349ff8a28d08af1d388765d9471de8d1819f694b39e49701c33f",
+    "286be616064829f4386d50fcffcc9d118fa2bbe5df04b2202d0d837bcbb77742"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    358,
+    7503,
+    13,
+    151645
+   ],
+   "long_text": "In general, I agree."
+  },
+  {
+   "id": "test-131",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.705466628074646,
+    -1.955466628074646,
+    -3.8070292472839355,
+    -1.814841628074646
+   ],
+   "hidden_sha256": "1bca6fddeafc75bee24f30f19d620f5ec36a8318c13173777d6aa24d97944364",
+   "hidden_sha256_by_layer": [
+    "77ef4da35286c9c7046d67b3dec1127367a5c430c244ebbd273c897e4ccae01b",
+    "2418b50247644944aff4de543674265a8d463ec819893098a9c71b279dbf5124",
+    "b6f79e993d1665a71f301fa3431c758a6b53f4a07f38d1183572f5ea632da2a7",
+    "67952c8056c8ac3a0b9882d113e2bd94875119f97ce614c4b7b951d687638e04"
+   ],
+   "long_tokens": [
+    785,
+    501,
+    2319,
+    315,
+    279,
+    11652,
+    374,
+    25,
+    758,
+    279,
+    320,
+    300,
+    8311,
+    8,
+    11652,
+    374,
+    25,
+    758,
+    279,
+    32853,
+    11,
+    4486,
+    3410,
+    320,
+    300,
+    8311,
+    8,
+    279,
+    320,
+    300,
+    8311,
+    8
+   ],
+   "long_text": "The new version of the sentence is: In the (as appropriate) sentence is: In the meantime, please provide (as appropriate) the (as appropriate)"
+  },
+  {
+   "id": "test-132",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5720018148422241,
+    -1.6813768148422241,
+    -4.017314434051514,
+    -3.3610644340515137
+   ],
+   "hidden_sha256": "1d3a1e1caba6609df1171905681b786d596b2504a94535e77a1a35d5ac6753be",
+   "hidden_sha256_by_layer": [
+    "415e78ff96f4358b61a1e719c5f10d412e01408171f546f016dc640c9c2ec24a",
+    "2e60861d9517c524b1c6be6d507fb359e39ad5edb0fd679988051cf56badd72a",
+    "137e3d6a5e869a5f99bbc5c0909e71f2ad0df9862b43da2dfc969c4d8fed8804",
+    "54b16ea288187a1faeaace0ed1ccdfde762a6d19c7e730429d98f6473a301cda"
+   ],
+   "long_tokens": [
+    785,
+    10968,
+    40980,
+    315,
+    15386,
+    6646,
+    304,
+    279,
+    99795,
+    102064,
+    54542,
+    99361,
+    198,
+    785,
+    10968,
+    40980,
+    315,
+    15386,
+    6646,
+    304,
+    279,
+    5810,
+    320,
+    52880,
+    8,
+    4128,
+    8692,
+    13,
+    151645
+   ],
+   "long_text": "The sudden onset of severe pain in the自然语言处理技术\nThe sudden onset of severe pain in the natural (natural) language processing."
+  },
+  {
+   "id": "test-133",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.760036587715149,
+    -2.2131614685058594,
+    -3.4162864685058594,
+    -3.0412864685058594
+   ],
+   "hidden_sha256": "90796fe4a37495967bbd22246afad759cb683dee40672e1b48db93a807a14fb9",
+   "hidden_sha256_by_layer": [
+    "634d73302d66745b1084e6908c74959415f41ff19fcd2ea612dbe909ce92b6e6",
+    "687be070bda15781ecdbca3352263fd81446fbf84fcc68b2df1a13c3607511bc",
+    "80cfd56dd86b30e78de10fc7ea41662125208d4efeacd232516461e8a881ab40",
+    "eaceb622e4c61926e32c0b6caa14b0a1a44e220ed3df6711f94aabcbeecca136"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    1265,
+    387,
+    25,
+    576,
+    4226,
+    320,
+    42966,
+    8,
+    374,
+    279,
+    1852,
+    13,
+    151645
+   ],
+   "long_text": "The answer should be: The answer (usually) is the same."
+  },
+  {
+   "id": "test-134",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.7234160900115967,
+    -1.8952910900115967,
+    -4.395291328430176,
+    -2.3796660900115967
+   ],
+   "hidden_sha256": "123a8dad9ee4bbd8205e7fd4f91b59166c993d6718a5fe308fcd15836b655fec",
+   "hidden_sha256_by_layer": [
+    "aa71bf04c3d83422dabf7cfac6e7192085b2b64dfd10462b1a379350943f7e53",
+    "42be21373f8461c3ecc27128fbe79bf3ee68ab383fd83e17cf100020725bac32",
+    "8a9a33fe64755fb79a6cca5774039032186fe2b89fbcd04ed369fd90c24ee900",
+    "122e0781545d8f60a274113f2ba21ef6d1f2584d0d3d612a4cac0e3d7bdb2850"
+   ],
+   "long_tokens": [
+    785,
+    1509,
+    498,
+    3753,
+    11,
+    358,
+    1483,
+    311,
+    990,
+    11,
+    714,
+    279,
+    1509,
+    374,
+    537,
+    4396,
+    13,
+    151645
+   ],
+   "long_text": "The item you house, I used to use, but the item is not correct."
+  },
+  {
+   "id": "test-135",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.44919273257255554,
+    -2.683567762374878,
+    -5.621067523956299,
+    -3.449192762374878
+   ],
+   "hidden_sha256": "ae52d5d9b93c272fbaedab2c3e7f3ae76414f3d677a24c787dbc6fb39d77b7f9",
+   "hidden_sha256_by_layer": [
+    "d47df75617ff853842c3a6724cca228bffd69d7d53d090aa3b179710039c2b8a",
+    "847ab5fc43408ac6b96cc71b8c8a63e1ccb21c02d013d963ec815509822fb14e",
+    "7b8636af6aa517c74537b0763b4f5a11e01a83b2440ae5e89028d5bc482c3c59",
+    "2bd329fb043618ebaee722ace050d68d0d28f328ed1875f2133970450c6c0df7"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    1265,
+    387,
+    1483,
+    4518,
+    13,
+    151645
+   ],
+   "long_text": "The answer should be used instead."
+  },
+  {
+   "id": "test-136",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.0548996925354004,
+    -2.2892746925354004,
+    -3.8127121925354004,
+    -2.0236496925354004
+   ],
+   "hidden_sha256": "113feb016a9e8c063ee3f50d70996eeba43a8bf6bbbe3e556aebaa98b12f1cae",
+   "hidden_sha256_by_layer": [
+    "8e6dac9329a6932c5124739089bf086c7bcd41125efda426a99ce664bcc922ae",
+    "4300b477b2a2945cbf2e4687451db778f8c36e5f661f477a0f39663d20813f3b",
+    "f490d69271af1cceced5b6af97b2b161de0f1081fab50549d7de04ee5c2358fe",
+    "9dcd268b431457f15c57f58977e660d9472c88aaad7f094c0a0ed40f1a271ec1"
+   ],
+   "long_tokens": [
+    785,
+    4024,
+    2319,
+    315,
+    279,
+    4226,
+    572,
+    537,
+    11368,
+    320,
+    269,
+    537,
+    304,
+    264,
+    1616,
+    36025,
+    11,
+    892,
+    320,
+    42966,
+    8,
+    1483,
+    311,
+    387,
+    1483,
+    8,
+    323,
+    279,
+    4226,
+    572,
+    537,
+    15908
+   ],
+   "long_text": "The original version of the answer was not entirely (or not in a way lawn, which (usually) used to be used) and the answer was not formal"
+  },
+  {
+   "id": "test-137",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -2.165144920349121,
+    -4.258894920349121,
+    -6.657332420349121,
+    -2.594832420349121
+   ],
+   "hidden_sha256": "2722f9c4eccd4967a311a43f8deb6be226a2957fcdca676822eecda33fa595e3",
+   "hidden_sha256_by_layer": [
+    "f765aa52807bbf0f7461d18a6f39827ebe7f155d02f9c319b940223d052c654e",
+    "603feb287b7b3de711a11bae14e2232a1cfdb50bd1a2010ee8854a00fc45f7b0",
+    "682cc3e312258c21418fa98aa31ee72662955f16c630631146e1ad4a541219ad",
+    "c4567cba8cf83cb24a441970b52d2295816973f22d9190b2f2dd68e4c440d83a"
+   ],
+   "long_tokens": [
+    3966,
+    2805,
+    11,
+    15908,
+    16148,
+    25,
+    576,
+    4628,
+    315,
+    264,
+    15817,
+    16460,
+    308,
+    779,
+    363,
+    11,
+    5990,
+    8110,
+    553,
+    264,
+    9814,
+    16148,
+    13,
+    151645
+   ],
+   "long_text": "One short, formal explanation: The speed of a comprehensive evaluation nownow, usually followed by a brief explanation."
+  },
+  {
+   "id": "test-138",
+   "raw": "Where the[]{\"1",
+   "label": null,
+   "answer_tokens": [
+    9064,
+    279,
+    55952,
+    16
+   ],
+   "logprobs": [
+    -4.146059989929199,
+    -3.4038727283477783,
+    -5.231997489929199,
+    -4.036684989929199
+   ],
+   "hidden_sha256": "1e542560139deb543c37ccc860beae0e0dd5ff58413d5fed53988bc103780bc9",
+   "hidden_sha256_by_layer": [
+    "72cedd533a424903d594638f5e14a6e12c4297d251641ad9293c1f65722c2451",
+    "2f42700491a38e1a814d66da33616e29186b3d50a2c105d3699c042f53d0fbb4",
+    "6a327cff305d86a540ac54915a44571b87544c0bfcdfc7f2bf28bd50566c0105",
+    "f3abbb01705bda7a28cf40b0788981064baab4a4cf35a27a2c1b81b7f727324d"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    311,
+    419,
+    320,
+    3562,
+    4363,
+    8,
+    702,
+    1012,
+    3897,
+    13,
+    151645
+   ],
+   "long_text": "The answer to this (most likely) has been provided."
+  },
+  {
+   "id": "test-139",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.17474162578582764,
+    -3.127866744995117,
+    -6.010679244995117,
+    -3.565366744995117
+   ],
+   "hidden_sha256": "1241c5c60138d9b23e885bec7f244c9306b296bb020b90eeb28c18602183a6a5",
+   "hidden_sha256_by_layer": [
+    "a598fda1e48e2fdaf1de7a66ca4fed66829e3d977268c224fc6c48512a83a0fb",
+    "32be0cdc0bb919ff9d4ba0441bf758b4e431de714f666b1180d67a1dd9fac52f",
+    "aa4a929f1b14c02dbdccb8445354cb916ecaea6f2e0d7eb1a3fae8ab5577d4b6",
+    "7dbb3ac17d2821a738d9869c7e1b0ae878ac0edaa963ce914b8ff2fb098fcab0"
+   ],
+   "long_tokens": [
+    785,
+    1509,
+    572,
+    14733,
+    553,
+    198,
+    785,
+    1509,
+    572,
+    537,
+    6088,
+    13,
+    151645
+   ],
+   "long_text": "The item was purchased by\nThe item was not sold."
+  },
+  {
+   "id": "test-140",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.9472962617874146,
+    -1.6972962617874146,
+    -5.439483642578125,
+    -4.439483642578125
+   ],
+   "hidden_sha256": "a0ff4cc93b7b358c57a2c8148b1c33d714ffd295fa8be44a6a29c52192fa9105",
+   "hidden_sha256_by_layer": [
+    "6f77892b273a1242a034b45eaca4c4fb67d94687de8f1ffeaccdd710c3add40d",
+    "e7d2996df1aee589c443484fe7bf8ac9897eff4f1fce140e7b781a7f8d90a881",
+    "4a9f1e80dda896b4959cef47e2b50c76cc832e14cff1d124048266d6838645a3",
+    "7e687fec4feff8f8a2bf0ba96e945d31df1861aa2eb61695ba99794f69eedcb5"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    27596,
+    264,
+    803,
+    11682,
+    8660,
+    315,
+    279,
+    2701,
+    1035,
+    11136,
+    387,
+    1483,
+    311,
+    7512,
+    432,
+    13,
+    151645
+   ],
+   "long_text": "In order to facilitate a more detailed understanding of the following would typically be used to describe it."
+  },
+  {
+   "id": "test-141",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.7838607430458069,
+    -3.635423183441162,
+    -6.354173183441162,
+    -4.776048183441162
+   ],
+   "hidden_sha256": "2813a5bda45bdf96359e1e4634945d2324fe1425686c07f05dcd8b28b02f99ed",
+   "hidden_sha256_by_layer": [
+    "19c9c3fbd2a3324fdc82650442da628ceb660790fa2945e428c38ce1b6198acf",
+    "f137b06791ea457067be9484cb56e22f3209b2a0dffba803c3d962d3ee5959a2",
+    "c887450b0e11311618c5194c0659a44b2525e06f4e06f7bf58d5a591b10d8b32",
+    "c75a08cf9e0ef6d9fd8f0763f8644ea8edd0793cda5e30f2d64be52b6e90a036"
+   ],
+   "long_tokens": [
+    785,
+    3364,
+    3753,
+    279,
+    3753,
+    1030,
+    1012,
+    5798,
+    197,
+    9096,
+    279,
+    1852,
+    882,
+    2394,
+    151645
+   ],
+   "long_text": "The story house the house had been built\tabout the same time\t\t\n"
+  },
+  {
+   "id": "test-142",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.6151134967803955,
+    -2.5369884967803955,
+    -3.6776134967803955,
+    -2.0057384967803955
+   ],
+   "hidden_sha256": "382d6c84df229ffadfd92895518abdf88fda8b11bdb5bb0536bfe51380cacc60",
+   "hidden_sha256_by_layer": [
+    "96aab0258db196b9359f978fbce242512b9ca9f1faac4a962bd69a33902df86f",
+    "03adb0fd77debf366daa9d3f6de992b30fc229b1a9e17d4db764e3daef69df52",
+    "7cbbb1210484e5839d4cbc43db2baa1739d82920bf7deb1ea8d243549fd4b105",
+    "97c5e68f9cce35ff1180034eb7cff90beafba6cca74213ab286c5e3ce7b35ce5"
+   ],
+   "long_tokens": [
+    785,
+    4024,
+    1467,
+    374,
+    438,
+    11017,
+    1447,
+    785,
+    4024,
+    1467,
+    374,
+    438,
+    11017,
+    1447,
+    785,
+    4024,
+    1467,
+    374,
+    438,
+    11017,
+    1447,
+    785,
+    4024,
+    1467,
+    374,
+    438,
+    11017,
+    1447,
+    785,
+    4024,
+    1467,
+    374
+   ],
+   "long_text": "The original text is as follows:\n\nThe original text is as follows:\n\nThe original text is as follows:\n\nThe original text is as follows:\n\nThe original text is"
+  },
+  {
+   "id": "test-143",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.1485949754714966,
+    -1.6329699754714966,
+    -4.843907356262207,
+    -3.929844856262207
+   ],
+   "hidden_sha256": "830cb3c1cf3aedf17068b63563b73c4daf0eb6a598f5117b9d9d9bb227fe2b56",
+   "hidden_sha256_by_layer": [
+    "9b5148ba8505af3ce7155360fb17b86f8d2d9bb0c52ec603a674e9bad2269a50",
+    "28761c086c17c3064a14a34b62cc9ef3faf4d403330809579cbf544c66e411b8",
+    "e4d1cce04f44b032fad673215a2d47ced6cc9bc65540a5ea02fdbdae5959a4f1",
+    "291e491908bfc195d5f20c9950ca019f29eb5fa65819d659cfc9790c6c935b53"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    330,
+    6697,
+    1189,
+    576,
+    3405,
+    374,
+    320,
+    42966,
+    8,
+    537,
+    264,
+    1661,
+    4946,
+    369,
+    320,
+    42966,
+    8,
+    537,
+    264,
+    1661,
+    4946,
+    369,
+    320,
+    42966,
+    8,
+    537
+   ],
+   "long_text": "In general, the answer is \"none.\" The question is (usually) not a good fit for (usually) not a good fit for (usually) not"
+  },
+  {
+   "id": "test-144",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.9095501899719238,
+    -3.050175189971924,
+    -4.729862689971924,
+    -1.9876751899719238
+   ],
+   "hidden_sha256": "be969b99ea78bbd4e947ea1ada1f46cdaa8561c735c691361ecda8f1936dec76",
+   "hidden_sha256_by_layer": [
+    "e73c24f0e03bb628c5759bc015e680096dde6050c622ca0f1ded9f5ca1f0bdcc",
+    "6aaf724840ffc82ab68eb4e664fcd40d8222f76258426f45c8457176a188cf34",
+    "2ebc6afe59261f053c61f96814b26d33fcd7a1066f3e0b5b960e3c713a5eb304",
+    "db6eb185d3b69630991aa19e3e65d9f27b1d104fa46a04296d492cd21fe0d86e"
+   ],
+   "long_tokens": [
+    785,
+    3491,
+    374,
+    320,
+    42966,
+    8,
+    6094,
+    320,
+    42966,
+    8,
+    8604,
+    13,
+    151645
+   ],
+   "long_text": "The problem is (usually) shared (usually) kept."
+  },
+  {
+   "id": "test-440",
+   "raw": "request",
+   "label": null,
+   "answer_tokens": [
+    2035,
+    151645
+   ],
+   "logprobs": [
+    -2.302851676940918,
+    -3.427851676940918,
+    -5.123164176940918,
+    -2.677851676940918
+   ],
+   "hidden_sha256": "59b21588fbf7077df026b8d684971e53c1aa982ec09268d36504894995972ad6",
+   "hidden_sha256_by_layer": [
+    "d58ee31c3d4e4e0ea0673b812fe56a5eff0a24022bca7e765001b015221d26af",
+    "0783bb5450c4c879805759710966e2a751d260abb34ee9b491f8e504fd456311",
+    "98158b58ff6d9c238c3fb0a6119ec8b89e1042f1bb9d3bd2af6a6312639fc5f1",
+    "a475771daca0daccbc27d4a92fa05438ac843beff2329abce86b179f8e561b92"
+   ],
+   "long_tokens": [
+    785,
+    4549,
+    16555,
+    279,
+    5297,
+    315,
+    5382,
+    11,
+    3545,
+    13862,
+    311,
+    438,
+    320,
+    42966,
+    8,
+    553,
+    279,
+    6372,
+    438,
+    330,
+    20270,
+    1335,
+    702,
+    1012,
+    10275,
+    304,
+    320,
+    42966,
+    8,
+    553,
+    279,
+    6372
+   ],
+   "long_text": "The article describes the standard of living, often referred to as (usually) by the owner as \"standard,\" has been installed in (usually) by the owner"
+  },
+  {
+   "id": "test-441",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.8498584032058716,
+    -2.467045783996582,
+    -4.177983283996582,
+    -2.084233283996582
+   ],
+   "hidden_sha256": "719a2949977be06b735d7324feb82df5c9ce5ade5a5e859071d38209c722f559",
+   "hidden_sha256_by_layer": [
+    "d35732e373993f7dcf3309636ee312bcbc498203c0d653b16319e0eb86c72dd9",
+    "8c4618a3d06f91a4b0814ffcf42be336f8f23ba243c492428ccfaa81275645ac",
+    "8f76fc81c0c70333da978d944d65d63f9acab73ba05613541d80154d8aa1f3b9",
+    "6a640457c34dc4d92f8e6479deaca3e4daa6e332e0a2d871ccdfb331b3cf76b7"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    2266,
+    320,
+    42966,
+    8,
+    1483,
+    311,
+    7512,
+    279,
+    6534,
+    320,
+    42966,
+    8,
+    1483,
+    311,
+    7512,
+    279,
+    4024,
+    1467,
+    13,
+    151645
+   ],
+   "long_text": "In the context (usually) used to describe the situation (usually) used to describe the original text."
+  },
+  {
+   "id": "test-442",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -2.50874924659729,
+    -2.47749924659729,
+    -4.164999008178711,
+    -2.61812424659729
+   ],
+   "hidden_sha256": "ddbc82c992ce18bd6b12a282cdea5a9af140879efa265711f4a5ad679dbda979",
+   "hidden_sha256_by_layer": [
+    "ac1bbd450687363753ef13a9746f2c0d8cd757812921a4eb2a8ec438413fd33b",
+    "1525b18c19b7fb648cff823bcff018d156bf652f69e32e6817e23f7cf9c196a5",
+    "a0722d10c8e9d03f0decc5cc2034c6e60a7f51ba78441ace5ca63730627eb380",
+    "be7640e68365e5f9ad4ac8405be7ca666eb687204e570037b06cd843acc517c8"
+   ],
+   "long_tokens": [
+    40,
+    2776,
+    14589,
+    11,
+    714,
+    358,
+    7691,
+    944,
+    1477,
+    279,
+    1995,
+    498,
+    3753,
+    11,
+    6733,
+    11,
+    323,
+    6118,
+    11,
+    323,
+    279,
+    2732,
+    315,
+    279,
+    821,
+    13,
+    151645
+   ],
+   "long_text": "I'm sorry, but I couldn't find the information you house, library, and park, and the rest of the data."
+  },
+  {
+   "id": "test-443",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.7829031944274902,
+    -2.1422781944274902,
+    -3.9313406944274902,
+    -1.9235281944274902
+   ],
+   "hidden_sha256": "e890265f3db784451bd6c5482a67be4c7af8ee5b6b1ae5360e6394dcc255f53b",
+   "hidden_sha256_by_layer": [
+    "a6a838dc452268b7a770dd9f552edb20f3123bd707e03238eabb375bd69d572f",
+    "3f88867a156d9413401c4553ede94c9f23b71c5f7708ec43813d54c202cb4c10",
+    "46d779c055cc58104b00187162889a906b228ccbc8e100e3dbbb91b6efc03744",
+    "c0a3b171ad7c67899d0ba485ab584513ffe5835067377beae52a8bae84161c94"
+   ],
+   "long_tokens": [
+    641,
+    419,
+    374,
+    264,
+    1140,
+    315,
+    2606,
+    369,
+    279,
+    6604,
+    11,
+    279,
+    2701,
+    702,
+    1012,
+    3897,
+    198,
+    151645
+   ],
+   "long_text": "In this is a list of options for the reader, the following has been provided\n"
+  },
+  {
+   "id": "test-444",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -2.1136879920959473,
+    -1.8480628728866577,
+    -3.1449379920959473,
+    -2.0668129920959473
+   ],
+   "hidden_sha256": "e347b13a14602912a203755e2f5c022987857f7a862972db3115dc23eff83747",
+   "hidden_sha256_by_layer": [
+    "a707cfe2687dc17f9a979047a3e1260d10bc531337565eca7583ef0627555f22",
+    "b082bb09e3bba9e00b4755a85333a422527677f800062c51cd69f78fb5005e47",
+    "53480d9348f9b7a1caae119141a9558d7e7ad0574c4de1afb5a0033c1e26cf59",
+    "d52de2204f031f0915dd1789e32dedc6ef36bb70e80143c9a6774adcf429d68d"
+   ],
+   "long_tokens": [
+    641,
+    264,
+    12973,
+    320,
+    8206,
+    374,
+    537,
+    279,
+    320,
+    42966,
+    8,
+    1483,
+    8,
+    323,
+    320,
+    42966,
+    8,
+    1483,
+    8,
+    315,
+    320,
+    42966,
+    8,
+    1483,
+    8,
+    323,
+    320,
+    42966,
+    8,
+    1483,
+    8,
+    323
+   ],
+   "long_text": "In a rush (which is not the (usually) used) and (usually) used) of (usually) used) and (usually) used) and"
+  },
+  {
+   "id": "test-445",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.7973118424415588,
+    -2.625436782836914,
+    -3.906686782836914,
+    -1.453561782836914
+   ],
+   "hidden_sha256": "db9044f62ae5f9c48ef09cb54791aadd7372891705b1366aed9a7fcd2600cb8f",
+   "hidden_sha256_by_layer": [
+    "fd94639071acb0b5c44325fa1b358cbe4c1200184eccdca0e3289e9da735387d",
+    "b716c78f41683b0a41a9a274cb681d69143705be333282ecacd03cf8dcc272f2",
+    "8623e20632810cfa32525b0392dd77c4e8dfaebdb15e6b8c9eeb47956f58c4da",
+    "114cb21221b31d315baf72f0748ce716c6121925afa01372fca1df6c95a54693"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    330,
+    9693,
+    1189,
+    151645
+   ],
+   "long_text": "In general, the answer is \"yes.\""
+  },
+  {
+   "id": "test-446",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.0319446325302124,
+    -4.078819751739502,
+    -5.711632251739502,
+    -1.5788196325302124
+   ],
+   "hidden_sha256": "46d4d37b1e03bb6b9f3d01e90bee374f0b2e4458b7937ae0aa54d9a0e678653a",
+   "hidden_sha256_by_layer": [
+    "c6672b615ab8ebbcd849f09649a4635b4a3bc8e4c09e1c92af20fa5f7f90c072",
+    "4191e502a1c04ce627d938f48577d748da05f1fe13132e06327f1f21b26785be",
+    "4a5e3d8364692bfc42700c324d868c1f05ae112479d3da4bbd124ffb186ff1aa",
+    "af7d2796464991793c6b0e2a1ac1cac14531b82dec59582885e52be2af6e3ae4"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    8913,
+    320,
+    437,
+    304,
+    279,
+    8913,
+    315,
+    8,
+    279,
+    3405,
+    11,
+    358,
+    1035,
+    1075,
+    311,
+    3410,
+    458,
+    16148,
+    315,
+    279,
+    6534,
+    13,
+    151645
+   ],
+   "long_text": "In the spirit (and in the spirit of) the question, I would like to provide an explanation of the situation."
+  },
+  {
+   "id": "test-447",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.48079127073287964,
+    -2.7620413303375244,
+    -5.277666091918945,
+    -2.1057913303375244
+   ],
+   "hidden_sha256": "4b315bd7a3837d1232e3ebdc1498cc505dd2dfbef510198bf37438fc06f47e15",
+   "hidden_sha256_by_layer": [
+    "e776f8355477fb32125c07d69aacc031ff4878668a85054f1a9eb66029b1bce6",
+    "f5ffa9540e39c6cc91cf9f899163d21fe148d74014135457bf567738602457a0",
+    "20729eeef5d370659e2f88edee361a1b9498be9ff0648c8f9b0dc5446b1df2bb",
+    "17f1a9fb69d155493e72102e6e5eff3df75822d241d4924bcaa3f0a17dff3fef"
+   ],
+   "long_tokens": [
+    641,
+    419,
+    198,
+    151645
+   ],
+   "long_text": "In this\n"
+  },
+  {
+   "id": "test-448",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.891294002532959,
+    -3.531919002532959,
+    -4.711606502532959,
+    -2.328794002532959
+   ],
+   "hidden_sha256": "20fef627b1e0f09d8ecb11dc189b21640aac1f016866730d0a7c048dfba28504",
+   "hidden_sha256_by_layer": [
+    "2b51972b1b3239f61535cb64ada801b5367ec246e9a182d6d1cced7b8a2468c1",
+    "dc89e2a16029aae0a13a5609199909f0b1028cd7cb20880fc72bd35fc27ee8f5",
+    "e12e2a2820dec4297c6ae2b0b3322ce115f45b2e4827eb97c99c38d1d3854761",
+    "3b902240640173eb25cee48d5aba780a56fcf1f10e9d61473167aaae35a88564"
+   ],
+   "long_tokens": [
+    641,
+    458,
+    5041,
+    311,
+    3410,
+    320,
+    437,
+    311,
+    5978,
+    429,
+    419,
+    374,
+    537,
+    264,
+    85105,
+    701,
+    358,
+    614,
+    3897,
+    264,
+    2805,
+    4008,
+    320,
+    300,
+    817,
+    697,
+    36025,
+    320,
+    437,
+    537,
+    36025,
+    320
+   ],
+   "long_text": "In an effort to provide (and to ensure that this is not a typo), I have provided a short description (as per your lawn (and not lawn ("
+  },
+  {
+   "id": "test-449",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.0508681535720825,
+    -3.285243034362793,
+    -5.316493034362793,
+    -1.1914931535720825
+   ],
+   "hidden_sha256": "22e308c05536233822434eb5f01660bf20633ab9a3c1bae15326e5d38b294e79",
+   "hidden_sha256_by_layer": [
+    "147c954c4a06a2b9015f9b84b7622c7b85dccb734509e7552b5acd05e13962e3",
+    "fe1ba58c232232ea71dc0489dda9f1936908fa762aa6f10a1be78a4081ebda93",
+    "fb64f73f84988a3b135f0b751411c0ffbc38d9adce034f29356d53365f325f63",
+    "13859b0311ef537786b90df4efab6ea78a93fe2014bd033486489e8e8add9c2b"
+   ],
+   "long_tokens": [
+    641,
+    419,
+    374,
+    264,
+    9958,
+    13,
+    151645
+   ],
+   "long_text": "In this is a warning."
+  },
+  {
+   "id": "test-450",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.298172950744629,
+    -3.688797950744629,
+    -5.759110450744629,
+    -2.860672950744629
+   ],
+   "hidden_sha256": "e8486e29f9f21be2a1a1cc25fe5559688ca017c01fa5734403888ce2ce51a9b9",
+   "hidden_sha256_by_layer": [
+    "3778c34977c191c3fd43a8f037393cc9efcc26ade96f2cb97c23f73e0318ba88",
+    "f9de9ceca131a5e30a5ed89395dc8fc9c18b5962a646854de5a85f2a111127bd",
+    "c4bd163e64ba1aea14195952858497a40ac266bdef328b319ec871ea32ace672",
+    "0c8b482a057b98b030a55cc78f3b2783e861cb54aa4020e9278a98589cd546b2"
+   ],
+   "long_tokens": [
+    258,
+    279,
+    1882,
+    13,
+    151645
+   ],
+   "long_text": "in the process."
+  },
+  {
+   "id": "test-451",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.021425247192383,
+    -2.458925247192383,
+    -5.365175247192383,
+    -0.8183002471923828
+   ],
+   "hidden_sha256": "006e7299f34cf26f45fb8f89fc42e2385ecba92ef456fdb71abee22ba41d5958",
+   "hidden_sha256_by_layer": [
+    "52c78aaf7ed826d5f0bc4d01ad2243122a52edb64333aa8b3fc91f49d2ae4be1",
+    "e6defd5af55eef30f78699ba075e8ae06a6d8a8967a577dc98da678c2ce9101d",
+    "450d1fc34d51e9100bc54aedc33608665e9dec38c192e7d3c4e00a88e8549e62",
+    "b622c92a4080c9fa27f58d52cd3b20b0fae42f3952e20f69eee822ab5d9c20e5"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    311,
+    1895,
+    264,
+    27383,
+    311,
+    279,
+    4282,
+    13,
+    151645
+   ],
+   "long_text": "In general, the answer is to report a theft to the police."
+  },
+  {
+   "id": "test-452",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.464375615119934,
+    -1.636250615119934,
+    -3.1362504959106445,
+    -1.370625615119934
+   ],
+   "hidden_sha256": "d957cb65be45fb6c17c81fa9ab972ba0c652aeca7cebccd7632045fc2a763c0b",
+   "hidden_sha256_by_layer": [
+    "67954d2d8313fc98a22c59a6d8a3938574e9dbdae977546d3cef72a0ff115742",
+    "00276ce60ea027032072579c27c05257595e7dc36d2d828c090efb477b51de38",
+    "4bfc417cc1987f119688f10cdc1343f884184a7562736bd6b7f69b8f6c7d8209",
+    "b9a39cee5334b4d86c4156670484316d41cece4c35e363887fdba3c28e1c9609"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    4774,
+    311,
+    5297,
+    551,
+    279,
+    4128,
+    11,
+    279,
+    11652,
+    1035,
+    387,
+    320,
+    258,
+    264,
+    1616,
+    287,
+    11566,
+    1648,
+    758,
+    279,
+    320,
+    42966,
+    8,
+    2686,
+    15908,
+    25,
+    758,
+    279,
+    6319,
+    11
+   ],
+   "long_text": "In the attempt to standardize the language, the sentence would be (in a waying manner): In the (usually) less formal: In the dark,"
+  },
+  {
+   "id": "test-453",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.929613471031189,
+    -2.3358635902404785,
+    -3.7343010902404785,
+    -1.304613471031189
+   ],
+   "hidden_sha256": "be772ba90b73827146e849a8e0b7214ecb4f9f7cfc1219e70c94b630ad638f45",
+   "hidden_sha256_by_layer": [
+    "52cdd1c0b8a7852246e81dab18236e260cb8371e6edf86ee63d2abc213a8af49",
+    "68c423f715f1b81f59d8076db39a1d5b7b51817b87223fd3807e3ce75695ab8b",
+    "9f3108588800537bfdf80a78872723563b68a892369203e5c609904a77bdc6f8",
+    "5a88e265de0cea6d92a932d2cf43dc3ae852420ddd2a109876042099d5ee553a"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    902,
+    13,
+    151645
+   ],
+   "long_text": "In general, the answer is no."
+  },
+  {
+   "id": "test-454",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5158529877662659,
+    -2.906477928161621,
+    -4.484602928161621,
+    -1.750227928161621
+   ],
+   "hidden_sha256": "c051f20440b116f80502b2cd725746448217ded3b7497c3d394b85c0964689cb",
+   "hidden_sha256_by_layer": [
+    "d5a08ae0d25b3c72d1cbdca3893658b1538b202deab4d1a6667ca8139dd0fcca",
+    "f72e770f7e2df72ec2f3235431e12778daeeb6493f1850261626bd79eb66d0d3",
+    "f2342f3c7fb510d7053725804413099320a25bb34ab4d9fe8212fc9aad95fe74",
+    "244956f68e000c96c862b7b88425fab1250fed65af55ca49ed3123c74bb5623f"
+   ],
+   "long_tokens": [
+    785,
+    2701,
+    374,
+    220,
+    16,
+    15,
+    220,
+    16,
+    220,
+    16,
+    320,
+    30021,
+    8300,
+    311,
+    126057,
+    13,
+    151645
+   ],
+   "long_text": "The following is 10 1 1 (please refer toечение."
+  },
+  {
+   "id": "test-455",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.9841362237930298,
+    -1.9060112237930298,
+    -3.3747611045837402,
+    -1.4997612237930298
+   ],
+   "hidden_sha256": "631641837dd1ced49f6fe2b252cf53ac1beb85142f44e6b8a61c9cea7963538b",
+   "hidden_sha256_by_layer": [
+    "ba736464314bdee7b1d75328ac1bc8346e0c0b6f5274f72c1228a50c43861172",
+    "0b2902ba3667a7e5ac770f46f8583c210d3a45a8e8bf25b0b9e02e2d8ceb5021",
+    "15493ad46af9b8c44826c6f53ad8d846c7c7ca640bba8c5adbdd43f89aab6b68",
+    "8a316024ff8adceaad7a2fc63b753480340afc2fe6d855be9c90434ffa9b45b1"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    2266,
+    315,
+    264,
+    1931,
+    308,
+    7887,
+    55952,
+    8676,
+    9207,
+    6257,
+    2319,
+    315,
+    330,
+    5158,
+    311,
+    1,
+    1035,
+    387,
+    279,
+    1850,
+    6291,
+    13,
+    151645
+   ],
+   "long_text": "In the context of a real natively[]{\"short\"}{} version of \"how to\" would be the best solution."
+  },
+  {
+   "id": "test-456",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.3526712656021118,
+    -1.9776712656021118,
+    -3.7120461463928223,
+    -2.4620461463928223
+   ],
+   "hidden_sha256": "c11feba695862bd026e9e23547af0f08359faa479a0708a760aeb86c757504be",
+   "hidden_sha256_by_layer": [
+    "b50d7f3847c8e2f9991851d34cad1e667246e6f8aa1b89a9b4fe5aa97e1da2cb",
+    "91eb5fbd12f2a97c42c2866453cbb3aeb076d49cfb26d286f5be79dfb17ba4de",
+    "8bb593a4170840d0bedec3a264c6e23c6ccd02da7df73588ebccc96c8cb5baa7",
+    "c40cd78c408bf7857d75839ee9b5ce6a29199d71256664e89b440d8cb89ccb95"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    902,
+    13,
+    151645
+   ],
+   "long_text": "In general, the answer is no."
+  },
+  {
+   "id": "test-457",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.24578678607940674,
+    -4.370786666870117,
+    -6.472349166870117,
+    -2.542661666870117
+   ],
+   "hidden_sha256": "2647e03569c9deb6ac5d71ad275a1fd965e253be539a931ae0297f37dadb2b74",
+   "hidden_sha256_by_layer": [
+    "ced1f9729a0859758aada5c97c40f7c7fb2cc5aa12dc52e27c2edbdf9bacbf02",
+    "84078479667d8657779dab282e08cfc3332aa557282ae2a81018f3f8b752b307",
+    "da0e9c7630176d93ca2f8a911ca43beb0821eff68daff061c0f345f0a2cd7295",
+    "739fe0f5f04578f70406cb23aaeebea131b93198d2764bd1547066d574c36677"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    358,
+    646,
+    944,
+    1477,
+    847,
+    4226,
+    13,
+    151645
+   ],
+   "long_text": "In general, I can't find my answer."
+  },
+  {
+   "id": "test-458",
+   "raw": "What you持住",
+   "label": null,
+   "answer_tokens": [
+    3838,
+    498,
+    68878,
+    99296
+   ],
+   "logprobs": [
+    -2.045132637023926,
+    -4.201382637023926,
+    -4.865445137023926,
+    -1.3888826370239258
+   ],
+   "hidden_sha256": "8e491441f055ce996e86759e9c1d4d202456306c6591962e1433a3ada07f5adc",
+   "hidden_sha256_by_layer": [
+    "643a12bed142c4bde13ebb248161a52920580148261bb36064cee236675d9144",
+    "218ff48bce51293a0b22ce23d3e8c4099d07cca993dc8b2aea47b2c509795617",
+    "defb18f81f566d1952b52233db6945d9a0d87e1739c7feeddb9e601568c848de",
+    "b6395aeb305900bb1c20b09bdd591e1c2795044674c7972c44fec5371b26bd07"
+   ],
+   "long_tokens": [
+    5615,
+    433,
+    287,
+    1483,
+    438,
+    279,
+    4024,
+    11,
+    279,
+    4226,
+    374,
+    25,
+    576,
+    4226,
+    1265,
+    387,
+    13,
+    151645
+   ],
+   "long_text": "Assessing used as the original, the answer is: The answer should be."
+  },
+  {
+   "id": "test-459",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.258662223815918,
+    -1.7430371046066284,
+    -4.125849723815918,
+    -0.9149121046066284
+   ],
+   "hidden_sha256": "12d7dabdce53afa4ab149a6632a031200e9c56220369510306d72a4c7160d2dd",
+   "hidden_sha256_by_layer": [
+    "adbad8c43e8adfd2d0f09380a77c4cafa2026f05cbdf3dd6693ff537bb11514b",
+    "e769ac23cea9d80258bac2ad780736e2c88cc137ac91c966b3afd4cfa51115a9",
+    "08bfbec13356b140887e1b24aa928a6ecc15205031375e8e9748687d0de4d7ec",
+    "5737d08a7ec564afda1fc37d1b3a46e62c69ab739dd00f8af10567ca3da4cf09"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    358,
+    1184,
+    311,
+    1414,
+    429,
+    279,
+    1196,
+    374,
+    537,
+    3330,
+    369,
+    264,
+    3151,
+    4226,
+    311,
+    264,
+    3405,
+    13,
+    151645
+   ],
+   "long_text": "In general, I need to know that the user is not looking for a specific answer to a question."
+  },
+  {
+   "id": "test-460",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.7514359354972839,
+    -2.2670609951019287,
+    -4.18893575668335,
+    -1.1576859951019287
+   ],
+   "hidden_sha256": "8a59e6ac448b19ee702345039c5fb99cbc6b43bc82ec8f46d590a6bb51946f0c",
+   "hidden_sha256_by_layer": [
+    "3384be5adba1bafbc185964b305bebc9e1611b9c654aed67314099ad308e91c1",
+    "57305d26386a1683330b3086c69d4be56b7caccb3f786451d2c2e571e7686c38",
+    "7f4cd84b1cbf4c92ce150d10310a65d288c0289aa570dba5dee125416c5cbb55",
+    "eae7086a54a14b9b0158f4d126bc9d25701b1589f0b11c485e7026f64d7428ea"
+   ],
+   "long_tokens": [
+    641,
+    419,
+    374,
+    264,
+    2319,
+    320,
+    62895,
+    8,
+    830,
+    3364,
+    3753,
+    25,
+    151645
+   ],
+   "long_text": "In this is a version (mostly) true story house:"
+  },
+  {
+   "id": "test-461",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.484673261642456,
+    -2.750298261642456,
+    -3.844048261642456,
+    -1.359673261642456
+   ],
+   "hidden_sha256": "107a9fc2f7da5f94c95950d4e4cb50d209a1eb875730328d97d8552f0f650b47",
+   "hidden_sha256_by_layer": [
+    "0f6be7ed55e4a0fe0eea62d66ab78020e87ba8dd4c096d8ae7c2e14b608708b4",
+    "06c06c084f6e422175a9702d25426d5f735034db2bb8d9528cb6c05695c69ff1",
+    "1177778951027f891e5e9d9d3b948bbdd81aa99c13292bc22a5fb6588097b095",
+    "95ca0f812dd6b5e4a7a1670049b2466abe86e6fcafe84b63490182657369b8ac"
+   ],
+   "long_tokens": [
+    785,
+    27383,
+    572,
+    537,
+    46864,
+    11,
+    714,
+    4751,
+    264,
+    4925,
+    315,
+    53817,
+    13,
+    151645
+   ],
+   "long_text": "The theft was not intentional, but rather a matter of urgency."
+  },
+  {
+   "id": "test-462",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.212275981903076,
+    -3.196650981903076,
+    -4.345088481903076,
+    -1.4622761011123657
+   ],
+   "hidden_sha256": "7e6e858323a75ca2d6e7873d27bcacb58132d7c53d9a3345090108c5825b9015",
+   "hidden_sha256_by_layer": [
+    "6591faf5df3aaf2538ddc22cb61c811d3c1c3a8ce5865238afbbb7583287cfad",
+    "00b59161771d13c666178293df86a4d5c4db56e82902dd555fec428fbf42774b",
+    "a325ddf696b3ec96c04bd8dc43ce3c4c5d6ba2fc75ddfc497afcb40f12a2ecb6",
+    "9133bc418e8ee979011d1f33500694c3ce0847b2e159fce286f9914ed08fccbf"
+   ],
+   "long_tokens": [
+    785,
+    2701,
+    525,
+    2394,
+    151644,
+    198,
+    151643,
+    198,
+    785,
+    2701,
+    374,
+    198,
+    151645
+   ],
+   "long_text": "The following are\t\t\n\n\nThe following is\n"
+  },
+  {
+   "id": "test-463",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.2560553550720215,
+    -1.9123053550720215,
+    -3.7091803550720215,
+    -1.2560553550720215
+   ],
+   "hidden_sha256": "6478584a96a52b57ad050899edf0c27d98606461ef51004cf09c8fa7dc9a73a5",
+   "hidden_sha256_by_layer": [
+    "880f1fd5a45eb41e9cf1097f8df0670ac8ced037e693ffe3fafb5b800024a5aa",
+    "635a7c872adaa9a32604b46a35e954fcc90c56eefbc40c1cb4ebc6678a9d9fb4",
+    "1b4f2ea1ea38b6d17929743283756fe8ba77e6daa43eae5a0a40a0a4f689c167",
+    "752679a542edaa13812ec5eb04dbcd6a063823aab9f7aaae20a5ea882464ab32"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    1882,
+    315,
+    279,
+    220,
+    16,
+    24,
+    23,
+    198,
+    4243,
+    14123,
+    25,
+    715,
+    16,
+    13,
+    2585,
+    311,
+    990,
+    279,
+    26214,
+    5267,
+    16,
+    13,
+    2585,
+    311,
+    990,
+    279,
+    26214,
+    320,
+    4197,
+    264
+   ],
+   "long_text": "In the process of the 198\ndisruption: \n1. How to use the toilet?\n1. How to use the toilet (with a"
+  },
+  {
+   "id": "test-464",
+   "raw": "What you持住",
+   "label": null,
+   "answer_tokens": [
+    3838,
+    498,
+    68878,
+    99296
+   ],
+   "logprobs": [
+    -1.6391042470932007,
+    -2.8109793663024902,
+    -4.74847936630249,
+    -1.6078542470932007
+   ],
+   "hidden_sha256": "1fd123d8c2b6a33c86c50f7be8cc7377fec361c2f613101ce60d801adf00b3e2",
+   "hidden_sha256_by_layer": [
+    "fa60edf2dc9936bf727528a86762d7a90789e4c0bf99ac3b8eecc8c5af683bea",
+    "48ae599afcdbba8cebe91daf8a9cb2a94e982d706a30c9b00048979108f85c6c",
+    "b55d846232cd37cb86acd8380360641499c333d7021b2ff27e9e0b1002321675",
+    "fb353bbff92ba5195ab42a021296676c77822bdd8e10172624cf95de573c74d0"
+   ],
+   "long_tokens": [
+    3838,
+    1265,
+    358,
+    653,
+    421,
+    847,
+    3701,
+    553,
+    1638,
+    320,
+    437,
+    498,
+    1265,
+    8,
+    653,
+    30,
+    151645
+   ],
+   "long_text": "What should I do if my card by default (and you should) do?"
+  },
+  {
+   "id": "test-2880",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.2209320217370987,
+    -2.5334320068359375,
+    -5.7599945068359375,
+    -2.9084320068359375
+   ],
+   "hidden_sha256": "23248546e650e99b2d0f4e855d524703474b344b5c47a3bb9f9ab733579bffb7",
+   "hidden_sha256_by_layer": [
+    "6d246808cf7eb87d6abef9b7820a2e9afc170b251280e8991b83abc5b9c575f7",
+    "1a8b944628a0130479aa035da2d794a54190d6bd1a7957749215f1be71686528",
+    "6a683e599dcf3203f68a79fd9ef053565a84842ef579de533e7fbc895f8cc5e1",
+    "d275db5a0ae4e88db3abfb9c93345c2165e897bdcfaa45f109a0178cecf5e673"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    3410,
+    320,
+    77,
+    22140,
+    8,
+    29257,
+    11,
+    279,
+    4024,
+    8453,
+    1467,
+    702,
+    1012,
+    21774,
+    323,
+    3267,
+    291,
+    1119,
+    279,
+    1849,
+    320,
+    77,
+    22140,
+    8,
+    29257,
+    13,
+    151645
+   ],
+   "long_text": "In order to provide (nearly) accurately, the original Chinese text has been copied and pasted into the system (nearly) accurately."
+  },
+  {
+   "id": "test-2881",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.8586515188217163,
+    -1.8664640188217163,
+    -4.749276638031006,
+    -2.913339138031006
+   ],
+   "hidden_sha256": "01cd9aa806e156e7b86c459fd3807c3bc0015dc3a669de64bc9393d0e68289db",
+   "hidden_sha256_by_layer": [
+    "1107d1d2caa591f42ba43d7559eaa65fb028f9c7f5b3503bc687c1284ca1b6ac",
+    "58737f70639ae0dcca38bb3f8f4a21043be6f5090e5b8a550ea1612b01f17d4c",
+    "311b47869c260b049da87f0fbd557a73b67f17b9e4796dd4b2a405a883f2c8fe",
+    "06e5197a65795fa6515f9ca717ea41c669940840e38ab6e6cbb21673f171692d"
+   ],
+   "long_tokens": [
+    4340,
+    1521,
+    358,
+    633,
+    264,
+    2355,
+    3753,
+    30,
+    151645
+   ],
+   "long_text": "How did I get a power house?"
+  },
+  {
+   "id": "test-2882",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -2.438610553741455,
+    -1.7354854345321655,
+    -3.391735553741455,
+    -2.438610553741455
+   ],
+   "hidden_sha256": "45d085074691a2018b9fc2d063a7db73965496404df673e7bdcb25a63c79a5f5",
+   "hidden_sha256_by_layer": [
+    "e83ba392ad50a6a4081491603d4eb79a799b62613d4ecb13f4c3e31f6f8182bc",
+    "7f1e5f8ebbdd2069f1f410cf608e80f3ce6db05385d1099551c88e18dc6ae389",
+    "7d939cf5c1af197a35d6a82e46d5aff50a2757150793f470bafaf30401366712",
+    "e3f721a5dd7cd67760e767f2e19f2f8c007b623edb2449acb22b530ea5646f49"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    1265,
+    387,
+    9834,
+    13,
+    151645
+   ],
+   "long_text": "The answer should be yes."
+  },
+  {
+   "id": "test-2883",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -2.6023221015930176,
+    -2.3835721015930176,
+    -4.610134601593018,
+    -3.3991971015930176
+   ],
+   "hidden_sha256": "023e07317eff9132cde86d665860c5042d83247f9eef019e6437f51834c26cdb",
+   "hidden_sha256_by_layer": [
+    "ae8bf999eb63c98746869a346e5a8465314ac0149a0f5e9acf51c1d45b917137",
+    "ba52d15a7586a222b7c195caf0bbe40305ab7e630f5b3ff47d4f2e8f84c2a469",
+    "c53e21403a8eaebf223825facf810b13bcfadadddcc98d4a15965514d9b86e9a",
+    "ab2ed7f3984d000338289e0fe2404d3c84784882abd271bd855ff9b5b4dafd27"
+   ],
+   "long_tokens": [
+    641,
+    279,
+    59,
+    6,
+    59,
+    6,
+    82,
+    11,
+    279,
+    2701,
+    320,
+    8206,
+    374,
+    59,
+    4605,
+    59,
+    863,
+    151645
+   ],
+   "long_text": "In the\\'\\'s, the following (which is\\''\\')"
+  },
+  {
+   "id": "test-2884",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -2.7243492603302,
+    -3.2243492603302,
+    -3.7087242603302,
+    -3.2321617603302
+   ],
+   "hidden_sha256": "c8b728e88f95037604fb4abb4fa950a1901183fd03cb21b1d12cb4a0264169e2",
+   "hidden_sha256_by_layer": [
+    "4c2a8e9f6c78f97f09da272cba26f70fada7509b73083a7fff9d4afccff333c5",
+    "6306c4b08bb37ed42ed1d78e670d9feb62a63d22c7518e941d6d599b1e99496d",
+    "9ae91412666639ba92ea3033ce2088cbac9ae0db686085298571393004e6bf1b",
+    "a782038c3fc6f4b5e6ad54b3696b56feb6ef886a8dbb83de4a7bc00d766b89c7"
+   ],
+   "long_tokens": [
+    785,
+    4549,
+    702,
+    264,
+    2696,
+    220,
+    16,
+    15,
+    15,
+    220,
+    16,
+    15,
+    308,
+    13,
+    151645
+   ],
+   "long_text": "The article has a lot 100 10 n."
+  },
+  {
+   "id": "test-2885",
+   "raw": "ofsted)",
+   "label": null,
+   "answer_tokens": [
+    1055,
+    23892,
+    8,
+    220
+   ],
+   "logprobs": [
+    -4.342373847961426,
+    -7.623623847961426,
+    -8.162686347961426,
+    -3.803311347961426
+   ],
+   "hidden_sha256": "237a2025019333d755990b1ab46063affa4d3a5a18ea9a77e3deeceea9fc42b1",
+   "hidden_sha256_by_layer": [
+    "36be60e0115725e74ed0b1599ec42c3681279bb1d7ab83c0f9485fe3d1b6cda2",
+    "0895301d61d6f9ccf64d0cea98061cc89393563510f72a99efdabda253d2424b",
+    "fb53e100fabc1d089ff23c6e810f23603379cb6d728d015049053c48c93eec81",
+    "9a743b6335019ededd04b267e9fb6b5cc3291c9995b9dc30581fa141e5926717"
+   ],
+   "long_tokens": [
+    785,
+    3364,
+    3753,
+    279,
+    3753,
+    13,
+    151645
+   ],
+   "long_text": "The story house the house."
+  },
+  {
+   "id": "test-2886",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5714674592018127,
+    -4.141779899597168,
+    -5.258967399597168,
+    -1.587092399597168
+   ],
+   "hidden_sha256": "1160bd470e09d050b7a486c316b1972418fffcfe65d8de81a8e4a016e041a3ff",
+   "hidden_sha256_by_layer": [
+    "d14f31d3e0912384e2dcaa0fb187a29cc234b48de9567c355a7c7399c098f111",
+    "fd4d364715bb259791c5705bfdfd8c238fd43d619346f4b47ade4dc421e56cf5",
+    "38994f765639fef3a9ce622a350adf55769b424cc1919385cf4e71b008809953",
+    "1bcd5e13b5c020915cdd8d3d3bca7d34bfad0692709416555e7204cb58af3a96"
+   ],
+   "long_tokens": [
+    785,
+    3491,
+    374,
+    264,
+    4185,
+    825,
+    11,
+    323,
+    68878,
+    38953,
+    3837,
+    99999,
+    30534,
+    104117,
+    68878,
+    38953,
+    3837,
+    101886,
+    30534,
+    71817,
+    68878,
+    38953,
+    3837,
+    74763,
+    91676,
+    30534,
+    71817,
+    68878,
+    38953,
+    1773,
+    151645
+   ],
+   "long_text": "The problem is a common one, and持常，所以要适应持常，因此要进行持常，也即要进行持常。"
+  },
+  {
+   "id": "test-2887",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.2049647867679596,
+    -4.408089637756348,
+    -5.244027137756348,
+    -2.4705898761749268
+   ],
+   "hidden_sha256": "1a9798adb1f290b4d8ca4a923e221ff100ddd518fd8cce36bea93738bd945675",
+   "hidden_sha256_by_layer": [
+    "a7ae5f7a6e2b5591b10b170092b60ad357217d827e6f76f2da4b611ac629aeff",
+    "e76613eddfb0576a5a19713aedc94b55abb4d1ab67c56a09691798bee34b5753",
+    "822699ac659848dcdf8fe7002a82c38cc87c18cf5a2f2ff2be63d82be3118d13",
+    "46368bcb2d259a0eac966038360ebf32837d98a70740e97e657534f0933f2d3b"
+   ],
+   "long_tokens": [
+    1249,
+    1128,
+    12818,
+    702,
+    279,
+    18048,
+    315,
+    1493,
+    30,
+    151645
+   ],
+   "long_text": "To what extent has the availability of these?"
+  },
+  {
+   "id": "test-2888",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -2.8660638332366943,
+    -2.2723138332366943,
+    -3.9676263332366943,
+    -2.5223138332366943
+   ],
+   "hidden_sha256": "82f4c2dfce9417660f0d8633f19ed3659489fe64b81f74ddd8dc56118893c794",
+   "hidden_sha256_by_layer": [
+    "d3141656d2ca5d67faf5546e20007fa66e91f2a22a6aabfbd66d0c35ec318f1d",
+    "da48e2551fb1450f7dc59d657ed2958381985587de898da90edab1beca52a004",
+    "78bf7b60b313bcb1b1d6d51ffb03928e0a8d2f44c3d5100471ee67d7400a63f3",
+    "01d723f693309d0cb8a5601a3bb242bda0b7c8baca37750b48371c01ba0544ee"
+   ],
+   "long_tokens": [
+    641,
+    220,
+    198,
+    151644,
+    198,
+    151643,
+    1789,
+    151645
+   ],
+   "long_text": "In \n\n        \n"
+  },
+  {
+   "id": "test-2889",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.2272992134094238,
+    -2.992924213409424,
+    -4.524174213409424,
+    -2.227299213409424
+   ],
+   "hidden_sha256": "99cc90131b16d041023fcaf517557ac8f315107a5c4e3741a7529e07bc04ca12",
+   "hidden_sha256_by_layer": [
+    "52f27379b15a8b9e7e6c3b188ef6659a9a979a2fd3fb6614d3662efa14291144",
+    "ea83012be0839332af56e656cbe07503f9fe4ae6badbd34e004bbd888d765b16",
+    "ecc934ab1cdae71c0ed4547ddf165077d793a0b13389e4032dab55ba49e34460",
+    "9e450d947c8c19e3957b24075d276e4918df0339048bc0148d2366209fd769ed"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    374,
+    25,
+    358,
+    572,
+    537,
+    2952,
+    311,
+    990,
+    279,
+    3364,
+    18448,
+    11434,
+    54776,
+    13,
+    151645
+   ],
+   "long_text": "The answer is: I was not able to use the story Natural Language Toolkit."
+  },
+  {
+   "id": "test-2890",
+   "raw": "Explanation:  a",
+   "label": null,
+   "answer_tokens": [
+    69769,
+    25,
+    220,
+    264
+   ],
+   "logprobs": [
+    -3.3010330200195312,
+    -4.933845520019531,
+    -6.394783020019531,
+    -4.176033020019531
+   ],
+   "hidden_sha256": "e41cb20a4768eaab0199924fa01251c3b9d511b156f387bb8f18b7921fbdf55b",
+   "hidden_sha256_by_layer": [
+    "c66c6e0317e1f71f58747a24f366fa037eeb09b60f3bb322f725d3d3be9a7b11",
+    "2513bc63e1fe433f16e1c9b8358f57f5f37c95c3d0a2d2f0e52dc841438b1b2d",
+    "93991b6ff17b0cbe0de604b4dbdfcae675e2b36596c86bfaa7c26489301399c8",
+    "df484cc93e87462d326e6c913ba120e10240b9ee781ab092aaafbe117fb93620"
+   ],
+   "long_tokens": [
+    641,
+    1973,
+    311,
+    3410,
+    264,
+    803,
+    16645,
+    323,
+    15817,
+    4226,
+    11,
+    358,
+    686,
+    3410,
+    458,
+    16148,
+    315,
+    279,
+    2856,
+    16148,
+    320,
+    4197,
+    28782,
+    311,
+    1281,
+    3753,
+    8,
+    1483,
+    553,
+    279,
+    882,
+    311
+   ],
+   "long_text": "In order to provide a more organized and comprehensive answer, I will provide an explanation of the initial explanation (with modifications to make house) used by the time to"
+  },
+  {
+   "id": "test-2891",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -2.0431694984436035,
+    -1.972857117652893,
+    -4.9962944984436035,
+    -3.3791069984436035
+   ],
+   "hidden_sha256": "2867ba9d395ad44e7161234be91ba27b44054cf979c3ff6ffb657aee46daae9c",
+   "hidden_sha256_by_layer": [
+    "dbd79aa53ec0fca709cf9242932d1fb540cbf64e771ecb3f73c194e74481b433",
+    "6fd8c40592a228cf13a6cfcbfab9a53a45167ce195b3c932c5461ef86298acc4",
+    "506bb40347d002ce774973b021647567a944841803218479fa61cda9a106cbf2",
+    "3937e82776c27a4f445346eead46d3c49ee788b30604730a30b4f20126ca275c"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    311,
+    279,
+    3405,
+    374,
+    25,
+    3555,
+    374,
+    279,
+    320,
+    42966,
+    8,
+    1483,
+    369,
+    30,
+    220,
+    576,
+    4226,
+    374,
+    25,
+    220,
+    576,
+    4226,
+    374,
+    25,
+    220,
+    576,
+    4226,
+    374,
+    25,
+    220
+   ],
+   "long_text": "The answer to the question is: What is the (usually) used for?  The answer is:  The answer is:  The answer is: "
+  },
+  {
+   "id": "test-2892",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.380209445953369,
+    -3.005209445953369,
+    -4.411459445953369,
+    -1.9583343267440796
+   ],
+   "hidden_sha256": "7066cce07cb53c3601fa01847e8b4572f182628084fa9ce46a3592dc044ac7e6",
+   "hidden_sha256_by_layer": [
+    "896a8b13ed76ad13bbbf5d817c2793dcb5bd5b0e8aaaf22ec1cb82fb2f64856e",
+    "5440e75152cb415bf1f51de0020b53eeb2ed4c840009f690103cce0525223093",
+    "98ca202e3dc73035043faa63da54b89f25435629467b956db59cf47dd8347801",
+    "b25e71054bcde53ab2c5c0562f144ab32deea650c6eaf31eb2ea6ca861b4a8ff"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    374,
+    25,
+    576,
+    4226,
+    18448,
+    11,
+    304,
+    4586,
+    11,
+    374,
+    311,
+    990,
+    279,
+    1852,
+    1882,
+    438,
+    279,
+    1196,
+    320,
+    42966,
+    264,
+    1697,
+    8,
+    1035,
+    990,
+    311,
+    4226,
+    279,
+    3405,
+    13
+   ],
+   "long_text": "The answer is: The answer Natural, in general, is to use the same process as the user (usually a person) would use to answer the question."
+  },
+  {
+   "id": "test-2893",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -2.0511560440063477,
+    -4.230843544006348,
+    -5.808968544006348,
+    -3.2855310440063477
+   ],
+   "hidden_sha256": "f61eb82cb45c7e29967032379e48d7a47992d61e9d4409814e997f3234e93f99",
+   "hidden_sha256_by_layer": [
+    "928d0a047ca2ae2f6889fa8ce1343d667289975c12491afe1eaf08bdbe9246bd",
+    "f1bf194968610fb81c6fa2f56f5c395a48231407ff48b58eb70f904da208543a",
+    "5bbb7249cd1ffb498b156fb09408b4520b75b34c6cbed7bb821fa5041d818b09",
+    "bac434f0e24eb32042496f0c92ceeb60a45b33950ad0f43d97a69922fdf538d6"
+   ],
+   "long_tokens": [
+    785,
+    1917,
+    498,
+    3753,
+    12938,
+    702,
+    1012,
+    1483,
+    311,
+    279,
+    1459,
+    315,
+    279,
+    1616,
+    432,
+    572,
+    1483,
+    311,
+    279,
+    1459,
+    315,
+    279,
+    1616,
+    432,
+    572,
+    369,
+    279,
+    1616,
+    432,
+    572,
+    1483,
+    311
+   ],
+   "long_text": "The action you house owned has been used to the point of the way it was used to the point of the way it was for the way it was used to"
+  },
+  {
+   "id": "test-2894",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.21160992980003357,
+    -2.6334848403930664,
+    -5.547547340393066,
+    -3.7741098403930664
+   ],
+   "hidden_sha256": "d881155151a983eeee6c4f4b98eac56903a1be231195511f179e24278bbd2ab3",
+   "hidden_sha256_by_layer": [
+    "c02bd5e3594c896c12b67bae692c0fb96f9faaff965f7d26eaf8eeb226b47f71",
+    "6b48598d7aff147f3a61a2bd2d2708f4317d978e318cf70aad495e74b23c2186",
+    "36349bf5a54c2cf68872ebf33e128bcfee7abde932aaecfbe909e100e938af15",
+    "d602e72b83e6e0f7263062c89cd3da5f8ede48bf888ce5038f2313f92117fb61"
+   ],
+   "long_tokens": [
+    785,
+    3213,
+    29736,
+    572,
+    6849,
+    13,
+    151645
+   ],
+   "long_text": "The recent withdrawal was successful."
+  },
+  {
+   "id": "test-2895",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.30431458353996277,
+    -2.726189613342285,
+    -5.054314613342285,
+    -2.585564613342285
+   ],
+   "hidden_sha256": "668102b549b7cf061a87cf4d00e1d0b2f2ba16734ff5aae5871389117a29a79f",
+   "hidden_sha256_by_layer": [
+    "936d44ccd431274b12042dae9af4eeed1c6b3017be8141ada81d5ecc86063e89",
+    "1c8ad35eb609ffbb8139d822fa7e27c1655499ad057d1694bff6cd185ebea7f9",
+    "7e48ce931446e7d64b1c33dba9a3b6d93ae2742d5ec3b5012935163de1ca346a",
+    "be0a9752f11874cf957fbf10fcdd28823ff743fd193af47ec248f547d6dee47d"
+   ],
+   "long_tokens": [
+    641,
+    9807,
+    279,
+    308,
+    352,
+    315,
+    11,
+    279,
+    1196,
+    320,
+    42966,
+    8,
+    2684,
+    264,
+    320,
+    42966,
+    8,
+    537,
+    13,
+    151645
+   ],
+   "long_text": "Informs the nay of, the user (usually) got a (usually) not."
+  },
+  {
+   "id": "test-2896",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5892056226730347,
+    -2.651705741882324,
+    -4.620455741882324,
+    -3.964205741882324
+   ],
+   "hidden_sha256": "4fbc77c0a528b1b0f4705844849ef745688b4587086fd3eb1ff88f5d9f759fba",
+   "hidden_sha256_by_layer": [
+    "d5373a90d9a44c564f6c939f4d193f4588779eccf71b5bada6b81102dd46f7b3",
+    "dc9765c95662fced0be8294555017b86c4906165c1065e12effe0843be9c0a8d",
+    "0959530947e839f5b32dede29d62a5feaf73552d5f893ab22bf21518fff4e234",
+    "75602e2b04932d21903b51a6e3754d1a08663ea7c24e4c19aa9e1a33b8175c3b"
+   ],
+   "long_tokens": [
+    641,
+    264,
+    3654,
+    279,
+    4226,
+    1550,
+    387,
+    1483,
+    311,
+    13,
+    151645
+   ],
+   "long_text": "In a certain the answer high be used to."
+  },
+  {
+   "id": "test-2897",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.4938827455043793,
+    -2.525132656097412,
+    -5.079820156097412,
+    -2.775132656097412
+   ],
+   "hidden_sha256": "d5e8ba3efa91f6d905f702221f0bf5555afa7dabfeaeb1e57503bd67917eb2c3",
+   "hidden_sha256_by_layer": [
+    "69f1fa9fbff264a3c99669a2f3b4f501f5001f7b9d245afd49b8377408ece2b6",
+    "052ae34edcc33f13bba0314d1cef11ebf0aad66ed7aceb76e1e70ca691634c9a",
+    "8968f3de4fb529141eb4dc5a49b9e56b50462dd01e73345eb502ef47acd3fbac",
+    "e093fc2fc51fca3e4977dacc82190d42d2dccf003e106f9a19ff82b71f9b15cb"
+   ],
+   "long_tokens": [
+    785,
+    4549,
+    330,
+    285,
+    1,
+    1483,
+    553,
+    279,
+    1196,
+    320,
+    42966,
+    8,
+    1483,
+    553,
+    279,
+    330,
+    285,
+    1,
+    1483,
+    553,
+    279,
+    330,
+    285,
+    1,
+    1483,
+    553,
+    279,
+    330,
+    285,
+    1,
+    1483,
+    553
+   ],
+   "long_text": "The article \"is\" used by the user (usually) used by the \"is\" used by the \"is\" used by the \"is\" used by"
+  },
+  {
+   "id": "test-2898",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.8124836087226868,
+    -1.124983549118042,
+    -4.249983787536621,
+    -3.624983549118042
+   ],
+   "hidden_sha256": "b25c12ccb35d48adfff187dcb40ca8608d3082e0bd949242d8aee67774cf27ba",
+   "hidden_sha256_by_layer": [
+    "a904a96dcb15fcdec50195933279679f4e0e2beb4c929c60b4d93d0b7b869729",
+    "5e0fe9088da07878bc6ca19f49b22936cbe7a8278234a2181960ba81a61f5adc",
+    "dc52c6e6194755dca40c4a3d8dbe799704b76ccea398161968c3fdadbedf9b5f",
+    "c37679964aae03641a0700e2ed994cfd148e714181c7e8ae772d8ff6cf17fe13"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    902,
+    13,
+    151645
+   ],
+   "long_text": "In general, the answer is no."
+  },
+  {
+   "id": "test-2899",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -1.8395812511444092,
+    -2.245831251144409,
+    -4.706768989562988,
+    -1.6989562511444092
+   ],
+   "hidden_sha256": "36141dde6893eff1648d7832602c449d1cc94d8b17ae3ae67b2262a3ebd91644",
+   "hidden_sha256_by_layer": [
+    "1277145946ead02395bb19beaeb6c3bbe920740c7d2392c7de902edf1946a4dd",
+    "bf52081a083e49f4af1cb843306656da2bbf95fd3d2de7fdc6d99b5a1a16da02",
+    "762612b7ff4e430c92d14239f6533646ec17687658b77bf7e425272a6d6920df",
+    "fd30215750923f855900fe5ac0af973ceacaa6e6b83dd66fed356555a17ff746"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    1035,
+    387,
+    279,
+    1852,
+    438,
+    279,
+    3405,
+    13,
+    151645
+   ],
+   "long_text": "The answer would be the same as the question."
+  },
+  {
+   "id": "test-2900",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -2.1603310108184814,
+    -1.4259560108184814,
+    -2.8009560108184814,
+    -1.5040810108184814
+   ],
+   "hidden_sha256": "899caa20095465ba20402c5ecd821f5db5a74f77aac2a8658be0954c12a3311f",
+   "hidden_sha256_by_layer": [
+    "b1cf0236774f9752f75c5f14eea80a196288f2b630f02f30b18307555fa1d24d",
+    "5f49fb12befdb1f5a8cf122237b838950bff70c0e3f1c2d8f0a93447d162eeac",
+    "ee1fa1acf5801109de90ba87bcdd720bc56024317fd02a895a7cbedcd3c4a041",
+    "a4395e8ae49686e0d71a489fd2612324fd753e0e2caf891e365d89ac79c67908"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    374,
+    537,
+    320,
+    42966,
+    8,
+    264,
+    12761,
+    13,
+    151645
+   ],
+   "long_text": "The answer is not (usually) a surprise."
+  },
+  {
+   "id": "test-2901",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -2.189631700515747,
+    -2.330256700515747,
+    -4.049006462097168,
+    -1.228694200515747
+   ],
+   "hidden_sha256": "9bd98ef8ebd46cc4a4c103083998ad205c0cc1acc231255453141727775c4c2c",
+   "hidden_sha256_by_layer": [
+    "ed8bd88cbb66ce574f9c2f2f56b5685e53f1a392a2d876c01596d4818dc56d00",
+    "e68bf54ed4f18dde23e744a131d3200671acae586fdd9a28138f755396bf9082",
+    "f471c9025117f895e61da56b0f3859117df054252c73a5742e0540f25e1d0b90",
+    "94f6598f8aca6bc947b0c8dd6f7ec1b3d12ec92161be3d6daac2e37b530b649a"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    374,
+    25,
+    576,
+    1196,
+    374,
+    4588,
+    311,
+    990,
+    264,
+    2355,
+    308,
+    7887,
+    220,
+    16,
+    15,
+    15,
+    4,
+    12938,
+    220,
+    16,
+    15,
+    553,
+    1638,
+    220,
+    16,
+    15,
+    320,
+    24063,
+    308,
+    320
+   ],
+   "long_text": "The answer is: The user is asked to use a power natively 100% owned 10 by default 10 (same n ("
+  },
+  {
+   "id": "test-2902",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.2945828139781952,
+    -2.1539578437805176,
+    -6.005520343780518,
+    -4.255520343780518
+   ],
+   "hidden_sha256": "1fe2737b9fb4021d6ea77842cf6a53632a3a15a5a652a8ba76408a9688d86095",
+   "hidden_sha256_by_layer": [
+    "e1ef562ccb506ae0c4761b190951e20c96ce376d18796b86ea3bcd967db0a6b7",
+    "f0a3032bdec2b51472d3d1f0f6f29600d5045ee5710c7dc970fe4efc96eedcf5",
+    "3f2391b7dc53fc0cecdc7b85d35e98a32bae469c6ea9918ed213844f20fa6a30",
+    "c18e6f1371e5822a7811c7fea440beedc90da4c19f26cec79bdb22bcd9e4f4af"
+   ],
+   "long_tokens": [
+    641,
+    4586,
+    11,
+    279,
+    4226,
+    374,
+    429,
+    279,
+    1849,
+    572,
+    6188,
+    311,
+    387,
+    2952,
+    311,
+    32037,
+    1948,
+    279,
+    990,
+    315,
+    279,
+    1849,
+    320,
+    4197,
+    279,
+    4024,
+    315,
+    279,
+    1196,
+    11,
+    279,
+    1849
+   ],
+   "long_text": "In general, the answer is that the system was designed to be able to distinguish between the use of the system (with the original of the user, the system"
+  },
+  {
+   "id": "test-2903",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -1.2744500637054443,
+    -1.8291375637054443,
+    -4.383825302124023,
+    -3.4463250637054443
+   ],
+   "hidden_sha256": "7d86c561c6632d62677d97af5e7077107845facbf67e1eb21b1d1eb7f0a44edc",
+   "hidden_sha256_by_layer": [
+    "efd071281ee498d51584732283110205f97b3a414de8a0e66a18e1c7a60df1ac",
+    "1436d1433d816d6ebb039f4a6217d60525c3ab6269e89e8a098708eea2df70d5",
+    "df12777392a477cf599fe4f205905f0ee1338fb261b691ddd2d0355de318aaca",
+    "d41f794b2dafde01b5ec026f6ed364a2d9994d4f75610a71441ef3cea1802c8a"
+   ],
+   "long_tokens": [
+    785,
+    501,
+    1196,
+    320,
+    42966,
+    553,
+    8,
+    702,
+    1012,
+    1483,
+    13,
+    151645
+   ],
+   "long_text": "The new user (usually by) has been used."
+  },
+  {
+   "id": "test-2904",
+   "raw": "Explanation: 1",
+   "label": null,
+   "answer_tokens": [
+    69769,
+    25,
+    220,
+    16
+   ],
+   "logprobs": [
+    -1.991766333580017,
+    -1.929266333580017,
+    -4.812078952789307,
+    -2.2417664527893066
+   ],
+   "hidden_sha256": "b19f1ea5755f23da247d54cc6a5245dba855b951dd802a6d23e21e10cd414dea",
+   "hidden_sha256_by_layer": [
+    "c1fb9b58f29dc3b91f94fb06859a2dcb7634697b3345834364522e84b5ce905f",
+    "b1e75d91e10bad90be93cc17bc4a2bf61907518e32b8ffb2106a227dd99a709e",
+    "6014906746cb4ea20c7dda6a0b6d59e8df1f031734e1105706ca496d5d3fb850",
+    "17aeff7a284e67fd185241627de8f9f6a2439905a78f682860384ec84493c8de"
+   ],
+   "long_tokens": [
+    785,
+    4226,
+    311,
+    279,
+    3405,
+    374,
+    25,
+    330,
+    15191,
+    374,
+    279,
+    3405,
+    261,
+    47369,
+    785,
+    4226,
+    311,
+    279,
+    3405,
+    374,
+    25,
+    330,
+    15191,
+    374,
+    279,
+    3405,
+    261,
+    1189,
+    151645
+   ],
+   "long_text": "The answer to the question is: \"Who is the questioner?\"\nThe answer to the question is: \"Who is the questioner.\""
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 95.64499687399802,
+  "long": 122.1695934169984,
+  "hashing": 0.010129121998033952
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 224.03256630299984
+}

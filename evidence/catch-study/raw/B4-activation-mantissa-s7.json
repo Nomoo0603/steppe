@@ -1,0 +1,357 @@
+{
+ "condition": {
+  "id": "B4-activation-mantissa-s7",
+  "kind": "fault",
+  "class": "single bit flip in activations",
+  "seeded": "B4-activation-mantissa",
+  "seed": 7,
+  "bit": 0
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "layer": 10,
+  "request": 19,
+  "position_from_end": 13,
+  "dim": 1333,
+  "bit": 0,
+  "applied": [
+   {
+    "before": 0.06829833984375,
+    "after": 0.0682373046875,
+    "seq_len": 151
+   },
+   {
+    "before": 0.2802734375,
+    "after": 0.280517578125,
+    "seq_len": 63
+   }
+  ]
+ },
+ "records": [
+  {
+   "id": "test-16",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0003761537664104253,
+    -14.922250747680664,
+    -12.984750747680664,
+    -7.922251224517822
+   ],
+   "hidden_sha256": "31d3c1ff536857b0c2e6679856ebb6c6e9b419b52fcd3651ffd841a97b44d272",
+   "hidden_sha256_by_layer": [
+    "9eb857d19f7e952f68b537caeb6e00829c640826f75db78b39f304ae86d2ec2c",
+    "d63aa9a063ce70ebd141d752c9d5a56a537142659c105f7f7f57240153b52565",
+    "12c5d90fff66cc85c47ec65a0b44644258cb22846509a462390c55ffa67745f9",
+    "263cab427a051da0762e503f95028877d5154b39d9cc9affdea4535c3db6c65b"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    1012,
+    24084,
+    31074,
+    304,
+    12308,
+    847,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "I have been experiencing delays in receiving my card."
+  },
+  {
+   "id": "test-17",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0004916174802929163,
+    -15.59424114227295,
+    -12.00049114227295,
+    -7.656741619110107
+   ],
+   "hidden_sha256": "704171abbf51e670e6c471abf863991929ca23afb9420876365207b7ff718fb9",
+   "hidden_sha256_by_layer": [
+    "2fa632f5a05b3006e22745ef150740ff5d1740e7cf360a09e8bff2444ce3b37f",
+    "13bf318c6a3f9acc4cbee501093998ab9fae356139df0fe1b8cf1b153546fb56",
+    "eab54b954b0b3e1f142739d95e480d058ba2d76d502979a20c94eddc3ae4f630",
+    "50337def7ecdbfe70b89bd288f9a075a55577a9cf44463eb2620289291eee0ba"
+   ],
+   "long_tokens": [
+    1,
+    5501,
+    67170,
+    911,
+    279,
+    9691,
+    2639,
+    315,
+    847,
+    3701,
+    1189,
+    151645
+   ],
+   "long_text": "\"Please inquire about the delivery status of my card.\""
+  },
+  {
+   "id": "test-18",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0004923323867842555,
+    -11.953617095947266,
+    -10.781742095947266,
+    -7.719242095947266
+   ],
+   "hidden_sha256": "890bfe52a51ad602de73d5e483d847284f4459ae841b47d26938fcdca1c3be3d",
+   "hidden_sha256_by_layer": [
+    "9a9dd15904596a3a84b8c5dc3201b1646eca1180526a1d25d5dea631c3f1c5d3",
+    "04afd315a472f0f3c96e5b0389a7de69b962ae5de4d0cf6a6b596579d5d2401a",
+    "37e31c7671d03be03846df181673edc20637e95e0127762025cf4c1860f49e7d",
+    "b2686c982b7da901dc2a96410959a790ea233c0d69bb17b54c12c2c6faa69427"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    1012,
+    8580,
+    264,
+    2003,
+    369,
+    847,
+    501,
+    3701,
+    11,
+    714,
+    432,
+    594,
+    537,
+    1588,
+    13,
+    151645
+   ],
+   "long_text": "I have been waiting a week for my new card, but it's not here."
+  },
+  {
+   "id": "test-19",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00035529976594261825,
+    -10.73473072052002,
+    -8.51598072052002,
+    -9.04723072052002
+   ],
+   "hidden_sha256": "2b308d0652a5eb389896faf1a71686592fcc2c004fea8a2818c42ab53253d16e",
+   "hidden_sha256_by_layer": [
+    "60004ad79046b9a4e0ac824eeaa0a8565530e3a1ebbb364a1678a74f513f6cf8",
+    "38eaba036813c48319ff2c17d701034893e70225b0d106611338f0b3af67f87a",
+    "a4ecb65f20ff31683f06ae85134ed016ad8a89381d2f897d12b7e3cf012f288d",
+    "cdc69d0ee278158349f74abafc9a953db12af12947ae56a32b4303eddf454233"
+   ],
+   "long_tokens": [
+    5050,
+    3701,
+    702,
+    537,
+    11465,
+    1283,
+    220,
+    17,
+    5555,
+    26,
+    374,
+    432,
+    5558,
+    30,
+    151645
+   ],
+   "long_text": "My card has not arrived after 2 weeks; is it lost?"
+  },
+  {
+   "id": "test-20",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.011432139202952385,
+    -8.230181694030762,
+    -4.51143217086792,
+    -9.808306694030762
+   ],
+   "hidden_sha256": "d0499db8b1a70871434976e4fad912fe82d8ddc57faa0b6e14084bd0f8fb8a96",
+   "hidden_sha256_by_layer": [
+    "9bc5c18ef84ee21bfc49ce53061200f66996d7520c9be52d6ec7c6f3c1004eb1",
+    "f6242354876a8b6ba2bde4e95773f33d80516acbafba59644b0712df482d1c9d",
+    "dd572051037fc348d4931cea3532ec8971710d896dd219bcfba94824933d30b4",
+    "83c7eec0a97c46b20467a0d8cea45533ccc0b5d8436a9b21886b5b4da2671109"
+   ],
+   "long_tokens": [
+    3872,
+    697,
+    3701,
+    5558,
+    30,
+    358,
+    8990,
+    944,
+    3949,
+    432,
+    3602,
+    13,
+    151645
+   ],
+   "long_text": "Is your card lost? I haven't received it yet."
+  },
+  {
+   "id": "test-21",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0031322012655436993,
+    -8.706256866455078,
+    -10.909381866455078,
+    -5.846882343292236
+   ],
+   "hidden_sha256": "25424a28cd90a06b013589cddd73f2032bdc6afbfaf68250120125a0c6506ab7",
+   "hidden_sha256_by_layer": [
+    "bd04670201305837a05ffc93d0386277fa5ca16e7557d3760ba98868ad5975e3",
+    "3e641ed3ae6427977771ada364c235dc8e95304e40f9be0c6f2b3dc195ba419d",
+    "6675d9fabde5add51e7521190cd7a1edf07025f835fbb3c2815a81560571dae1",
+    "592e692c75b8c7aac5b550c05e0d59088f526c2119d2e90627846a4e105ef9e4"
+   ],
+   "long_tokens": [
+    5501,
+    1779,
+    279,
+    2639,
+    315,
+    279,
+    3701,
+    498,
+    11457,
+    13,
+    151645
+   ],
+   "long_text": "Please check the status of the card you ordered."
+  },
+  {
+   "id": "test-22",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0014516302617266774,
+    -15.48582649230957,
+    -11.98582649230957,
+    -6.54832649230957
+   ],
+   "hidden_sha256": "36ffca1aa5ec64e35787ff245e5f7ed653729a5afee6edef6772378bfb704b83",
+   "hidden_sha256_by_layer": [
+    "9505f30da7a96285cba6dee5592b9d4bc39e930c485747d057b6392fb5ac3342",
+    "8737f6b08975c258cc7da092ce45504b0dbe927334a91fe2fee5a71cdb2967e0",
+    "ec7afde68459c8f57e78277c595c1cc2b381c92dc8a352ecef5880a02cd34861",
+    "13437a8db28cb53228ecbb129ec364f61ba34b9be672eae9ca6e47d7729cef4e"
+   ],
+   "long_tokens": [
+    4340,
+    1293,
+    1558,
+    432,
+    11136,
+    1896,
+    369,
+    847,
+    501,
+    3701,
+    311,
+    387,
+    12600,
+    30,
+    151645
+   ],
+   "long_text": "How long does it typically take for my new card to be delivered?"
+  },
+  {
+   "id": "test-23",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0007228621980175376,
+    -13.391347885131836,
+    -11.156972885131836,
+    -7.281972885131836
+   ],
+   "hidden_sha256": "c84f5cb9300d270430f2f9536be96267bfc091178943a69b3ad369ddb935dbb1",
+   "hidden_sha256_by_layer": [
+    "c552aac693c1b10608ccbb5e384b93f743a34570567f4d6856831813f8cf80ea",
+    "bfa27759d82f0c6871bf5d8363dedd29bec6ed99c16f5405b46cebbc7cdcbdd5",
+    "fa56294ae5963362bc106ea48e10be63377de80a5524a1af6176c99aee1984e7",
+    "695a0c3c85ed402ef088fd024401a71a3f106d64b52c192c7dd451a2dd5afc9d"
+   ],
+   "long_tokens": [
+    5501,
+    1779,
+    697,
+    1973,
+    2639,
+    476,
+    3645,
+    6002,
+    2473,
+    369,
+    4623,
+    12994,
+    13,
+    151645
+   ],
+   "long_text": "Please check your order status or contact customer service for further assistance."
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 6.670694833001107,
+  "long": 5.85641154699988,
+  "hashing": 0.0008557820001442451
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 18.32400409500042
+}

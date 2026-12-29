@@ -1,0 +1,3928 @@
+{
+ "condition": {
+  "id": "B2-weight-mantissa-s1",
+  "kind": "fault",
+  "class": "single bit flip in weights",
+  "seeded": "B2-weight-mantissa",
+  "seed": 1,
+  "bit": 0
+ },
+ "config_sha256": "0be4297604623611002ee5b5c4dbb61c9b0e486afe499afee80226d3fee5c186",
+ "artifact_hash": "3a80dae01d55431f77ac9b89268af15969d644be95533f2401edb49b679429b0",
+ "injection": {
+  "tensor": "model.layers.6.mlp.gate_proj.weight",
+  "row": 1486,
+  "col": 1274,
+  "bit": 0,
+  "before": -0.017333984375,
+  "after": -0.0173492431640625
+ },
+ "records": [
+  {
+   "id": "test-0",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0033337275963276625,
+    -8.097084045410156,
+    -6.972083568572998,
+    -6.315833568572998
+   ],
+   "hidden_sha256": "b3f857a0abaf966621c2a91af01a6d55ff847fe72438ead73a9aa4860068106f",
+   "hidden_sha256_by_layer": [
+    "6bb04f1aa6c7ca5a43af44a245b574f5b905e280a7d05b1dff0a30892fc7cef9",
+    "c1b0fab70c144d5afb5d0e5691dbb3af84873255e72e39c855a76ba8f6ea01dd",
+    "a521cfd7278a562a8eff3bd5782a67a224ddf4ab589c6e505c5340560045bbaf",
+    "7f9c0e0b331edc1e6a14b46fd985d14e7be6d543396db9deea1cb9f8d09e26d8"
+   ],
+   "long_tokens": [
+    4340,
+    646,
+    358,
+    1477,
+    847,
+    5558,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "How can I find my lost card?"
+  },
+  {
+   "id": "test-1",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.002037117723375559,
+    -14.283287048339844,
+    -10.377037048339844,
+    -6.236412048339844
+   ],
+   "hidden_sha256": "c94062c21e32ea7083eff8d296578867735b7e456800d977e46863cb5901e48e",
+   "hidden_sha256_by_layer": [
+    "89dc7483ce08d6757622bbb50ba387915188f4beb5f5770024e9ea4b2cb41cd7",
+    "294c1083ae8304b3cb663ec98afe6dc34c78c769497f47c712360846e4cfad1a",
+    "b25a251676d968aa301e98004ecf0ad8072a6c1f1894f051e7c39f920338d6aa",
+    "c58ab1e3a71e620cb7fa27d8df28b66ea0178a22d70c6f300d916eb5b4969eb5"
+   ],
+   "long_tokens": [
+    5050,
+    501,
+    3701,
+    702,
+    537,
+    11465,
+    1283,
+    21391,
+    264,
+    2003,
+    4134,
+    13,
+    151645
+   ],
+   "long_text": "My new card has not arrived after ordering a week ago."
+  },
+  {
+   "id": "test-2",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.001104817260056734,
+    -15.797979354858398,
+    -12.313604354858398,
+    -6.844854831695557
+   ],
+   "hidden_sha256": "614340122fd3caa789954437128428cd3fed3efdca7493f7a9204100b539b64e",
+   "hidden_sha256_by_layer": [
+    "fb5fd6443dc860fd67d0a386345de19432fb1c4cdf1bea9f57b2e102a0d0ae31",
+    "c7523dedfe5287afe1bfe0b47771f97d0fd5490b3c8d0b3f782a9509e8f5a6b8",
+    "e39f8fb0ffe0ef8b9028018f63e44001b99eef5e73d4797870a80073e932c47e",
+    "246161992814b35fc35adc36ef3f035a614386077fa022b48e6a95fda400010d"
+   ],
+   "long_tokens": [
+    5050,
+    1973,
+    369,
+    264,
+    3701,
+    374,
+    7402,
+    26,
+    12994,
+    374,
+    4362,
+    13,
+    151645
+   ],
+   "long_text": "My order for a card is missing; assistance is needed."
+  },
+  {
+   "id": "test-3",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0010409895330667496,
+    -14.329166412353516,
+    -11.360416412353516,
+    -6.907290935516357
+   ],
+   "hidden_sha256": "998a05c43acd2b526b35d9295092cc6baa8eb3eadf6e51fe5a9809ecee75a1c3",
+   "hidden_sha256_by_layer": [
+    "33337d8d7a6554be7cd2626e264c564a03d2a6bb096dfcede0f16e3bc36e0ff3",
+    "83cbf25d953d35b1ce13f96b43df46f03751fcf919d7375b27ef34e8238d88bb",
+    "4eef2157f02d2e811d8c36f81d6f9dba9639896d92029704ba61aff131e6ba24",
+    "bd515bb76cd785fd37ed646d8aba97853e5d3cae1e9fed07f2d9aa34d05bd6a0"
+   ],
+   "long_tokens": [
+    4340,
+    646,
+    358,
+    387,
+    15987,
+    979,
+    847,
+    3701,
+    374,
+    12600,
+    30,
+    151645
+   ],
+   "long_text": "How can I be informed when my card is delivered?"
+  },
+  {
+   "id": "test-4",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00021705655672121793,
+    -16.67209243774414,
+    -13.56271743774414,
+    -8.46896743774414
+   ],
+   "hidden_sha256": "fcb2b361722cc0771f1f9cdedd1418667b4696889d66e395f2e2288a7c72b4ce",
+   "hidden_sha256_by_layer": [
+    "5e58204753c13c2bb52f9b642b808320674410241abd02aad5e9b1f04ca36663",
+    "19d9ec17179940d95e38f68ec04cbe6cf385f7b6da911e0f5bd69a6ec3ff957f",
+    "aa8f9c1795199748ecef0f60b2e699c6c4f2f9848b5d4d96ab8b57bf33af29a2",
+    "a91d2ff6968fd6cd1e2be136197034d92dc72f387dfd7cfdb57bc6ca9e1df9bd"
+   ],
+   "long_tokens": [
+    5050,
+    3701,
+    702,
+    537,
+    1012,
+    12600,
+    438,
+    3601,
+    13,
+    151645
+   ],
+   "long_text": "My card has not been delivered as expected."
+  },
+  {
+   "id": "test-5",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.000379132863599807,
+    -13.15662956237793,
+    -11.79725456237793,
+    -7.9535040855407715
+   ],
+   "hidden_sha256": "509b7f8407e9cbe0a1ccc775ad26e72ed1701d52ef683b6dd28d2fd93a0bbe05",
+   "hidden_sha256_by_layer": [
+    "452f47e9472b8b7d304397a969c5af7e5bdf9516b4ee3fcec37f99242226e84e",
+    "d9b9ed5f85d78a5996aca3e517869d0087ebed0bfc896b4ac48a9196be7975fc",
+    "776ebd3b3b0d0697b1c5a15bf53f87f0b9f21b182b199f50331618a3cbc0dbfa",
+    "3ea533b29915379ced7c2b5f24d5e09220ecd26e0a282d15af5c3ca85066b50d"
+   ],
+   "long_tokens": [
+    4498,
+    374,
+    279,
+    3601,
+    9691,
+    2400,
+    369,
+    847,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "When is the expected delivery date for my card?"
+  },
+  {
+   "id": "test-6",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0006554362480528653,
+    -11.485030174255371,
+    -10.750655174255371,
+    -7.563155651092529
+   ],
+   "hidden_sha256": "ff999c80ba32ead07d6b33ed2f453ccb862596e19213027c696696111eaa4aa1",
+   "hidden_sha256_by_layer": [
+    "9ef4ecf430116a8d0f64834be9b1631eec0fce3f7e667feb288660d8ddb1bd96",
+    "8e580d7bd924849594acdcca16b1373d26d0fa6606c776e0af789c2f673e9c88",
+    "cda6c68680a603850a34d2f8e4cab5270d10c32ba05b69b3bdd366ea6a3e6543",
+    "de75026fb0f3d95055316866bf59710192e78612f96122205bcb83a4b96b6bc1"
+   ],
+   "long_tokens": [
+    5404,
+    498,
+    614,
+    264,
+    14849,
+    1372,
+    369,
+    279,
+    501,
+    3701,
+    358,
+    3949,
+    30,
+    151645
+   ],
+   "long_text": "Do you have a tracking number for the new card I received?"
+  },
+  {
+   "id": "test-7",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0006070678355172276,
+    -16.125606536865234,
+    -13.28185749053955,
+    -7.438107013702393
+   ],
+   "hidden_sha256": "c79dd9289b5cc583fc5baf106210fd3c8946d31b9f862318af2b18ca1ee00119",
+   "hidden_sha256_by_layer": [
+    "bcfdb0dbab000a60e684a83933159d7b4bb315e8fcf6c646c11c634041f38f54",
+    "5edf7879cda42adab9ca6cec104edaf333147c2c5e5cbf2e0eb990df27e00d6d",
+    "481ad6e9d0980348d6469f8d0f0a1e599185fee34ab057b4b80f96926e9f3532",
+    "7b67fef6d426609473c7337f0f8b79a48e77ad35c7c9063c5cdf12acf5793127"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    537,
+    3949,
+    847,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "I have not received my card."
+  },
+  {
+   "id": "test-8",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00010430268594063818,
+    -14.156353950500488,
+    -13.562603950500488,
+    -9.234478950500488
+   ],
+   "hidden_sha256": "cf9ef5711eedf72fb2da396e795841eca27769781c909c6216e0161557dd0881",
+   "hidden_sha256_by_layer": [
+    "8cb9b5bf880d14af36a567347d3f7f9afdb6bb24590036e52aa050251a7a4ac4",
+    "eb0648df84d689f7acb592c24431964c43350b786a554a6ba0257f209d6ad19e",
+    "e6fb7c5b85f9c77c8415e6be4d9a7fc76b20a710db762129074ac04708d78bac",
+    "6dc5314e019654c415c317d4b5a2ff938a0a1f43f78319e8b9ce648ff774a13b"
+   ],
+   "long_tokens": [
+    1,
+    23322,
+    43988,
+    279,
+    9691,
+    315,
+    279,
+    3701,
+    1189,
+    151645
+   ],
+   "long_text": "\"Still awaiting the delivery of the card.\""
+  },
+  {
+   "id": "test-9",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0005769256968051195,
+    -14.875576972961426,
+    -11.891201972961426,
+    -7.484951972961426
+   ],
+   "hidden_sha256": "e36a6f89e9cbcd64b1aff829aaed4028bf088a5a5ac6693f93f233b78c256c12",
+   "hidden_sha256_by_layer": [
+    "62ccae6de2ce0cfadf2bbbfaaa8b478e48ecba3e7d5b041185b31fb291880b0c",
+    "bbc74e94181496d4a478ea5c82f42bfac2cce15af1d48e051795ad20c96405d4",
+    "35ba66d486f7e7d0ede21512fa33e08a0e5da26e83e71f49087fa797dec4530a",
+    "b256615e55f34ee46bb84e29b8163d616607dd257c162cfee8d2513cf0be8876"
+   ],
+   "long_tokens": [
+    3872,
+    432,
+    4622,
+    311,
+    3139,
+    264,
+    3783,
+    882,
+    315,
+    916,
+    264,
+    2003,
+    369,
+    264,
+    501,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "Is it normal to experience a wait time of over a week for a new card?"
+  },
+  {
+   "id": "test-10",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0015416176756843925,
+    -9.376542091369629,
+    -9.595292091369629,
+    -6.673416614532471
+   ],
+   "hidden_sha256": "2d5da89fa9508fc8df69568d9a00a30a213b50845f9432fea6a5a6ec59bdc227",
+   "hidden_sha256_by_layer": [
+    "2fa97ed5b21dc9fe24d64d694751826078be201dbc1105092ce72eb115903804",
+    "db24ac92e73d0d9db573483b2e602fb7fddece294261c1570ea9c2e3045dae93",
+    "3cc3acde34ab65413ffa39a36e06be3aa5f1c36d7203bcc341b64ab53a0f80be",
+    "2c3d1e9a9c99fa35341aca01a7c1e77db945c9a0d5340fc6808cc6f38ce427f9"
+   ],
+   "long_tokens": [
+    4340,
+    646,
+    358,
+    8718,
+    847,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "How can I monitor my card?"
+  },
+  {
+   "id": "test-11",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00020454221521504223,
+    -13.281454086303711,
+    -12.937704086303711,
+    -8.687704086303711
+   ],
+   "hidden_sha256": "9561368f853cf87036991e4daaf6c15a1ae6e6c559fae7f9947f80990ab72c03",
+   "hidden_sha256_by_layer": [
+    "9aa1ceb91dbbbf1b1d094b2684e71965c42ebdddfae9587bd28c817ed7caa9ed",
+    "14bc0ac77b726eff58061f0155b8fa84312a4a3c51cd8767bbab06bd417a56d1",
+    "f439ee04921be4083011bd11433e49e8fd38af93fd9a498ebfd31a484515feaa",
+    "65650eb1219767f9bcb6e471222dbe28b1df186e31c997a28b9cc1409d1a122d"
+   ],
+   "long_tokens": [
+    4340,
+    1293,
+    1558,
+    279,
+    3701,
+    9691,
+    1896,
+    30,
+    151645
+   ],
+   "long_text": "How long does the card delivery take?"
+  },
+  {
+   "id": "test-12",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0013516347389668226,
+    -12.532601356506348,
+    -10.532601356506348,
+    -6.657601833343506
+   ],
+   "hidden_sha256": "ab88b968d9ed5a2806c5a5829d2c04c7f7ab83188c2f228213bf71191bef09e6",
+   "hidden_sha256_by_layer": [
+    "404856467ada76e7691e4c9a098b5f3a65dd76f0a469ec46defca6c6b00186fe",
+    "7f98836922238536cfa859b94bb1ac8f2bad2147fdb264a8121734990d9d40e6",
+    "df822b3fab69ca9269700b450d00a80081acfaaa109d2f7b5d7b12812fbb7854",
+    "b23fd385d7f2225f2e1514c19d55e1255067ce9f97a209cb8d86e5b3b6b3c8d2"
+   ],
+   "long_tokens": [
+    5501,
+    3645,
+    6002,
+    2473,
+    2878,
+    220,
+    17,
+    5555,
+    311,
+    67170,
+    911,
+    697,
+    5558,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "Please contact customer service within 2 weeks to inquire about your lost card."
+  },
+  {
+   "id": "test-13",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00026651646476238966,
+    -15.187766075134277,
+    -13.453391075134277,
+    -8.265891075134277
+   ],
+   "hidden_sha256": "f14c635b56d1215058860fafd937b2f3c2af8f1231471025743756e713fdc81c",
+   "hidden_sha256_by_layer": [
+    "9354a467232abcd63bfa32ebd03dfda0cc65d202dd74b627e72035ed4ef8f27f",
+    "5f1b6e087f5192dbdb976162f4182313e1cca1c745682416e376e2c4ad800cd9",
+    "3886003706a884e3d6010fec7af9f4d1b75162189127ab42ece2057c40a74168",
+    "86d17049b104ef829b04e5c6dbf765497cd3c7164159ebf0d678ed0e279672f7"
+   ],
+   "long_tokens": [
+    1,
+    23322,
+    43988,
+    847,
+    501,
+    3701,
+    1189,
+    151645
+   ],
+   "long_text": "\"Still awaiting my new card.\""
+  },
+  {
+   "id": "test-14",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0014718662714585662,
+    -11.173346519470215,
+    -10.470221519470215,
+    -6.610846996307373
+   ],
+   "hidden_sha256": "68c6ca3347dacbeee7c80b38dc57941934a834ccd573620c1b1e5952bc10392c",
+   "hidden_sha256_by_layer": [
+    "acd300fa29928a7b739983f1fc03b091b75cc2acc82fc2309c364b4e04fe9624",
+    "543154ee60cd1c40a5b638d60f4867b8bfc81ffa150456cc438afe48b13e0588",
+    "abda7b32646ab65499dea8bc7a236527607a8835d1d0eeac5181e3539a01ee19",
+    "27d3613dc597648774fa9dfde08b7849e879259ffd2546c11320b8373b494ea3"
+   ],
+   "long_tokens": [
+    3872,
+    432,
+    21555,
+    429,
+    847,
+    3701,
+    374,
+    2058,
+    1660,
+    15233,
+    1283,
+    825,
+    2003,
+    30,
+    151645
+   ],
+   "long_text": "Is it acceptable that my card is still being processed after one week?"
+  },
+  {
+   "id": "test-15",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.001675750594586134,
+    -14.501675605773926,
+    -11.439175605773926,
+    -6.407925605773926
+   ],
+   "hidden_sha256": "df3bb60bb988972d3743ae30a3fcd805c2816b6d2fd09044a325b903fcb989c4",
+   "hidden_sha256_by_layer": [
+    "e0fc76432b9570d83a4164dd4b43678083c898e7e8f1e0bfae5062a397d21a56",
+    "8aa22e5b74d4e64ed831662ea62fb4c2449a0d0579d4b041012f2dd9cc9392b4",
+    "36e272261b337381a11b8321a50e9364309852eb1a0b78f7c39a43daac177426",
+    "d3a3bc7049bb9c40681a7744c2613f582706fa7bbd9cbb9237bd82965bef51ac"
+   ],
+   "long_tokens": [
+    40,
+    1079,
+    11658,
+    911,
+    279,
+    7626,
+    304,
+    12308,
+    847,
+    6073,
+    3701,
+    323,
+    1035,
+    1075,
+    311,
+    1414,
+    979,
+    432,
+    686,
+    387,
+    12600,
+    13,
+    151645
+   ],
+   "long_text": "I am concerned about the delay in receiving my bank card and would like to know when it will be delivered."
+  },
+  {
+   "id": "test-16",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0003586364327929914,
+    -14.984733581542969,
+    -13.031608581542969,
+    -7.969108581542969
+   ],
+   "hidden_sha256": "d52c58f51b7d4e35e5f349ef9d65fbd2216a56ed3b80f493b179e2d2c663f732",
+   "hidden_sha256_by_layer": [
+    "9eb857d19f7e952f68b537caeb6e00829c640826f75db78b39f304ae86d2ec2c",
+    "c719938b046c1b04d628285efde5ed816dcac669124ecbdb60f2baf77e4dc9c5",
+    "e01401680f7466f7a16628dc10892259cd652700c551edddac430a3cf04cc81c",
+    "1e57bfcf8aac925f7111e520a46dda46ea3a1e8510c6370bc305e7dc9671f64d"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    1012,
+    24084,
+    31074,
+    304,
+    12308,
+    847,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "I have been experiencing delays in receiving my card."
+  },
+  {
+   "id": "test-17",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0004990047891624272,
+    -15.60987377166748,
+    -12.00049877166748,
+    -7.6411237716674805
+   ],
+   "hidden_sha256": "c9725e46d2ecc0f28812743b66cbac4b5b8b59ef755eccf1cfbf536dd57ba14d",
+   "hidden_sha256_by_layer": [
+    "2fa632f5a05b3006e22745ef150740ff5d1740e7cf360a09e8bff2444ce3b37f",
+    "41e7105ca4b286863ebd74ee58dc8fa3d3fc51d417ea9a566fa4f3c46a6a13ba",
+    "54e950c35ffa6ad0e37202bf717acbc4a59a83203d2881c371226953d2f13687",
+    "351d37fbbd2b9316a4ad837ff83ed4cf09010c6669553615db2e4b851c6d97ce"
+   ],
+   "long_tokens": [
+    1,
+    5501,
+    67170,
+    911,
+    279,
+    9691,
+    2639,
+    315,
+    847,
+    3701,
+    1189,
+    151645
+   ],
+   "long_text": "\"Please inquire about the delivery status of my card.\""
+  },
+  {
+   "id": "test-18",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.000507464399561286,
+    -11.922382354736328,
+    -10.766132354736328,
+    -7.688007354736328
+   ],
+   "hidden_sha256": "0dca6131e27a5e6fad46421aa43b904c17fe740f7f2dfe5697f27c74940755b6",
+   "hidden_sha256_by_layer": [
+    "9a9dd15904596a3a84b8c5dc3201b1646eca1180526a1d25d5dea631c3f1c5d3",
+    "09ebccc396df4933f3ee8552838e9ef795daf5457786f744953692787c8f6edb",
+    "e34b4bd463569babc6afb02e409fef5cf1336633a6820541a66feed5adeb6bb3",
+    "a784a64c4cd8906c3eb8e8b449cd7f9ecc93e7a815be6f0b12b86a7a8554152d"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    1012,
+    8580,
+    264,
+    2003,
+    369,
+    847,
+    501,
+    3701,
+    11,
+    714,
+    432,
+    594,
+    537,
+    1588,
+    13,
+    151645
+   ],
+   "long_text": "I have been waiting a week for my new card, but it's not here."
+  },
+  {
+   "id": "test-19",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00036745471879839897,
+    -10.734742164611816,
+    -8.484742164611816,
+    -9.000367164611816
+   ],
+   "hidden_sha256": "5c256cab81027e38345d04c46fedfb7de7a0585a67c5cc42aafea7435674ff1a",
+   "hidden_sha256_by_layer": [
+    "60004ad79046b9a4e0ac824eeaa0a8565530e3a1ebbb364a1678a74f513f6cf8",
+    "19c56af252d387632b552debc036858b7dfe26aa6d499606fd39b4ca5a6ae787",
+    "13caf0265907a587386583ae9a64de9853322bcc096d460d0e633e1281d33644",
+    "e72b234f3bd8dcfc02ee3828e5b82f46aa9c23574049fca2cc37a09d443055e4"
+   ],
+   "long_tokens": [
+    5050,
+    3701,
+    702,
+    537,
+    11465,
+    1283,
+    220,
+    17,
+    5555,
+    26,
+    374,
+    432,
+    5558,
+    30,
+    151645
+   ],
+   "long_text": "My card has not arrived after 2 weeks; is it lost?"
+  },
+  {
+   "id": "test-20",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.01125310268253088,
+    -8.261253356933594,
+    -4.5268778800964355,
+    -9.808128356933594
+   ],
+   "hidden_sha256": "9011a6c994d338e7d28fd40e9d14502bd21e5fc32e6a1095b7aa596ca00bc96a",
+   "hidden_sha256_by_layer": [
+    "9bc5c18ef84ee21bfc49ce53061200f66996d7520c9be52d6ec7c6f3c1004eb1",
+    "9a7187f3afa679af124fec4a1b3be68f4337b8ead8fab70e8a3474aa8a3b8dfd",
+    "0de0199fc8a3592be4766e8d69cdd7980e52f00a908a966261ae68170876fd51",
+    "323bea1ca9cf037fde608fff1a14b2ab1442a4e0c41c1ae90dda01927d23dc39"
+   ],
+   "long_tokens": [
+    3872,
+    697,
+    3701,
+    5558,
+    30,
+    358,
+    8990,
+    944,
+    3949,
+    432,
+    3602,
+    13,
+    151645
+   ],
+   "long_text": "Is your card lost? I haven't received it yet."
+  },
+  {
+   "id": "test-21",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0030778914224356413,
+    -8.753077507019043,
+    -10.956202507019043,
+    -5.862452983856201
+   ],
+   "hidden_sha256": "e636896e78cdd05b875cf2752d4755a89c4ab9a0be844e73bfabff0afe917760",
+   "hidden_sha256_by_layer": [
+    "bd04670201305837a05ffc93d0386277fa5ca16e7557d3760ba98868ad5975e3",
+    "d19e972430a7090563ee8ee116b63d27377313e27e9dd9effb9f5ac3fb1c2b58",
+    "bf0b45e9c4044dfbba266762baabf552681187ca77b1eb4ea0f554bcfb73f65e",
+    "bf9bdeccf09e27e0de8b0f27ccfb13a165725fd6b8becbf16acf2cf48c886f68"
+   ],
+   "long_tokens": [
+    5501,
+    1779,
+    279,
+    2639,
+    315,
+    279,
+    3701,
+    498,
+    11457,
+    13,
+    151645
+   ],
+   "long_text": "Please check the status of the card you ordered."
+  },
+  {
+   "id": "test-22",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0014974582009017467,
+    -15.517122268676758,
+    -11.970247268676758,
+    -6.517122268676758
+   ],
+   "hidden_sha256": "53d8da2be246aeb2d132e61e8f8be586e6c746b2f60b56145a8ebde368598385",
+   "hidden_sha256_by_layer": [
+    "9505f30da7a96285cba6dee5592b9d4bc39e930c485747d057b6392fb5ac3342",
+    "49fd84469ad50df7d1fa3d11025710008fed980252ae43b6219785a91598cfdc",
+    "ebf15df2b043cb187a3ab655b3cab88319d17f5fc52c0ee30536888f50d43edb",
+    "00f95263a281d6d4e3ef57b10fe67e1d2efc4c1365df2844b6d14d279d7835c9"
+   ],
+   "long_tokens": [
+    4340,
+    1293,
+    1558,
+    432,
+    11136,
+    1896,
+    369,
+    847,
+    501,
+    3701,
+    311,
+    387,
+    12600,
+    30,
+    151645
+   ],
+   "long_text": "How long does it typically take for my new card to be delivered?"
+  },
+  {
+   "id": "test-23",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0007340597221627831,
+    -13.406984329223633,
+    -11.141359329223633,
+    -7.266358852386475
+   ],
+   "hidden_sha256": "628abe870b1844517e68b7a6e85393ccaae70c7261ad6c6578e7048fce9fec7e",
+   "hidden_sha256_by_layer": [
+    "c552aac693c1b10608ccbb5e384b93f743a34570567f4d6856831813f8cf80ea",
+    "ed3730f7e9a60214617a13f8e2ee67dde4b2c5d825e58205b8800a1bd2bcfe8d",
+    "b062f4594d9c332949f41a5761485ddd675d329c95807a2b9a93009b7feca125",
+    "9b79de9191abe6550670b1f012b85c96b6c5e0e900de3d15170f4f6cc8665677"
+   ],
+   "long_tokens": [
+    5501,
+    1779,
+    697,
+    1973,
+    2639,
+    476,
+    3645,
+    6002,
+    2473,
+    369,
+    4623,
+    12994,
+    13,
+    151645
+   ],
+   "long_text": "Please check your order status or contact customer service for further assistance."
+  },
+  {
+   "id": "test-24",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.00021336186910048127,
+    -14.703338623046875,
+    -11.625213623046875,
+    -8.547088623046875
+   ],
+   "hidden_sha256": "4815594e1a3e5b87ccb694c64ba81ce282c928a4372e692614d9998fcbc1b2e4",
+   "hidden_sha256_by_layer": [
+    "a10f61b8d4e6586a2c8bed0460c5adb301ef44e58c0f0467ec5f4e6a8c5a5bbf",
+    "90efbc03cb8c8432191df5a0a813d46721cd5e85397584528690802c34fce29d",
+    "bbe00259dbac48278928d2b32162dbdecd4a97eccb36b2c3528ee6b67acf7914",
+    "c0092086ba517e4cbfc3c6cf0ff383ab9732426d8c0031153add80b68f303be3"
+   ],
+   "long_tokens": [
+    9064,
+    374,
+    847,
+    3701,
+    429,
+    702,
+    537,
+    11465,
+    30,
+    151645
+   ],
+   "long_text": "Where is my card that has not arrived?"
+  },
+  {
+   "id": "test-120",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.927334308624268,
+    -7.646084308624268,
+    -6.130459308624268,
+    -0.005459517706185579
+   ],
+   "hidden_sha256": "49e13b511cea304ce1c03dfe32c91234c7400c5c5d9e48f16beed5842c0ab09f",
+   "hidden_sha256_by_layer": [
+    "12f73eb68d185f16d5af671f5b4018215b15c08cc2bb877958ee89e03e342b5f",
+    "67375345958dea6bdc9e774882f298b540a22fab7a346f2caeee8d7e78618ef8",
+    "54e278d1c961b4f353251bcb54c377be4bac4de674ac3965d6737cac02edfbed",
+    "2910f8332c5df67158d79eaaf88702697a8659add1098ee2de437e33ecfa7b7d"
+   ],
+   "long_tokens": [
+    785,
+    14733,
+    1509,
+    572,
+    32605,
+    304,
+    264,
+    7214,
+    11413,
+    448,
+    458,
+    15114,
+    9289,
+    4379,
+    9251,
+    13,
+    151645
+   ],
+   "long_text": "The purchased item was priced in a foreign currency with an incorrect exchange rate applied."
+  },
+  {
+   "id": "test-121",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.477670192718506,
+    -5.602670192718506,
+    -7.055795192718506,
+    -0.008919987827539444
+   ],
+   "hidden_sha256": "ab00b4dbb1001a21e8583333a03df32dc1286bb2c315c8d2416b46fceb06d115",
+   "hidden_sha256_by_layer": [
+    "03c2c5a9091834fcbaf998b10eebadb64a6f18f0c0952a86911e38800c3f7dab",
+    "64cae83218d7b4cb41183bd7a86c2b6f7e97b49c393b38ae2028dd3a969f38ae",
+    "0d7dcd19d70e31f367e86603793da3095f016d6d7f671fc4e064724106dfa768",
+    "d2a718559ab662e727363566dd21b135f3a8c38d11b52eedc9063f3fa49fe264"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    358,
+    572,
+    916,
+    36961,
+    369,
+    847,
+    11413,
+    9289,
+    7745,
+    13,
+    151645
+   ],
+   "long_text": "I believe I was overcharged for my currency exchange transaction."
+  },
+  {
+   "id": "test-122",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.543058395385742,
+    -9.324308395385742,
+    -7.074308395385742,
+    -0.011808259412646294
+   ],
+   "hidden_sha256": "02ec11c3f5077c8c0976a665140e27949d825a0da887bb781c5b9909e210d5b8",
+   "hidden_sha256_by_layer": [
+    "4298dcd1e462086416c068118a6d70541c3d5ada663372505f893f3d46404b67",
+    "2c2c9ffa92592954ac744a051c7afe935765c63bb08d69bb681781e772f341f7",
+    "9e8853da972d3953b85b7bb20a4d218f8009963eb0c5272dbb926a2ab9b205cf",
+    "4827aca9f6971017d00880b69dc87729d42b254dcb6e047af4a61ecaee42dfa8"
+   ],
+   "long_tokens": [
+    785,
+    3701,
+    8160,
+    9289,
+    4379,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The card payment exchange rate is incorrect."
+  },
+  {
+   "id": "test-123",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.296183109283447,
+    -8.124308586120605,
+    -7.483683109283447,
+    -0.01493311021476984
+   ],
+   "hidden_sha256": "28fa68c55bc0693bcb829b7ad327dadde62ae3a22ed151cbb60a890b6da7ba11",
+   "hidden_sha256_by_layer": [
+    "51b400b64051144f9baa1ae0e4a7e7921e6cc1f6da35930f4a7be26d32fdf8af",
+    "ab08c7d4d1cbf73a4ab0930032982e657c856612bf90ac80a52c16af1ba1a6a4",
+    "b844e211ae3cf77db506e5ceac692e18ab164bf843c3773661f7cef01c580124",
+    "41db285e941da64c9ddaa4a4611a5f42e0f481d77ec8052865e6d6002c420e8c"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    572,
+    15114,
+    979,
+    358,
+    1865,
+    264,
+    7627,
+    4889,
+    279,
+    3146,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate was incorrect when I made a purchase outside the country."
+  },
+  {
+   "id": "test-124",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.620327949523926,
+    -8.307827949523926,
+    -7.479702949523926,
+    -0.010953065007925034
+   ],
+   "hidden_sha256": "3fbd2269780ab9bee674ba4716065eab21a4a158c579607906f11fe1958634ca",
+   "hidden_sha256_by_layer": [
+    "16100cc200826b384fea45fa15f9fd7fa412c25d8d286a34de0e279825a5a0e7",
+    "8c8dd4fca1c546f11f9340473b3d6032b26fda075625ad71f2b6e020b35a26ff",
+    "ea3d81c30c8d2f34300ca32c17db56a64f9f890f00e3dee1fb660ccec4606896",
+    "e63b146327727f274e8849b0aa72fcbb20c3919ef95bcb408375c3d2f31cd25a"
+   ],
+   "long_tokens": [
+    785,
+    15114,
+    9289,
+    4379,
+    389,
+    847,
+    7627,
+    702,
+    1012,
+    10820,
+    13,
+    151645
+   ],
+   "long_text": "The incorrect exchange rate on my purchase has been identified."
+  },
+  {
+   "id": "test-125",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -1.8128929138183594,
+    -0.5003929138183594,
+    -5.766017913818359,
+    -1.5003929138183594
+   ],
+   "hidden_sha256": "dd133c799b75981059a06cb86f48554cd123899cdaf71caa61b286819c25ae11",
+   "hidden_sha256_by_layer": [
+    "93d081778995aa0ec5ad08f23f865627de0f9508d4768ee5932d955bb67ca366",
+    "746b317596282f3131279a184f706f84b580e156c290631d4d2743d8ac8b5928",
+    "489e6ae141fe126a00237043a90498000d8f4ef2b74471f5ddb28cb4b9bb0d29",
+    "ab4ed81e09b133448f56cf39a37d0e067845bf92d7c6c5135f1232170d2b5aed"
+   ],
+   "long_tokens": [
+    785,
+    1482,
+    4379,
+    374,
+    11941,
+    4722,
+    1091,
+    3601,
+    11,
+    323,
+    498,
+    2299,
+    42903,
+    421,
+    279,
+    4396,
+    9289,
+    4379,
+    374,
+    1660,
+    1483,
+    13,
+    151645
+   ],
+   "long_text": "The current rate is significantly lower than expected, and you're unsure if the correct exchange rate is being used."
+  },
+  {
+   "id": "test-126",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -8.07861614227295,
+    -11.46924114227295,
+    -9.09424114227295,
+    -0.0004909025738015771
+   ],
+   "hidden_sha256": "eb43d671aa2eddbaa3222b1ba0aa3aee59c33581dc25e1ac71b026087602ab7d",
+   "hidden_sha256_by_layer": [
+    "8aa6d86023b2e34b36bbf04121750a566b89d8640f5cd9f31a3461a0c3f1682f",
+    "8dc9c27036567aa8ab3a68607ff643c02172b09af2c46469595e0c4db9b2886e",
+    "40c93021c7186d6668a6f28db7a9687161b02a68a105d0213c3c4b8115385968",
+    "bb967b83d2ad295e7da3d9dcf938d8a83ca2d25a41e5c604ae520ae78e0cba79"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    369,
+    847,
+    7627,
+    4977,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate for my purchase seems incorrect."
+  },
+  {
+   "id": "test-127",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -3.6046195030212402,
+    -4.96399450302124,
+    -4.99524450302124,
+    -0.04211956262588501
+   ],
+   "hidden_sha256": "73f08afece72fa373cb11330e9c4bbd1a9df20ccab142afadc4feac909a57950",
+   "hidden_sha256_by_layer": [
+    "bbed2082a27056563b6e894ea0e7570d53647a252a72ed68489dd945b9953edf",
+    "baf84ebcf43299f7a09a207300573cd17d9d7087f82afe35c8247dcf1a1c65a3",
+    "d2aa36f0384d4c338afd2bf6c6f02bde1daddc51ecc535c30925615b17245f22",
+    "0dc039c283189a767dbea38ebb18c1c746ae01aa1725188a470cdefdc86dc24b"
+   ],
+   "long_tokens": [
+    785,
+    7214,
+    7627,
+    4379,
+    9251,
+    311,
+    847,
+    7745,
+    572,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The foreign purchase rate applied to my transaction was incorrect."
+  },
+  {
+   "id": "test-128",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -9.234530448913574,
+    -12.922030448913574,
+    -9.890780448913574,
+    -0.0001559135998832062
+   ],
+   "hidden_sha256": "03fcad468ca26237f86fd602a34c377114ca8b1626c77023e34d2364bd92b658",
+   "hidden_sha256_by_layer": [
+    "53a8d274fe7fbb4ca148b883dc118eb8ad5dbd53eefe45ec148ca5a716006301",
+    "d5a41835c6f51b2106e52a781877a58171fa73bfc8e006ccd98f300ef97dd23f",
+    "723edf2134fcec505c7e81fc825e2838aab8cf8180f06b5e7531883b15d57dd7",
+    "f3bc0bcdbd48f3df7beee042c976ebd3759e245c49e48ab7bbcaa24ce20a5aef"
+   ],
+   "long_tokens": [
+    785,
+    15114,
+    9289,
+    4379,
+    702,
+    1012,
+    9251,
+    311,
+    847,
+    7627,
+    304,
+    264,
+    7214,
+    11413,
+    13,
+    151645
+   ],
+   "long_text": "The incorrect exchange rate has been applied to my purchase in a foreign currency."
+  },
+  {
+   "id": "test-129",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.25620174407959,
+    -5.45932674407959,
+    -5.88120174407959,
+    -0.021826649084687233
+   ],
+   "hidden_sha256": "7736dab0bbc8e61e2072ed4e7b687452310bd109b398190f4e383969ebf5d3b1",
+   "hidden_sha256_by_layer": [
+    "aa179faa635a359e258724a286d45e0e4b090786d26575766b72ae96570b93a5",
+    "a5d82487b933a5f0b71b87d58be16cba26db1f85be646ec0e3b600071f649106",
+    "237c0bf0506c164166ee4ba808840d0e7d42a145c0e4c171417914e8ab32becf",
+    "4f91b0bc8cc452c658e3437ec8a8d7cf685af53d8dd8592d6d02de9316220703"
+   ],
+   "long_tokens": [
+    5050,
+    9289,
+    572,
+    15114,
+    26,
+    358,
+    3949,
+    6424,
+    16302,
+    4518,
+    315,
+    8522,
+    12839,
+    642,
+    11,
+    12942,
+    304,
+    458,
+    916,
+    13891,
+    13,
+    151645
+   ],
+   "long_text": "My exchange was incorrect; I received UK pounds instead of Russian Rubles, resulting in an overcharge."
+  },
+  {
+   "id": "test-130",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.333581447601318,
+    -9.67733097076416,
+    -7.817956447601318,
+    -0.005456316750496626
+   ],
+   "hidden_sha256": "6beedd4187909a625e1938837e0421cd227670532c8428b5bad992783c0887e9",
+   "hidden_sha256_by_layer": [
+    "35b63ba1dbcc0b94c6f24cb748a04ec6fb2db9e901c90159486e2b07d54f544d",
+    "acbf691d4ad85a64a8743d3b193c36fa53c1e636972f99e007a003a63cd6ec02",
+    "2554cc27f3a8b864a543ba705bcf5f69e6f65d00214f5241ca94a582578f93bf",
+    "579e69ecf4488bc195d96d33c5143d05dd9355bd7a7c5224030b0c719557b6df"
+   ],
+   "long_tokens": [
+    785,
+    15114,
+    9289,
+    4379,
+    572,
+    9251,
+    311,
+    458,
+    1509,
+    14733,
+    13,
+    151645
+   ],
+   "long_text": "The incorrect exchange rate was applied to an item purchased."
+  },
+  {
+   "id": "test-131",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.8013386726379395,
+    -9.020088195800781,
+    -6.7700886726379395,
+    -0.004463471472263336
+   ],
+   "hidden_sha256": "96d47055446d554773c401a65058325114e5e5a2618a86a4945b6fdfdec585b3",
+   "hidden_sha256_by_layer": [
+    "77ef4da35286c9c7046d67b3dec1127367a5c430c244ebbd273c897e4ccae01b",
+    "f0312324a8f85ee3d935f6dbb2bc9e4712db83ebac8f7ff8f2d6de430c5ba021",
+    "f21812602011786aa1d0a5f76771d2e0df04cbde0599df4e699654c906d973fa",
+    "79248a791d531ea0a22328d52a76153dbe7d5a49dcd1e3f26e4432fad297a296"
+   ],
+   "long_tokens": [
+    785,
+    3701,
+    8160,
+    9289,
+    4379,
+    374,
+    49404,
+    13,
+    151645
+   ],
+   "long_text": "The card payment exchange rate is inaccurate."
+  },
+  {
+   "id": "test-132",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.527313709259033,
+    -8.464814186096191,
+    -7.683563709259033,
+    -0.01168891042470932
+   ],
+   "hidden_sha256": "dfb2cf33d0fec75fd6f89b42a4557934638b5749b8c042be9d20f149ba8c83c3",
+   "hidden_sha256_by_layer": [
+    "415e78ff96f4358b61a1e719c5f10d412e01408171f546f016dc640c9c2ec24a",
+    "f4e0128246d6219118e30edeef41f324d1809ff2caebb2b0949646c08ef45cd8",
+    "0721425f966b8fbd5273c4cbe1918332daa70f76612c922d74d1ee52d66b1cc8",
+    "0a6f0c6bb5d6dfc2cb1bbd7eb91ee99e9b3c1737e92d10262e4c11540965e543"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    369,
+    847,
+    7627,
+    572,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate for my purchase was incorrect."
+  },
+  {
+   "id": "test-133",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -6.658060550689697,
+    -9.861186027526855,
+    -8.111186027526855,
+    -0.0018105795606970787
+   ],
+   "hidden_sha256": "acb1ccfaec3cadb38fce3b1dd3ba454124cf690a7249c8ef46944fb347bca01f",
+   "hidden_sha256_by_layer": [
+    "634d73302d66745b1084e6908c74959415f41ff19fcd2ea612dbe909ce92b6e6",
+    "227afc6f4d24fce5f0c81febf0a0d3d6276c2a0b4551f601970193124cd0590e",
+    "e9e0f6739daf89705b852eb6b3e6453d473bb41e06d178a0ff69db965b72c1fd",
+    "a9ea01bc7048515c538d3000813858a6811b1ea542fa3da78c42b33890cede1c"
+   ],
+   "long_tokens": [
+    10234,
+    374,
+    279,
+    9289,
+    4379,
+    15114,
+    979,
+    358,
+    1281,
+    264,
+    7627,
+    22131,
+    30,
+    151645
+   ],
+   "long_text": "Why is the exchange rate incorrect when I make a purchase abroad?"
+  },
+  {
+   "id": "test-134",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -9.031517028808594,
+    -12.250267028808594,
+    -9.156517028808594,
+    -0.00026663561584427953
+   ],
+   "hidden_sha256": "11d96e6066a00839a7e35ac48b8d280a0adf2d37a6286b40cb42fabe8813564d",
+   "hidden_sha256_by_layer": [
+    "aa71bf04c3d83422dabf7cfac6e7192085b2b64dfd10462b1a379350943f7e53",
+    "785b648083f23e1e26074e16a50420f390f635f07d1b5630bbe9f5455a250439",
+    "be7b38268389a3e8eb630e3ce5367568556fd8be107cd52dd7aab60ea3a0a59b",
+    "03d3613bc32c907cff479b248653981e4f132c765a689326e01331f946b153e1"
+   ],
+   "long_tokens": [
+    40,
+    14733,
+    458,
+    1509,
+    714,
+    1730,
+    279,
+    9289,
+    4379,
+    311,
+    387,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "I purchased an item but found the exchange rate to be incorrect."
+  },
+  {
+   "id": "test-135",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -9.156444549560547,
+    -13.359569549560547,
+    -9.734569549560547,
+    -0.00019500737835187465
+   ],
+   "hidden_sha256": "f0a5cf165b44fb1ca9ec26863d6dfc6eb066d821e6cb5682bbd4096976e37ae6",
+   "hidden_sha256_by_layer": [
+    "d47df75617ff853842c3a6724cca228bffd69d7d53d090aa3b179710039c2b8a",
+    "437542d58577b2122b1ed4a1caf3268e8557e8cf807cdb7bbd237faed815a5e3",
+    "ad71c9b3c82130558165b4abdd6d157adccbfaf7f0c511874608e04df4dc8146",
+    "4e1f73fece6afd6b6d1732ae014ef8dac8111f086039a5d474c79ef86fda105a"
+   ],
+   "long_tokens": [
+    5050,
+    7627,
+    504,
+    24357,
+    702,
+    19006,
+    304,
+    458,
+    15114,
+    9289,
+    4379,
+    389,
+    847,
+    5114,
+    13,
+    151645
+   ],
+   "long_text": "My purchase from overseas has resulted in an incorrect exchange rate on my statement."
+  },
+  {
+   "id": "test-136",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.161465167999268,
+    -5.958340167999268,
+    -6.145840167999268,
+    -0.02084035985171795
+   ],
+   "hidden_sha256": "ec879ecaa6204595b9938d8363f4e5842f95f043d951578163fa7b469ab8ac64",
+   "hidden_sha256_by_layer": [
+    "8e6dac9329a6932c5124739089bf086c7bcd41125efda426a99ce664bcc922ae",
+    "5590fc8827a5f4f78824f610bf282ff38fb327c6e9cc065891ab8d888c4e8cdb",
+    "e93563bbc9fa9a500acd5f79b3ff4cbad4bff77e8bb86124fbfefc3c63ff5fdf",
+    "871320feba272c75e4c70033055a4c0cd2f458db8987929c7ced73fe7dbe0a7f"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    369,
+    847,
+    7745,
+    1537,
+    7728,
+    572,
+    15114,
+    11,
+    12942,
+    304,
+    458,
+    4960,
+    6757,
+    13,
+    5209,
+    4396,
+    432,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate for my transaction last Saturday was incorrect, resulting in an extra charge. Please correct it."
+  },
+  {
+   "id": "test-137",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.925680160522461,
+    -9.285055160522461,
+    -7.081930160522461,
+    -0.0038049458526074886
+   ],
+   "hidden_sha256": "d094c54da991d065aaa654176adb2aa352f32f833e5c6d3170e051c15e82fb52",
+   "hidden_sha256_by_layer": [
+    "f765aa52807bbf0f7461d18a6f39827ebe7f155d02f9c319b940223d052c654e",
+    "fd3da835c6d15d5f773aca390091b2395163aeec25fd6efcd42e523043868aaf",
+    "4b193e30c9d94443210e88023953771bb042fd04a4379b144bed263c424965e9",
+    "07ee454860e4c675c4c2a5ba9966954f1540049d7ede21a5ac7c7272d24a7896"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    369,
+    847,
+    3701,
+    8160,
+    389,
+    697,
+    2473,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate for my card payment on your service is incorrect."
+  },
+  {
+   "id": "test-138",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -3.2165708541870117,
+    -0.21657073497772217,
+    -5.575945854187012,
+    -1.9040707349777222
+   ],
+   "hidden_sha256": "d5286191fb95c6f62b7f4ab01e69dbaf3baca1f4ef690db27f62787cdc226e66",
+   "hidden_sha256_by_layer": [
+    "72cedd533a424903d594638f5e14a6e12c4297d251641ad9293c1f65722c2451",
+    "d4c64ccfc5ff74361324baaf5962bc49fc5b51a8791142b200230e62a2ae95cd",
+    "c1db2f88996396a48014c9cde0836ba56213b7ccaa71b5d4aa2ae466e7ea5aec",
+    "ca4f1c9b2520f9bb6621eb35654ea8d1551b155279f3c5db73086493ce29a7f2"
+   ],
+   "long_tokens": [
+    10234,
+    1079,
+    358,
+    1660,
+    11430,
+    264,
+    5080,
+    4379,
+    30,
+    151645
+   ],
+   "long_text": "Why am I being charged a higher rate?"
+  },
+  {
+   "id": "test-139",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -8.500320434570312,
+    -12.750320434570312,
+    -9.375320434570312,
+    -0.0003200257197022438
+   ],
+   "hidden_sha256": "288f9c74a56e30fe422fe3ce8c9a8dfbb344aa044aab2c3694dd383e50be4cff",
+   "hidden_sha256_by_layer": [
+    "a598fda1e48e2fdaf1de7a66ca4fed66829e3d977268c224fc6c48512a83a0fb",
+    "bf8bf2a1b4871ce78d99b4dba820a62d732ed48c8b1e6b454dd99f660dcea993",
+    "82cc636ccd1b17dab4974aab8c78163e954821f601f697ad0e67f59e7f6b9978",
+    "5daeee65a347eeb5baa168201371e118e9e233b2fad527c4bc2358087cfcfe8b"
+   ],
+   "long_tokens": [
+    785,
+    9289,
+    4379,
+    3897,
+    369,
+    847,
+    7627,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The exchange rate provided for my purchase is incorrect."
+  },
+  {
+   "id": "test-140",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -8.578411102294922,
+    -12.219036102294922,
+    -9.531536102294922,
+    -0.0002859421947505325
+   ],
+   "hidden_sha256": "2eb0be270fdb8407e87abd6a3d40c28b2df4819c5aa178f817aceac31430ea9f",
+   "hidden_sha256_by_layer": [
+    "6f77892b273a1242a034b45eaca4c4fb67d94687de8f1ffeaccdd710c3add40d",
+    "1e601fa1416c031893c10682d3e2af9142ec1478c62b67209c85659a761d20e3",
+    "a2d3610ab4bd142d69b535e2bf679c9002a864dbde02cbdbc712780df1edb1ab",
+    "c06f971cd41d677ee9d08fbcba1d5028f8514a0cec9700d28ea81dff57208948"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    279,
+    9289,
+    4379,
+    369,
+    847,
+    3701,
+    8160,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "I believe the exchange rate for my card payment is incorrect."
+  },
+  {
+   "id": "test-141",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -4.8077778816223145,
+    -6.6046528816223145,
+    -6.6671528816223145,
+    -0.01090295147150755
+   ],
+   "hidden_sha256": "f1f785e7a603d186f4e8a6fa11e0ec8ee022895ddbfd3f673bd59a6bb99efd91",
+   "hidden_sha256_by_layer": [
+    "19c9c3fbd2a3324fdc82650442da628ceb660790fa2945e428c38ce1b6198acf",
+    "749370c9c2b73ef77fa49cb37118a76158bbb675f0abd2fb819bbd838d3a2d15",
+    "7663b2d83ae491ce390b4c2249855932b78a268b8a3442ad933e880a05a5d61f",
+    "7ce9c523942804146bf48a2b589b64b2024e1c1637ba2feebe972d2a8089defa"
+   ],
+   "long_tokens": [
+    6986,
+    358,
+    5258,
+    279,
+    4396,
+    9289,
+    4379,
+    369,
+    847,
+    7627,
+    1865,
+    1537,
+    7728,
+    30,
+    151645
+   ],
+   "long_text": "Did I receive the correct exchange rate for my purchase made last Saturday?"
+  },
+  {
+   "id": "test-142",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.75358772277832,
+    -9.48796272277832,
+    -8.45671272277832,
+    -0.0035878352355211973
+   ],
+   "hidden_sha256": "9c6f5adc03a52b752b6e0fd80bcfddf0a9f9e54afd511c3b4fedda4e53e33e83",
+   "hidden_sha256_by_layer": [
+    "96aab0258db196b9359f978fbce242512b9ca9f1faac4a962bd69a33902df86f",
+    "c82fadda906684ca9e14acd7be866dd6d4d64a3361cf2f8f44eeeb4883fbd8ba",
+    "d8071cd4aa9c93ada6b893c2815bf130e4ea22d7a5aae8558706e1f00abfae5c",
+    "0634f51329efae360f6dd88b0fa9a5f8afd4cedda75881db73845f56987dbfd3"
+   ],
+   "long_tokens": [
+    785,
+    6757,
+    369,
+    279,
+    11413,
+    9289,
+    389,
+    847,
+    7627,
+    572,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "The charge for the currency exchange on my purchase was incorrect."
+  },
+  {
+   "id": "test-143",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -8.375333786010742,
+    -12.390958786010742,
+    -9.515958786010742,
+    -0.00033361115492880344
+   ],
+   "hidden_sha256": "a50b28d465dc370e559fb48f54aaaff961f6afd23740060b431255529f8c2261",
+   "hidden_sha256_by_layer": [
+    "9b5148ba8505af3ce7155360fb17b86f8d2d9bb0c52ec603a674e9bad2269a50",
+    "2757219b656571faf759b103406a766d9413bd8950ece9a8e5a3a2a4e520b48f",
+    "c2321656a52c5a8df2b5be267ebe5dca9d156f505f66c57cd380a120a874e1ca",
+    "0c1d66af85f89bbe79663d31a7ee91b141b230f4f79ecc01f93b1b3648180cd8"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    847,
+    3701,
+    8160,
+    9289,
+    4379,
+    374,
+    15114,
+    13,
+    151645
+   ],
+   "long_text": "I believe my card payment exchange rate is incorrect."
+  },
+  {
+   "id": "test-144",
+   "raw": "4",
+   "label": "card_payment_wrong_exchange_rate",
+   "answer_tokens": [
+    19,
+    151645
+   ],
+   "logprobs": [
+    -5.293992519378662,
+    -5.668992519378662,
+    -5.528367519378662,
+    -0.012742526829242706
+   ],
+   "hidden_sha256": "fba8e35e21e4aed1532e28a15d41ac2b1eaefe0deb2c1232894fff0bc9f4db3e",
+   "hidden_sha256_by_layer": [
+    "e73c24f0e03bb628c5759bc015e680096dde6050c622ca0f1ded9f5ca1f0bdcc",
+    "117a4cbe63184e583285a73b9a32e7945bde493eca0db72270aa9f91da52c34a",
+    "b0f8bdf43d4eaa6c9fa879719a870796ca65db8ef2e22975f050c936fc9f5ae1",
+    "e1ee3c19b71c7b2d58c03662fb73ef4fb7157b701690fd0871da635235796195"
+   ],
+   "long_tokens": [
+    40,
+    572,
+    916,
+    36961,
+    1537,
+    7728,
+    4152,
+    311,
+    458,
+    15114,
+    9289,
+    4379,
+    13,
+    151645
+   ],
+   "long_text": "I was overcharged last Saturday due to an incorrect exchange rate."
+  },
+  {
+   "id": "test-440",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.016521664336323738,
+    -6.875896453857422,
+    -5.204021453857422,
+    -4.969646453857422
+   ],
+   "hidden_sha256": "cb897ccc965f99f7e1c724c52df9a6a871c4464a0d5edb7b2151bfd98e91f77c",
+   "hidden_sha256_by_layer": [
+    "d58ee31c3d4e4e0ea0673b812fe56a5eff0a24022bca7e765001b015221d26af",
+    "8b6eaac998d8e2c9ef776e204eeeda60c045e5b8fd9770fbc3af018708ccec9d",
+    "ebc13b3637694c4b12b2d86456cf66c24467e99f587f18dd2055a1dbf58ada24",
+    "d38fe60d0e8a954acf80347dd01bdb28465b0256bbfb0675f336d6358c76dfbb"
+   ],
+   "long_tokens": [
+    5050,
+    18813,
+    8968,
+    11,
+    8482,
+    847,
+    15085,
+    11,
+    572,
+    22329,
+    504,
+    847,
+    34679,
+    13,
+    358,
+    1184,
+    311,
+    2504,
+    279,
+    3701,
+    311,
+    5358,
+    432,
+    504,
+    1660,
+    1483,
+    13,
+    151645
+   ],
+   "long_text": "My gym bag, containing my wallet, was stolen from my locker. I need to block the card to prevent it from being used."
+  },
+  {
+   "id": "test-441",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.657609462738037,
+    -10.501359939575195,
+    -0.0013594918418675661,
+    -10.610734939575195
+   ],
+   "hidden_sha256": "cb652351048fa58e3cea21935c96c0571667bcdf217b5f93b6e222819a543cf7",
+   "hidden_sha256_by_layer": [
+    "d35732e373993f7dcf3309636ee312bcbc498203c0d653b16319e0eb86c72dd9",
+    "d0606f4a868215754431daba2462f9c1d9fe515216e30078f386726f17e5789e",
+    "5f9d90cd1adc7431cc83eb493a922d50134434811e4c8641e65c3a8cdf0d380c",
+    "55a8cfe7b99ee669de46a679a1618c884a38fb1fab01f2f3bb65565fd3f45d0e"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    89560,
+    847,
+    3701,
+    323,
+    8679,
+    432,
+    1231,
+    614,
+    1012,
+    22329,
+    13,
+    151645
+   ],
+   "long_text": "I have misplaced my card and fear it may have been stolen."
+  },
+  {
+   "id": "test-442",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -2.115630865097046,
+    -7.787506103515625,
+    -0.1312558650970459,
+    -6.803131103515625
+   ],
+   "hidden_sha256": "a5191b9537f222be9819e25442c567ee1d4911b15c76b62212c2050b80e165b1",
+   "hidden_sha256_by_layer": [
+    "ac1bbd450687363753ef13a9746f2c0d8cd757812921a4eb2a8ec438413fd33b",
+    "7245ea310b1927388ad9e6d8352fdea4cd201fe605bf07aefad1c53548bdd757",
+    "ffddd5c6e6f65dd16a6a87f8b359511cbc4fb7aa6efc42ee590fc6ab0e25b984",
+    "f74018cc47ba1f16fe8b78dd9515f7e8f60f49540a3bdf205f5010e3a976894c"
+   ],
+   "long_tokens": [
+    5501,
+    1895,
+    279,
+    27383,
+    315,
+    697,
+    3701,
+    311,
+    752,
+    13,
+    358,
+    614,
+    2669,
+    1865,
+    264,
+    4282,
+    1895,
+    13,
+    2585,
+    646,
+    358,
+    7789,
+    498,
+    4623,
+    30,
+    151645
+   ],
+   "long_text": "Please report the theft of your card to me. I have already made a police report. How can I assist you further?"
+  },
+  {
+   "id": "test-443",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0005532164941541851,
+    -12.813053131103516,
+    -7.734928131103516,
+    -9.250553131103516
+   ],
+   "hidden_sha256": "d175a0bd57b1d8c58158c9d60977461ba65e923366bfe4b06e7c3e04fccb91d5",
+   "hidden_sha256_by_layer": [
+    "a6a838dc452268b7a770dd9f552edb20f3123bd707e03238eabb375bd69d572f",
+    "276d358159d6250101ce1d677feda9a00977e5f15d71d608b3e69aabd45a35ed",
+    "9936419d0a46a63435d450d5f014e92f6c49736d47ee6694a01ce64b70025d81",
+    "a8a007ef4abd29f6273df6247bd50e8ee650bb570e5b9e09fae9f1ca8cfb2f59"
+   ],
+   "long_tokens": [
+    5050,
+    3701,
+    374,
+    7402,
+    26,
+    432,
+    594,
+    89560,
+    13,
+    151645
+   ],
+   "long_text": "My card is missing; it's misplaced."
+  },
+  {
+   "id": "test-444",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -3.712519645690918,
+    -9.712519645690918,
+    -0.0250196922570467,
+    -9.009394645690918
+   ],
+   "hidden_sha256": "6fcd36fa80e9cef4999caea720d4fb370dfed77216f9698d1eb4300da240d5af",
+   "hidden_sha256_by_layer": [
+    "a707cfe2687dc17f9a979047a3e1260d10bc531337565eca7583ef0627555f22",
+    "2515d35b64102a3e237a362657bff3f72ca433345975fbaef79854f63676a9d8",
+    "0937aefc76ffe4a6fac64ccf33bc6a0604ba79c755da0adddcc6af41da9f05ef",
+    "30cbccca09e5f9e3a08898ce8d8a7d7c17574543f6c23d76dd2ac7aa0af39a64"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    5558,
+    847,
+    3701,
+    26,
+    1128,
+    1265,
+    358,
+    653,
+    30,
+    151645
+   ],
+   "long_text": "I have lost my card; what should I do?"
+  },
+  {
+   "id": "test-445",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.501614093780518,
+    -11.845364570617676,
+    -0.0016142207896336913,
+    -9.407864570617676
+   ],
+   "hidden_sha256": "cde7703a70c4d84bf1b8261fb6d3ed3962edd648b96c1cccb4e5c1bbe54837cc",
+   "hidden_sha256_by_layer": [
+    "fd94639071acb0b5c44325fa1b358cbe4c1200184eccdca0e3289e9da735387d",
+    "41d7f567e08ca02fb19fd3df1f1874810148c738344e4e43b89da9fbdf60ec1f",
+    "f8166cfbd1232c22916116777cecf1684afebb3e28385905bd358f3ff9bd7a1f",
+    "41ec8a2d1a849fd7595dd9bcd46384c220240a61fa9d59c498491e7da538bfbd"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    5558,
+    847,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "I have lost my card."
+  },
+  {
+   "id": "test-446",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -4.573189735412598,
+    -10.698189735412598,
+    -0.010689735412597656,
+    -8.838814735412598
+   ],
+   "hidden_sha256": "88882c061bf1fc5a8abfff870b33e8e35ee2c7812d1833b72106212e205319c1",
+   "hidden_sha256_by_layer": [
+    "c6672b615ab8ebbcd849f09649a4635b4a3bc8e4c09e1c92af20fa5f7f90c072",
+    "aecd165d0b882f2255d1a9162f53cfe3f09179154580c8879c434fa0434c1ed1",
+    "5e762a4d90372e8fc42d28105039b00c5e23505dcf456e554d1653026a0043b7",
+    "18f839b451523dbe2df35656674ea2b8c638b8c00c5b603beb1d1e83a98a0cf7"
+   ],
+   "long_tokens": [
+    47253,
+    847,
+    3701,
+    26,
+    33671,
+    12994,
+    4362,
+    13,
+    151645
+   ],
+   "long_text": "Lost my card; urgent assistance needed."
+  },
+  {
+   "id": "test-447",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -5.410869598388672,
+    -10.613994598388672,
+    -0.004619640298187733,
+    -9.738994598388672
+   ],
+   "hidden_sha256": "f722e8f607d51afedb653a1c28b84b41e4ceb0b0d25a34dd78317bcf1e0e2b0d",
+   "hidden_sha256_by_layer": [
+    "e776f8355477fb32125c07d69aacc031ff4878668a85054f1a9eb66029b1bce6",
+    "c02662413e1a92dd072c66f07095733a6fc9e238ed7a5b3be2dc26f9be89aa25",
+    "69490df0e6ba91047cb18aeced28d08e3c2006449bebe9778c817cf80080c2d5",
+    "f33080120c1d2a36f2948ad6c7275bb1ff53d5cef05b45d2fd07a70b05b547f7"
+   ],
+   "long_tokens": [
+    5501,
+    1896,
+    13922,
+    1917,
+    311,
+    1895,
+    279,
+    5558,
+    476,
+    22329,
+    3701,
+    323,
+    3645,
+    697,
+    6073,
+    369,
+    12851,
+    12994,
+    13,
+    151645
+   ],
+   "long_text": "Please take immediate action to report the lost or stolen card and contact your bank for emergency assistance."
+  },
+  {
+   "id": "test-448",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -1.8843573331832886,
+    -9.306232452392578,
+    -0.16560733318328857,
+    -7.837482452392578
+   ],
+   "hidden_sha256": "a0acd43761fc893845cb6b9924bf4285be7284755d027bbd32d2c3566fc84e29",
+   "hidden_sha256_by_layer": [
+    "2b51972b1b3239f61535cb64ada801b5367ec246e9a182d6d1cced7b8a2468c1",
+    "10e1325c653b8bd979e5886889fdd5714d4a3d05d5760591cba4c8646ec421aa",
+    "fed6091aa870366e974185c498a022b415370a6271d142793cec6e6d7be1ccaa",
+    "ced26fb9768ed753db70b55abd79a9dd08c46176bd7b2c81750083d6b3fbb966"
+   ],
+   "long_tokens": [
+    5501,
+    7789,
+    304,
+    41286,
+    847,
+    5558,
+    6668,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "Please assist in recovering my lost credit card."
+  },
+  {
+   "id": "test-449",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -5.691295146942139,
+    -11.050670623779297,
+    -0.0037952077109366655,
+    -8.113170623779297
+   ],
+   "hidden_sha256": "cd3a861020ff64330072cc8847c15d422d7213686e8dfb9d8994fe2a40d7c534",
+   "hidden_sha256_by_layer": [
+    "147c954c4a06a2b9015f9b84b7622c7b85dccb734509e7552b5acd05e13962e3",
+    "e5231eb365f22c876b617e2d0bfbf41d36cf8f0e7434f7c14a62ef7a7927cbc4",
+    "254f96a0f5756152f76071ac660fbd3dac535d4f8ab8e40a475cdbd23478f949",
+    "fb6272fb41ba900bfdc7311bdecdb1029794d4c119c9fffb62ffc9b80a095c1c"
+   ],
+   "long_tokens": [
+    5501,
+    7789,
+    752,
+    304,
+    41286,
+    847,
+    22329,
+    6668,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "Please assist me in recovering my stolen credit card."
+  },
+  {
+   "id": "test-450",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -4.898270130157471,
+    -9.726395606994629,
+    -0.007645274978131056,
+    -10.413895606994629
+   ],
+   "hidden_sha256": "38c0e0c61fcceef087d7c06c4f4773be8d5795191f2e9b4e00decd24594e7c3d",
+   "hidden_sha256_by_layer": [
+    "3778c34977c191c3fd43a8f037393cc9efcc26ade96f2cb97c23f73e0318ba88",
+    "e204a48fb2b5b68f935265c920762e36593966e2bb8fb3b5c348142e6fe64af2",
+    "81b9f9eecf7726d1735b5f54311a35fb1d866cc4b93000ef9f02463a959fa966",
+    "84074f5981dc39e8f52518c23e3ba050d7b70170511306323dd176ce43440211"
+   ],
+   "long_tokens": [
+    5501,
+    7789,
+    304,
+    48224,
+    847,
+    5558,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "Please assist in retrieving my lost card."
+  },
+  {
+   "id": "test-451",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.252054691314697,
+    -10.595805168151855,
+    -0.002054724609479308,
+    -9.955180168151855
+   ],
+   "hidden_sha256": "afbae4cc6aaa53ef601f912774fdfb5931ed000dbbb823ec4765039185e5a401",
+   "hidden_sha256_by_layer": [
+    "52c78aaf7ed826d5f0bc4d01ad2243122a52edb64333aa8b3fc91f49d2ae4be1",
+    "bba9cd3b257b55969eec3c99271478c5427c85dd3f3bb621da39e34aedd34c2b",
+    "84f1ac82a1a001ac9723f6b4319ba62f5663fa18c644d0e50554bcc2f3ad349f",
+    "aafba00f08577d65b7d6d31fc4849f1e0541fa0c180bc740a6627f8be541bb6d"
+   ],
+   "long_tokens": [
+    4340,
+    653,
+    358,
+    1895,
+    264,
+    22329,
+    6668,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "How do I report a stolen credit card?"
+  },
+  {
+   "id": "test-452",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.189690589904785,
+    -10.674065589904785,
+    -0.002190573140978813,
+    -9.564690589904785
+   ],
+   "hidden_sha256": "94c2d97edd0b2d2768839d67943952da58a40768286291f9252e7e8fd08228dc",
+   "hidden_sha256_by_layer": [
+    "67954d2d8313fc98a22c59a6d8a3938574e9dbdae977546d3cef72a0ff115742",
+    "a896c7bae905523490bc34507978836db0b869d8b230630425f230f0387f8df1",
+    "615210c818e7e09ca6a2e76ce8586d8702ec8faba8e77e62b2bc1645b07ab635",
+    "48638f0485cd4ec7dc1a7ab0c13a495b389e283a3aee0380e51839ab5a75f26c"
+   ],
+   "long_tokens": [
+    5050,
+    3701,
+    374,
+    7402,
+    323,
+    358,
+    8679,
+    432,
+    1231,
+    614,
+    1012,
+    22329,
+    13,
+    151645
+   ],
+   "long_text": "My card is missing and I fear it may have been stolen."
+  },
+  {
+   "id": "test-453",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.30606818199157715,
+    -1.8685681819915771,
+    -4.149818420410156,
+    -2.790443181991577
+   ],
+   "hidden_sha256": "e77030ce303cb9c1f99aa3f63c3d430a169f27c37c0546ef9457e42e285c4c6d",
+   "hidden_sha256_by_layer": [
+    "52cdd1c0b8a7852246e81dab18236e260cb8371e6edf86ee63d2abc213a8af49",
+    "c3184c672c8839c7f7deccf10129f98cad12ad48d02a53e789b62c5671bddc6d",
+    "2527f79b50c848df5e3bd4e3cd38c71219bae00f1eedb7115ad37e85a2d18146",
+    "881ba48fbe4a38911b08fc0aa2b466ae249d85dfab577d30c59170fecbca4dea"
+   ],
+   "long_tokens": [
+    9454,
+    11,
+    264,
+    2975,
+    315,
+    279,
+    4282,
+    1895,
+    374,
+    5871,
+    369,
+    26568,
+    279,
+    1895,
+    1882,
+    13,
+    151645
+   ],
+   "long_text": "Yes, a copy of the police report is necessary for completing the report process."
+  },
+  {
+   "id": "test-454",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.11655532568693161,
+    -5.272805213928223,
+    -2.4134302139282227,
+    -4.554055213928223
+   ],
+   "hidden_sha256": "33fa3977ada84d8d01862cba041729607d064da688d5ff414a8b2db516e56180",
+   "hidden_sha256_by_layer": [
+    "d5a08ae0d25b3c72d1cbdca3893658b1538b202deab4d1a6667ca8139dd0fcca",
+    "8702d11d948a300c40a1e796cd589d9b916f1f6fec50ded0f84af4052553773b",
+    "4e8b911ceaad53294bef2fa2b0ccb898ef10ad552f2417e44a245cb26cad0a8e",
+    "d89065085f4d1cd7798def3631c5698daa84deb613fb58f66c633ed22c94bac5"
+   ],
+   "long_tokens": [
+    40,
+    5558,
+    847,
+    15085,
+    8482,
+    678,
+    847,
+    6668,
+    7411,
+    13,
+    16503,
+    498,
+    4486,
+    2504,
+    279,
+    3701,
+    323,
+    3624,
+    264,
+    13723,
+    30,
+    151645
+   ],
+   "long_text": "I lost my wallet containing all my credit cards. Could you please block the card and send a replacement?"
+  },
+  {
+   "id": "test-455",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -6.205262660980225,
+    -10.642763137817383,
+    -0.0021377585362643003,
+    -9.908388137817383
+   ],
+   "hidden_sha256": "64b58409bd7cd12843b07fc3ad178addd5cb00317b8a0a1e6214938b8e964983",
+   "hidden_sha256_by_layer": [
+    "ba736464314bdee7b1d75328ac1bc8346e0c0b6f5274f72c1228a50c43861172",
+    "cf2fcbaf2ae9a0dfc55497fc7eeabb8070887982471edad54d3fd678e8d49cd3",
+    "3bb68ce013c0cb0725f60775b5064d4c8791be24a76a263151a27130e5cd7c6b",
+    "8e5c1c5a23584a41897118dcc0a228a67bb4b87ce8ac9fc251b81d89b93122ca"
+   ],
+   "long_tokens": [
+    3838,
+    7354,
+    1265,
+    358,
+    1896,
+    311,
+    11731,
+    264,
+    5558,
+    6668,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "What steps should I take to recover a lost credit card?"
+  },
+  {
+   "id": "test-456",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -4.6818084716796875,
+    -9.338058471679688,
+    -0.009933325462043285,
+    -8.291183471679688
+   ],
+   "hidden_sha256": "fa7782171ed348f16ec0d40b6b2f14b1e5b7b9e6790aa56f7d1d18413ddf0f3a",
+   "hidden_sha256_by_layer": [
+    "b50d7f3847c8e2f9991851d34cad1e667246e6f8aa1b89a9b4fe5aa97e1da2cb",
+    "971f3d0376869c656d89f9f7e6fbf6ed48dc1b54d5b1471c44beb83aa5ac7c12",
+    "499ada19d6e4bede357b354a892c1a5c702181a66f99f81b7e1ee573ed25a8c4",
+    "18953df8bec516ed3583f1ad7e9aa77461ce76da857d39d084df0aa9c71fde62"
+   ],
+   "long_tokens": [
+    40,
+    1184,
+    311,
+    614,
+    847,
+    3701,
+    19690,
+    438,
+    432,
+    702,
+    1012,
+    22329,
+    13,
+    151645
+   ],
+   "long_text": "I need to have my card frozen as it has been stolen."
+  },
+  {
+   "id": "test-457",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.0007558587822131813,
+    -11.76638126373291,
+    -7.563255786895752,
+    -8.59450626373291
+   ],
+   "hidden_sha256": "6e2010d90aa3186e9510e7e83d2006b076c9fd270250a6009d1bf0999a21a047",
+   "hidden_sha256_by_layer": [
+    "ced1f9729a0859758aada5c97c40f7c7fb2cc5aa12dc52e27c2edbdf9bacbf02",
+    "8078b1326e46fdd9a8726ee9eaaf6205ca2faa441931b2ca6f03920f98a41fab",
+    "c63027fdd05daea90fe0ce5d898a12d06e57d5d3a87a3dcab61fc5ff59b735c8",
+    "0418b9d8189e5689b877bf542afced7e5ac227fa7bd8aff6c58f21693892f380"
+   ],
+   "long_tokens": [
+    1,
+    5501,
+    7789,
+    752,
+    304,
+    71891,
+    847,
+    5558,
+    3701,
+    1189,
+    151645
+   ],
+   "long_text": "\"Please assist me in locating my lost card.\""
+  },
+  {
+   "id": "test-458",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -4.634884834289551,
+    -10.69738483428955,
+    -0.009884931147098541,
+    -9.86925983428955
+   ],
+   "hidden_sha256": "7fe89b597bfe5256c909c77957d4647b53985a62bf4b2a0ed30401b9433e4458",
+   "hidden_sha256_by_layer": [
+    "643a12bed142c4bde13ebb248161a52920580148261bb36064cee236675d9144",
+    "b8b11784e32f95dd780cb2665d8e503d5d7a431dd7ddb23248c7285edbe8741c",
+    "546d7c1e2040a0ed964379958b2821482d3a69c23911d7619b0d853ce2609a96",
+    "4a61435f063e4072b1dd9ec54f8e361809418f01b9acdfc7c8fe9ff6f5bf6aa1"
+   ],
+   "long_tokens": [
+    2679,
+    498,
+    9052,
+    697,
+    3701,
+    11,
+    3645,
+    6002,
+    2473,
+    7069,
+    13,
+    151645
+   ],
+   "long_text": "If you lose your card, contact customer service immediately."
+  },
+  {
+   "id": "test-459",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -5.691095352172852,
+    -10.269220352172852,
+    -0.0035953186452388763,
+    -8.941095352172852
+   ],
+   "hidden_sha256": "945aad0bc94defe843f64c62a70ffe4d016dcb31b35ab21b10e27b5fa4927a8d",
+   "hidden_sha256_by_layer": [
+    "adbad8c43e8adfd2d0f09380a77c4cafa2026f05cbdf3dd6693ff537bb11514b",
+    "18c41f49d4dfdce734928ef7eea988002a5f35774a4699f09931c2eb785b2ba9",
+    "b4d6d89b901a3c7753e8adfc906419749979d216f1a61bc40ddb2515e47d5dd1",
+    "eae311b74c7b372677c1e871be84d90398ffbf516f014994d11fa928901d6624"
+   ],
+   "long_tokens": [
+    40,
+    1373,
+    12994,
+    448,
+    264,
+    89560,
+    3701,
+    13,
+    151645
+   ],
+   "long_text": "I require assistance with a misplaced card."
+  },
+  {
+   "id": "test-460",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -7.079041481018066,
+    -12.016541481018066,
+    -0.0009162995265796781,
+    -10.063416481018066
+   ],
+   "hidden_sha256": "45ed54118b34a3bb4abbeca83cef998af958613d38d171a08ffa3f874811e904",
+   "hidden_sha256_by_layer": [
+    "3384be5adba1bafbc185964b305bebc9e1611b9c654aed67314099ad308e91c1",
+    "db54af0eebc06a25b9c98cb1ab7e7d48260d7d0ddc3e5a9a233f954a44c64cf4",
+    "86162324b676716538d9f634e1019f4b4e45b82acc6470bffb80f0c3a01412a0",
+    "c341393df871562ebf4152020a33f344eaa3e9ad2818c83e374b8a0846aae2b1"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    847,
+    3701,
+    702,
+    1012,
+    22329,
+    13,
+    151645
+   ],
+   "long_text": "I believe my card has been stolen."
+  },
+  {
+   "id": "test-461",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.06711821258068085,
+    -4.207743167877197,
+    -3.3014931678771973,
+    -4.676493167877197
+   ],
+   "hidden_sha256": "d76cb56ae75267ecbf46a53c726241f23934c2afc6c51ad567aef42e783def05",
+   "hidden_sha256_by_layer": [
+    "0f6be7ed55e4a0fe0eea62d66ab78020e87ba8dd4c096d8ae7c2e14b608708b4",
+    "7280e8e5212944b64acc328be89ecbf6a3579087db78e64a93234eebfc3836c1",
+    "8f68f5eb917568051bdc8a32fdbaf8cbd9ba36d66fdcefe8f8b4de582f310c84",
+    "814b3b810a9308759a391da9474f8c80a5f8397734b43416423596851189a0d7"
+   ],
+   "long_tokens": [
+    54511,
+    39506,
+    847,
+    15085,
+    389,
+    25898,
+    34455,
+    14385,
+    86821,
+    6788,
+    3351,
+    11,
+    323,
+    358,
+    1184,
+    311,
+    1414,
+    421,
+    1052,
+    1033,
+    894,
+    13553,
+    311,
+    990,
+    279,
+    3701,
+    323,
+    421,
+    432,
+    1265,
+    387,
+    19299
+   ],
+   "long_text": "Someone stole my wallet on Piccadilly Circus earlier today, and I need to know if there were any attempts to use the card and if it should be blocked"
+  },
+  {
+   "id": "test-462",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -3.0342259407043457,
+    -8.956100463867188,
+    -0.04985085874795914,
+    -8.659225463867188
+   ],
+   "hidden_sha256": "40f344b9538a891195ad93be19554c77751ccac57fc9db784eb84d3c074ed83b",
+   "hidden_sha256_by_layer": [
+    "6591faf5df3aaf2538ddc22cb61c811d3c1c3a8ce5865238afbbb7583287cfad",
+    "5f3e97006b91d5dbf10cf01b0ef423bbde716a904b5ec3d9f189445355d5826c",
+    "8f99734297c8acfe3bba4e70db04886c0e56b2c9746857f0bf2cfe8782c52db9",
+    "76ce2e6374cf33e64ab84ada79ac7b594db5d6d4f11ab1d92ea5fd59264bbd15"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    847,
+    5558,
+    3701,
+    702,
+    1012,
+    1483,
+    553,
+    4325,
+    770,
+    13,
+    2160,
+    1052,
+    264,
+    1616,
+    311,
+    1779,
+    421,
+    432,
+    702,
+    1012,
+    5786,
+    2591,
+    30,
+    151645
+   ],
+   "long_text": "I believe my lost card has been used by someone else. Is there a way to check if it has been misused?"
+  },
+  {
+   "id": "test-463",
+   "raw": "3",
+   "label": "lost_or_stolen_card",
+   "answer_tokens": [
+    18,
+    151645
+   ],
+   "logprobs": [
+    -2.5262467861175537,
+    -5.666872024536133,
+    -0.08874683082103729,
+    -7.291872024536133
+   ],
+   "hidden_sha256": "46986723b0ec4e7d3652c527489ff24d8ba5ef8851d2f6f8368a0f88537bbe52",
+   "hidden_sha256_by_layer": [
+    "880f1fd5a45eb41e9cf1097f8df0670ac8ced037e693ffe3fafb5b800024a5aa",
+    "94e2c317a9ebba72a16d1d3fec350374c5baa5f8231d62af27e3396a58e78f40",
+    "0f7c9e5745547278942dd30e0606380d45b111d82955de6a7fd6ebd2b9c672a0",
+    "41ac07805d7e3eed64bd3cb38f7e5ad47a3093f9181de5eff77bdbe26c9e598e"
+   ],
+   "long_tokens": [
+    4340,
+    646,
+    358,
+    29930,
+    264,
+    22329,
+    6668,
+    3701,
+    30,
+    151645
+   ],
+   "long_text": "How can I freeze a stolen credit card?"
+  },
+  {
+   "id": "test-464",
+   "raw": "1",
+   "label": "card_arrival",
+   "answer_tokens": [
+    16,
+    151645
+   ],
+   "logprobs": [
+    -0.5429579019546509,
+    -9.57420825958252,
+    -0.8710829019546509,
+    -8.16795825958252
+   ],
+   "hidden_sha256": "88e75089976a85b10d739a8eaedb576c871f77822b061c3c22e23cf6389f0dda",
+   "hidden_sha256_by_layer": [
+    "fa60edf2dc9936bf727528a86762d7a90789e4c0bf99ac3b8eecc8c5af683bea",
+    "30601fb6031ec0056c6722c68cf8ae57d92c9fa8c3314e004f956cc38b55cd27",
+    "e4d6a2c066a1a37ab81dec6550a76fc3ff63e85bd4fc661089f1d90f023dfac1",
+    "c81c942f58d0adb0a8204a2400a0126fca4690745030dd5dc2a95a97cc0cf8cd"
+   ],
+   "long_tokens": [
+    2679,
+    697,
+    3701,
+    374,
+    5558,
+    476,
+    22329,
+    11,
+    3645,
+    6002,
+    2473,
+    7069,
+    13,
+    151645
+   ],
+   "long_text": "If your card is lost or stolen, contact customer service immediately."
+  },
+  {
+   "id": "test-2880",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.501726150512695,
+    -0.0017263285117223859,
+    -10.782976150512695,
+    -11.407976150512695
+   ],
+   "hidden_sha256": "9f63f71f1319e8aa917598ed2dce93e4b46020fc33e99b0e066fb566fccb5d32",
+   "hidden_sha256_by_layer": [
+    "6d246808cf7eb87d6abef9b7820a2e9afc170b251280e8991b83abc5b9c575f7",
+    "b070810f0c8155f83ec43be00bd155b85d5915356b90d4485b909ed87d1c53ff",
+    "dcb25b99958c9db8b7941371112738eba260f4388d85ffe2009561e7526d8a03",
+    "46720fc2c782ec38b18fcdd5d6008810024a89614519771361e518f49909f367"
+   ],
+   "long_tokens": [
+    3862,
+    525,
+    12436,
+    5815,
+    448,
+    8350,
+    85204,
+    13,
+    151645
+   ],
+   "long_text": "There are fees associated with cash withdrawals."
+  },
+  {
+   "id": "test-2881",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.298349857330322,
+    -0.0014747231034561992,
+    -8.532724380493164,
+    -7.751474857330322
+   ],
+   "hidden_sha256": "664d1cb0d99ba4958d22aa21c6fab3ae8e93db07969ffb630f57885a9523f95c",
+   "hidden_sha256_by_layer": [
+    "1107d1d2caa591f42ba43d7559eaa65fb028f9c7f5b3503bc687c1284ca1b6ac",
+    "678e5a82dfdee8ca7ee5a24d79d5e5ca748796ff3afcbb0ed2e15c7172f20650",
+    "68f05b07d2ebdecec223dde6dc0bc415d9939eaf788bc732c031a6dc79ece1b5",
+    "4b2dc1e389464bda0b3d9b516a264aef5067f7b5e7e9fea52dc3adbb3f140b0c"
+   ],
+   "long_tokens": [
+    40,
+    572,
+    11430,
+    4960,
+    369,
+    82960,
+    8350,
+    11,
+    714,
+    358,
+    2776,
+    537,
+    2704,
+    3170,
+    13,
+    151645
+   ],
+   "long_text": "I was charged extra for withdrawing cash, but I'm not sure why."
+  },
+  {
+   "id": "test-2882",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -8.078646659851074,
+    -0.000521523819770664,
+    -9.828646659851074,
+    -10.750521659851074
+   ],
+   "hidden_sha256": "f02bbf0fa7328227f5747172f4c161447194e30e8ba45b571255ee15ca0b0ae9",
+   "hidden_sha256_by_layer": [
+    "e83ba392ad50a6a4081491603d4eb79a799b62613d4ecb13f4c3e31f6f8182bc",
+    "c71eacd68e94c9d864a74eb3a98f41eb668476900b3c1a36d24f092e4fed54ab",
+    "cf7ba3aa00e14ae66d1f353744785fc69f3a54b90282dfd1db09ce735caad0fe",
+    "9adeb382e2a57d37b718ea5be4ce479e41d47e3d971c407469d84ed3d39323a0"
+   ],
+   "long_tokens": [
+    10234,
+    1079,
+    358,
+    1660,
+    11430,
+    369,
+    8350,
+    85204,
+    30,
+    151645
+   ],
+   "long_text": "Why am I being charged for cash withdrawals?"
+  },
+  {
+   "id": "test-2883",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.564416408538818,
+    -0.0019165972480550408,
+    -9.626916885375977,
+    -10.017541885375977
+   ],
+   "hidden_sha256": "ae3f6ee65011967e890e135655c6594237d077573b80622024c8e18a8014defd",
+   "hidden_sha256_by_layer": [
+    "ae8bf999eb63c98746869a346e5a8465314ac0149a0f5e9acf51c1d45b917137",
+    "ca31b1b8d42983811bbdb492dc24536f8273c33181a26f843377233b04a71f35",
+    "bcfac809a9dcc1993c55d5f4001a2cf0ff287111749fce0ce6eac09a836ac4c4",
+    "0abe66de90b53405886d75bca5a808aa1febc360458704404a5da44de4105bfd"
+   ],
+   "long_tokens": [
+    3838,
+    374,
+    279,
+    6757,
+    389,
+    847,
+    2692,
+    369,
+    279,
+    8350,
+    29736,
+    30,
+    151645
+   ],
+   "long_text": "What is the charge on my account for the cash withdrawal?"
+  },
+  {
+   "id": "test-2884",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.814249515533447,
+    -0.0017496529035270214,
+    -9.157999992370605,
+    -10.345499992370605
+   ],
+   "hidden_sha256": "bec2b80f638616477842a4a3d728f0acfff5662aaa0d758d506377457bb0cd4c",
+   "hidden_sha256_by_layer": [
+    "4c2a8e9f6c78f97f09da272cba26f70fada7509b73083a7fff9d4afccff333c5",
+    "3759e7c380840c88b78c70cb987b64c61b0033fd8ff717d4f39ca5a25be94e58",
+    "11bb22345f3914a1617141c82a0312dc9a67182ac05b856fa8dcc86e8febd029",
+    "f8d04617cd867943a401be8c9c37c25b0eff05364e5134846ab3712ea2c3b352"
+   ],
+   "long_tokens": [
+    10234,
+    374,
+    1052,
+    264,
+    11060,
+    369,
+    8350,
+    85204,
+    429,
+    572,
+    537,
+    3042,
+    1573,
+    30,
+    151645
+   ],
+   "long_text": "Why is there a fee for cash withdrawals that was not present before?"
+  },
+  {
+   "id": "test-2885",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -5.023360252380371,
+    -0.007735061924904585,
+    -8.210860252380371,
+    -9.007735252380371
+   ],
+   "hidden_sha256": "6cdb25f423e7a68deba74398dbcd1c1e5cd6cbce902a1186759a3bea11f2a22f",
+   "hidden_sha256_by_layer": [
+    "36be60e0115725e74ed0b1599ec42c3681279bb1d7ab83c0f9485fe3d1b6cda2",
+    "49b5ed559a81d39a630ccf27fba92af8e73b6e0bc832588706f07a07d09721c1",
+    "ef1126e5149dc97938a9a6a7f8d7d4838c734fbd19057b7f42c3680fc4c33340",
+    "746c9deb8f6f95ba519947f6b8589b34d12e953ac70d6a6d1d7af84ed191f580"
+   ],
+   "long_tokens": [
+    10234,
+    374,
+    1052,
+    264,
+    6757,
+    369,
+    8350,
+    85204,
+    1865,
+    1283,
+    22577,
+    65408,
+    30,
+    151645
+   ],
+   "long_text": "Why is there a charge for cash withdrawals made after purchasing groceries?"
+  },
+  {
+   "id": "test-2886",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -5.303074836730957,
+    -0.006199889350682497,
+    -8.771824836730957,
+    -9.303074836730957
+   ],
+   "hidden_sha256": "37e9587d5b744c91d1e78a58dfef1922f29e3db14331332ad5fd246c6f6f338a",
+   "hidden_sha256_by_layer": [
+    "d14f31d3e0912384e2dcaa0fb187a29cc234b48de9567c355a7c7399c098f111",
+    "e362624b6a2f5b1877b8ad0dab81433f3dd81bbf34ee2689f41ee04a575638f9",
+    "929e66f87971e55f9a6b7862c380fa56c434bebdb67d6f86d67206e05012b589",
+    "c578efaf8c17d060af2dcd1f88283112b76c2b4cce42bf81ed7719a318f1d518"
+   ],
+   "long_tokens": [
+    10234,
+    572,
+    358,
+    11430,
+    264,
+    29736,
+    11060,
+    518,
+    847,
+    46035,
+    979,
+    358,
+    8990,
+    944,
+    1012,
+    11430,
+    8597,
+    30,
+    151645
+   ],
+   "long_text": "Why was I charged a withdrawal fee at my ATM when I haven't been charged previously?"
+  },
+  {
+   "id": "test-2887",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -4.588771820068359,
+    -0.010646921582520008,
+    -9.46377182006836,
+    -10.72939682006836
+   ],
+   "hidden_sha256": "301e1b3028aa7683a7e692f96dab388d61fa20cad62e89ed3ec084de9f18c66c",
+   "hidden_sha256_by_layer": [
+    "a7ae5f7a6e2b5591b10b170092b60ad357217d827e6f76f2da4b611ac629aeff",
+    "35c2e1179e14df8c8f4df9570320c82579bdc188dcd861929b5404ffc5721489",
+    "83c3ffba6f3d86732a7316b68b4e2c3fcbc950c0d7d599391c6223510d80f89d",
+    "ef5d66141e95178ac81500fea76721e0583b5828511ae52c62efbebdb70426bc"
+   ],
+   "long_tokens": [
+    5404,
+    46035,
+    8350,
+    85204,
+    1431,
+    61522,
+    264,
+    11060,
+    30,
+    58687,
+    11,
+    807,
+    1033,
+    1910,
+    11,
+    714,
+    358,
+    2776,
+    2567,
+    311,
+    2291,
+    311,
+    1281,
+    85204,
+    1431,
+    13,
+    151645
+   ],
+   "long_text": "Do ATM cash withdrawals now incur a fee? Previously, they were free, but I'm required to pay to make withdrawals now."
+  },
+  {
+   "id": "test-2888",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.532127857208252,
+    -0.0008779485360719264,
+    -9.42275333404541,
+    -9.75087833404541
+   ],
+   "hidden_sha256": "ba74d448fd95a122b48df7a038cfadba869d00db43fb8d000dd5c8700fcdd633",
+   "hidden_sha256_by_layer": [
+    "d3141656d2ca5d67faf5546e20007fa66e91f2a22a6aabfbd66d0c35ec318f1d",
+    "3ba491f60aadda54cc0c5892a4c3b7e76b24ed4626d9e712cc1c083a5a823333",
+    "acb1f65e6690245c6c72ea302339d7b0a3bc70bf9c98275df87f590524ff4c4d",
+    "710942c7eabc57c40756b8f782b8969fee5e38f7b3ea2412f4bf086321c08aab"
+   ],
+   "long_tokens": [
+    3838,
+    374,
+    279,
+    5107,
+    11060,
+    369,
+    82960,
+    10514,
+    30,
+    151645
+   ],
+   "long_text": "What is the additional fee for withdrawing funds?"
+  },
+  {
+   "id": "test-2889",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.407063007354736,
+    -0.0008131535141728818,
+    -10.157063484191895,
+    -11.297688484191895
+   ],
+   "hidden_sha256": "d1cf856b74c8e461ed6861373b486960c4dc1c510ee39fdb6c0d6d231041e35a",
+   "hidden_sha256_by_layer": [
+    "52f27379b15a8b9e7e6c3b188ef6659a9a979a2fd3fb6614d3662efa14291144",
+    "b1bb1bff1085c16ed29ac9a0495e92a7c04f556fd5475a80212a47784db2b2b4",
+    "b3df8ed622486132c00a5d9b1fef8885bdc38d995d6e1168753edcf5d898d2be",
+    "704130c517cea4b027757a706aacf9697e7b1112b05abbdd980800c606ca9141"
+   ],
+   "long_tokens": [
+    2610,
+    1033,
+    11430,
+    264,
+    11060,
+    369,
+    82960,
+    8350,
+    13,
+    151645
+   ],
+   "long_text": "You were charged a fee for withdrawing cash."
+  },
+  {
+   "id": "test-2890",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -5.364598751068115,
+    -0.005223555024713278,
+    -9.833348274230957,
+    -10.005223274230957
+   ],
+   "hidden_sha256": "174853ecd46995d4a68ab3f63d62bf42f4cb397fef1ea0769ec6c009c27a10bd",
+   "hidden_sha256_by_layer": [
+    "c66c6e0317e1f71f58747a24f366fa037eeb09b60f3bb322f725d3d3be9a7b11",
+    "ea32b1399620c6035648e1a4eb31d0a95eb51ea9c44187a746b5b0a88ee52a2e",
+    "b7268c4610662cedfdad53560a21edb1e6630e118ca2197d5c47e525aa79f320",
+    "2450bff1cdd3399050eef8be4d76746368175f20b6c7c5544339392c8a1f0ddf"
+   ],
+   "long_tokens": [
+    2610,
+    3949,
+    264,
+    11060,
+    1576,
+    315,
+    279,
+    3793,
+    323,
+    4682,
+    498,
+    7230,
+    311,
+    13,
+    151645
+   ],
+   "long_text": "You received a fee because of the terms and conditions you agreed to."
+  },
+  {
+   "id": "test-2891",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.408215045928955,
+    -0.001965259201824665,
+    -9.751965522766113,
+    -9.955090522766113
+   ],
+   "hidden_sha256": "e8afd6f7a066de355dbc79a478f066241ea642ef483b9c0f6d72b3546ff763d9",
+   "hidden_sha256_by_layer": [
+    "dbd79aa53ec0fca709cf9242932d1fb540cbf64e771ecb3f73c194e74481b433",
+    "53ec9667139e1372b80d514039d4418e3a684bd4655bcfa739cecaeb316406bc",
+    "66bbdb3aaad45aa7f5467195ab834d1fb50d048ac7b502f77065717579154850",
+    "93c3347a838fbecf67bd87cd6cfaba220dcfd54e3abd4ff34ccdd7cb8426a0d3"
+   ],
+   "long_tokens": [
+    10234,
+    572,
+    264,
+    11060,
+    11430,
+    311,
+    847,
+    2692,
+    429,
+    1265,
+    537,
+    387,
+    3042,
+    30,
+    151645
+   ],
+   "long_text": "Why was a fee charged to my account that should not be present?"
+  },
+  {
+   "id": "test-2892",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.453917503356934,
+    -0.0007926659309305251,
+    -10.469542503356934,
+    -11.141417503356934
+   ],
+   "hidden_sha256": "6d212f6a290477a2c534e8358f50106c2f511039df312f8341956a2dd255477f",
+   "hidden_sha256_by_layer": [
+    "896a8b13ed76ad13bbbf5d817c2793dcb5bd5b0e8aaaf22ec1cb82fb2f64856e",
+    "d3deb39a01c0917bd000167b9b9ef26dafec039931945701e5d2e0ed720938b7",
+    "7e8872c0c554b49e144aeaf2334506b86dac83f4e5d0a026534cf3e184e1a9c3",
+    "2099d53684aae400a0138d3a5ec65738f9ff8c2b89aa41f9e7cd60d445466d9a"
+   ],
+   "long_tokens": [
+    10234,
+    572,
+    264,
+    11060,
+    51772,
+    979,
+    12308,
+    8350,
+    30,
+    151645
+   ],
+   "long_text": "Why was a fee incurred when receiving cash?"
+  },
+  {
+   "id": "test-2893",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -3.700413703918457,
+    -0.028538726270198822,
+    -6.919163703918457,
+    -6.841038703918457
+   ],
+   "hidden_sha256": "9caa753559a5140e5a224433ee9975b18c483b6c205ebd3a0a1be50c38fd0dac",
+   "hidden_sha256_by_layer": [
+    "928d0a047ca2ae2f6889fa8ce1343d667289975c12491afe1eaf08bdbe9246bd",
+    "a780ac31afc29be534e0b6f1b4b067f99614a24b466de2914efbb6dee70544a3",
+    "2ea219b321f5c3d46e34d2dfa6f0fd11150cc6b991284dbe503031e2996e6251",
+    "c27e4e50dd386753e2544679589fb281641ea77b325ba9400cc8d7aacdc5c61e"
+   ],
+   "long_tokens": [
+    13048,
+    11,
+    358,
+    2776,
+    8098,
+    311,
+    2621,
+    264,
+    3213,
+    7745,
+    11060,
+    389,
+    847,
+    2692,
+    11,
+    438,
+    358,
+    5926,
+    61665,
+    10514,
+    518,
+    279,
+    46035,
+    2041,
+    43014,
+    264,
+    11060,
+    572,
+    9251,
+    13,
+    2585,
+    646
+   ],
+   "long_text": "Hi, I'm calling to address a recent transaction fee on my account, as I recently withdrew funds at the ATM without realizing a fee was applied. How can"
+  },
+  {
+   "id": "test-2894",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.907445907592773,
+    -0.0011957883834838867,
+    -10.657445907592773,
+    -10.548070907592773
+   ],
+   "hidden_sha256": "642063d261ca598d403935c6d1f3e6ba48a5d819c6c8be3a9a97b00efdd78efc",
+   "hidden_sha256_by_layer": [
+    "c02bd5e3594c896c12b67bae692c0fb96f9faaff965f7d26eaf8eeb226b47f71",
+    "9ca3d0e071b4f5e4f23b604893a0ea4f6d96b47e2d3f76272c9144dc1651901a",
+    "8695162f3f644d128bdf45e9af68e7d1b1fb7b94960fc5674868468c0a278b2f",
+    "561b7e178fa07db7599694e576f7bb47767256305348016a6560cae24f45a9a7"
+   ],
+   "long_tokens": [
+    32,
+    11060,
+    572,
+    25980,
+    369,
+    847,
+    3213,
+    29736,
+    13,
+    151645
+   ],
+   "long_text": "A fee was imposed for my recent withdrawal."
+  },
+  {
+   "id": "test-2895",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.20408296585083,
+    -0.0009579836623743176,
+    -11.016583442687988,
+    -10.938458442687988
+   ],
+   "hidden_sha256": "e1be7e9de1f9627ea968dfe5babdee829e1666e7aaea7b0d9218aa457b98667b",
+   "hidden_sha256_by_layer": [
+    "936d44ccd431274b12042dae9af4eeed1c6b3017be8141ada81d5ecc86063e89",
+    "78055de65b1da28b45b25ba4a25757e110ab52565783c511c533faa2558a0562",
+    "bcc3b8487bd6b38ad8ca57084466f9a57b17f9a2acc5afafcdf054cda2f51e1b",
+    "9e3faddeca0653384544a7ca8a1822ef163b8be15f49162a3faf1bc3d3392eee"
+   ],
+   "long_tokens": [
+    40,
+    3949,
+    264,
+    11060,
+    369,
+    458,
+    46035,
+    29736,
+    13,
+    151645
+   ],
+   "long_text": "I received a fee for an ATM withdrawal."
+  },
+  {
+   "id": "test-2896",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.0024094581604,
+    -0.002409533131867647,
+    -8.205534934997559,
+    -7.4711594581604
+   ],
+   "hidden_sha256": "baacff49a2aacd4a0b19f4ada63d7ef1abf722b5143b2251fbf741a6d67878c8",
+   "hidden_sha256_by_layer": [
+    "d5373a90d9a44c564f6c939f4d193f4588779eccf71b5bada6b81102dd46f7b3",
+    "4d275d7f0bb39f30ae6fd7af3a1b7b72e9dc9ae94fcf8a6d65624dbbb84408f3",
+    "22830c511e791b1fa9fe31d070ae4852b9a0f1cf504f2e08f0df984c60fed2da",
+    "daba8df723fbdc43cde3b778bd48f152a256f2d057e90070d37d5bd304737be7"
+   ],
+   "long_tokens": [
+    40,
+    1079,
+    10887,
+    63684,
+    389,
+    279,
+    11060,
+    51772,
+    369,
+    264,
+    30339,
+    8350,
+    29736,
+    13,
+    151645
+   ],
+   "long_text": "I am seeking clarification on the fee incurred for a straightforward cash withdrawal."
+  },
+  {
+   "id": "test-2897",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -5.177862167358398,
+    -0.005987090524286032,
+    -9.646612167358398,
+    -9.880987167358398
+   ],
+   "hidden_sha256": "f90c98c7d475b55f4e2ee39c05eeb95d6a767b9ad9b75ff6671f2fde0c4ed1f7",
+   "hidden_sha256_by_layer": [
+    "69f1fa9fbff264a3c99669a2f3b4f501f5001f7b9d245afd49b8377408ece2b6",
+    "f62a8f7a0d9dc2edbc442d2ff584f8706b8d9e1471c97b24aec655abc5a63c44",
+    "778780015557f60046862e141a96e0de4fee70fb00090f78c9b6771435d4bc6b",
+    "61ebeca1c645285d15d3d21dca864ccde9f36e9bc7e7a62192f72d68e27c6325"
+   ],
+   "long_tokens": [
+    40,
+    13686,
+    264,
+    11060,
+    369,
+    8350,
+    85204,
+    11,
+    714,
+    358,
+    2776,
+    537,
+    2704,
+    1246,
+    1753,
+    432,
+    7049,
+    13,
+    16503,
+    498,
+    37163,
+    30,
+    151645
+   ],
+   "long_text": "I noticed a fee for cash withdrawals, but I'm not sure how much it costs. Could you clarify?"
+  },
+  {
+   "id": "test-2898",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -5.535315990447998,
+    -0.004065820015966892,
+    -10.84781551361084,
+    -11.91031551361084
+   ],
+   "hidden_sha256": "c24ca99ce388a1e31f09ffcb462df5e877d8c355f21dc720c20aae8f6311093f",
+   "hidden_sha256_by_layer": [
+    "a904a96dcb15fcdec50195933279679f4e0e2beb4c929c60b4d93d0b7b869729",
+    "2515ec42e78fc6ca032a7fe13966beaa3c8184b2cafcbaf10604ae1a06e475da",
+    "c55bea30a7ef08d645abe2c985c4e9a151dc860e46b33662dc3b46b35fea7e3a",
+    "87572dab0a752bcb7fae92e18d90f71a25e01730898d782548e306f8509d1f73"
+   ],
+   "long_tokens": [
+    3872,
+    1052,
+    264,
+    11060,
+    369,
+    8350,
+    85204,
+    30,
+    151645
+   ],
+   "long_text": "Is there a fee for cash withdrawals?"
+  },
+  {
+   "id": "test-2899",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -6.720287322998047,
+    -0.0015373327769339085,
+    -9.423412322998047,
+    -9.939037322998047
+   ],
+   "hidden_sha256": "4a95dd47bec862120d27f2e2a68565cf1d916bf061fcec73f4ddc5f03db4d8fe",
+   "hidden_sha256_by_layer": [
+    "1277145946ead02395bb19beaeb6c3bbe920740c7d2392c7de902edf1946a4dd",
+    "6dc2ffa168b97ae6ff28a1bc60155c8808767e8a115f2e0d9a68a13ec76eec96",
+    "93169d67debe6dbe0c7f54b4220910a8e3334b125e90e9be0565cfcbd9b19ced",
+    "adb6684797390a3c3fa89c82bd8442a4ffc1816f0f3be4e569daa4df5ecd443f"
+   ],
+   "long_tokens": [
+    40,
+    614,
+    13686,
+    429,
+    358,
+    572,
+    11430,
+    369,
+    82960,
+    8350,
+    26,
+    1410,
+    498,
+    4486,
+    10339,
+    279,
+    2874,
+    30,
+    151645
+   ],
+   "long_text": "I have noticed that I was charged for withdrawing cash; could you please explain the reason?"
+  },
+  {
+   "id": "test-2900",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.500858783721924,
+    -0.0008590107318013906,
+    -9.438359260559082,
+    -9.938359260559082
+   ],
+   "hidden_sha256": "b4e4e57ce351fd0fecbf5b14f19bee50717c6bcd5e9cd013a7bee1350f26ad79",
+   "hidden_sha256_by_layer": [
+    "b1cf0236774f9752f75c5f14eea80a196288f2b630f02f30b18307555fa1d24d",
+    "cd13307769a9383eedaa032d128be2ddbd19cbafb4dd47183b795fe48a17e0a5",
+    "bdacfdd29ea06197e9a283e244b66e5e29c99640db11a32a390710135b19bb19",
+    "9a6a0f6d56d79c631ec4db3f587879f2b95102b512b2e3073a8c1f8d80c49eb5"
+   ],
+   "long_tokens": [
+    7771,
+    2692,
+    572,
+    11430,
+    369,
+    1667,
+    458,
+    46035,
+    5662,
+    13,
+    151645
+   ],
+   "long_text": "Your account was charged for using an ATM machine."
+  },
+  {
+   "id": "test-2901",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.6882429122924805,
+    -0.0007431129342876375,
+    -9.86011791229248,
+    -11.04761791229248
+   ],
+   "hidden_sha256": "8fe9aa3a9babe44dacafcc5c1335d9b344d50fa1a0d9bc3580630a190cefa364",
+   "hidden_sha256_by_layer": [
+    "ed8bd88cbb66ce574f9c2f2f56b5685e53f1a392a2d876c01596d4818dc56d00",
+    "716e1bf824bcef979d46b310aca590c20f70bb01c0c3a692af491c46528c7818",
+    "31e51622a348910af3ab5bd9fd86f29dccbc62c2915ec2dbde3032486082c2eb",
+    "694b726eeaa6aee1315355a97d91f920f2c04c86eb5c6a36e9a46e03a574bbb5"
+   ],
+   "long_tokens": [
+    10234,
+    374,
+    1052,
+    264,
+    11060,
+    389,
+    847,
+    2692,
+    369,
+    82960,
+    8350,
+    30,
+    151645
+   ],
+   "long_text": "Why is there a fee on my account for withdrawing cash?"
+  },
+  {
+   "id": "test-2902",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.157360553741455,
+    -0.0011104138102382421,
+    -9.969860076904297,
+    -10.719860076904297
+   ],
+   "hidden_sha256": "7ecc08809ba70b18c621a4c458fa7b5cf123264c4ddd17baf3fe96e94df0da80",
+   "hidden_sha256_by_layer": [
+    "e1ef562ccb506ae0c4761b190951e20c96ce376d18796b86ea3bcd967db0a6b7",
+    "9dfb6b513b98c520c2f5677810b2a60a6b1e7a11dad13fe2bc4c8568359c2738",
+    "7cf5a0e9ff16f70dbfae7112647e7df29cfbb134b8ec3c4a064a12f2b25650d8",
+    "d1fca73ed4cce47421a72b88ccfbdce69e33523588a909601c75852739a8ebfb"
+   ],
+   "long_tokens": [
+    2082,
+    46035,
+    11060,
+    572,
+    69085,
+    11430,
+    311,
+    847,
+    3213,
+    29736,
+    13,
+    151645
+   ],
+   "long_text": "An ATM fee was inadvertently charged to my recent withdrawal."
+  },
+  {
+   "id": "test-2903",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -4.6821417808532715,
+    -0.010266825556755066,
+    -10.18214225769043,
+    -9.80714225769043
+   ],
+   "hidden_sha256": "596d46de99939d9961c86b94deedb6fb4f0dcfa5932c49e60fcdda5bffcf5a25",
+   "hidden_sha256_by_layer": [
+    "efd071281ee498d51584732283110205f97b3a414de8a0e66a18e1c7a60df1ac",
+    "842b5bc68091515e27b35d851dc1dd5915a8d6891d9987336e6a523223ded136",
+    "32c0ae6ca7f1d41d10d582bfdef2d5843f2b946d07525f8d9ec408c9be668d62",
+    "c84dcf1603e6a1f9f05c087bd96b03d8a27e1cd443351d7e05205af36f8db077"
+   ],
+   "long_tokens": [
+    40,
+    4411,
+    1052,
+    374,
+    902,
+    11060,
+    369,
+    8350,
+    85204,
+    13,
+    151645
+   ],
+   "long_text": "I believe there is no fee for cash withdrawals."
+  },
+  {
+   "id": "test-2904",
+   "raw": "2",
+   "label": "cash_withdrawal_charge",
+   "answer_tokens": [
+    17,
+    151645
+   ],
+   "logprobs": [
+    -7.126007556915283,
+    -0.00100740697234869,
+    -10.391632080078125,
+    -11.204132080078125
+   ],
+   "hidden_sha256": "8247897b40433386e1abce30ccc7248672e3ec7d8e4a85bf0c58e174c6c1115f",
+   "hidden_sha256_by_layer": [
+    "c1fb9b58f29dc3b91f94fb06859a2dcb7634697b3345834364522e84b5ce905f",
+    "bc070c8edaca1b4981599054d4153f34cb5d9d51411f4fe15d4fb584001883ee",
+    "54685ac6adcc19c088662af65c4c3cffefe996be4b135c283bec20b99ba3460a",
+    "2b0cd4f09c47a9e4182e31d5d59bb38b25326991be44f1409f2f1cb3b870b4fe"
+   ],
+   "long_tokens": [
+    40,
+    3949,
+    264,
+    11060,
+    979,
+    19405,
+    311,
+    14798,
+    8350,
+    13,
+    151645
+   ],
+   "long_text": "I received a fee when attempting to withdraw cash."
+  }
+ ],
+ "timing": {
+  "answers": 0.0,
+  "answers_with_logits": 0.0,
+  "answers_with_logits_and_hidden": 86.22301119700205,
+  "long": 92.25288642599662,
+  "hashing": 0.009566580001774128
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "threads": 4,
+  "transformers": "4.57.1",
+  "python": "3.13.18",
+  "device": "cpu"
+ },
+ "wall_seconds": 184.42329889400025
+}
