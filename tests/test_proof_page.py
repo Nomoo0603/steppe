@@ -211,10 +211,12 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn('band ref', self.grid)
 
     def test_home_page_leads_with_the_buyer_and_two_actions(self):
-        # Two actions in the hero, both on the page: the replay commands and the GPU test section.
+        # Two actions in the hero, both on the page: Test your GPUs first, the replay commands second.
+        # The nav's one button is Test your GPUs too.
         hero = self.landing[self.landing.index('<div class="top">'):self.landing.index('<figure')]
-        self.assertIn('<a class="button solid" href="#run">Run it yourself</a>', hero)
-        self.assertIn('<a class="button line" href="#test">Test your GPUs</a>', hero)
+        self.assertIn('<a class="button solid" href="#test">Test your GPUs</a><a class="button line" href="#run">Run it yourself</a>', hero)
+        nav = self.landing[self.landing.index('<header class="site-nav">'):self.landing.index('</header>')]
+        self.assertEqual(re.findall(r'<a class="button[^"]*" href="[^"]*">[^<]*</a>', nav), ['<a class="button solid" href="/#test">Test your GPUs</a>'])
         # No button opens an email unless it says so: every mailto button reads "Write an email",
         # next to the address it writes to.
         links = re.findall(r'<a class="button[^"]*" href="mailto:[^"]*">(.*?)</a>', self.landing)

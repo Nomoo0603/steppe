@@ -34,7 +34,7 @@ The incident report, the claims table, the pilot guide and the sample report are
 
 ## What the home page shows
 
-- **The buyer's question first.** "Test the GPUs you're about to pay for." Two actions only: **Run it yourself** (the replay commands) and **Test your GPUs**, which scrolls to the section that explains the test. Nothing opens an email by surprise: that section shows the address, a **Write an email** button (the email starts with the provider, GPU type, model and dates to fill in) and **Copy address**.
+- **The buyer's question first.** "Test the GPUs you're about to pay for." Two actions only: **Test your GPUs**, the main one in the hero and the nav's button, and **Run it yourself** (the replay commands) second. Test your GPUs scrolls to the section that explains the test. Nothing opens an email by surprise: that section shows the address, a **Write an email** button (the email starts with the provider, GPU type, model and dates to fill in) and **Copy address**.
 
 - **Figure 1, the audit.** Each column is one of the 100 requests; bar height is the intent chosen. The reference (saved Apple M2 run) points up and the provider's answers point down. The bars are written into the HTML by the build script from the saved runs, so the figure is readable before any script runs.
 - **The audit itself runs in the browser.** On load it seals a random secret, builds the Merkle root of the provider's answers, lets the secret pick 10 answers, verifies each against the root and compares it with the reference. Before that, the page checks its own Merkle and sampling code against vectors computed by `steppe/audit.py` and says so if they differ.
